@@ -1,0 +1,9 @@
+{
+  "name": "skeleton-client-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/skeleton-client-e2e/src",
+  "tags": [],
+  "implicitDependencies": ["skeleton-client"],
+  "// targets": "to see all targets run: nx show project skeleton-client-e2e --web",
+  "targets": {}
+}
