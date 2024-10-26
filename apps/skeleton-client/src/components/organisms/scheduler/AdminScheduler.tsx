@@ -1,0 +1,115 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+
+import type { Admin } from '@/schemas/api/employee';
+import type { EmployeeWithVisits } from '@/schemas/api/reservation';
+
+import { useAuth } from '@/hooks/auth/useAuth';
+import { useEmployeeListWithVisits } from '@/hooks/employee/useEmployeeList';
+import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
+
+import { LabeledDropdown } from '@/components/molecules/form-fields';
+import {
+  IconIndicator,
+  Spinner
+} from '@/components/molecules/status-indicators';
+
+import { daysBetween } from '@/utils/dateUtils';
+import {
+  generateIcsFileForAdmin,
+  getEventsForAdmin,
+  getMaxEndDateFromReservationVisits
+} from '@/utils/scheduler';
+
+import Scheduler, { type SchedulerProps, type VisitEvent } from './Scheduler';
+
+export type EmployeeWithVisitEvents = Omit<EmployeeWithVisits, 'visitParts'> & {
+  visits: VisitEvent[];
+};
+
+type AdminSchedulerProps = {
+  employeeId: Admin['id'];
+} & Omit<SchedulerProps, 'length' | 'events' | 'userRole'>;
+
+const AdminScheduler = ({ employeeId, ...props }: AdminSchedulerProps) => {
+  const { currentUser, isPending } = useAuth();
+
+  const { isLoading } = useEmployeeVisits({
+    employeeId
+  });
+
+  const { employeeList } = useEmployeeListWithVisits();
+
+  const adminEvents = useMemo(() => {
+    return getEventsForAdmin(employeeList ?? []);
+  }, [employeeList]);
+
+  const dropdownOptions = [
+    {
+      id: 'all',
+      name: 'All'
+    },
+    {
+      id: `${currentUser?.id}`,
+      name: `You`
+    },
+    ...adminEvents
+      .filter((employee) => employee.id !== currentUser?.id)
+      .map((employee) => ({
+        id: `${employee.id}`,
+        name: `${employee.firstName} ${employee.lastName}`
+      }))
+  ];
+  const [selectedEmployee, setSelectedEmployee] = useState(dropdownOptions[0]!);
+
+  const visits = useMemo(() => {
+    const visits = adminEvents
+      .filter((employee) =>
+        selectedEmployee.id === 'all'
+          ? true
+          : selectedEmployee.id === `${employee.id}`
+      )
+      .flatMap((employee) => employee.visits);
+    return visits;
+  }, [adminEvents, selectedEmployee]);
+
+  const reservationsTimeslot = useMemo(() => {
+    if (!visits) return;
+
+    return daysBetween(getMaxEndDateFromReservationVisits(visits), new Date());
+  }, [visits]);
+
+  if (!currentUser && !isPending) {
+    return (
+      <IconIndicator variant="error" caption="Cannot load calendar data" />
+    );
+  }
+
+  return isLoading ? (
+    <Spinner caption="Loading events..." />
+  ) : (
+    <Scheduler
+      {...props}
+      events={visits}
+      length={reservationsTimeslot}
+      onClickDownloadIcs={() =>
+        generateIcsFileForAdmin(visits, currentUser!, {
+          calendarNameSuffix:
+            selectedEmployee.name !== 'You' ? selectedEmployee.name : undefined
+        })
+      }
+      userRole="employee"
+      actionsSlot={
+        <LabeledDropdown
+          label="Show events for"
+          options={dropdownOptions}
+          value={selectedEmployee}
+          onChange={(value) => setSelectedEmployee(value)}
+        />
+      }
+    />
+  );
+};
+
+export default AdminScheduler;

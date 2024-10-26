@@ -1,0 +1,67 @@
+import { HydrationBoundary } from '@tanstack/react-query';
+import type { Metadata } from 'next';
+
+import { getServerSideUserData } from '@/server/app-router/prefetchUserData';
+
+import { Button } from '@/components/atoms/buttons';
+import { ResultPageWrapper } from '@/components/template/ResultPageWrapper';
+
+import type { PageProps } from '@/types/general';
+
+export const metadata: Metadata = {
+  title: 'Order Created Successfully | Clean and Tidy',
+  description: 'Professional cleaning services'
+};
+
+type SuccessPageProps = PageProps<
+  unknown,
+  { reservationName: string; email: string }
+>;
+
+const Success = async ({ searchParams }: SuccessPageProps) => {
+  const { dehydratedState } = await getServerSideUserData();
+
+  const { reservationName, email } = searchParams;
+  return (
+    <HydrationBoundary state={dehydratedState}>
+      <ResultPageWrapper
+        heading="Reservation created successfully"
+        variant="success"
+        buttonData={[
+          {
+            name: 'Order another service',
+            navigateOnClickTo: '/order-service'
+          },
+          { name: 'Return to Home Page', navigateOnClickTo: '/' }
+        ]}
+      >
+        <p>The code of your reservation is</p>
+        <div className="my-4 flex justify-center rounded-lg bg-cyan-500 p-4 text-sky-50">
+          <p className="font-bold">{reservationName ?? ''}</p>
+        </div>
+
+        <div className="my-4 flex flex-col space-y-4 py-2">
+          <p>Use this code to check the status of the reservation </p>
+          <Button className="self-center" href="/check-reservation">
+            Check reservation status
+          </Button>
+        </div>
+
+        {/* The lines below may be hidden for logged in user 
+      and the link to the profile page can be seen instead */}
+        <div className="my-4 flex flex-col space-y-4 py-2">
+          <p>
+            Create an account to manage all of your reservations.
+            <br />
+            Your email address: <strong>{email ?? ''}</strong>
+          </p>
+          <Button className="self-center" href="register">
+            Sign up
+          </Button>
+        </div>
+      </ResultPageWrapper>
+    </HydrationBoundary>
+  );
+};
+
+export default Success;

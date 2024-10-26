@@ -1,0 +1,124 @@
+import { Injectable } from '@nestjs/common';
+import { AuthType, Client, Status } from '@prisma/client';
+import type { SetOptional } from 'type-fest';
+
+import { prismaExclude } from '@/lib/prismaExclude';
+
+import { PrismaService } from '@/common/prisma.service';
+
+import { RegisterData } from '@/schemas/auth';
+import { GoogleUser } from '@/schemas/auth';
+import { UserUpdateData } from '@/schemas/common';
+
+import {
+  reservationWithGivenStatuses,
+  serviceInclude,
+  visitPartWithEmployee
+} from '@/queries/serviceQuery';
+
+import { flattenNestedReservationServices } from '@/utils/visits';
+
+@Injectable()
+export class ClientService {
+  constructor(private prisma: PrismaService) {}
+
+  public async createClient(data: SetOptional<RegisterData, 'password'>) {
+    {
+      return await this.prisma.client.upsert({
+        where: { email: data.email },
+        update: {
+          ...data
+        },
+        create: {
+          ...data,
+          authType: AuthType.LOCAL
+        }
+      });
+    }
+  }
+
+  public async createOAuthClient(
+    data: Pick<GoogleUser, 'email' | 'firstName' | 'lastName'>
+  ) {
+    {
+      return await this.prisma.client.upsert({
+        where: { email: data.email },
+        update: {
+          ...data
+        },
+        create: {
+          ...data,
+          authType: AuthType.GOOGLE,
+          oauthId: `GOOGLE_${data.email}`
+        }
+      });
+    }
+  }
+
+  public async getClientByEmail(email: Client['email']) {
+    return await this.prisma.client.findUnique({
+      where: { email }
+    });
+  }
+
+  public async getClientById(id: Client['id']) {
+    return await this.prisma.client.findUnique({
+      where: { id }
+    });
+  }
+
+  public async getAllClients() {
+    return await this.prisma.client.findMany();
+  }
+
+  public async getClientReservations(clientId: Client['id'], status?: Status) {
+    const clientData = await this.prisma.client.findUnique({
+      where: { id: clientId },
+      select: {
+        reservations: {
+          where: {
+            ...reservationWithGivenStatuses(status ? [status] : [])
+          },
+          include: {
+            visits: {
+              include: {
+                visitParts: visitPartWithEmployee
+              }
+            },
+            services: serviceInclude,
+            address: true
+          }
+        }
+      }
+    });
+
+    return (
+      clientData?.reservations.map((reservation) => ({
+        ...reservation,
+        visits: reservation.visits,
+        services: flattenNestedReservationServices(reservation.services)
+      })) ?? null
+    );
+  }
+
+  public async changeClientData(
+    clientId: Client['id'],
+    userData: UserUpdateData
+  ) {
+    try {
+      const updatedClient = await this.prisma.client.update({
+        where: { id: clientId },
+        data: {
+          ...userData
+        },
+        select: {
+          ...prismaExclude('Client', ['password'])
+        }
+      });
+
+      return updatedClient;
+    } catch (err) {
+      return null;
+    }
+  }
+}

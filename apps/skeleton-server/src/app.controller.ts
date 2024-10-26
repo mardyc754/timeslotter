@@ -1,0 +1,49 @@
+import { krakowPostcodes } from '@/fixtures/krakowPostcodes';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  Post,
+  Query,
+  UsePipes
+} from '@nestjs/common';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
+
+import { GetHolidaysQueryType, getHolidaysQuerySchema } from '@/schemas/dates';
+import { Address, address } from '@/schemas/reservation';
+
+import { getHolidaysForYear } from '@/utils/holidays';
+
+import { SkeletonService } from './app.service';
+
+@Controller()
+export class SkeletonController {
+  constructor(private readonly skeletonService: SkeletonService) {}
+
+  @Get()
+  getHello(): string {
+    return this.skeletonService.getHello();
+  }
+
+  @Get('dates/holidays')
+  @UsePipes(new ZodValidationPipe(getHolidaysQuerySchema))
+  getHolidays(@Query() query: GetHolidaysQueryType) {
+    const { year } = query;
+
+    return getHolidaysForYear(year ? parseInt(year) : new Date().getFullYear());
+  }
+
+  @Post('addresses/check')
+  @UsePipes(new ZodValidationPipe(address))
+  async validateAddress(@Body() body: Address) {
+    const address = krakowPostcodes.includes(body.postCode) ? body : null;
+
+    if (address) {
+      return address;
+    } else {
+      throw new BadRequestException({ message: 'Invalid post code' });
+    }
+  }
+}
