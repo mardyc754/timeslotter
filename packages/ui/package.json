@@ -2,12 +2,15 @@
   "name": "@timeslotter/ui",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "exports": {
-    "./button": "./src/button.tsx",
-    "./card": "./src/card.tsx",
-    "./code": "./src/code.tsx"
+    "./*": {
+      "types": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
   },
   "scripts": {
+    "build": "tsc --build",
     "lint": "eslint . --max-warnings 0",
     "generate:component": "turbo gen react-component"
   },
@@ -33,10 +36,13 @@
     "@radix-ui/react-select": "^2.1.1",
     "@radix-ui/react-slot": "^1.1.0",
     "@radix-ui/react-tabs": "^1.1.0",
+    "@timeslotter/common-frontend": "workspace:*",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "lucide-react": "^0.424.0",
+    "next": "^15.0.2",
+    "next-themes": "^0.3.0",
     "react": "^18.2.0",
     "react-day-picker": "8.10.1",
     "tailwind-merge": "^2.4.0",

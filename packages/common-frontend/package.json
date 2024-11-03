@@ -6,20 +6,10 @@
     "build": "tsc"
   },
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./lib": {
-      "types": "./dist/lib/index.d.ts",
-      "default": "./dist/lib/index.js"
-    },
-    "./dateUtils": {
-      "types": "./dist/dateUtils/index.d.ts",
-      "default": "./dist/dateUtils/index.js"
-    },
-    "./enums": "./src/enums/index.ts",
-    "./package.json": "./package.json"
+    "./*": {
+      "types": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
   },
   "devDependencies": {
     "@timeslotter/eslint-config": "workspace:*",
@@ -29,6 +19,7 @@
   },
   "dependencies": {
     "dayjs": "^1.11.13",
+    "next": "^15.0.2",
     "react-big-calendar": "^1.13.1"
   }
 }
