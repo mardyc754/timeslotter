@@ -6,7 +6,7 @@ import type { SingleVisitData } from '@/types/user';
 import {
   extractHourStringFromDate,
   getDateAfter
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 import DialogBase from './DialogBase';
 

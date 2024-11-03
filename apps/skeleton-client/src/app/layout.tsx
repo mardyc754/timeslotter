@@ -5,13 +5,14 @@ import type { Metadata } from 'next';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Toaster } from 'react-hot-toast';
 
-import { getIsSsrMobile } from '@/server/app-router/getIsMobile';
-
-import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
-
 import { Footer, Navbar } from '@/components/organisms/layout';
 
 import '@/styles/globals.css';
+
+import {
+  outfitSemiBold,
+  robotoBold
+} from '@timeslotter/common-frontend/utils/fontSetting';
 
 import ClientProviders from './client-providers';
 import Providers from './providers';
@@ -25,14 +26,9 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
-  const isSsrMobile = getIsSsrMobile();
-
   return (
-    <html
-      lang="en"
-      className={`${outfitSemiBold.variable} ${robotoBold.variable}`}
-    >
-      <body>
+    <html lang="en">
+      <body className={`${outfitSemiBold.variable} ${robotoBold.variable}`}>
         <Providers>
           <Toaster
             toastOptions={
@@ -57,7 +53,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
             }
           />
           {/* <ClientProviders isSsrMobile={isSsrMobile}> */}
-          <ClientProviders>
+          <ClientProviders isSsrMobile={false}>
             <Navbar />
             <main className="flex min-h-screen flex-col bg-background">
               {children}

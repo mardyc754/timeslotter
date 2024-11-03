@@ -13,7 +13,7 @@ import {
 import {
   displayDatesAsTimeslot,
   extractDateStringFromDate
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 interface VisitDetailsListProps {
   data: VisitWithEmployees;

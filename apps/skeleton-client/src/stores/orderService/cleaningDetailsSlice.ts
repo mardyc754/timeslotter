@@ -23,7 +23,7 @@ import {
   advanceByMinutes,
   getTimeSlot,
   mergeDayDateAndHourDate
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 import {
   assignEmployeesToServices,

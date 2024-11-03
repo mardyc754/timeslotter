@@ -21,7 +21,7 @@ import {
   getMaxEndDateFromReservationVisits
 } from '@/utils/scheduler';
 
-import { daysBetween } from '@timeslotter/common-frontend/dateUtils';
+import { daysBetween } from '@timeslotter/common-frontend/utils/dateUtils';
 
 import Scheduler, { type SchedulerProps, type VisitEvent } from './Scheduler';
 

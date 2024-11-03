@@ -31,7 +31,7 @@ import {
   displayDayDateAndHourDate,
   extractYearAndMonthFromDateToString,
   mergeDayDateAndHourDate
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 import { CalendarWithHours } from '../form-fields';
 

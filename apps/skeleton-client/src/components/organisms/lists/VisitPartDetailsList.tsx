@@ -10,7 +10,7 @@ import { getVisitPartStatusDescription } from '@/utils/visitUtils';
 import {
   displayDatesAsTimeslot,
   extractDateStringFromDate
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 interface VisitPartDetailsListProps {
   data: VisitPartWithEmployees;

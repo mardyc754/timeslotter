@@ -14,7 +14,7 @@ import {
   isAfter,
   isSame,
   minutesBetween
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 type HourSelectionProps = {
   name: string;

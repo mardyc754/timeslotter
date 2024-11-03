@@ -19,7 +19,7 @@ import {
 import {
   displayDatesAsTimeslot,
   extractDateStringFromDate
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 import { VisitActions } from '../button-fields';
 import { EmployeeSecondaryList, VisitDetailsList } from '../lists';

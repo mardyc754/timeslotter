@@ -17,7 +17,7 @@ import {
   isBefore,
   minutesBetween,
   startOfDay
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 /**
  * Creates or updates ordered service data from ordereed services list

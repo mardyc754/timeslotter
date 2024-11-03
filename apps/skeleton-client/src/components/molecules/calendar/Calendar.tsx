@@ -17,7 +17,7 @@ import {
 
 import type { ValidDate } from '@/types/forms';
 
-import { nextDay } from '@timeslotter/common-frontend/dateUtils';
+import { nextDay } from '@timeslotter/common-frontend/utils/dateUtils';
 
 export type CalendarProps = {
   name: string;

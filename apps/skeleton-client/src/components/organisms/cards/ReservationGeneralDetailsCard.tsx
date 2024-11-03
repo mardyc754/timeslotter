@@ -16,7 +16,7 @@ import { getReservationEndDate } from '@/utils/reservationUtils';
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { generateAddressAsString } from '@/utils/userUtils';
 
-import { displayDateWithHours } from '@timeslotter/common-frontend/dateUtils';
+import { displayDateWithHours } from '@timeslotter/common-frontend/utils/dateUtils';
 
 import { ReservationActions } from '../button-fields';
 

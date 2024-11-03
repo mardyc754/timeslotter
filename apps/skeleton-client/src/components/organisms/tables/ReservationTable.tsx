@@ -20,7 +20,7 @@ import {
   displayDateWithHours,
   getClosestDateFromNow,
   isAfter
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 import DataTable from './DataTable';
 

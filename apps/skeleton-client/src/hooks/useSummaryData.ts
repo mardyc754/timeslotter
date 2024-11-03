@@ -9,7 +9,7 @@ import type { NullableDate } from '@/types/forms';
 import {
   displayDayDateAndHourDate,
   displayTimeInHours
-} from '@timeslotter/common-frontend/dateUtils';
+} from '@timeslotter/common-frontend/utils/dateUtils';
 
 export const useSummaryData = (serviceName: string) => {
   const {

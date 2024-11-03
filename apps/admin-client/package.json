@@ -9,10 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@headlessui/tailwindcss": "^0.2.1",
+    "@timeslotter/common-frontend": "workspace:*",
     "@timeslotter/ui": "workspace:*",
     "next": "14.2.6",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "tailwindcss": "^3.4.7",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@timeslotter/eslint-config": "workspace:*",
