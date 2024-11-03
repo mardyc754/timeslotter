@@ -4,12 +4,12 @@ import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
+import type { NullableDate } from '@/types/forms';
+
 import {
   displayDayDateAndHourDate,
   displayTimeInHours
-} from '@/utils/dateUtils';
-
-import type { NullableDate } from '@/types/forms';
+} from '@timeslotter/common-frontend/dateUtils';
 
 export const useSummaryData = (serviceName: string) => {
   const {

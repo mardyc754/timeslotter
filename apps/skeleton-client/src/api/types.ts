@@ -1,6 +1,6 @@
 import type { RequireAtLeastOne } from 'type-fest';
 
-import type { CleaningFrequency } from '@/types/enums';
+import type { CleaningFrequency } from '@timeslotter/common-frontend/enums';
 
 export type AllServicesQueryOptions = RequireAtLeastOne<{
   primaryOnly: boolean;

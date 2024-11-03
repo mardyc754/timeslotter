@@ -23,6 +23,7 @@ const config = {
     '^@/types/(.*)$',
     '^@/styles/globals.css$',
     '^@/styles/(.*)$',
+    '^@timeslotter/(.*)$',
     '^[./]'
   ],
   importOrderSeparation: true,

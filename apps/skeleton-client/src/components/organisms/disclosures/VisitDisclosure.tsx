@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
 import { VisitDataContext } from '@/providers/VisitDataProvider';
+import { useMemo } from 'react';
 
 import type {
   ReservationWithExtendedVisits,
@@ -11,14 +11,15 @@ import type {
 import { Disclosure } from '@/components/organisms/disclosures';
 
 import {
-  displayDatesAsTimeslot,
-  extractDateStringFromDate
-} from '@/utils/dateUtils';
-import {
   getVisitEmployees,
   getVisitStartEndDates,
   getVisitStatusDescription
 } from '@/utils/visitUtils';
+
+import {
+  displayDatesAsTimeslot,
+  extractDateStringFromDate
+} from '@timeslotter/common-frontend/dateUtils';
 
 import { VisitActions } from '../button-fields';
 import { EmployeeSecondaryList, VisitDetailsList } from '../lists';

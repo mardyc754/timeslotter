@@ -1,9 +1,9 @@
 'use client';
 
+import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useContext } from 'react';
 import toast from 'react-hot-toast';
-import { VisitDataContext } from '@/providers/VisitDataProvider';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
@@ -17,7 +17,7 @@ import { DialogFooter } from '@/components/shadcn/ui/dialog';
 import {
   displayDateWithHours,
   isAtLeastOneDayBetween
-} from '@/utils/dateUtils';
+} from '@timeslotter/common-frontend/dateUtils';
 
 import DialogTriggerButton, {
   type DialogTriggerButtonProps

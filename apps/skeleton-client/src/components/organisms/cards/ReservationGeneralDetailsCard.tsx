@@ -12,10 +12,11 @@ import {
   CardTitle
 } from '@/components/shadcn/ui/card';
 
-import { displayDateWithHours } from '@/utils/dateUtils';
 import { getReservationEndDate } from '@/utils/reservationUtils';
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { generateAddressAsString } from '@/utils/userUtils';
+
+import { displayDateWithHours } from '@timeslotter/common-frontend/dateUtils';
 
 import { ReservationActions } from '../button-fields';
 

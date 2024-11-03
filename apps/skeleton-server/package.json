@@ -3,7 +3,6 @@
   "version": "0.0.1",
   "description": "",
   "author": "",
-  "private": true,
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
@@ -54,6 +53,8 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@timeslotter/eslint-config": "workspace:*",
+    "@timeslotter/typescript-config": "workspace:*",
     "@nestjs/cli": "^10.0.0",
     "@nestjs/schematics": "^10.0.0",
     "@nestjs/testing": "^10.0.0",

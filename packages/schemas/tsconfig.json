@@ -1,0 +1,16 @@
+{
+  "extends": "@timeslotter/typescript-config/base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "target": "ESNext",
+    "esModuleInterop": true,
+    "rootDir": "src",
+    "baseUrl": "./src",
+    "paths": {}
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

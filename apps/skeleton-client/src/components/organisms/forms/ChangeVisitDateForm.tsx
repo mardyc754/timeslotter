@@ -1,10 +1,10 @@
 'use client';
 
+import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { VisitDataContext } from '@/providers/VisitDataProvider';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
@@ -18,6 +18,12 @@ import { useEmployeesBusyHours } from '@/hooks/orderServiceForm/useEmployeesBusy
 import Button from '@/components/atoms/buttons/Button';
 import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
+import { timeslotsIntersection } from '@/utils/serviceUtils';
+import { getVisitDuration } from '@/utils/visitUtils';
+
+import { CleaningFrequency } from '@/types/enums';
+import type { NullableDate } from '@/types/forms';
+
 import {
   advanceDateByNMinutes,
   advanceDateByWeeks,
@@ -25,12 +31,7 @@ import {
   displayDayDateAndHourDate,
   extractYearAndMonthFromDateToString,
   mergeDayDateAndHourDate
-} from '@/utils/dateUtils';
-import { timeslotsIntersection } from '@/utils/serviceUtils';
-import { getVisitDuration } from '@/utils/visitUtils';
-
-import { CleaningFrequency } from '@/types/enums';
-import type { NullableDate } from '@/types/forms';
+} from '@timeslotter/common-frontend/dateUtils';
 
 import { CalendarWithHours } from '../form-fields';
 

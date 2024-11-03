@@ -7,10 +7,14 @@ import { cn } from '@/lib/shadcn';
 
 import { ErrorLabel, HourTile } from '@/components/atoms/forms';
 
-import { isAfter, isSame, minutesBetween } from '@/utils/dateUtils';
-
 import type { ValidDate } from '@/types/forms';
 import type { HourAvailability } from '@/types/service';
+
+import {
+  isAfter,
+  isSame,
+  minutesBetween
+} from '@timeslotter/common-frontend/dateUtils';
 
 type HourSelectionProps = {
   name: string;

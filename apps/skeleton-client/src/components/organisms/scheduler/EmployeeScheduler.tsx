@@ -9,11 +9,12 @@ import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
 
 import { Spinner } from '@/components/molecules/status-indicators';
 
-import { daysBetween } from '@/utils/dateUtils';
 import {
   generateIscFileForEmployee,
   getMaxEndDateFromReservationVisits
 } from '@/utils/scheduler';
+
+import { daysBetween } from '@timeslotter/common-frontend/dateUtils';
 
 import Scheduler, { type SchedulerProps, type VisitEvent } from './Scheduler';
 
