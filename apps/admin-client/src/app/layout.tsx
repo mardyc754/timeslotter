@@ -6,7 +6,9 @@ import {
 } from "@timeslotter/common-frontend/utils/fontSetting";
 
 import "./globals.css";
-import { Navbar } from "@/components/organisms/Navbar";
+import { NavigationMenu } from "@/components/layout/NavigationMenu";
+import { PageWrapper } from "@/components/wrappers/PageWrapper";
+import { MainWrapper } from "@/components/wrappers/MainWrapper";
 
 // const geistSans = localFont({
 //   src: "./fonts/GeistVF.woff",
@@ -30,8 +32,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${outfitSemiBold.variable} ${robotoBold.variable}`}>
-        {/* <Navbar /> */}
-        {children}
+        <PageWrapper>
+          <NavigationMenu />
+          <MainWrapper>{children}</MainWrapper>
+        </PageWrapper>
       </body>
     </html>
   );
