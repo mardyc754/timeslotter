@@ -1,5 +1,5 @@
-import { useContext, useEffect, useState } from 'react';
 import { IsSsrMobileContext } from '@/providers/IsMobileContext';
+import { useContext, useEffect, useState } from 'react';
 
 export const useWindowSize = () => {
   const [windowSize, setWindowSize] = useState<{
