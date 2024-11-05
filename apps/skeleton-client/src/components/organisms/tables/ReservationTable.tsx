@@ -8,6 +8,11 @@ import { Button } from '@/components/atoms/buttons';
 import { StatusIndicator } from '@/components/atoms/typography';
 
 import {
+  displayDateWithHours,
+  getClosestDateFromNow,
+  isAfter
+} from '@/utils/dateUtils';
+import {
   getMainServiceForReservation,
   getReservationEndDate,
   getReservationStatus
@@ -15,12 +20,6 @@ import {
 import { getVisitStartEndDates } from '@/utils/visitUtils';
 
 import { Status } from '@/types/enums';
-
-import {
-  displayDateWithHours,
-  getClosestDateFromNow,
-  isAfter
-} from '@timeslotter/common-frontend/utils/dateUtils';
 
 import DataTable from './DataTable';
 

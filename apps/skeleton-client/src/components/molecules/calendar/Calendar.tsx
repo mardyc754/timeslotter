@@ -15,9 +15,9 @@ import {
   type CalendarProps as ShadcnCalendarProps
 } from '@/components/shadcn/ui/calendar';
 
-import type { ValidDate } from '@/types/forms';
+import { nextDay } from '@/utils/dateUtils';
 
-import { nextDay } from '@timeslotter/common-frontend/utils/dateUtils';
+import type { ValidDate } from '@/types/forms';
 
 export type CalendarProps = {
   name: string;

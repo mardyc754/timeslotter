@@ -1,12 +1,9 @@
 import { Button, NavigationButton } from '@/components/atoms/buttons';
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
 
-import type { SingleVisitData } from '@/types/user';
+import { extractHourStringFromDate, getDateAfter } from '@/utils/dateUtils';
 
-import {
-  extractHourStringFromDate,
-  getDateAfter
-} from '@timeslotter/common-frontend/utils/dateUtils';
+import type { SingleVisitData } from '@/types/user';
 
 import DialogBase from './DialogBase';
 

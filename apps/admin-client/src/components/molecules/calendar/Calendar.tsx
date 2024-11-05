@@ -1,0 +1,85 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useFormContext } from 'react-hook-form';
+
+import { cn } from '@/lib/shadcn';
+
+import type { Timeslot } from '@/schemas/forms/orderService';
+
+import { useHolidays } from '@/hooks/dates/useHolidays';
+
+import { ErrorLabel } from '@/components/atoms/forms';
+import {
+  Calendar as ShadcnCalendar,
+  type CalendarProps as ShadcnCalendarProps
+} from '@/components/shadcn/ui/calendar';
+
+import { nextDay } from '@/utils/dateUtils';
+
+import type { ValidDate } from '@/types/forms';
+
+export type CalendarProps = {
+  name: string;
+  errorLabel?: string;
+  defaultValue?: ValidDate;
+  busyDays?: Timeslot[];
+  onChange?: (value: ValidDate) => void;
+} & Omit<ShadcnCalendarProps, 'selected' | 'onDayClick' | 'mode' | 'disabled'>;
+
+const Calendar = ({
+  name,
+  errorLabel,
+  onChange,
+  defaultValue,
+  busyDays,
+  startMonth,
+  ...props
+}: CalendarProps) => {
+  const { register, setValue, getValues } = useFormContext();
+  const [currentMonth, setCurrentMonth] = useState(new Date());
+
+  const { holidays } = useHolidays(currentMonth.getFullYear());
+
+  useEffect(() => {
+    register(name);
+  }, [name, register]);
+
+  const handleChange = (value: ValidDate) => {
+    setValue(name, value);
+    onChange?.(value);
+  };
+
+  const holidayDates = (holidays ?? []).map((holiday) => new Date(holiday));
+
+  return (
+    <div className={cn('flex flex-col', !errorLabel && 'mb-4')}>
+      <ShadcnCalendar
+        className="rounded-xl bg-secondary"
+        ISOWeek
+        startMonth={startMonth ?? nextDay(new Date())}
+        disabled={[
+          { before: startMonth ? new Date(startMonth) : nextDay(new Date()) },
+          ...holidayDates,
+          ...(busyDays ?? []).map((busyDay) => new Date(busyDay.startDate))
+        ]}
+        modifiers={{
+          holidays: holidayDates
+        }}
+        modifiersClassNames={{ holidays: 'text-cyan-500 font-bold' }}
+        onSelect={handleChange}
+        selected={(getValues(name) ?? defaultValue) as Date}
+        month={currentMonth}
+        onMonthChange={(month) => {
+          setCurrentMonth(month);
+        }}
+        {...props}
+        mode="single"
+        required
+      />
+      <ErrorLabel>{errorLabel}</ErrorLabel>
+    </div>
+  );
+};
+
+export default Calendar;

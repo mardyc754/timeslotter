@@ -17,7 +17,7 @@ import { DialogFooter } from '@/components/shadcn/ui/dialog';
 import {
   displayDateWithHours,
   isAtLeastOneDayBetween
-} from '@timeslotter/common-frontend/utils/dateUtils';
+} from '@/utils/dateUtils';
 
 import DialogTriggerButton, {
   type DialogTriggerButtonProps

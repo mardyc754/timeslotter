@@ -18,12 +18,6 @@ import { useEmployeesBusyHours } from '@/hooks/orderServiceForm/useEmployeesBusy
 import Button from '@/components/atoms/buttons/Button';
 import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
-import { timeslotsIntersection } from '@/utils/serviceUtils';
-import { getVisitDuration } from '@/utils/visitUtils';
-
-import { CleaningFrequency } from '@/types/enums';
-import type { NullableDate } from '@/types/forms';
-
 import {
   advanceDateByNMinutes,
   advanceDateByWeeks,
@@ -31,7 +25,12 @@ import {
   displayDayDateAndHourDate,
   extractYearAndMonthFromDateToString,
   mergeDayDateAndHourDate
-} from '@timeslotter/common-frontend/utils/dateUtils';
+} from '@/utils/dateUtils';
+import { timeslotsIntersection } from '@/utils/serviceUtils';
+import { getVisitDuration } from '@/utils/visitUtils';
+
+import { CleaningFrequency } from '@/types/enums';
+import type { NullableDate } from '@/types/forms';
 
 import { CalendarWithHours } from '../form-fields';
 

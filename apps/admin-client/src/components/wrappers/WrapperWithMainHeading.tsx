@@ -1,5 +1,6 @@
-import { PropsWithChildren } from "react";
-import { Heading1 } from "../typography/Heading1";
+import { PropsWithChildren } from 'react';
+
+import { Heading1 } from '../typography/Heading1';
 
 interface WrapperWithHeadingProps {
   title: string;
@@ -7,12 +8,12 @@ interface WrapperWithHeadingProps {
 
 export const WrapperWithHeading = ({
   title,
-  children,
+  children
 }: PropsWithChildren<WrapperWithHeadingProps>) => {
   return (
-    <>
+    <div className="flex flex-col space-y-8">
       <Heading1>{title}</Heading1>
-      {children}
-    </>
+      <div>{children}</div>
+    </div>
   );
 };

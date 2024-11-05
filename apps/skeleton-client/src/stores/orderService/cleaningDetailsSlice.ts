@@ -14,16 +14,15 @@ import type {
   Timeslot
 } from '@/schemas/forms/orderService';
 
-import { timeslotsIntersection } from '@/utils/serviceUtils';
-
-import type { CleaningFrequency } from '@/types/enums';
-import type { CleaningFrequencyData, ValidDate } from '@/types/forms';
-
 import {
   advanceByMinutes,
   getTimeSlot,
   mergeDayDateAndHourDate
-} from '@timeslotter/common-frontend/utils/dateUtils';
+} from '@/utils/dateUtils';
+import { timeslotsIntersection } from '@/utils/serviceUtils';
+
+import type { CleaningFrequency } from '@/types/enums';
+import type { CleaningFrequencyData, ValidDate } from '@/types/forms';
 
 import {
   assignEmployeesToServices,

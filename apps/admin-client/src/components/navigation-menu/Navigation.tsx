@@ -1,4 +1,4 @@
-import { cn } from "@timeslotter/ui/lib/utils";
+import { ChevronRight } from "lucide-react";
 import {
   AnchorHTMLAttributes,
   LiHTMLAttributes,
@@ -22,7 +22,10 @@ const NavigationItem = ({
   ...props
 }: PropsWithChildren<LiHTMLAttributes<HTMLLIElement>>) => {
   return (
-    <li {...props} className="border-b-2 block px-4 py-2 flex">
+    <li
+      {...props}
+      className="border-b-2 rounded-b-lg block p-4 flex font-emphasize"
+    >
       {children}
     </li>
   );
@@ -33,8 +36,12 @@ const NavigationLink = ({
   ...props
 }: PropsWithChildren<AnchorHTMLAttributes<HTMLAnchorElement>>) => {
   return (
-    <a {...props} className="flex-1">
-      {children}
+    <a {...props} className="flex-1 flex items-center">
+      <span>{children}</span>
+      <span className="ml-auto text-sm text-muted-foreground">
+        {" "}
+        <ChevronRight />
+      </span>
     </a>
   );
 };

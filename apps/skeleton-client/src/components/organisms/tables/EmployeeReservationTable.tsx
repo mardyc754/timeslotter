@@ -11,6 +11,7 @@ import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
 
 import { StatusIndicator } from '@/components/atoms/typography';
 
+import { displayDateWithHours, getClosestDateFromNow } from '@/utils/dateUtils';
 import {
   getMainServiceForReservation,
   getReservationStatus
@@ -18,11 +19,6 @@ import {
 import { getVisitStartEndDates } from '@/utils/visitUtils';
 
 import { Status } from '@/types/enums';
-
-import {
-  displayDateWithHours,
-  getClosestDateFromNow
-} from '@timeslotter/common-frontend/utils/dateUtils';
 
 import { ReservationDetailsButton } from '../dialogs';
 import DataTable from './DataTable';

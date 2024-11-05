@@ -4,16 +4,15 @@ import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
 
+import {
+  displayDatesAsTimeslot,
+  extractDateStringFromDate
+} from '@/utils/dateUtils';
 import { convertToCamelCase } from '@/utils/stringUtils';
 import {
   getVisitStartEndDates,
   getVisitStatusDescription
 } from '@/utils/visitUtils';
-
-import {
-  displayDatesAsTimeslot,
-  extractDateStringFromDate
-} from '@timeslotter/common-frontend/utils/dateUtils';
 
 interface VisitDetailsListProps {
   data: VisitWithEmployees;

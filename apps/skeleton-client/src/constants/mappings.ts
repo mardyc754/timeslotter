@@ -1,7 +1,4 @@
-import {
-  CleaningFrequency,
-  Status
-} from '@timeslotter/common-frontend/enums/index';
+import { CleaningFrequency, Status } from '@/types/enums/index';
 
 export const changeDataModeData = [
   {

@@ -5,14 +5,11 @@ import type { Metadata } from 'next';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Toaster } from 'react-hot-toast';
 
+import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
+
 import { Footer, Navbar } from '@/components/organisms/layout';
 
 import '@/styles/globals.css';
-
-import {
-  outfitSemiBold,
-  robotoBold
-} from '@timeslotter/common-frontend/utils/fontSetting';
 
 import ClientProviders from './client-providers';
 import Providers from './providers';

@@ -1,13 +1,9 @@
-import {
-  faCircleCheck,
-  faCircleXmark
-} from '@fortawesome/free-regular-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx';
+import { CircleCheck, CircleX } from 'lucide-react';
 
 const iconIndicatorVariantData = {
-  success: { color: 'text-green-500', icon: faCircleCheck },
-  error: { color: 'text-red-500', icon: faCircleXmark }
+  success: { color: 'text-green-500', icon: CircleCheck },
+  error: { color: 'text-red-500', icon: CircleX }
 };
 
 const iconSizeData = {
@@ -27,7 +23,7 @@ const IconIndicator = ({
   caption,
   size = 'medium'
 }: IconIndicatorProps) => {
-  const variantData = iconIndicatorVariantData[variant];
+  const { color, icon: Icon } = iconIndicatorVariantData[variant];
 
   return (
     <div
@@ -36,10 +32,7 @@ const IconIndicator = ({
         caption && 'space-y-4'
       )}
     >
-      <FontAwesomeIcon
-        icon={variantData.icon}
-        className={clsx(iconSizeData[size], variantData.color)}
-      />
+      <Icon className={clsx(iconSizeData[size], color)} />
       {caption && <p>{caption}</p>}
     </div>
   );

@@ -3,12 +3,9 @@ import { useState } from 'react';
 import { Button } from '@/components/atoms/buttons';
 import { ReservationManagementDialog } from '@/components/organisms/dialogs';
 
-import type { SingleVisitData } from '@/types/user';
+import { extractHourStringFromDate, getDateAfter } from '@/utils/dateUtils';
 
-import {
-  extractHourStringFromDate,
-  getDateAfter
-} from '@timeslotter/common-frontend/utils/dateUtils';
+import type { SingleVisitData } from '@/types/user';
 
 type BookingPreviewProps = {
   data: SingleVisitData;

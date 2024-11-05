@@ -3,7 +3,7 @@ export const PageWrapper = ({
   ...props
 }: React.PropsWithChildren) => {
   return (
-    <div className="grid grid-cols-4 min-h-[100vh]" {...props}>
+    <div className="grid min-h-[100vh] grid-cols-5" {...props}>
       {children}
     </div>
   );
