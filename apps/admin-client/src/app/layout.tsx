@@ -3,9 +3,9 @@ import { Toaster } from 'react-hot-toast';
 
 import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
 
-import { NavigationMenu } from '@/components/layout/NavigationMenu';
-import { MainWrapper } from '@/components/wrappers/MainWrapper';
-import { PageWrapper } from '@/components/wrappers/PageWrapper';
+import { MainWrapper } from '@/components/atoms/wrappers/MainWrapper';
+import { PageWrapper } from '@/components/atoms/wrappers/PageWrapper';
+import { NavigationMenu } from '@/components/organisms/layout/NavigationMenu';
 
 import './globals.css';
 import Providers from './providers';

@@ -7,9 +7,9 @@ import { fetchUserData } from '@/server/app-router/prefetchUserData';
 import { getServiceById } from '@/api/services';
 
 import { Heading1 } from '@/components/atoms/typography/headings';
+import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ChangeServiceDataForm } from '@/components/organisms/forms/ChangeServiceDataForm';
 import { CreateServiceForm } from '@/components/organisms/forms/CreateServiceForm';
-import { WrapperWithHeading } from '@/components/wrappers/WrapperWithMainHeading';
 
 import { isAdminUser } from '@/utils/userUtils';
 

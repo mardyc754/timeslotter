@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
+import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ServiceTable } from '@/components/organisms/tables';
-import { WrapperWithHeading } from '@/components/wrappers/WrapperWithMainHeading';
 
 export const metadata: Metadata = {
   title: 'Change Services Data | Timeslotter',

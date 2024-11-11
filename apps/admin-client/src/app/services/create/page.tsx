@@ -5,8 +5,8 @@ import { redirect } from 'next/navigation';
 import { fetchUserData } from '@/server/app-router/prefetchUserData';
 
 import { Heading1 } from '@/components/atoms/typography/headings';
+import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { CreateServiceForm } from '@/components/organisms/forms/CreateServiceForm';
-import { WrapperWithHeading } from '@/components/wrappers/WrapperWithMainHeading';
 
 import { isAdminUser } from '@/utils/userUtils';
 
