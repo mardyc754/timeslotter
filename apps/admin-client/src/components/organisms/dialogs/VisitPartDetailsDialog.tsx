@@ -19,7 +19,7 @@ import {
   DialogContent,
   DialogFooter,
   DialogTitle
-} from '@/components/shadcn/ui/dialog';
+} from '@/components/ui/dialog';
 
 import { VisitPartDetailsList } from '../lists';
 

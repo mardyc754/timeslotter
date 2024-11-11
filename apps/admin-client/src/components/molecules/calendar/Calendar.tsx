@@ -13,7 +13,7 @@ import { ErrorLabel } from '@/components/atoms/forms';
 import {
   Calendar as ShadcnCalendar,
   type CalendarProps as ShadcnCalendarProps
-} from '@/components/shadcn/ui/calendar';
+} from '@/components/ui/calendar';
 
 import { nextDay } from '@/utils/dateUtils';
 

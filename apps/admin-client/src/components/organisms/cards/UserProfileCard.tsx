@@ -7,12 +7,7 @@ import * as React from 'react';
 import { useAuth } from '@/hooks/auth/useAuth';
 
 import { IconIndicator } from '@/components/molecules/status-indicators';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle
-} from '@/components/shadcn/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { getUserFullName } from '@/utils/userUtils';
 

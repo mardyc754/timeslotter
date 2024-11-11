@@ -33,7 +33,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader
-} from '@/components/shadcn/ui/card';
+} from '@/components/ui/card';
 
 import { ServicesMultiSelect } from '../form-fields';
 

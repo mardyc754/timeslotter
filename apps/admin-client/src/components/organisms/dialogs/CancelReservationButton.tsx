@@ -1,9 +1,9 @@
 'use client';
 
+import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useContext } from 'react';
 import toast from 'react-hot-toast';
-import { VisitDataContext } from '@/providers/VisitDataProvider';
 
 import { reservation } from '@/constants/queryKeys';
 
@@ -12,7 +12,7 @@ import { cancelReservation } from '@/api/reservation';
 import type { Reservation } from '@/schemas/api/reservation';
 
 import { Button } from '@/components/atoms/buttons';
-import { DialogFooter } from '@/components/shadcn/ui/dialog';
+import { DialogFooter } from '@/components/ui/dialog';
 
 import DialogTriggerButton, {
   type DialogTriggerButtonProps

@@ -5,12 +5,7 @@ import { cn } from '@/lib/shadcn';
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle
-} from '@/components/shadcn/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { displayDateWithHours } from '@/utils/dateUtils';
 import { getReservationEndDate } from '@/utils/reservationUtils';

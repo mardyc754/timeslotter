@@ -5,7 +5,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger
-} from '@/components/shadcn/ui/tabs';
+} from '@/components/ui/tabs';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 

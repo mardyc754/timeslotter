@@ -2,7 +2,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator
-} from '@/components/shadcn/ui/dropdown-menu';
+} from '@/components/ui/dropdown-menu';
 
 import TableRowDropdown from './TableRowDropdown';
 

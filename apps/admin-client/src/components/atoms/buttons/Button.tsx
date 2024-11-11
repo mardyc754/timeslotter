@@ -4,7 +4,7 @@ import { type ButtonHTMLAttributes, forwardRef } from 'react';
 import {
   Button as ShadcnButton,
   ButtonProps as ShadcnButtonProps
-} from '@/components/shadcn/ui/button';
+} from '@/components/ui/button';
 
 import { OptionalLink } from '../links';
 

@@ -10,7 +10,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/shadcn/ui/table';
+} from '@/components/ui/table';
 
 type RowType = { id: number } & Record<string, React.ReactNode>;
 

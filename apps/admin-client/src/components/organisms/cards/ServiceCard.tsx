@@ -5,12 +5,7 @@ import type { ServiceForVisitPart } from '@/schemas/api/services';
 import type { Service } from '@/schemas/api/services';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle
-} from '@/components/shadcn/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 

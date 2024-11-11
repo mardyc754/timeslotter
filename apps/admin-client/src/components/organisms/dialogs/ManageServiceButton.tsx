@@ -14,7 +14,7 @@ import {
 
 import { Button } from '@/components/atoms/buttons';
 import { Textfield } from '@/components/molecules/form-fields';
-import { DialogFooter } from '@/components/shadcn/ui/dialog';
+import { DialogFooter } from '@/components/ui/dialog';
 
 import { getLabelForServiceUnit } from '@/utils/serviceUtils';
 

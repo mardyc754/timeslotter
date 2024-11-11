@@ -12,7 +12,7 @@ import { cancelVisit } from '@/api/visit';
 import { useAuth } from '@/hooks/auth/useAuth';
 
 import { Button } from '@/components/atoms/buttons';
-import { DialogFooter } from '@/components/shadcn/ui/dialog';
+import { DialogFooter } from '@/components/ui/dialog';
 
 import {
   displayDateWithHours,

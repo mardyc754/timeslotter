@@ -14,7 +14,7 @@ import { useReservation } from '@/hooks/reservation/useReservation';
 
 import { Button } from '@/components/atoms/buttons';
 import { Spinner } from '@/components/molecules/status-indicators';
-import { DialogFooter } from '@/components/shadcn/ui/dialog';
+import { DialogFooter } from '@/components/ui/dialog';
 
 import { ReservationDetails } from '../tables';
 import DialogTriggerButton from './DialogTriggerButton';

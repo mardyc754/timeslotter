@@ -1,9 +1,9 @@
 'use client';
 
+import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { DialogPortal, DialogTrigger } from '@radix-ui/react-dialog';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { VisitDataContext } from '@/providers/VisitDataProvider';
 
 import { visit } from '@/constants/queryKeys';
 
@@ -17,7 +17,7 @@ import {
   DialogContent,
   DialogFooter,
   DialogTitle
-} from '@/components/shadcn/ui/dialog';
+} from '@/components/ui/dialog';
 
 import { getVisitEmployees } from '@/utils/visitUtils';
 

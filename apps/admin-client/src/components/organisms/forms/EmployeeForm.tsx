@@ -22,7 +22,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader
-} from '@/components/shadcn/ui/card';
+} from '@/components/ui/card';
 
 import { ServicesMultiSelect } from '../form-fields';
 
@@ -82,7 +82,7 @@ const EmployeeForm = ({
             <CardHeader>
               <Heading2>General data</Heading2>
             </CardHeader>
-            <CardContent className="grid-rows-7 grid max-w-sm">
+            <CardContent className="grid max-w-sm grid-rows-7">
               <Textfield
                 label="First Name"
                 name="firstName"

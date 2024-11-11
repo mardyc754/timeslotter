@@ -1,7 +1,7 @@
 import { type InputHTMLAttributes, forwardRef } from 'react';
 
 import { Label } from '@/components/atoms/forms';
-import { Checkbox as ShadcnCheckbox } from '@/components/shadcn/ui/checkbox';
+import { Checkbox as ShadcnCheckbox } from '@/components/ui/checkbox';
 
 interface CheckboxProps
   extends Omit<

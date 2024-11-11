@@ -1,3 +1,4 @@
+import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 import { NavigationMenuWrapper } from '@/components/atoms/wrappers/NavigationMenuWrapper';
 
 import { Header } from '../../atoms/wrappers/Header';
@@ -8,6 +9,7 @@ export const NavigationMenu = () => {
   return (
     <NavigationMenuWrapper>
       <Header>Timeslotter Admin</Header>
+      <ThemeToggleButton />
       <Nav>
         <NavigationList />
       </Nav>
