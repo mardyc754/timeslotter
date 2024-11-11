@@ -3,7 +3,7 @@ export const MainWrapper = ({
   ...props
 }: React.PropsWithChildren) => {
   return (
-    <main className="col-span-4 bg-background px-16 py-8" {...props}>
+    <main className="flex w-full flex-col space-y-4 px-16 py-8" {...props}>
       {children}
     </main>
   );

@@ -3,11 +3,15 @@ import { Toaster } from 'react-hot-toast';
 
 import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
 
+import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 import { MainWrapper } from '@/components/atoms/wrappers/MainWrapper';
-import { PageWrapper } from '@/components/atoms/wrappers/PageWrapper';
-import { NavigationMenu } from '@/components/organisms/layout/NavigationMenu';
+import { AppSidebar } from '@/components/organisms/app-sidebar/AppSidebar';
+import { Breadcrumb } from '@/components/organisms/breadcrumbs/Breadcrumb';
+import { Separator } from '@/components/ui/separator';
+import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 
-import './globals.css';
+import '@/styles/globals.css';
+
 import Providers from './providers';
 
 // const geistSans = localFont({
@@ -34,10 +38,20 @@ export default function RootLayout({
       <body className={`${outfitSemiBold.variable} ${robotoBold.variable}`}>
         <Providers>
           <Toaster />
-          <PageWrapper>
-            <NavigationMenu />
-            <MainWrapper>{children}</MainWrapper>
-          </PageWrapper>
+          <AppSidebar />
+          <SidebarInset>
+            <MainWrapper>
+              <div className="flex items-center justify-between">
+                <header className="flex items-center">
+                  <SidebarTrigger />
+                  <Separator orientation="vertical" className="mr-2 h-4" />
+                  <Breadcrumb />
+                </header>
+                <ThemeToggleButton />
+              </div>
+              {children}
+            </MainWrapper>
+          </SidebarInset>
         </Providers>
       </body>
     </html>
