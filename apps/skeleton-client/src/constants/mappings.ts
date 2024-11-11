@@ -1,4 +1,4 @@
-import { CleaningFrequency, Status } from '@/types/enums';
+import { CleaningFrequency, Status } from '@/types/enums/index';
 
 export const changeDataModeData = [
   {

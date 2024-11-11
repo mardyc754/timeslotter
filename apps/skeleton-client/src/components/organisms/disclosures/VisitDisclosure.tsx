@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
 import { VisitDataContext } from '@/providers/VisitDataProvider';
+import { useMemo } from 'react';
 
 import type {
   ReservationWithExtendedVisits,

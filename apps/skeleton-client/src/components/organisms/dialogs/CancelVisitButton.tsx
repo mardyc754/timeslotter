@@ -1,9 +1,9 @@
 'use client';
 
+import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useContext } from 'react';
 import toast from 'react-hot-toast';
-import { VisitDataContext } from '@/providers/VisitDataProvider';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
