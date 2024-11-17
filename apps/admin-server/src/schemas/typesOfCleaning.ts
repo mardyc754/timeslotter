@@ -1,4 +1,4 @@
-import { Frequency } from '@prisma/client';
+import { FrequencyValue } from '@prisma/client';
 import { z } from 'zod';
 
 export const changeServiceDataSchema = z
@@ -27,7 +27,7 @@ export const createServiceSchema = z.object({
     .optional(),
   secondaryServices: z.number().int().array().optional(),
   detergentsCost: z.number().optional(),
-  frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+  frequencies: z.array(z.nativeEnum(FrequencyValue)).optional(),
   minNumberOfUnitsIfPrimary: z
     .number()
     .int()
@@ -66,7 +66,7 @@ export type GetAllServicesQueryType = z.infer<typeof getAllServicesQuerySchema>;
 export const serviceBusyHoursQuerySchema = z.object({
   period: z.string().optional(),
   serviceIds: z.string().optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  frequency: z.nativeEnum(FrequencyValue).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional()
 });

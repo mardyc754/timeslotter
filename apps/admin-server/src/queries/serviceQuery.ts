@@ -15,17 +15,34 @@ export const serviceWithUnit = Prisma.validator<Prisma.ServiceDefaultArgs>()({
 });
 
 export const selectEmployee = Prisma.validator<Prisma.EmployeeDefaultArgs>()({
-  select: prismaExclude('Employee', ['password'])
+  select: {
+    id: true,
+    account: {
+      select: prismaExclude('Account', ['password'])
+    }
+  }
 });
 
-export const employeeData = Prisma.validator<Prisma.EmployeeSelect>()(
-  prismaExclude('Employee', ['password'])
-);
+export const employeeData = Prisma.validator<Prisma.EmployeeSelect>()({
+  id: true,
+  account: {
+    select: prismaExclude('Account', ['password'])
+  }
+});
 
 export const serviceEmployees = Prisma.validator<
   Pick<Prisma.ServiceDefaultArgs, 'select'>
 >()({
-  select: prismaExclude('Employee', ['password'])
+  select: {
+    employees: {
+      select: {
+        id: true,
+        account: {
+          select: prismaExclude('Account', ['password'])
+        }
+      }
+    }
+  }
 });
 
 // export const getServiceEmployees = (include: boolean) => {
@@ -62,7 +79,7 @@ export const getSingleServiceData = (id: Service['id']) => {
       ...serviceUnit,
       primaryServices: serviceWithUnit,
       secondaryServices: serviceWithUnit,
-      cleaningFrequencies: { select: { name: true, value: true } }
+      frequencies: { select: { name: true, value: true } }
     }
   });
 };

@@ -1,9 +1,9 @@
-import { Frequency, Status } from '@prisma/client';
+import { FrequencyValue, Status } from '@prisma/client';
 import { z } from 'zod';
 
 import { visitPartCreationData } from './visit';
 
-const FrequencySchema = z.nativeEnum(Frequency);
+const FrequencySchema = z.nativeEnum(FrequencyValue);
 
 export const address = z
   .object({

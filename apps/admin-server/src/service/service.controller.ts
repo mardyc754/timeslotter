@@ -12,7 +12,7 @@ import {
   UsePipes
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
-import { Frequency, Service } from '@prisma/client';
+import { FrequencyValue, Service } from '@prisma/client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
@@ -63,7 +63,7 @@ export class ServiceController {
         serviceIds: serviceIds
           ? serviceIds.split(',').map((id) => parseInt(id))
           : undefined,
-        frequency: frequency as Frequency | undefined,
+        frequency: frequency as FrequencyValue | undefined,
         excludeFrom: excludeFrom,
         excludeTo: excludeTo
       });

@@ -12,7 +12,6 @@ import {
 import {
   employeeData,
   getSingleServiceData,
-  serviceEmployees,
   serviceUnit,
   visitPartTimeframe
 } from '@/queries/serviceQuery';
@@ -46,7 +45,11 @@ export class ServiceService {
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
-            employees: serviceEmployees
+            employees: {
+              select: {
+                ...employeeData
+              }
+            }
           }
         })
       : await this.prisma.service.findMany({
@@ -69,10 +72,10 @@ export class ServiceService {
             create: unit
           }
         }
-      : {};
+      : undefined;
 
     return await this.prisma.$transaction(async (tx) => {
-      const selectedFrequencies = await this.prisma.cleaningFrequency.findMany({
+      const selectedFrequencies = await this.prisma.frequency.findMany({
         where: { value: { in: frequencies } }
       });
 
@@ -80,10 +83,13 @@ export class ServiceService {
         data: {
           ...otherData,
           ...unitCreationQuery,
+          company: {
+            connect: { id: 1 }
+          },
           secondaryServices: {
             connect: secondaryServices?.map((id) => ({ id })) ?? []
           },
-          cleaningFrequencies: {
+          frequencies: {
             connect: selectedFrequencies.map((frequency) => ({
               id: frequency.id
             }))
