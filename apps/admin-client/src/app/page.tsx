@@ -1,5 +1,15 @@
+import { HydrationBoundary } from '@tanstack/react-query';
+
+import { fetchCompanyData } from '@/server/prefetchCompanyData';
+
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 
-export default function Home() {
-  return <WrapperWithHeading title="Home" />;
+export default async function Home() {
+  const state = await fetchCompanyData(1); // TODO: Hardcoded ID for now, make it dynamic
+
+  return (
+    <HydrationBoundary state={state.dehydratedState}>
+      <WrapperWithHeading title="Home" />
+    </HydrationBoundary>
+  );
 }

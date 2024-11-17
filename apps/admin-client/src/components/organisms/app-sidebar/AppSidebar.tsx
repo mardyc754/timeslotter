@@ -40,7 +40,7 @@ const data = {
     },
     {
       title: 'General settings',
-      url: '/settings',
+      url: '/general',
       icon: Store
     },
     {

@@ -157,6 +157,15 @@ model Account {
   oauthId                       String?                       @db.VarChar(100) @unique
   client                        Client?
   employee                      Employee?
+  manager                       Manager?
+}
+
+model Manager {
+  id                            Int                           @id @default(autoincrement())
+  accountId                     Int                           @unique
+  account                       Account                       @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  companyId                     Int                           
+  company                       Company                       @relation(fields: [companyId], references: [id])
 }
 
 model Company {
@@ -167,4 +176,5 @@ model Company {
   employees                     Employee[]
   clients                       Client[]
   services                      Service[]
+  managers                      Manager[]
 }
