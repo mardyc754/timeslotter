@@ -24,4 +24,19 @@ export const price = z
     message: 'Price must be less than 10000'
   });
 
+export const validPriceString = z
+  .string()
+  .refine(
+    (val) => {
+      return !isNaN(parseFloat(val));
+    },
+    { message: 'Price must be a valid number' }
+  )
+  .refine((val) => parseFloat(val) > 0, {
+    message: 'Price must be greater than 0'
+  })
+  .refine((val) => parseFloat(val) < 10000, {
+    message: 'Price must be less than 10000'
+  });
+
 export type BackendBasicErrorData = z.infer<typeof basicError>;

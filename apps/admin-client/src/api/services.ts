@@ -1,3 +1,4 @@
+import { parse } from 'path';
 import type { Stringified } from 'type-fest';
 import type { ZodType } from 'zod';
 
@@ -10,6 +11,7 @@ import {
 } from '@/schemas/api/services';
 import { basicError } from '@/schemas/common';
 import {
+  ChangeServiceData,
   type CreateServiceData,
   type UpdateServiceData,
   createServiceErrorSchema
@@ -22,7 +24,10 @@ import type {
   ServiceBusyHoursQueryOptions
 } from './types';
 
-export const getAllServices = async (options?: AllServicesQueryOptions) => {
+export const getAllServices = async (
+  options?: AllServicesQueryOptions,
+  headers?: Record<string, string | null>
+) => {
   const primaryOnly = options?.primaryOnly ?? false;
 
   return await handleFetchingData({
@@ -32,11 +37,15 @@ export const getAllServices = async (options?: AllServicesQueryOptions) => {
       ? (primaryServices as ZodType<PrimaryService[]>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
-    params: options
+    params: options,
+    headers
   });
 };
 
-export const getServiceById = async (id: string) => {
+export const getServiceById = async (
+  id: Service['id'],
+  headers?: Record<string, string | null>
+) => {
   return await handleFetchingData({
     path: `/services/${id}`,
     method: 'get',
@@ -45,7 +54,8 @@ export const getServiceById = async (id: string) => {
     params: {
       includeSecondaryServices: true,
       includeCleaningFrequencies: true
-    }
+    },
+    headers
   });
 };
 
@@ -74,18 +84,41 @@ export const getServicesBusyHours = async (
 
 export const changeServiceData = async (
   id: Service['id'],
-  data: UpdateServiceData
+  data: ChangeServiceData
 ) => {
+  const secondaryServices = Object.entries(data.secondaryServices).filter(
+    ([_, value]) => value
+  );
+
+  console.log(data);
   return await handleFetchingData({
     path: `/services/${id}`,
     method: 'put',
     successSchema: service as ZodType<Service>,
-    errorSchema: basicError,
+    errorSchema: createServiceErrorSchema,
     params: {
       includeSecondaryServices: true,
       includeCleaningFrequencies: true
     },
-    data
+    data: {
+      ...data,
+      unit: {
+        ...data.unit,
+        price: data.unit?.price ? parseFloat(data.unit?.price) : undefined
+      },
+      detergentsCost: data.detergentsCost
+        ? parseFloat(data.detergentsCost)
+        : undefined,
+      secondaryServices:
+        data.isPrimary && secondaryServices.length > 0
+          ? secondaryServices.map(([key]) => parseInt(key))
+          : undefined,
+      frequencies: data.frequencies
+        ? Object.entries(data.frequencies)
+            .filter(([_, value]) => value)
+            .map(([key]) => key)
+        : undefined
+    }
   });
 };
 

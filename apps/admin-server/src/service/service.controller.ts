@@ -112,17 +112,13 @@ export class ServiceController {
   }
 
   @Put(':id')
-  @UsePipes(new ZodValidationPipe(changeServiceDataSchema))
-  async changeServicePrice(
+  async changeServiceData(
     @Param('id', ParseIntPipe) id: Service['id'],
-    @Body() body: ChangeServiceData
+    @Body(new ZodValidationPipe(changeServiceDataSchema))
+    body: ChangeServiceData
   ) {
-    const { unit } = body;
-
     try {
-      const service = await this.serviceService.changeServicePrice(id, {
-        unit
-      });
+      const service = await this.serviceService.changeServiceData(id, body);
 
       return service;
     } catch (err) {

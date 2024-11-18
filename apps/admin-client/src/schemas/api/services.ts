@@ -23,7 +23,7 @@ export const basicService = z.object({
 
 export const service = basicService.merge(
   z.object({
-    cleaningFrequencies: z
+    frequencies: z
       .array(
         z.object({ value: z.nativeEnum(CleaningFrequency), name: z.string() })
       )

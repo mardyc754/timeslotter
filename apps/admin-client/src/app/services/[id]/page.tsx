@@ -3,8 +3,14 @@ import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 
 import { fetchUserData } from '@/server/app-router/prefetchUserData';
+import {
+  fetchAllServiceData,
+  fetchServiceData
+} from '@/server/prefetchServiceData';
 
 import { getServiceById } from '@/api/services';
+
+import { useServices } from '@/hooks/useServices';
 
 import { Heading1 } from '@/components/atoms/typography/headings';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
@@ -16,18 +22,20 @@ import { isAdminUser } from '@/utils/userUtils';
 import { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
-  title: 'Create Service | Clean and Tidy',
-  description: 'Professional cleaning services'
+  title: 'Change service data | Timeslotter Admin',
+  description: 'Change service data'
 };
 
 const ChangeServiceDataPage = async ({
   params,
   searchParams
 }: PageProps<{ id: string }, { currentStep: string }>) => {
-  const data = await getServiceById(params.id);
+  const data = await getServiceById(parseInt(params.id));
   if (!data) {
     return notFound();
   }
+
+  const { serviceData, dehydratedState } = await fetchAllServiceData();
 
   //   const initialData = await fetchUserData();
 
@@ -38,11 +46,11 @@ const ChangeServiceDataPage = async ({
   //   }
 
   return (
-    // <HydrationBoundary state={dehydratedState}>
-    <WrapperWithHeading title={`Change ${data.name} service data`}>
-      <ChangeServiceDataForm />
-    </WrapperWithHeading>
-    // </HydrationBoundary>
+    <HydrationBoundary state={dehydratedState}>
+      <WrapperWithHeading title={`Change ${data.name} service data`}>
+        <ChangeServiceDataForm data={data} allServices={serviceData} />
+      </WrapperWithHeading>
+    </HydrationBoundary>
   );
 };
 
