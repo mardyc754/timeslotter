@@ -4,10 +4,7 @@ import { type Service } from '@prisma/client';
 import { PrismaService } from '@/common/prisma.service';
 
 import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-import {
-  ChangeServiceData,
-  CreateServiceData
-} from '@/schemas/typesOfCleaning';
+import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
 
 import {
   employeeData,

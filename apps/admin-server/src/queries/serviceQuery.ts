@@ -15,34 +15,17 @@ export const serviceWithUnit = Prisma.validator<Prisma.ServiceDefaultArgs>()({
 });
 
 export const selectEmployee = Prisma.validator<Prisma.EmployeeDefaultArgs>()({
-  select: {
-    id: true,
-    account: {
-      select: prismaExclude('Account', ['password'])
-    }
-  }
+  select: prismaExclude('Employee', ['password'])
 });
 
-export const employeeData = Prisma.validator<Prisma.EmployeeSelect>()({
-  id: true,
-  account: {
-    select: prismaExclude('Account', ['password'])
-  }
-});
+export const employeeData = Prisma.validator<Prisma.EmployeeSelect>()(
+  prismaExclude('Employee', ['password'])
+);
 
 export const serviceEmployees = Prisma.validator<
   Pick<Prisma.ServiceDefaultArgs, 'select'>
 >()({
-  select: {
-    employees: {
-      select: {
-        id: true,
-        account: {
-          select: prismaExclude('Account', ['password'])
-        }
-      }
-    }
-  }
+  select: prismaExclude('Employee', ['password'])
 });
 
 // export const getServiceEmployees = (include: boolean) => {

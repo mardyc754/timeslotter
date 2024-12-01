@@ -15,11 +15,11 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 import {
   ServiceBusyHoursQueryType,
   serviceBusyHoursQuerySchema
-} from '@/schemas/typesOfCleaning';
+} from '@/schemas/service';
 import {
   GetAllServicesQueryType,
   getAllServicesQuerySchema
-} from '@/schemas/typesOfCleaning';
+} from '@/schemas/service';
 
 import { ServiceService } from './service.service';
 
