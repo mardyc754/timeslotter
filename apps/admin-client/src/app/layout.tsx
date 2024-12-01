@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Toaster } from 'react-hot-toast';
 
 import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';

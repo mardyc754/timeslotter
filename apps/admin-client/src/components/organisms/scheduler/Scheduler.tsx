@@ -1,13 +1,15 @@
 'use client';
 
 import clsx from 'clsx';
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   Calendar,
   type Event as CalendarEvent,
   type CalendarProps,
-  type EventProps
+  type EventProps,
+  Views
 } from 'react-big-calendar';
+import { ValueOf } from 'type-fest';
 
 import { localizer } from '@/lib/dayjs';
 
@@ -18,6 +20,7 @@ import { Button } from '@/components/atoms/buttons';
 import { dateWithHour } from '@/utils/dateUtils';
 
 import { VisitDetailsDialog, VisitPartDetailsDialog } from '../dialogs';
+import './scheduler.css';
 
 export interface VisitEvent extends CalendarEvent {
   title: string;
@@ -153,6 +156,9 @@ const Scheduler = ({
     []
   );
 
+  const [date, setDate] = useState(new Date());
+  const [view, setView] = useState<ValueOf<typeof Views>>(Views.MONTH);
+
   // const colorClassesMap = useMemo(() => {
   //   const colorMap = new Map<number, string | undefined>();
 
@@ -164,6 +170,18 @@ const Scheduler = ({
 
   //   return colorMap;
   // }, [events]);
+
+  // We need to explicitly define the current date and view
+  // due react-big-calendar not working with SSR:
+  // https://github.com/jquense/react-big-calendar/issues/2455#issuecomment-1767020587
+  const onNavigate = useCallback(
+    (newDate: Date) => setDate(newDate),
+    [setDate]
+  );
+  const onView = useCallback(
+    (newView: ValueOf<typeof Views>) => setView(newView),
+    [setView]
+  );
 
   return (
     <>
@@ -187,7 +205,12 @@ const Scheduler = ({
           className="bg-secondary"
           // culture='pl'
           min={dateWithHour(undefined, 6)}
-          // max={dateWithHour(undefined, 22)}
+          max={dateWithHour(undefined, 22)}
+          // views={['month', 'day']}
+          onNavigate={onNavigate}
+          onView={onView}
+          view={view}
+          date={date}
         />
       </div>
     </>
