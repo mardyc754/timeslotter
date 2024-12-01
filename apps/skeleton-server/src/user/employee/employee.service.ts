@@ -43,7 +43,7 @@ export class EmployeeService {
 
   public async getEmployeeByEmail(email: Employee['email']) {
     return await this.prisma.employee.findUnique({
-      where: { email }
+      where: { companyId_email: { email, companyId: 1 } }
     });
   }
 
@@ -141,10 +141,10 @@ export class EmployeeService {
     return await this.prisma.employee.create({
       data: {
         ...data,
-        isAdmin: false,
         services: {
           connect: data.services?.map((id) => ({ id })) ?? []
-        }
+        },
+        companyId: 1
       },
       ...selectEmployee
     });
@@ -180,7 +180,6 @@ export class EmployeeService {
           firstName: data.firstName,
           lastName: data.lastName,
           phone: data.phone,
-          isAdmin: data.isAdmin ?? false,
           services: {
             connect: createdServiceIds.map((id) => ({ id })),
             disconnect: removedServiceIds.map((id) => ({ id }))

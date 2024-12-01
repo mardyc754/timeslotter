@@ -1,18 +1,14 @@
 import {
   BadRequestException,
-  Body,
   Controller,
   Get,
-  HttpCode,
   NotFoundException,
   Param,
   ParseIntPipe,
-  Post,
-  Put,
   UsePipes
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
-import { Frequency, Service } from '@prisma/client';
+import { FrequencyValue } from '@prisma/client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
@@ -21,11 +17,7 @@ import {
   serviceBusyHoursQuerySchema
 } from '@/schemas/typesOfCleaning';
 import {
-  ChangeServiceData,
-  CreateServiceData,
   GetAllServicesQueryType,
-  changeServiceDataSchema,
-  createServiceSchema,
   getAllServicesQuerySchema
 } from '@/schemas/typesOfCleaning';
 
@@ -63,7 +55,7 @@ export class ServiceController {
         serviceIds: serviceIds
           ? serviceIds.split(',').map((id) => parseInt(id))
           : undefined,
-        frequency: frequency as Frequency | undefined,
+        frequency: frequency as FrequencyValue | undefined,
         excludeFrom: excludeFrom,
         excludeTo: excludeTo
       });
@@ -92,42 +84,6 @@ export class ServiceController {
       console.error(err);
       throw new BadRequestException({
         message: 'Error when fetching service by id'
-      });
-    }
-  }
-
-  // TODO: [Move to admin panel app]
-  @Post()
-  @HttpCode(201)
-  @UsePipes(new ZodValidationPipe(createServiceSchema))
-  async createService(@Body() body: CreateServiceData) {
-    try {
-      const service = await this.serviceService.createService(body);
-      return service;
-    } catch (err) {
-      throw new BadRequestException({
-        message: 'Error when creating a new service'
-      });
-    }
-  }
-
-  @Put(':id')
-  @UsePipes(new ZodValidationPipe(changeServiceDataSchema))
-  async changeServicePrice(
-    @Param('id', ParseIntPipe) id: Service['id'],
-    @Body() body: ChangeServiceData
-  ) {
-    const { unit } = body;
-
-    try {
-      const service = await this.serviceService.changeServicePrice(id, {
-        unit
-      });
-
-      return service;
-    } catch (err) {
-      throw new BadRequestException({
-        message: "Error when changing service's price"
       });
     }
   }

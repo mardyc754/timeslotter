@@ -1,4 +1,4 @@
-import { Frequency } from '@prisma/client';
+import { FrequencyValue } from '@prisma/client';
 import { z } from 'zod';
 
 import { stringifiedBoolean } from './common';
@@ -57,7 +57,7 @@ export const servicesWorkingHours = z.object({
     })
     .optional(),
   serviceIds: z.array(z.number()).optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  frequency: z.nativeEnum(FrequencyValue).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional()
 });
@@ -75,7 +75,7 @@ export const employeeWorkingHours = z.object({
       );
     })
     .optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  frequency: z.nativeEnum(FrequencyValue).optional(),
   visitIds: z.array(z.number()).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional()
@@ -106,7 +106,7 @@ export type EmployeeChangeData = z.infer<typeof changeEmployeeDataSchema>;
 export const employeeBusyHoursQuerySchema = z.object({
   period: z.string().optional(),
   visitIds: z.string().optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  frequency: z.nativeEnum(FrequencyValue).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional()
 });

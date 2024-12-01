@@ -72,7 +72,7 @@ export class ServiceService {
       : {};
 
     return await this.prisma.$transaction(async (tx) => {
-      const selectedFrequencies = await this.prisma.cleaningFrequency.findMany({
+      const selectedFrequencies = await this.prisma.frequency.findMany({
         where: { value: { in: frequencies } }
       });
 
@@ -83,10 +83,13 @@ export class ServiceService {
           secondaryServices: {
             connect: secondaryServices?.map((id) => ({ id })) ?? []
           },
-          cleaningFrequencies: {
+          frequencies: {
             connect: selectedFrequencies.map((frequency) => ({
               id: frequency.id
             }))
+          },
+          company: {
+            connect: { id: 1 }
           }
         }
       });

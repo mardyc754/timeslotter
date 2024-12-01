@@ -1,6 +1,6 @@
 import {
   type Employee,
-  Frequency,
+  FrequencyValue,
   Service,
   Status,
   type VisitPart
@@ -49,7 +49,7 @@ type EmployeeWithServicesAndVisitParts = Omit<Employee, 'password'> & {
   >;
 };
 
-export const getFrequencyHelpers = (frequency: Frequency | undefined) => {
+export const getFrequencyHelpers = (frequency: FrequencyValue | undefined) => {
   let step: number;
   let unit: 'week' | 'month' | undefined = undefined;
   let numberOfUnitsBetweenStartEndCallback:
@@ -59,19 +59,19 @@ export const getFrequencyHelpers = (frequency: Frequency | undefined) => {
     | ((date: ConfigType, step: number) => Date)
     | undefined = undefined;
   switch (frequency) {
-    case Frequency.ONCE_A_WEEK:
+    case FrequencyValue.ONCE_A_WEEK:
       step = 1;
       unit = 'week';
       numberOfUnitsBetweenStartEndCallback = numberOfWeeksBetween;
       advanceDateCallback = advanceDateByWeeks;
       break;
-    case Frequency.ONCE_A_MONTH:
+    case FrequencyValue.ONCE_A_MONTH:
       step = 1;
       unit = 'month';
       numberOfUnitsBetweenStartEndCallback = numberOfMonthsBetween;
       advanceDateCallback = advanceDateByMonths;
       break;
-    case Frequency.EVERY_TWO_WEEKS:
+    case FrequencyValue.EVERY_TWO_WEEKS:
       step = 2;
       unit = 'week';
       numberOfUnitsBetweenStartEndCallback = numberOfWeeksBetween;
@@ -254,7 +254,7 @@ const normalizeBusyHoursFromSingleCycle = (
   range: Timeslot,
   rangeIndex: number,
   employeeWorkingHours: Timeslot[],
-  frequency: Frequency
+  frequency: FrequencyValue
 ) => {
   const { step, advanceDateCallback } = getFrequencyHelpers(frequency);
   const { startDate, endDate } = range;
@@ -330,7 +330,7 @@ const normalizeBusyHoursFromSingleCycle = (
 const getSingleEmployeeBusyHours = (
   employee: EmployeeWithServicesAndVisitParts,
   cyclicRanges: Timeslot[] | null,
-  frequency: Frequency = Frequency.ONCE
+  frequency: FrequencyValue = FrequencyValue.ONCE
 ) => {
   // add half an hour before and after the visit
   // and include holidays as busy hours
@@ -387,7 +387,7 @@ const getSingleEmployeeBusyHours = (
 export const getCyclicDateRanges = (
   year?: number,
   month?: number,
-  frequency?: Frequency
+  frequency?: FrequencyValue
 ) => {
   if (month === undefined || year === undefined) {
     return null;
@@ -523,7 +523,7 @@ export const sumOfTimeslots = (busyHours: Timeslot[][]) => {
 export const getEmployeesBusyHoursData = (
   employees: EmployeeWithServicesAndVisitParts[],
   cyclicRanges: Timeslot[] | null,
-  frequency: Frequency = Frequency.ONCE
+  frequency: FrequencyValue = FrequencyValue.ONCE
 ) => {
   // employees working hours calculation
   const employeesWithWorkingHours = employees.map((employee) =>

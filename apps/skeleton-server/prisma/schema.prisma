@@ -1,4 +1,4 @@
-// This is your Prisma schema file,
+// // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
@@ -8,7 +8,7 @@ generator client {
 datasource db {
   provider            = "postgresql"
   url                 = env("DATABASE_URL")
-  shadowDatabaseUrl   = env("SHADOW_DATABASE_URL")
+  // shadowDatabaseUrl   = env("SHADOW_DATABASE_URL")
 }
 
 enum Status {
@@ -19,7 +19,7 @@ enum Status {
   CANCELLED
 }
 
-enum Frequency {
+enum FrequencyValue {
   ONCE
   ONCE_A_WEEK
   EVERY_TWO_WEEKS
@@ -35,12 +35,16 @@ model Client {
   id                            Int                           @id @default(autoincrement())
   firstName                     String?                       @db.VarChar(50)
   lastName                      String?                       @db.VarChar(50)
-  email                         String                        @unique @db.VarChar(40)
+  email                         String                        @db.VarChar(40)
   password                      String?                       @db.VarChar(60) // empty for OAuth clients
   phone                         String?                       @db.VarChar(15)
   authType                      AuthType                      @default(LOCAL)
-  oauthId                       String?                       @db.VarChar(100) @unique
+  oauthId                       String?                       @db.VarChar(100)
   reservations                  Reservation[]
+  companyId                     Int                           
+  company                       Company                       @relation(fields: [companyId], references: [id])
+  
+  @@unique([companyId, email])
 }
 
 model Visit {
@@ -55,9 +59,9 @@ model Visit {
 model Reservation {
   id                            Int                           @id @default(autoincrement())
   name                          String                        @db.VarChar(100) @unique
-  frequency                     Frequency
-  client                        Client?                       @relation(fields: [bookerEmail], references: [email])
-  bookerEmail                   String?                          
+  frequency                     FrequencyValue
+  client                        Client                        @relation(fields: [bookerId], references: [id])
+  bookerId                      Int                          
   visits                        Visit[]
   addressId                     Int                           @unique
   address                       Address                       @relation(fields: [addressId], references: [id], onDelete: Cascade)
@@ -78,14 +82,19 @@ model Address {
 
 model Employee {
   id                            Int                           @id @default(autoincrement())
-  firstName                     String                        @db.VarChar(50)
-  lastName                      String                        @db.VarChar(50)
-  email                         String                        @unique  @db.VarChar(40)
-  password                      String                        @db.VarChar(60)
+  firstName                     String?                       @db.VarChar(50)
+  lastName                      String?                       @db.VarChar(50)
+  email                         String                        @db.VarChar(40)
+  password                      String?                       @db.VarChar(60) // empty for OAuth clients
   phone                         String?                       @db.VarChar(15)
+  authType                      AuthType                      @default(LOCAL)
+  oauthId                       String?                       @db.VarChar(100)
   visitParts                    VisitPart[]
   services                      Service[]
-  isAdmin                       Boolean                       @default(false)
+  companyId                     Int                           
+  company                       Company                       @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, email])
 }
 
 model Service {
@@ -99,10 +108,12 @@ model Service {
   unit                          Unit?                         @relation(fields: [unitId], references: [id], onDelete: Cascade)
   visitParts                    VisitPart[]
   employees                     Employee[]
-  cleaningFrequencies           CleaningFrequency[]
+  frequencies                   Frequency[]
   reservations                  ReservationService[]
   primaryServices               Service[]                     @relation("PrimarySecondaryService")
   secondaryServices             Service[]                     @relation("PrimarySecondaryService")
+  companyId                     Int                           
+  company                       Company                       @relation(fields: [companyId], references: [id])
 }
 
 model Unit {
@@ -116,10 +127,10 @@ model Unit {
 
 
 
-model CleaningFrequency {
+model Frequency {
   id                            Int                           @id @default(autoincrement())
   name                          String 
-  value                         Frequency                     @unique
+  value                         FrequencyValue                @unique
   services                      Service[]
 }
 
@@ -149,5 +160,26 @@ model VisitPart {
   numberOfUnits                    Int
 }
 
+model Manager {
+  id                            Int                           @id @default(autoincrement())
+  firstName                     String?                       @db.VarChar(50)
+  lastName                      String?                       @db.VarChar(50)
+  email                         String                        @unique @db.VarChar(40)
+  password                      String?                       @db.VarChar(60) // empty for OAuth clients
+  phone                         String?                       @db.VarChar(15)
+  authType                      AuthType                      @default(LOCAL)
+  oauthId                       String?                       @db.VarChar(100) @unique
+  companyId                     Int                           
+  company                       Company                       @relation(fields: [companyId], references: [id])
+}
 
-
+model Company {
+  id                            Int                           @id @default(autoincrement())
+  name                          String                        @db.VarChar(100)
+  phone                         String                        @db.VarChar(15)
+  email                         String                        @db.VarChar(40)
+  employees                     Employee[]
+  clients                       Client[]
+  services                      Service[]
+  managers                      Manager[]
+}

@@ -1,6 +1,6 @@
 import {
-  type CleaningFrequency,
   type Employee,
+  type Frequency,
   type Service,
   type Unit
 } from '@prisma/client';
@@ -11,7 +11,7 @@ type ServiceWithUnit = Service & {
   secondaryServices?: ServiceWithUnit[];
   primaryServices?: ServiceWithUnit[];
   employees?: Array<{ employee: Omit<Employee, 'password'> }>;
-  cleaningFrequencies?: Omit<CleaningFrequency, 'id'>[];
+  cleaningFrequencies?: Omit<Frequency, 'id'>[];
 };
 
 function getSimplifiedServiceData(data: ServiceWithUnit) {
