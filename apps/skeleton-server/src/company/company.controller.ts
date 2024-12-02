@@ -1,0 +1,44 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Put
+} from '@nestjs/common';
+import { Company } from '@prisma/client';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
+
+import { CompanyChangeData, companyChangeDataSchema } from '@/schemas/company';
+
+import { CompanyService } from './company.service';
+
+@Controller('companies')
+export class CompanyController {
+  constructor(private companyService: CompanyService) {}
+
+  @Get(':id')
+  async getCompanyById(@Param('id') id: string) {
+    const company = await this.companyService.getCompanyById(parseInt(id));
+    return company;
+  }
+
+  @Get('user/:userId')
+  async getCompanyByUserId(@Param('userId', ParseIntPipe) userId: number) {
+    const company = await this.companyService.getCompanyByUserId(userId);
+    return company;
+  }
+
+  @Put(':id')
+  async changeCompanyData(
+    @Param('id', ParseIntPipe) id: Company['id'],
+    @Body(new ZodValidationPipe(companyChangeDataSchema))
+    body: CompanyChangeData
+  ) {
+    return await this.companyService.changeCompanyData({
+      id,
+      ...body
+    });
+  }
+}

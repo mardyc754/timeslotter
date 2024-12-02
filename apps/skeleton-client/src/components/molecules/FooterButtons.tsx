@@ -12,7 +12,7 @@ const FooterButtons = () => {
       <NavbarButton href="/order-service">Order service</NavbarButton>
       <NavbarButton href="/check-reservation">Check reservation</NavbarButton>
       {!currentUser && (
-        <NavbarButton href="/register">Registration</NavbarButton>
+        <NavbarButton href="/sign-up">Registration</NavbarButton>
       )}
     </div>
   );

@@ -94,3 +94,8 @@ export const service = {
   singleServiceEmployees: (id: number) =>
     [...service.find(id), 'employees'] as const
 };
+
+export const company = {
+  all: ['companies'] as const,
+  find: (id: number) => [...company.all, { id }] as const
+};

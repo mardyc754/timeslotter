@@ -11,6 +11,7 @@ import { PrismaService } from '@/common/prisma.service';
 
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
+import { CompanyModule } from './company/company.module';
 import { CheckIfUserExistsMiddleware } from './middlewares/CheckIfUserExists.middleware';
 import {
   checkIsAdmin,
@@ -33,7 +34,8 @@ import { VisitModule } from './visit/visit.module';
     VisitModule,
     VisitPartModule,
     UserModule,
-    ReservationModule
+    ReservationModule,
+    CompanyModule
   ],
   controllers: [SkeletonController],
   providers: [SkeletonService, PrismaService]
