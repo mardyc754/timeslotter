@@ -29,7 +29,10 @@ export const employeeCreationSchema = z
       .nullish(),
     services: z.array(z.number()).optional()
   })
-  .strict();
+  .strict()
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match'
+  });
 
 export type EmployeeCreationData = z.infer<typeof employeeCreationSchema>;
 
@@ -97,8 +100,7 @@ export const changeEmployeeDataSchema = z.object({
     .min(9, { message: 'Phone number must have at least 9 digits' })
     .max(15, { message: 'Phone number is too long' })
     .nullish(),
-  services: z.array(z.number()).optional(),
-  isAdmin: z.boolean().optional()
+  services: z.array(z.number()).optional()
 });
 
 export type EmployeeChangeData = z.infer<typeof changeEmployeeDataSchema>;

@@ -1,0 +1,17 @@
+import { Metadata } from 'next';
+
+import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
+import { EmployeeTable } from '@/components/organisms/tables';
+
+export const metadata: Metadata = {
+  title: 'Change Employees Data | Timeslotter',
+  description: 'Change employees data'
+};
+
+export default function Employees() {
+  return (
+    <WrapperWithHeading title="Employees">
+      <EmployeeTable />
+    </WrapperWithHeading>
+  );
+}

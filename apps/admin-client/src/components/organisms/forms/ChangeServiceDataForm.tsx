@@ -111,8 +111,6 @@ export const ChangeServiceDataForm = ({
     }
   });
 
-  console.log(watch());
-
   return (
     <FormProvider {...methods}>
       <form

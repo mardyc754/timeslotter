@@ -12,6 +12,7 @@ import { isAdminUser } from '@/utils/userUtils';
 
 import type { PageProps } from '@/types/general';
 
+// TODO: TO be removed when the admin functionality will be fully moved to the new admin panel
 export default async function AdminProfilePage({
   searchParams
 }: PageProps<unknown, { defaultTab: string }>) {

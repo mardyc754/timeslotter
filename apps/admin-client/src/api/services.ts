@@ -90,7 +90,6 @@ export const changeServiceData = async (
     ([_, value]) => value
   );
 
-  console.log(data);
   return await handleFetchingData({
     path: `/services/${id}`,
     method: 'put',

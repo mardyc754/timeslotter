@@ -7,7 +7,8 @@ import {
   HandHelping,
   Home,
   MessageSquareDot,
-  Store
+  Store,
+  Users
 } from 'lucide-react';
 
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
@@ -52,6 +53,22 @@ const data = {
       title: 'Services',
       url: '/services',
       icon: HandHelping
+      // isActive: true,
+      // items: [
+      //   {
+      //     title: 'All services',
+      //     url: '/services'
+      //   },
+      //   {
+      //     title: 'Add service',
+      //     url: '/services/create'
+      //   }
+      // ]
+    },
+    {
+      title: 'Employees',
+      url: '/employees',
+      icon: Users
       // isActive: true,
       // items: [
       //   {

@@ -19,10 +19,9 @@ function createEmployeeRows(data: Employee[]) {
       employeeFullName: `${employee.firstName} ${employee.lastName}`,
       email: employee.email,
       phone: employee.phone ? employee.phone : '---',
-      isAdmin: employee.isAdmin ? 'Yes' : 'No',
-      actions: (
-        <Button href={`/admin/employees/${employee.id}/change`}>Manage</Button>
-      )
+      // isAdmin: employee.isAdmin ? 'Yes' : 'No',
+      isAdmin: 'No',
+      actions: <Button href={`/employees/${employee.id}/change`}>Manage</Button>
     };
   });
 }
@@ -40,7 +39,7 @@ const EmployeeTable = () => {
       leftButtonSlot={
         <Button
           className="flex items-center justify-center space-x-1"
-          href="/admin/employees/create"
+          href="/employees/create"
         >
           <FontAwesomeIcon icon={faPlus} />
           <span>Add employee</span>
