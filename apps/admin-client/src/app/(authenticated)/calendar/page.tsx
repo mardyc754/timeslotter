@@ -3,7 +3,7 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import { fetchCompanyData } from '@/server/prefetchCompanyData';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
-import { Scheduler } from '@/components/organisms/scheduler';
+import { AdminScheduler, Scheduler } from '@/components/organisms/scheduler';
 import { VisitEvent } from '@/components/organisms/scheduler/Scheduler';
 
 import { UserRole } from '@/types/enums';
@@ -131,7 +131,9 @@ export default async function CalendarPage() {
   return (
     // <HydrationBoundary state={state.dehydratedState}>
     <WrapperWithHeading title="Calendar">
+      {/* TODO: Replace with admin scheduler when authorization will be done on backend */}
       <Scheduler events={visitEvents} userRole="client" />
+      {/* <AdminScheduler events={visitEvents} userRole={UserRole.ADMIN} /> */}
     </WrapperWithHeading>
     // </HydrationBoundary>
   );

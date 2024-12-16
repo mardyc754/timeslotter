@@ -1,15 +1,7 @@
 import type { Metadata } from 'next';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
-import { Toaster } from 'react-hot-toast';
 
 import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
-
-import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
-import { MainWrapper } from '@/components/atoms/wrappers/MainWrapper';
-import { AppSidebar } from '@/components/organisms/app-sidebar/AppSidebar';
-import { Breadcrumb } from '@/components/organisms/breadcrumbs/Breadcrumb';
-import { Separator } from '@/components/ui/separator';
-import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 
 import '@/styles/globals.css';
 
@@ -37,23 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${outfitSemiBold.variable} ${robotoBold.variable}`}>
-        <Providers>
-          <Toaster />
-          <AppSidebar />
-          <SidebarInset>
-            <MainWrapper>
-              <div className="flex items-center justify-between">
-                <header className="flex items-center">
-                  <SidebarTrigger />
-                  <Separator orientation="vertical" className="mr-2 h-4" />
-                  <Breadcrumb />
-                </header>
-                <ThemeToggleButton />
-              </div>
-              {children}
-            </MainWrapper>
-          </SidebarInset>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
