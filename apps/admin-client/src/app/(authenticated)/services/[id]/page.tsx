@@ -2,11 +2,11 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 
-import { fetchUserData } from '@/server/app-router/prefetchUserData';
 import {
   fetchAllServiceData,
   fetchServiceData
 } from '@/server/prefetchServiceData';
+import { fetchUserData } from '@/server/prefetchUserData';
 
 import { getServiceById } from '@/api/services';
 

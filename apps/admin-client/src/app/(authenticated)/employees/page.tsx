@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Change employees data'
 };
 
-export default function Employees() {
+export default async function Employees() {
   return (
     <WrapperWithHeading title="Employees">
       <EmployeeTable />

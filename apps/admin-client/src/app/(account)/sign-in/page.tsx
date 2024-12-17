@@ -6,7 +6,7 @@ import { fetchCompanyData } from '@/server/prefetchCompanyData';
 import { AdminSignInForm } from '@/components/organisms/forms/AdminSignInForm';
 
 export const metadata: Metadata = {
-  title: 'Sign in | Timeslotter',
+  title: 'Sign in | Timeslotter Admin',
   description: 'Sign in to Timeslotter'
 };
 

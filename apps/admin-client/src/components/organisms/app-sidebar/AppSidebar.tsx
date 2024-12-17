@@ -133,13 +133,7 @@ export function AppSidebar() {
       {/* <Separator /> */}
       <SidebarFooter>
         {/* TODO: Get user from AuthProvider */}
-        <UserDropdown
-          user={{
-            name: 'Test User',
-            email: 'test@example.com',
-            avatar: ''
-          }}
-        />
+        <UserDropdown />
       </SidebarFooter>
     </Sidebar>
   );

@@ -11,7 +11,7 @@ export const authTypeSchema = z.nativeEnum(AuthType);
 export const registrationSuccess = z.object({
   id: z.number().int(),
   email: z.string().email(),
-  message: z.literal('Client created succesfully')
+  message: z.literal('User created succesfully')
 });
 
 export const registrationError = basicError.merge(
@@ -47,17 +47,13 @@ export const clientUserSchema = clientSchema.extend({
   authType: authTypeSchema
 });
 
-export const regularEmployeeUserSchema = employeeSchema
-  .extend({
-    role: z.literal(UserRole.EMPLOYEE)
-  })
-  .omit({ isAdmin: true });
+export const regularEmployeeUserSchema = employeeSchema.extend({
+  role: z.literal(UserRole.EMPLOYEE)
+});
 
-export const adminUserSchema = employeeSchema
-  .extend({
-    role: z.literal(UserRole.ADMIN)
-  })
-  .omit({ isAdmin: true });
+export const adminUserSchema = employeeSchema.extend({
+  role: z.literal(UserRole.ADMIN)
+});
 
 export const employeeUserSchema = employeeSchema.extend({
   role: z.union([z.literal(UserRole.EMPLOYEE), z.literal(UserRole.ADMIN)])
@@ -65,9 +61,9 @@ export const employeeUserSchema = employeeSchema.extend({
 
 export const userSchema = z
   .discriminatedUnion('role', [
-    adminUserSchema,
-    regularEmployeeUserSchema,
-    clientUserSchema
+    adminUserSchema
+    // regularEmployeeUserSchema,
+    // clientUserSchema
   ])
   .or(z.object({}).strict());
 

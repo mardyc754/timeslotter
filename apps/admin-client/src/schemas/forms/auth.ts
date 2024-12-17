@@ -11,6 +11,8 @@ export const loginDataValidator = z.object({
 
 export const registrationDataValidator = loginDataValidator
   .extend({
+    firstName: z.string().min(1, { message: 'First name required' }).max(50),
+    lastName: z.string().min(1, { message: 'Last name required' }).max(50),
     confirmPassword: z
       .string()
       .min(8, { message: 'Password must be atleast 8 characters' })

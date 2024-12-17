@@ -1,0 +1,86 @@
+'use client';
+
+import { FormProvider } from 'react-hook-form';
+
+import { useRegister } from '@/hooks/auth/useRegister';
+
+import { Button } from '@/components/atoms/buttons';
+import { RegularLink } from '@/components/atoms/links';
+import { Textfield } from '@/components/molecules/form-fields';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from '@/components/ui/card';
+
+interface RegistrationFormProps {
+  redirectOnSuccessTo?: string;
+}
+
+export const AdminSignUpForm = ({
+  redirectOnSuccessTo
+}: RegistrationFormProps) => {
+  const { onSubmit, methods } = useRegister({ redirectOnSuccessTo });
+
+  const {
+    formState: { errors, isSubmitting }
+  } = methods;
+
+  return (
+    <FormProvider {...methods}>
+      <form className="flex flex-col" onSubmit={onSubmit}>
+        <Card className="items-center space-y-1 px-4">
+          <CardHeader>
+            <CardTitle>Sign up</CardTitle>
+          </CardHeader>
+          <CardContent className="grid grid-cols-6 grid-rows-4 gap-2">
+            <Textfield
+              wrapperProps="col-span-3"
+              name="firstName"
+              label="First Name"
+              errorLabel={errors.firstName?.message}
+            />
+            <Textfield
+              wrapperProps="col-span-3"
+              name="lastName"
+              label="Last Name"
+              errorLabel={errors.lastName?.message}
+            />
+            <Textfield
+              wrapperProps="col-span-6"
+              name="email"
+              label="Email"
+              type="email"
+              errorLabel={errors.email?.message}
+            />
+            <Textfield
+              wrapperProps="col-span-6"
+              name="password"
+              label="Password"
+              type="password"
+              errorLabel={errors.password?.message}
+            />
+            <Textfield
+              wrapperProps="col-span-6"
+              name="confirmPassword"
+              label="Confirm Password"
+              type="password"
+              errorLabel={errors.confirmPassword?.message}
+            />
+          </CardContent>
+          <CardFooter className="flex flex-col space-y-2">
+            <Button type="submit" disabled={isSubmitting} className="w-full">
+              Sign up
+            </Button>
+            <p>
+              {`Already have an account? `}
+              <RegularLink href="/sign-in">Sign in here</RegularLink>
+            </p>
+          </CardFooter>
+        </Card>
+      </form>
+    </FormProvider>
+  );
+};

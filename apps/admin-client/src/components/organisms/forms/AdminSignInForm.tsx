@@ -5,6 +5,7 @@ import { FormProvider } from 'react-hook-form';
 import { useLogin } from '@/hooks/auth/useLogin';
 
 import { Button } from '@/components/atoms/buttons';
+import { RegularLink } from '@/components/atoms/links';
 import { Textfield } from '@/components/molecules/form-fields';
 import {
   Card,
@@ -32,7 +33,7 @@ export const AdminSignInForm = ({ redirectOnSuccessTo }: LoginFormProps) => {
       <form className="flex flex-col" onSubmit={onSubmit}>
         <Card className="items-center space-y-1 px-4">
           <CardHeader>
-            <CardTitle>Sign-in</CardTitle>
+            <CardTitle>Sign In</CardTitle>
           </CardHeader>
           <CardContent>
             <Textfield
@@ -48,10 +49,14 @@ export const AdminSignInForm = ({ redirectOnSuccessTo }: LoginFormProps) => {
               errorLabel={errors.password?.message}
             />
           </CardContent>
-          <CardFooter>
+          <CardFooter className="flex flex-col space-y-2">
             <Button type="submit" disabled={isSubmitting} className="w-full">
               Sign in
             </Button>
+            <p>
+              {`Don't have an account? `}
+              <RegularLink href="/sign-up">Sign up here</RegularLink>
+            </p>
           </CardFooter>
         </Card>
       </form>
