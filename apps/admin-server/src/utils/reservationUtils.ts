@@ -1,5 +1,5 @@
 import {
-  Frequency,
+  FrequencyValue,
   type Reservation,
   Status,
   type Visit
@@ -82,12 +82,12 @@ export function createVisits(
 }
 
 export function shouldChangeVisitFrequency(
-  oldFrequency: Frequency,
-  newFrequency: Frequency
+  oldFrequency: FrequencyValue,
+  newFrequency: FrequencyValue
 ) {
   return (
     oldFrequency !== newFrequency &&
-    ![oldFrequency, newFrequency].includes(Frequency.ONCE)
+    ![oldFrequency, newFrequency].includes(FrequencyValue.ONCE)
   );
 }
 

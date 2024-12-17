@@ -12,6 +12,8 @@ export const loginSchema = z.object({
 export type LoginData = z.infer<typeof loginSchema>;
 
 export const registerSchema = z.object({
+  firstName: z.string().min(1, { message: 'First name is too short' }).max(50),
+  lastName: z.string().min(1, { message: 'Last name is too short' }).max(50),
   email: z.string().email(),
   password: z.string().max(32, { message: 'Password is too long' })
 });

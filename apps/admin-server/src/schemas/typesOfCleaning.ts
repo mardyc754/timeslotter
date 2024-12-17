@@ -1,14 +1,33 @@
-import { Frequency } from '@prisma/client';
+import { FrequencyValue } from '@prisma/client';
 import { z } from 'zod';
 
 export const changeServiceDataSchema = z
   .object({
-    unit: z.object({
-      price: z
-        .number()
-        .min(0.01, { message: 'Price must be greater than 0' })
-        .max(9999.99, { message: 'Price must be less than 10000' })
-    })
+    name: z.string().max(100),
+    isPrimary: z.boolean().optional(),
+    unit: z
+      .object({
+        shortName: z.string().max(40),
+        fullName: z.string().max(40),
+        price: z
+          .number()
+          .min(0.01, { message: 'Price must be greater than 0' })
+          .max(9999.99, { message: 'Price must be less than 10000' }),
+        duration: z.number().max(480)
+      })
+      .optional(),
+    secondaryServices: z.number().int().array().optional(),
+    detergentsCost: z.number().optional(),
+    frequencies: z.array(z.nativeEnum(FrequencyValue)).optional(),
+    minNumberOfUnitsIfPrimary: z
+      .number()
+      .int()
+      .max(500, { message: 'Minimum number of units must be less than 500' })
+      .optional(),
+    minCostIfPrimary: z
+      .string()
+      .transform((val) => parseFloat(val))
+      .optional()
   })
   .strict();
 
@@ -27,7 +46,7 @@ export const createServiceSchema = z.object({
     .optional(),
   secondaryServices: z.number().int().array().optional(),
   detergentsCost: z.number().optional(),
-  frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+  frequencies: z.array(z.nativeEnum(FrequencyValue)).optional(),
   minNumberOfUnitsIfPrimary: z
     .number()
     .int()
@@ -66,7 +85,7 @@ export type GetAllServicesQueryType = z.infer<typeof getAllServicesQuerySchema>;
 export const serviceBusyHoursQuerySchema = z.object({
   period: z.string().optional(),
   serviceIds: z.string().optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  frequency: z.nativeEnum(FrequencyValue).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional()
 });

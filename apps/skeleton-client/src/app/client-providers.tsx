@@ -12,8 +12,6 @@ type ClientProvidersProps = { children: React.ReactNode; isSsrMobile: boolean };
 
 // TODO: move some functionalities (such as the PageLoader and isSsrMobile) to server components
 const ClientProviders = ({ children, isSsrMobile }: ClientProvidersProps) => {
-  // const { isSuccess } = useAuth();
-
   return (
     <ThemeProvider
       attribute="class"

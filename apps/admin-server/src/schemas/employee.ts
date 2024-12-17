@@ -1,4 +1,4 @@
-import { Frequency } from '@prisma/client';
+import { FrequencyValue } from '@prisma/client';
 import { z } from 'zod';
 
 import { stringifiedBoolean } from './common';
@@ -29,7 +29,10 @@ export const employeeCreationSchema = z
       .nullish(),
     services: z.array(z.number()).optional()
   })
-  .strict();
+  .strict()
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match'
+  });
 
 export type EmployeeCreationData = z.infer<typeof employeeCreationSchema>;
 
@@ -57,7 +60,7 @@ export const servicesWorkingHours = z.object({
     })
     .optional(),
   serviceIds: z.array(z.number()).optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  frequency: z.nativeEnum(FrequencyValue).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional()
 });
@@ -75,7 +78,7 @@ export const employeeWorkingHours = z.object({
       );
     })
     .optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  frequency: z.nativeEnum(FrequencyValue).optional(),
   visitIds: z.array(z.number()).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional()
@@ -97,8 +100,7 @@ export const changeEmployeeDataSchema = z.object({
     .min(9, { message: 'Phone number must have at least 9 digits' })
     .max(15, { message: 'Phone number is too long' })
     .nullish(),
-  services: z.array(z.number()).optional(),
-  isAdmin: z.boolean().optional()
+  services: z.array(z.number()).optional()
 });
 
 export type EmployeeChangeData = z.infer<typeof changeEmployeeDataSchema>;
@@ -106,7 +108,7 @@ export type EmployeeChangeData = z.infer<typeof changeEmployeeDataSchema>;
 export const employeeBusyHoursQuerySchema = z.object({
   period: z.string().optional(),
   visitIds: z.string().optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  frequency: z.nativeEnum(FrequencyValue).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional()
 });

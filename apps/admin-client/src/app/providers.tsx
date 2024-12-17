@@ -2,11 +2,14 @@
 
 // In Next.js, this file would be called: app/providers.jsx
 // Since QueryClientProvider relies on useContext under the hood, we have to put 'use client' on top
+import { ThemeProvider } from '@/providers/ThemeProvider';
 import {
   QueryClient,
   QueryClientProvider,
   isServer
 } from '@tanstack/react-query';
+
+import { SidebarProvider } from '@/components/ui/sidebar';
 
 function makeQueryClient() {
   return new QueryClient({
@@ -44,6 +47,15 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   const queryClient = getQueryClient();
 
   return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="system"
+        enableSystem
+        disableTransitionOnChange
+      >
+        <SidebarProvider>{children}</SidebarProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }

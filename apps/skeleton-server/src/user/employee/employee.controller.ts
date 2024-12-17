@@ -1,36 +1,21 @@
 import {
   BadRequestException,
-  Body,
-  ConflictException,
   Controller,
   Get,
-  HttpCode,
   NotFoundException,
   Param,
   ParseBoolPipe,
   ParseIntPipe,
-  Post,
-  Put,
   Query,
   UsePipes
 } from '@nestjs/common';
-import { Employee, Frequency, Status } from '@prisma/client';
-import * as bcrypt from 'bcrypt';
-import { omit } from 'lodash';
-
-import { RequestError } from '@/errors/RequestError';
+import { Employee, FrequencyValue, Status } from '@prisma/client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
-import type {
-  EmployeeChangeData,
-  EmployeeCreationData
-} from '@/schemas/employee';
 import {
   EmployeeBusyHoursQueryType,
-  changeEmployeeDataSchema,
-  employeeBusyHoursQuerySchema,
-  employeeCreationSchema
+  employeeBusyHoursQuerySchema
 } from '@/schemas/employee';
 
 import { EmployeeService } from './employee.service';
@@ -61,7 +46,7 @@ export class EmployeeController {
           visitIds: query.visitIds
             ? query.visitIds.split(',').map((id) => parseInt(id))
             : undefined,
-          frequency: query.frequency as Frequency | undefined,
+          frequency: query.frequency as FrequencyValue | undefined,
           period: query.period,
           excludeFrom: query.excludeFrom,
           excludeTo: query.excludeTo
@@ -143,73 +128,6 @@ export class EmployeeController {
     } catch (error) {
       throw new BadRequestException({
         message: `Error when receiving employee visits`
-      });
-    }
-  }
-
-  @Post()
-  @HttpCode(201)
-  @UsePipes(new ZodValidationPipe(employeeCreationSchema))
-  async createEmployee(@Body() body: EmployeeCreationData) {
-    const { email, password, confirmPassword } = body;
-
-    if (password !== confirmPassword) {
-      throw new BadRequestException({
-        message: 'Password and confirm password do not match',
-        affectedField: 'confirmPassword'
-      });
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 8);
-
-    try {
-      const user = await this.employeeService.getEmployeeByEmail(email);
-
-      if (user !== null) {
-        throw new ConflictException({
-          message: 'Employee with given email already exists',
-          affectedField: 'email'
-        });
-      }
-
-      const employee = await this.employeeService.createEmployee({
-        ...omit(body, 'confirmPassword', 'password'),
-        password: hashedPassword
-      });
-
-      return omit(employee, 'password');
-    } catch (error) {
-      throw new BadRequestException({
-        message: `Error when creating new employee`
-      });
-    }
-  }
-
-  @Put(':id')
-  @UsePipes(new ZodValidationPipe(changeEmployeeDataSchema))
-  async changeEmployeeData(
-    @Param('id', ParseIntPipe) id: Employee['id'],
-    @Body() body: EmployeeChangeData
-  ) {
-    try {
-      const newLinkedServices = await this.employeeService.changeEmployeeData(
-        id,
-        body
-      );
-
-      if (newLinkedServices === null) {
-        throw new NotFoundException({
-          message: `Employee with id=${id} not found`
-        });
-      }
-
-      return newLinkedServices;
-    } catch (error) {
-      throw new BadRequestException({
-        message:
-          error instanceof RequestError
-            ? error.message
-            : `Error when changing employee data`
       });
     }
   }

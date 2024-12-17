@@ -49,7 +49,8 @@ export const ChangeEmployeeDataForm = ({
       firstName: employeeData.firstName,
       lastName: employeeData.lastName,
       phone: employeeData.phone,
-      isAdmin: employeeData.isAdmin,
+      // isAdmin: employeeData.isAdmin,
+      isAdmin: false,
       services: Object.fromEntries(
         (services ?? []).map((service) => [
           `${service.id}`,
@@ -79,7 +80,7 @@ export const ChangeEmployeeDataForm = ({
           await queryClient.invalidateQueries({
             queryKey: employee.all
           });
-          router.push('/admin/profile?defaultTab=2');
+          router.push('/employees');
         })(),
         {
           loading: 'Changing employee data',
@@ -102,7 +103,7 @@ export const ChangeEmployeeDataForm = ({
           mutation.mutate(data);
         })}
       >
-        <div className="grid grid-cols-1 pt-12 md:grid-cols-2 md:space-x-4 md:space-y-0">
+        <div className="grid grid-cols-1 space-y-4">
           <Card className="items-start space-y-1 px-4">
             <CardHeader>
               <Heading2>General data</Heading2>

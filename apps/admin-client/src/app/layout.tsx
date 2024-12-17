@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
+import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Toaster } from 'react-hot-toast';
 
 import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
 
-import { MainWrapper } from '@/components/atoms/wrappers/MainWrapper';
-import { PageWrapper } from '@/components/atoms/wrappers/PageWrapper';
-import { NavigationMenu } from '@/components/organisms/layout/NavigationMenu';
+import '@/styles/globals.css';
 
-import './globals.css';
 import Providers from './providers';
 
 // const geistSans = localFont({
@@ -34,10 +32,7 @@ export default function RootLayout({
       <body className={`${outfitSemiBold.variable} ${robotoBold.variable}`}>
         <Providers>
           <Toaster />
-          <PageWrapper>
-            <NavigationMenu />
-            <MainWrapper>{children}</MainWrapper>
-          </PageWrapper>
+          {children}
         </Providers>
       </body>
     </html>

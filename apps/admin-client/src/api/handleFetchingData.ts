@@ -33,6 +33,7 @@ type FetchingData<
       errorSchema: ZodType<ErrorData>;
       data?: undefined;
       params?: Record<string, unknown>;
+      headers?: Record<string, string | null>;
     }
   | {
       path: string;
@@ -41,6 +42,7 @@ type FetchingData<
       errorSchema: ZodType<ErrorData>;
       data?: InputData;
       params?: Record<string, unknown>;
+      headers?: Record<string, string | null>;
     };
 
 function handleTypeErrors(err: unknown, typeErrorMessage: string) {
@@ -63,7 +65,8 @@ export async function handleFetchingData<
   successSchema,
   errorSchema,
   data,
-  params
+  params,
+  headers
 }: FetchingData<SuccessData, ErrorData, InputData>) {
   let responseData = { message: 'Connection error', hasError: true } as
     | SuccessData
@@ -77,7 +80,8 @@ export async function handleFetchingData<
     url: path,
     data,
     withCredentials: true,
-    params
+    params,
+    headers
   })
     .then((res) => {
       responseData = successSchema.parse(res.data);

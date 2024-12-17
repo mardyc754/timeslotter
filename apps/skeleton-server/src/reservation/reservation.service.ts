@@ -1,5 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { Employee, Frequency, type Reservation, Status } from '@prisma/client';
+import {
+  Employee,
+  FrequencyValue,
+  type Reservation,
+  Status
+} from '@prisma/client';
 import short from 'short-uuid';
 import type { RequireAtLeastOne } from 'type-fest';
 
@@ -175,6 +180,12 @@ export class ReservationService {
       extraInfo
     } = data;
 
+    const booker = await this.prisma.client.findUnique({
+      where: { companyId_email: { email: bookerEmail, companyId: 1 } }
+    });
+
+    const bookerId = booker?.id;
+
     const { firstName: bookerFirstName, lastName: bookerLastName } =
       contactDetails;
 
@@ -188,7 +199,7 @@ export class ReservationService {
 
     const lastEndDate = visitPartTimeslots.at(-1)!.endDate;
     const endDate =
-      frequency !== Frequency.ONCE
+      frequency !== FrequencyValue.ONCE
         ? new Date(advanceDateByOneYear(lastEndDate))
         : lastEndDate;
 
@@ -241,12 +252,13 @@ export class ReservationService {
         client: {
           connectOrCreate: {
             where: {
-              email: bookerEmail
+              id: bookerId
             },
             create: {
               email: bookerEmail,
               firstName: bookerFirstName,
-              lastName: bookerLastName
+              lastName: bookerLastName,
+              companyId: 1
             }
           }
         },

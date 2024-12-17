@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Service } from '@prisma/client';
 
 import { PrismaService } from '@/common/prisma.service';
@@ -12,7 +12,6 @@ import {
 import {
   employeeData,
   getSingleServiceData,
-  serviceEmployees,
   serviceUnit,
   visitPartTimeframe
 } from '@/queries/serviceQuery';
@@ -46,7 +45,11 @@ export class ServiceService {
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
-            employees: serviceEmployees
+            employees: {
+              select: {
+                ...employeeData
+              }
+            }
           }
         })
       : await this.prisma.service.findMany({
@@ -69,10 +72,10 @@ export class ServiceService {
             create: unit
           }
         }
-      : {};
+      : undefined;
 
     return await this.prisma.$transaction(async (tx) => {
-      const selectedFrequencies = await this.prisma.cleaningFrequency.findMany({
+      const selectedFrequencies = await this.prisma.frequency.findMany({
         where: { value: { in: frequencies } }
       });
 
@@ -80,10 +83,13 @@ export class ServiceService {
         data: {
           ...otherData,
           ...unitCreationQuery,
+          company: {
+            connect: { id: 1 }
+          },
           secondaryServices: {
             connect: secondaryServices?.map((id) => ({ id })) ?? []
           },
-          cleaningFrequencies: {
+          frequencies: {
             connect: selectedFrequencies.map((frequency) => ({
               id: frequency.id
             }))
@@ -94,15 +100,57 @@ export class ServiceService {
   }
 
   // admin only
-  public async changeServicePrice(id: Service['id'], data: ChangeServiceData) {
-    const {
-      unit: { price }
-    } = data;
+  public async changeServiceData(id: Service['id'], data: ChangeServiceData) {
+    const existingService = await this.prisma.service.findUnique({
+      where: { id },
+      include: {
+        ...serviceUnit,
+        frequencies: true,
+        secondaryServices: true
+      }
+    });
+
+    if (!existingService) {
+      throw new NotFoundException('Service with given id not found');
+    }
+
+    const frequenciesToConnect = data.frequencies?.filter(
+      (value) =>
+        !existingService.frequencies.map(({ value }) => value).includes(value)
+    );
+
+    const frequenciesToDisconnect = existingService.frequencies.filter(
+      (value) => !data.frequencies?.includes(value.value)
+    );
+
+    const secondaryServicesToConnect = data.secondaryServices?.filter(
+      (id) =>
+        !existingService.secondaryServices.map(({ id }) => id).includes(id)
+    );
+
+    const secondaryServicesToDisconnect =
+      existingService.secondaryServices.filter(
+        ({ id }) => !data.secondaryServices?.includes(id)
+      );
+
     const service = await this.prisma.service.update({
       where: { id },
       data: {
+        name: data.name,
+        isPrimary: data.isPrimary,
+        detergentsCost: data.detergentsCost,
+        minCostIfPrimary: data.minCostIfPrimary,
+        minNumberOfUnitsIfPrimary: data.minNumberOfUnitsIfPrimary,
+        frequencies: {
+          connect: frequenciesToConnect?.map((value) => ({ value })),
+          disconnect: frequenciesToDisconnect.map(({ id }) => ({ id }))
+        },
         unit: {
-          update: { price }
+          update: data.unit
+        },
+        secondaryServices: {
+          connect: secondaryServicesToConnect?.map((id) => ({ id })),
+          disconnect: secondaryServicesToDisconnect.map(({ id }) => ({ id }))
         }
       },
       include: {

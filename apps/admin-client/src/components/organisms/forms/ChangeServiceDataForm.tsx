@@ -9,16 +9,14 @@ import { frequencyValues } from '@/constants/mappings';
 import { service } from '@/constants/queryKeys';
 
 import type { ResponseError } from '@/api/errors/ResponseError';
-import { createService } from '@/api/services';
+import { changeServiceData } from '@/api/services';
 
 import type { Service } from '@/schemas/api/services';
 import {
-  type CreateServiceData,
+  type ChangeServiceData,
   type CreateServiceError,
-  createServiceResolver
+  changeServiceDataResolver
 } from '@/schemas/forms/admin';
-
-import { useServices } from '@/hooks/adminForms/useServices';
 
 import { Button } from '@/components/atoms/buttons';
 import {
@@ -37,37 +35,58 @@ import {
 
 import { ServicesMultiSelect } from '../form-fields';
 
-export const ChangeServiceDataForm = () => {
+type ChangeServiceDataFormProps = {
+  data: Service;
+  allServices: Service[];
+};
+
+export const ChangeServiceDataForm = ({
+  data,
+  allServices: services
+}: ChangeServiceDataFormProps) => {
   const queryClient = useQueryClient();
   const router = useRouter();
 
-  const { services } = useServices();
-
-  const methods = useForm<CreateServiceData>({
+  const methods = useForm<ChangeServiceData>({
     defaultValues: {
+      name: data.name,
+      isPrimary: data.isPrimary,
+      detergentsCost: `${data.detergentsCost ?? 0}`,
+      unit: {
+        fullName: data.unit?.fullName ?? '',
+        shortName: data.unit?.shortName ?? '',
+        price: `${data.unit?.price ?? 0}`,
+        duration: data.unit?.duration ?? 0
+      },
       secondaryServices: Object.fromEntries(
-        (services ?? []).map((service) => [`${service.id}`, false])
+        (services ?? []).map((service) => [
+          `${service.id}`,
+          !!data.secondaryServices?.find((s) => s.id === service.id)
+        ])
       ),
       frequencies: Object.fromEntries(
-        frequencyValues.map((frequency) => [frequency.value, false])
+        frequencyValues.map((frequency) => [
+          frequency.value,
+          !!data.frequencies?.find((f) => f.value === frequency.value)
+        ])
       )
     },
-
-    resolver: createServiceResolver
+    resolver: changeServiceDataResolver
   });
 
   const {
     formState: { errors },
     handleSubmit,
-    setError
+    setError,
+    watch
   } = methods;
 
   const mutation = useMutation<
     Service,
     ResponseError<CreateServiceError>,
-    CreateServiceData
+    ChangeServiceData
   >({
-    mutationFn: createService,
+    mutationFn: () => changeServiceData(data.id, methods.getValues()),
     onSuccess: () => {
       return toast.promise(
         (async () => {
@@ -77,9 +96,9 @@ export const ChangeServiceDataForm = () => {
           router.push('/services');
         })(),
         {
-          loading: 'Creating service',
-          success: 'Service created',
-          error: 'Failed to create service'
+          loading: 'Changing service data...',
+          success: 'Service data changed successfully',
+          error: 'Failed to change service data'
         }
       );
     },

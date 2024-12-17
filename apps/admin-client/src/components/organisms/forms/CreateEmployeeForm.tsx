@@ -93,7 +93,7 @@ export const CreateEmployeeForm = () => {
           mutation.mutate(data);
         })}
       >
-        <div className="grid grid-cols-1 pt-12 md:grid-cols-2 md:space-x-4 md:space-y-0">
+        <div className="grid grid-cols-1 space-y-4">
           <Card className="space-y-1 px-4">
             <CardHeader>
               <Heading2>General data</Heading2>
