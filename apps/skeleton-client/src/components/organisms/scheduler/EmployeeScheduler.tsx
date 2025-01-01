@@ -22,7 +22,7 @@ export type EmployeeWithVisitEvents = Omit<EmployeeWithVisits, 'visitParts'> & {
 };
 
 type EmployeeSchedulerProps = {
-  employeeData: Omit<Employee, 'isAdmin'>;
+  employeeData: Employee;
 } & Omit<SchedulerProps, 'length' | 'events' | 'userRole'>;
 
 export const EmployeeScheduler = ({

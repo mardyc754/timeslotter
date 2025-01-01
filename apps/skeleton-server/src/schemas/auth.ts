@@ -2,8 +2,6 @@ import { z } from 'zod';
 
 import { UserRole } from '@/common/constants';
 
-// import { LoginRole } from '@/common/constants';
-
 export const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().max(32)

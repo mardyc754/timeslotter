@@ -1,8 +1,4 @@
-import type { AuthenticatedUser } from '@/schemas/api/auth';
-
 import { Heading1 } from '@/components/atoms/typography/headings';
-
-import { UserRole } from '@/types/enums';
 
 import { UserProfileCard } from '../organisms/cards';
 import { Tabs } from '../organisms/tabs';
@@ -10,13 +6,11 @@ import type { TabsSlot } from '../organisms/tabs/Tabs';
 
 type ProfilePageTemplateProps = {
   slots: TabsSlot[];
-  userRole: AuthenticatedUser['role'];
   defaultTab?: string;
 };
 
 export const ProfilePageTemplate = ({
   slots,
-  userRole,
   defaultTab = '0'
 }: ProfilePageTemplateProps) => {
   return (
@@ -25,9 +19,7 @@ export const ProfilePageTemplate = ({
       <div className="py-8">
         <Tabs
           defaultTab={defaultTab}
-          tabsListClasses={
-            userRole === UserRole.ADMIN ? 'grid-cols-5' : 'grid-cols-3'
-          }
+          tabsListClasses={'grid-cols-3'}
           slots={[
             ...slots,
             {

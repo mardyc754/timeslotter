@@ -2,9 +2,7 @@ import type { ZodType } from 'zod';
 
 import {
   type ReservationWithExtendedVisits,
-  ReservationWithVisits,
-  reservationWithExtendedVisitsSchema,
-  reservationWithVisitsSchema
+  reservationWithExtendedVisitsSchema
 } from '@/schemas/api/reservation';
 import { basicError } from '@/schemas/common';
 

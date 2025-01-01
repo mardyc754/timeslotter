@@ -16,8 +16,7 @@ export enum Status {
 
 export enum UserRole {
   CLIENT = 'client',
-  EMPLOYEE = 'employee',
-  ADMIN = 'admin'
+  EMPLOYEE = 'employee'
 }
 
 export enum AuthType {

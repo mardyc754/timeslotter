@@ -11,7 +11,7 @@ import {
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
 type UseContactDetailsFormProps = {
-  submitHandler: () => Promise<void>;
+  submitHandler: VoidFunction;
 };
 export function useContactDetailsForm({
   submitHandler
@@ -37,9 +37,7 @@ export function useContactDetailsForm({
       postCode: data.postCode,
       houseNumber: data.houseNumber
     })
-      .then(async () => {
-        await submitHandler();
-      })
+      .then(submitHandler)
       .catch((err) => {
         if (err instanceof ResponseError) {
           setError('postCode', { message: err.message });

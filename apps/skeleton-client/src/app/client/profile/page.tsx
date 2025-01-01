@@ -26,7 +26,6 @@ const ClientProfilePage = async () => {
   return (
     <HydrationBoundary state={dehydratedState}>
       <ProfilePageTemplate
-        userRole={userData.role}
         slots={[
           {
             name: 'Your Reservations',

@@ -1,10 +1,8 @@
 import { type EventAttributes, type EventStatus, createEvents } from 'ics';
-import { omit } from 'lodash';
 
 import type { AuthenticatedUser } from '@/schemas/api/auth';
 import type { Employee } from '@/schemas/api/employee';
 import type {
-  EmployeeWithVisits,
   ReservationWithExtendedVisits,
   ReservationWithVisits,
   VisitPartWithServiceAndReservation
@@ -17,8 +15,7 @@ import { Status } from '@/types/enums';
 import { convertISOStringToDate } from './dateUtils';
 import {
   createReservationTitle,
-  createReservationTitleForEmployee,
-  createVisitPartTitleForAdmin
+  createReservationTitleForEmployee
 } from './reservationUtils';
 import { generateAddressAsString, getUserFullName } from './userUtils';
 import { getStatusFromVisitParts, getVisitStartEndDates } from './visitUtils';
@@ -84,25 +81,6 @@ export const getEventsForEmployee = (
     });
 };
 
-// admin events
-export const getEventsForAdmin = (employees: EmployeeWithVisits[]) => {
-  return employees.map((employee) => ({
-    ...omit(employee, 'visitParts'),
-    visits: employee.visitParts
-      .filter((visit) => visit.status !== Status.CANCELLED)
-      .map((visit) => ({
-        title: createVisitPartTitleForAdmin(employee, visit),
-        start: convertISOStringToDate(visit.startDate),
-        end: convertISOStringToDate(visit.endDate),
-        resource: {
-          visitId: visit.id,
-          serviceFullName: visit.service.name,
-          groupId: employee.id
-        }
-      }))
-  }));
-};
-
 export const getMaxEndDateFromReservationVisits = (visits: VisitEvent[]) => {
   const endDates = visits.map((visit) => visit.end!);
 
@@ -146,43 +124,9 @@ const generateIcsFile = async (
   URL.revokeObjectURL(url);
 };
 
-export const generateIcsFileForAdmin = async (
-  visitEvents: VisitEvent[],
-  owner: Omit<AuthenticatedUser, 'isAdmin'>,
-  extraOptions?: Partial<{
-    calendarNameSuffix: string;
-    organizer: EventAttributes['organizer'];
-    attendees: EventAttributes['attendees'];
-    location: EventAttributes['location'];
-  }>
-) => {
-  const calendarNamePrefix = getUserFullName(owner) ?? 'Visit calendar';
-
-  const events = visitEvents.map((visitEvent) => {
-    const { start, end, title } = visitEvent;
-
-    return {
-      startOutputType: 'local',
-      start: start!.getTime(),
-      end: end!.getTime(),
-      title: title,
-      calName: calendarNamePrefix,
-      attendees: extraOptions?.attendees,
-      organizer: extraOptions?.organizer,
-      location: extraOptions?.location
-    } satisfies EventAttributes;
-  });
-
-  await generateIcsFile(
-    events,
-    calendarNamePrefix,
-    extraOptions?.calendarNameSuffix
-  );
-};
-
 export const generateIcsForClient = async (
   reservationList: ReservationWithExtendedVisits[],
-  owner: Omit<AuthenticatedUser, 'isAdmin'>,
+  owner: AuthenticatedUser,
   extraOptions?: Partial<{
     calendarNameSuffix: string;
   }>
@@ -222,7 +166,7 @@ export const generateIcsForClient = async (
 
 export const generateIscFileForEmployee = async (
   visitEvents: VisitPartWithServiceAndReservation[],
-  owner: Omit<Employee, 'isAdmin'>,
+  owner: Employee,
   extraOptions?: Partial<{
     calendarNameSuffix: string;
     organizer: EventAttributes['organizer'];

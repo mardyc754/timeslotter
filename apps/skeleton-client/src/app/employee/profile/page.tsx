@@ -8,7 +8,7 @@ import { EmployeeScheduler } from '@/components/organisms/scheduler/EmployeeSche
 import { EmployeeReservationTable } from '@/components/organisms/tables/EmployeeReservationTable';
 import { ProfilePageTemplate } from '@/components/template/ProfilePageTemplate';
 
-import { isRegularEmployeeUser } from '@/utils/userUtils';
+import { isEmployeeUser } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Your profile | Clean and Tidy',
@@ -20,14 +20,13 @@ export default async function EmployeeProfilePage() {
 
   const { userData, dehydratedState } = initialData;
 
-  if (!isRegularEmployeeUser(userData)) {
+  if (!isEmployeeUser(userData)) {
     return redirect('/sign-in');
   }
 
   return (
     <HydrationBoundary state={dehydratedState}>
       <ProfilePageTemplate
-        userRole={userData.role}
         slots={[
           {
             name: 'Awaiting reservations',

@@ -10,11 +10,7 @@ export const employeeSchema = z.object({
   lastName: z.string().max(50),
   phone: z.string().max(15).nullish(),
   email: z.string().email().max(100),
-  isAdmin: z.boolean()
-});
-
-export const adminSchema = employeeSchema.extend({
-  isAdmin: z.literal(true)
+  companyId: z.number().int()
 });
 
 export const employeeWithStatusSchema = z.object({
@@ -27,8 +23,6 @@ export const employeeWithServicesSchema = employeeSchema.extend({
 });
 
 export type Employee = z.infer<typeof employeeSchema>;
-
-export type Admin = z.infer<typeof adminSchema>;
 
 export type EmployeeWithStatus = z.infer<typeof employeeWithStatusSchema>;
 
