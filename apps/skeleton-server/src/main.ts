@@ -15,10 +15,9 @@ async function bootstrap() {
   app.use(cookieParser());
 
   const config = new DocumentBuilder()
-    .setTitle('Skeleton API')
-    .setDescription('The Skeleton API description')
+    .setTitle('Timeslotter Skeleton API')
+    .setDescription("The API of the Timeslotter's Skeleton App")
     .setVersion('1.0')
-    .addTag('skeleton')
     .build();
 
   const documentFactory = () => SwaggerModule.createDocument(app, config);
