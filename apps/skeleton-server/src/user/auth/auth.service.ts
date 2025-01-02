@@ -92,13 +92,17 @@ export class AuthService {
 
     if (!user) {
       user = await this.clientService.getClientByEmail(email);
+    } else {
+      role = UserRole.EMPLOYEE;
     }
 
     if (!user || !user.password) {
-      return res.status(user ? 400 : 404).send({
+      throw new BadRequestException({
         message: 'Wrong email or password',
         affectedField: 'email'
       });
+    } else if (!role) {
+      role = UserRole.CLIENT;
     }
 
     const passwordsMatch = await bcrypt.compare(password, user.password);
@@ -108,12 +112,6 @@ export class AuthService {
         message: 'Wrong email or password',
         affectedField: 'password'
       });
-    }
-
-    if ('isAdmin' in user) {
-      role = user.isAdmin ? UserRole.ADMIN : UserRole.EMPLOYEE;
-    } else {
-      role = UserRole.CLIENT;
     }
 
     this.signToken(user, role, res);
@@ -182,7 +180,7 @@ export class AuthService {
 
     if (role === UserRole.CLIENT) {
       user = await this.clientService.getClientById(userId);
-    } else if (role === UserRole.EMPLOYEE || role === UserRole.ADMIN) {
+    } else if (role === UserRole.EMPLOYEE) {
       user = await this.employeeService.getEmployeeById(userId);
     }
 
@@ -193,7 +191,7 @@ export class AuthService {
     }
 
     return {
-      ...omit(user, ['password', 'isAdmin', 'username']),
+      ...omit(user, ['password', 'username']),
       role
     };
   }
@@ -214,7 +212,7 @@ export class AuthService {
         lastName,
         phone
       });
-    } else if (role === UserRole.EMPLOYEE || role === UserRole.ADMIN) {
+    } else if (role === UserRole.EMPLOYEE) {
       user = await this.employeeService.changeEmployeeData(userId, {
         firstName,
         lastName,
@@ -229,7 +227,7 @@ export class AuthService {
     }
 
     return {
-      ...omit(user, ['password', 'isAdmin', 'username']),
+      ...omit(user, ['password', 'username']),
       role
     };
   }

@@ -1,5 +1,3 @@
-import { ZodType } from 'zod';
-
 import { ISOString, basicError } from '@/schemas/common';
 
 import { handleFetchingData } from './handleFetchingData';

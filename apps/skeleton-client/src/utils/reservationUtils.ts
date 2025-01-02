@@ -1,15 +1,10 @@
 import { frequencyToDescriptionMap } from '@/constants/mappings';
-import { reservation } from '@/constants/queryKeys';
 
-import type {
-  EmployeeWithVisits,
-  ReservationWithVisits
-} from '@/schemas/api/reservation';
+import type { ReservationWithVisits } from '@/schemas/api/reservation';
 import type {
   EmployeeReservation,
   Reservation,
-  ReservationWithExtendedVisits,
-  VisitPartWithServiceAndReservation
+  ReservationWithExtendedVisits
 } from '@/schemas/api/reservation';
 import type { BasicServiceData } from '@/schemas/api/services';
 
@@ -41,21 +36,6 @@ export const createReservationTitle = (
   return `${mainServiceName}, ${frequencyName}, from ${displayDateWithHours(
     getVisitStartEndDates(reservation.visits[0]!).startDate
   )}`;
-};
-
-export const createVisitPartTitleForAdmin = (
-  employee: EmployeeWithVisits,
-  visitPart: VisitPartWithServiceAndReservation
-  // reservation: Reservation
-) => {
-  const { firstName, lastName } = employee;
-
-  const serviceName = visitPart.service.name;
-
-  // const frequencyName = frequencyToDescriptionMap.get(reservation.frequency);
-
-  // return `${firstName} ${lastName}, ${serviceName}, ${frequencyName}`;
-  return `${firstName} ${lastName}, ${serviceName}`;
 };
 
 export const createReservationTitleForEmployee = (

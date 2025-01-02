@@ -9,11 +9,7 @@ import type { Service } from '@/schemas/api/services';
 
 import { HeroSection } from '@/components/organisms/layout';
 
-import {
-  isAdminUser,
-  isClientUser,
-  isRegularEmployeeUser
-} from '@/utils/userUtils';
+import { isClientUser, isEmployeeUser } from '@/utils/userUtils';
 
 const Home = async () => {
   const fetchedUser = await fetchUserData();
@@ -22,12 +18,8 @@ const Home = async () => {
     return redirect('/client/profile');
   }
 
-  if (isRegularEmployeeUser(fetchedUser.userData)) {
+  if (isEmployeeUser(fetchedUser.userData)) {
     return redirect('/employee/profile');
-  }
-
-  if (isAdminUser(fetchedUser.userData)) {
-    return redirect('/admin/profile');
   }
 
   let data: Service[] = [];

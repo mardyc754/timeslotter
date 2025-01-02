@@ -17,7 +17,7 @@ const ContactDetailsForm = () => {
   const { currentUser } = useAuth();
   const { onChangeStep } = useOrderServiceFormNavigation();
   const { methods, errors, onSubmit } = useContactDetailsForm({
-    submitHandler: async () => await onChangeStep(3)
+    submitHandler: () => onChangeStep(3)
   });
 
   const { onChangeClientData, onChangeAddressData, onChangeExtraInfo } =
@@ -131,10 +131,7 @@ const ContactDetailsForm = () => {
             errorLabel={errors.extraInfo?.message}
           />
         </div>
-        <StepButtons
-          currentStep={2}
-          onDecreaseStep={async () => await onChangeStep(1)}
-        />
+        <StepButtons currentStep={2} onDecreaseStep={() => onChangeStep(1)} />
       </form>
     </FormProvider>
   );

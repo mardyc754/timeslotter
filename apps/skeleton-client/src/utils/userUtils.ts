@@ -1,18 +1,14 @@
 import type {
-  AdminUser,
   AuthenticatedUser,
   ClientUser,
   EmployeeUser,
-  RegularEmployeeUser,
   User
 } from '@/schemas/api/auth';
-import { Address } from '@/schemas/forms/orderService';
+import type { Address } from '@/schemas/forms/orderService';
 
 import { UserRole } from '@/types/enums';
 
-export function getUserFullName(
-  user: Omit<AuthenticatedUser, 'isAdmin' | 'role'>
-) {
+export function getUserFullName(user: Omit<AuthenticatedUser, 'role'>) {
   return user.firstName && user.lastName
     ? `${user.firstName} ${user.lastName}`
     : null;
@@ -33,21 +29,7 @@ export const isClientUser = (user: User | undefined): user is ClientUser => {
 export const isEmployeeUser = (
   user: User | undefined
 ): user is EmployeeUser => {
-  return (
-    !!user &&
-    'role' in user &&
-    [UserRole.EMPLOYEE, UserRole.ADMIN].includes(user.role)
-  );
-};
-
-export const isRegularEmployeeUser = (
-  user: User | undefined
-): user is RegularEmployeeUser => {
   return !!user && 'role' in user && user.role === UserRole.EMPLOYEE;
-};
-
-export const isAdminUser = (user: User | undefined): user is AdminUser => {
-  return !!user && 'role' in user && user.role === UserRole.ADMIN;
 };
 
 export const isAuthenticated = (

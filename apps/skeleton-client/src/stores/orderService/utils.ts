@@ -104,7 +104,7 @@ export const createOrUpdateOrderedService = (
       newVisitParts[visitPartWithMinDurationIndex]!.numberOfUnits += 1;
       remainingServiceUnits -= 1;
 
-      visitPartsDurations[visitPartWithMinDurationIndex] +=
+      visitPartsDurations[visitPartWithMinDurationIndex]! +=
         service.unit?.duration ?? 0;
     }
 
@@ -150,6 +150,7 @@ export const calculateTotalCostAndDuration = (
 export const calculateVisitCostAndDuration = (
   orderedServices: (OrderedService | undefined)[]
 ) => {
+  // this should be always greater than 0, since the user cannot order 0 services
   const highestNumberOfVisitParts = Math.max(
     ...orderedServices.map((service) => service?.visitParts.length ?? 0)
   );
@@ -175,7 +176,7 @@ export const calculateVisitCostAndDuration = (
     }
 
     service.visitParts.forEach((visitPart, index) => {
-      employeeDurations[index] +=
+      employeeDurations[index]! +=
         visitPart.numberOfUnits * (service.unit?.duration ?? 0);
     });
   });

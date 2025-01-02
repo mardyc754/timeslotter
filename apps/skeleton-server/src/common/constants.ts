@@ -4,8 +4,7 @@ export const JWT_SECRET = process.env.JWT_SECRET || 'some_very_secret_key';
 
 export enum UserRole {
   CLIENT = 'client',
-  EMPLOYEE = 'employee',
-  ADMIN = 'admin'
+  EMPLOYEE = 'employee'
 }
 
 // role provided from the frontend

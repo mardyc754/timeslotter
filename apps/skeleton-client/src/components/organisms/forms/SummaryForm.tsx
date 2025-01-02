@@ -64,10 +64,7 @@ const SummaryForm = ({ serviceName }: SummaryFormProps) => {
           </div>
         </div>
       )}
-      <StepButtons
-        currentStep={3}
-        onDecreaseStep={async () => await onChangeStep(2)}
-      />
+      <StepButtons currentStep={3} onDecreaseStep={() => onChangeStep(2)} />
     </form>
   );
 };

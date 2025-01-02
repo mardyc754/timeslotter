@@ -45,7 +45,7 @@ type FetchingData<
       headers?: Record<string, string | null>;
     };
 
-function handleTypeErrors(err: unknown, typeErrorMessage: string) {
+function handleTypeErrors(err: unknown) {
   if (err instanceof ZodError) {
     // eslint-disable-next-line no-console
     console.error(err.errors);
@@ -96,7 +96,7 @@ export async function handleFetchingData<
         throw new ResponseError(responseData.message!, responseData);
       }
 
-      responseData = handleTypeErrors(err, 'Type error of received data') as
+      responseData = handleTypeErrors(err) as
         | SuccessData
         | (ErrorData & { hasError: true });
 
@@ -106,10 +106,9 @@ export async function handleFetchingData<
       );
     })
     .catch((err) => {
-      responseData = handleTypeErrors(
-        err,
-        'Type error of received error data'
-      ) as SuccessData | (ErrorData & { hasError: true });
+      responseData = handleTypeErrors(err) as
+        | SuccessData
+        | (ErrorData & { hasError: true });
       throw new ResponseError('Unexpected error occured', responseData);
     });
 }

@@ -30,9 +30,6 @@ const UserOptionsDropdown = ({ userData }: UserOptionsButtonProps) => {
     case UserRole.EMPLOYEE:
       profileHref = '/employee/profile';
       break;
-    case UserRole.ADMIN:
-      profileHref = '/admin/profile';
-      break;
     default:
       break;
   }

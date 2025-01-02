@@ -1,5 +1,4 @@
 import {
-  type AuthenticatedUser,
   loginError,
   loginSuccess,
   logoutSuccess,

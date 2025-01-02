@@ -47,28 +47,12 @@ export const clientUserSchema = clientSchema.extend({
   authType: authTypeSchema
 });
 
-export const regularEmployeeUserSchema = employeeSchema
-  .extend({
-    role: z.literal(UserRole.EMPLOYEE)
-  })
-  .omit({ isAdmin: true });
-
-export const adminUserSchema = employeeSchema
-  .extend({
-    role: z.literal(UserRole.ADMIN)
-  })
-  .omit({ isAdmin: true });
-
 export const employeeUserSchema = employeeSchema.extend({
-  role: z.union([z.literal(UserRole.EMPLOYEE), z.literal(UserRole.ADMIN)])
+  role: z.literal(UserRole.EMPLOYEE)
 });
 
 export const userSchema = z
-  .discriminatedUnion('role', [
-    adminUserSchema,
-    regularEmployeeUserSchema,
-    clientUserSchema
-  ])
+  .discriminatedUnion('role', [employeeUserSchema, clientUserSchema])
   .or(z.object({}).strict());
 
 // export const userSchema = employeeUserSchema;
@@ -88,9 +72,5 @@ export type User = z.infer<typeof userSchema>;
 export type ClientUser = z.infer<typeof clientUserSchema>;
 
 export type EmployeeUser = z.infer<typeof employeeUserSchema>;
-
-export type RegularEmployeeUser = z.infer<typeof regularEmployeeUserSchema>;
-
-export type AdminUser = z.infer<typeof adminUserSchema>;
 
 export type AuthenticatedUser = ClientUser | EmployeeUser;
