@@ -1,6 +1,5 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
 import type { AxiosResponse } from 'axios';
-import type { GetServerSidePropsContext } from 'next';
 import { headers } from 'next/headers';
 
 import { user } from '@/constants/queryKeys';
@@ -10,18 +9,14 @@ import { fetcher } from '@/lib/axios';
 import type { User } from '@/schemas/api/auth';
 
 // TODO: remove ctx from parameters when migration to app router will be done
-export const prefetchUserQuery = async (
-  queryClient: QueryClient,
-  ctx?: GetServerSidePropsContext
-) => {
+export const prefetchUserQuery = async (queryClient: QueryClient) => {
   await queryClient.prefetchQuery({
-    // eslint-disable-next-line @tanstack/query/exhaustive-deps
     queryKey: user,
     queryFn: async () => {
       const res = await fetcher.get<AxiosResponse<User>>('auth/user', {
         withCredentials: true,
         headers: {
-          Cookie: ctx ? ctx.req.headers.cookie : headers().get('cookie')
+          Cookie: headers().get('cookie')
         }
       });
 
@@ -30,20 +25,16 @@ export const prefetchUserQuery = async (
   });
 };
 
-export const fetchUserQuery = async (
-  queryClient: QueryClient,
-  ctx?: GetServerSidePropsContext
-) => {
+export const fetchUserQuery = async (queryClient: QueryClient) => {
   let userData: User | undefined;
   try {
     userData = await queryClient.fetchQuery({
-      // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: user,
       queryFn: async () => {
         const res = await fetcher.get<AxiosResponse<User>>('auth/user', {
           withCredentials: true,
           headers: {
-            Cookie: ctx ? ctx.req.headers.cookie : headers().get('cookie')
+            Cookie: headers().get('cookie')
           }
         });
 
@@ -54,33 +45,30 @@ export const fetchUserQuery = async (
     console.error(error);
   }
 
-  return userData;
-};
-
-export const prefetchUserData = async (context?: GetServerSidePropsContext) => {
-  const queryClient = new QueryClient();
-
-  await prefetchUserQuery(queryClient, context);
-
-  return {
-    dehydratedState: dehydrate(queryClient)
-  };
-};
-
-export const fetchUserData = async (context?: GetServerSidePropsContext) => {
-  const queryClient = new QueryClient();
-
-  const userData = await fetchUserQuery(queryClient, context);
-
   return {
     dehydratedState: dehydrate(queryClient),
     userData
   };
 };
 
-export const getServerSideUserData = async () => {
+export const prefetchUserData = async () => {
+  const queryClient = new QueryClient();
+
+  await prefetchUserQuery(queryClient);
+
   return {
-    ...(await prefetchUserData())
+    dehydratedState: dehydrate(queryClient)
+  };
+};
+
+export const fetchUserData = async () => {
+  const queryClient = new QueryClient();
+
+  const userData = await fetchUserQuery(queryClient);
+
+  return {
+    dehydratedState: dehydrate(queryClient),
+    userData
   };
 };
 

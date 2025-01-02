@@ -56,7 +56,7 @@ function filterVisits(
   }
 }
 
-const ReservationDetails = ({
+export const ReservationDetails = ({
   data,
   manageable = false,
   expandVisitDetails = false
@@ -137,5 +137,3 @@ const ReservationDetails = ({
     </>
   );
 };
-
-export default ReservationDetails;

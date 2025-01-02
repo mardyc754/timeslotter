@@ -61,9 +61,9 @@ export const employeeUserSchema = employeeSchema.extend({
 
 export const userSchema = z
   .discriminatedUnion('role', [
-    adminUserSchema
-    // regularEmployeeUserSchema,
-    // clientUserSchema
+    adminUserSchema,
+    regularEmployeeUserSchema,
+    clientUserSchema
   ])
   .or(z.object({}).strict());
 

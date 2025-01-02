@@ -19,6 +19,7 @@ export const useAuth = (
     data: user,
     isPending,
     error,
+    isLoading,
     isSuccess
   } = useQuery({
     queryKey: userQueryKey,
@@ -29,7 +30,7 @@ export const useAuth = (
     isAuthenticated(user) && (!validationCallback || validationCallback(user));
 
   const getUser = () => {
-    return hasAccess ? user : null;
+    return hasAccess ? user : undefined;
   };
 
   useEffect(() => {
@@ -41,6 +42,7 @@ export const useAuth = (
   return {
     currentUser: getUser(),
     error,
+    isLoading,
     isSuccess,
     isPending,
     hasAccess

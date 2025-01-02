@@ -2,7 +2,7 @@ import { type EventAttributes, type EventStatus, createEvents } from 'ics';
 import { omit } from 'lodash';
 
 import type { AuthenticatedUser } from '@/schemas/api/auth';
-import type { Employee } from '@/schemas/api/employee';
+import type { Admin, Employee } from '@/schemas/api/employee';
 import type {
   EmployeeWithVisits,
   ReservationWithExtendedVisits,
@@ -148,7 +148,7 @@ const generateIcsFile = async (
 
 export const generateIcsFileForAdmin = async (
   visitEvents: VisitEvent[],
-  owner: Omit<AuthenticatedUser, 'isAdmin'>,
+  owner: AuthenticatedUser,
   extraOptions?: Partial<{
     calendarNameSuffix: string;
     organizer: EventAttributes['organizer'];
