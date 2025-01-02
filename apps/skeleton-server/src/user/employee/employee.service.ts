@@ -6,7 +6,6 @@ import { PrismaService } from '@/common/prisma.service';
 
 import {
   EmployeeChangeData,
-  type EmployeeCreationData,
   EmployeeWorkingHoursOptions
 } from '@/schemas/employee';
 
@@ -132,22 +131,6 @@ export class EmployeeService {
       ...omit(employeeWithServices, 'services'),
       services: employeeWithServices?.services
     };
-  }
-
-  // admin only
-  public async createEmployee(
-    data: Omit<EmployeeCreationData, 'confirmPassword'>
-  ) {
-    return await this.prisma.employee.create({
-      data: {
-        ...data,
-        services: {
-          connect: data.services?.map((id) => ({ id })) ?? []
-        },
-        companyId: 1
-      },
-      ...selectEmployee
-    });
   }
 
   public async changeEmployeeData(

@@ -97,8 +97,7 @@ export const changeEmployeeDataSchema = z.object({
     .min(9, { message: 'Phone number must have at least 9 digits' })
     .max(15, { message: 'Phone number is too long' })
     .nullish(),
-  services: z.array(z.number()).optional(),
-  isAdmin: z.boolean().optional()
+  services: z.array(z.number()).optional()
 });
 
 export type EmployeeChangeData = z.infer<typeof changeEmployeeDataSchema>;

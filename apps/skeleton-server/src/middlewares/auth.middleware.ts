@@ -42,7 +42,7 @@ export function checkIsEmployee(
   next: NextFunction
 ) {
   return checkAuthorization(req, res, next, {
-    acceptableRoles: [UserRole.EMPLOYEE, UserRole.ADMIN]
+    acceptableRoles: [UserRole.EMPLOYEE]
   });
 }
 
@@ -52,8 +52,8 @@ export function checkIsClient(req: Request, res: Response, next: NextFunction) {
   });
 }
 
-export function checkIsAdmin(req: Request, res: Response, next: NextFunction) {
-  return checkAuthorization(req, res, next, {
-    acceptableRoles: [UserRole.ADMIN]
-  });
-}
+// export function checkIsAdmin(req: Request, res: Response, next: NextFunction) {
+//   return checkAuthorization(req, res, next, {
+//     acceptableRoles: [UserRole.ADMIN]
+//   });
+// }

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Company, Manager } from '@prisma/client';
+import { Company } from '@prisma/client';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -10,19 +10,6 @@ export class CompanyService {
   public async getCompanyById(id: Company['id']) {
     return await this.prisma.company.findUnique({
       where: { id }
-    });
-  }
-
-  public async getCompanyByUserId(userId: Manager['id']) {
-    return await this.prisma.company.findFirst({
-      where: { managers: { some: { id: userId } } }
-    });
-  }
-
-  public async changeCompanyData(data: Company) {
-    return await this.prisma.company.update({
-      where: { id: data.id },
-      data
     });
   }
 }

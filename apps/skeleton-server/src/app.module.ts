@@ -14,7 +14,7 @@ import { SkeletonService } from './app.service';
 import { CompanyModule } from './company/company.module';
 import { CheckIfUserExistsMiddleware } from './middlewares/CheckIfUserExists.middleware';
 import {
-  checkIsAdmin,
+  // checkIsAdmin,
   checkIsClient,
   checkIsEmployee
 } from './middlewares/auth.middleware';
@@ -55,13 +55,6 @@ export class SkeletonModule implements NestModule {
         path: 'reservation/:name/cancel',
         method: RequestMethod.ALL
       })
-      .apply(checkIsAdmin)
-      .forRoutes(
-        { path: 'employees', method: RequestMethod.POST },
-        { path: 'employees/:id', method: RequestMethod.PUT },
-        { path: 'services', method: RequestMethod.POST },
-        { path: 'services/:id', method: RequestMethod.PUT }
-      )
       .apply(CheckIfUserExistsMiddleware)
       .forRoutes(
         { path: 'clients', method: RequestMethod.POST },

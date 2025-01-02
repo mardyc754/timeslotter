@@ -4,7 +4,6 @@ import { type Service } from '@prisma/client';
 import { PrismaService } from '@/common/prisma.service';
 
 import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
 
 import {
   employeeData,
@@ -56,63 +55,6 @@ export class ServiceService {
     return services.map((service) => getResponseServiceData(service));
   }
 
-  // admin only
-  public async createService(data: CreateServiceData) {
-    const { unit, secondaryServices, frequencies, ...otherData } = data;
-
-    const unitCreationQuery = unit
-      ? {
-          unit: {
-            create: unit
-          }
-        }
-      : {};
-
-    return await this.prisma.$transaction(async (tx) => {
-      const selectedFrequencies = await this.prisma.frequency.findMany({
-        where: { value: { in: frequencies } }
-      });
-
-      return await tx.service.create({
-        data: {
-          ...otherData,
-          ...unitCreationQuery,
-          secondaryServices: {
-            connect: secondaryServices?.map((id) => ({ id })) ?? []
-          },
-          frequencies: {
-            connect: selectedFrequencies.map((frequency) => ({
-              id: frequency.id
-            }))
-          },
-          company: {
-            connect: { id: 1 }
-          }
-        }
-      });
-    });
-  }
-
-  // admin only
-  public async changeServicePrice(id: Service['id'], data: ChangeServiceData) {
-    const {
-      unit: { price }
-    } = data;
-    const service = await this.prisma.service.update({
-      where: { id },
-      data: {
-        unit: {
-          update: { price }
-        }
-      },
-      include: {
-        ...serviceUnit
-      }
-    });
-
-    return getResponseServiceData(service);
-  }
-
   public async getAllServicesBusyHours(options?: ServicesWorkingHoursOptions) {
     const periodParams = options?.period?.split('-');
 
@@ -144,10 +86,5 @@ export class ServiceService {
       employees: employeesWithWorkingHours,
       busyHours: timeslotsIntersection(flattenedEmployeeVisitParts)
     };
-  }
-
-  public async deleteService(id: Service['id']) {
-    const service = await this.prisma.service.delete({ where: { id } });
-    return service;
   }
 }
