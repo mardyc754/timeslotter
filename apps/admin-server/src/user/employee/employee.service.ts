@@ -144,7 +144,7 @@ export class EmployeeService {
         services: {
           connect: data.services?.map((id) => ({ id })) ?? []
         },
-        companyId: 1
+        companyId: 1 // TODO: remove hardcoded companyId
       },
       ...selectEmployee
     });

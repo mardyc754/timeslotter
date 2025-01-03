@@ -139,7 +139,7 @@ export class AuthService {
         email,
         firstName,
         lastName,
-        companyId: 1,
+        companyId: 1, // TODO: remove hardcoded companyId
         password: hashedPassword
       }
     });

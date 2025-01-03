@@ -66,10 +66,7 @@ export const fetchUserData = async () => {
 
   const userData = await fetchUserQuery(queryClient);
 
-  return {
-    dehydratedState: dehydrate(queryClient),
-    userData
-  };
+  return userData;
 };
 
 // satisfies GetServerSideProps<{
