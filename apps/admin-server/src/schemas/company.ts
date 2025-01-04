@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { timeSchema } from './common';
+
 export const companySchema = z.object({
   id: z.number().int(),
   name: z.string(),
@@ -19,3 +21,14 @@ export const companyChangeDataSchema = z.object({
 });
 
 export type CompanyChangeData = z.infer<typeof companyChangeDataSchema>;
+
+export const changeBookingRulesSchema = z.object({
+  availableSlotOffset: z.number().int().min(1),
+  workingFrom: timeSchema,
+  workingTo: timeSchema,
+  hoursWithoutFreeCancellation: z.number().int().min(0).max(120),
+  percentageToPayOnCancellation: z.number().int().min(1).max(100),
+  addressRequired: z.boolean()
+});
+
+export type ChangeBookingRules = z.infer<typeof changeBookingRulesSchema>;

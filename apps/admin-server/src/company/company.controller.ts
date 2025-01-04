@@ -10,7 +10,11 @@ import { Company } from '@prisma/client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
-import { CompanyChangeData, companyChangeDataSchema } from '@/schemas/company';
+import {
+  ChangeBookingRules,
+  CompanyChangeData,
+  companyChangeDataSchema
+} from '@/schemas/company';
 
 import { CompanyService } from './company.service';
 
@@ -38,6 +42,17 @@ export class CompanyController {
   ) {
     return await this.companyService.changeCompanyData({
       id,
+      ...body
+    });
+  }
+
+  @Put(':id/booking-rules')
+  async changeBookingRules(
+    @Param('id', ParseIntPipe) id: Company['id'],
+    @Body() body: ChangeBookingRules
+  ) {
+    return await this.companyService.changeBookingRules({
+      companyId: id,
       ...body
     });
   }

@@ -31,14 +31,11 @@ export class AuthService {
     const encodedUser = this.jwtService.sign({ ...userData, role });
 
     // set jwt token to cookies
-    const expirationDateInMilliseconds = advanceDateByHours(
-      new Date(),
-      8
-    ).toDate();
+    const expirationDate = advanceDateByHours(new Date(), 8).toDate();
 
     const cookieOptions: CookieOptions = {
       httpOnly: true,
-      expires: new Date(expirationDateInMilliseconds)
+      expires: expirationDate
     };
 
     res.cookie(

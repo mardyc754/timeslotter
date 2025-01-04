@@ -1,15 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
-export const companySchema = z.object({
-  id: z.number().int(),
-  name: z.string(),
-  phone: z.string().max(15),
-  email: z.string().email()
-});
-
-export type Company = z.infer<typeof companySchema>;
-
 const companyChangeDataSchema = z.object({
   name: z.string().min(1, { message: 'Company name is required' }),
   phone: z

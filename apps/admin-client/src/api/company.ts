@@ -1,9 +1,7 @@
+import { Company, companySchema } from '@/schemas/api/company';
 import { basicError } from '@/schemas/common';
-import {
-  Company,
-  CompanyChangeData,
-  companySchema
-} from '@/schemas/forms/company';
+import { ChangeBookingRules } from '@/schemas/forms/bookingRules';
+import { CompanyChangeData } from '@/schemas/forms/company';
 
 import { handleFetchingData } from './handleFetchingData';
 
@@ -26,6 +24,19 @@ export const changeCompanyData = async (
 ) => {
   return await handleFetchingData({
     path: `/companies/${companyId}`,
+    method: 'put',
+    successSchema: companySchema,
+    errorSchema: basicError,
+    data
+  });
+};
+
+export const changeBookingRules = async (
+  companyId: Company['id'],
+  data: ChangeBookingRules
+) => {
+  return await handleFetchingData({
+    path: `/companies/${companyId}/booking-rules`,
     method: 'put',
     successSchema: companySchema,
     errorSchema: basicError,
