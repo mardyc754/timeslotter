@@ -9,6 +9,7 @@ import {
 } from '@/constants/orderServiceForm';
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
+import type { Company } from '@/schemas/api/company';
 import type { Service } from '@/schemas/api/services';
 
 import { useOrderServicePageLoading } from '@/hooks/orderServiceForm/useOrderServicePageLoading';
@@ -27,6 +28,7 @@ import {
 type OrderCleaningFormPageProps = {
   currentStep: number;
   data: Service;
+  // bookingRules: Company['bookingRules'];
 };
 
 function getCurrentStepComponent(index: number, data: Service) {

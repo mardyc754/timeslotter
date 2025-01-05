@@ -29,6 +29,18 @@ export function dateWithHour(date: ValidDayjsDate, hour: number, minute = 0) {
   return dayjs(date).hour(hour).minute(minute).second(0).toDate();
 }
 
+export function dateWithTimeString(date: ValidDayjsDate, time: string) {
+  const [hours, minutes] = time.split(':');
+  return dayjs()
+    .year(dayjs(date).year())
+    .month(dayjs(date).month())
+    .date(dayjs(date).date())
+    .hour(Number(hours))
+    .minute(Number(minutes))
+    .second(0)
+    .toDate();
+}
+
 export function create(date: ValidDayjsDate, hour: number) {
   return dayjs(date).hour(hour).minute(0).toDate();
 }

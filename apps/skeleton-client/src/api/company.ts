@@ -1,9 +1,6 @@
+import { type Company, companySchema } from '@/schemas/api/company';
 import { basicError } from '@/schemas/common';
-import {
-  type Company,
-  type CompanyChangeData,
-  companySchema
-} from '@/schemas/forms/company';
+import { type CompanyChangeData } from '@/schemas/forms/company';
 
 import { handleFetchingData } from './handleFetchingData';
 

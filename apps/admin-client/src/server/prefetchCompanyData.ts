@@ -5,7 +5,7 @@ import { company } from '@/constants/queryKeys';
 
 import { getCompanyById } from '@/api/company';
 
-import { Company } from '@/schemas/forms/company';
+import { Company } from '@/schemas/api/company';
 
 export const prefetchCompanyQuery = async (
   queryClient: QueryClient,

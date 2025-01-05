@@ -3,6 +3,8 @@ import { useWatch } from 'react-hook-form';
 
 import type { TimeInterval } from '@/schemas/api/services';
 
+import { useCompany } from '@/hooks/company/useCompany';
+
 import { MediumTypography } from '@/components/atoms/typography/regular-text';
 import { Calendar } from '@/components/molecules/calendar';
 import type { CalendarProps } from '@/components/molecules/calendar/Calendar';
@@ -41,6 +43,7 @@ const CalendarWithHours = ({
   ...props
 }: CalendarWithLabelProps) => {
   const currentDate = useWatch({ name: calendarInputName }) as ValidDate;
+  const { data: companyData } = useCompany(1); // TODO: replace with company id from user data
 
   return (
     <div className="flex flex-col">
@@ -59,17 +62,25 @@ const CalendarWithHours = ({
           errorLabel={dateErrorLabel}
           defaultValue={currentDate}
         />
-        <HourSelection
-          className="w-full"
-          selectedDuration={currentDuration}
-          direction="row"
-          hourAvailabilityData={getHourAvailabilityData(currentDate, busyHours)}
-          name={hourInputName}
-          disableSelection={!currentDate}
-          disableHours={disableHourSelection}
-          onChange={onChangeHour}
-          errorLabel={hourErrorLabel}
-        />
+        {companyData?.bookingRules && (
+          <HourSelection
+            className="w-full"
+            selectedDuration={currentDuration}
+            direction="row"
+            hourAvailabilityData={getHourAvailabilityData(
+              currentDate,
+              busyHours,
+              companyData.bookingRules.workingFrom,
+              companyData.bookingRules.workingTo,
+              companyData.bookingRules.availableSlotOffset
+            )}
+            name={hourInputName}
+            disableSelection={!currentDate}
+            disableHours={disableHourSelection}
+            onChange={onChangeHour}
+            errorLabel={hourErrorLabel}
+          />
+        )}
       </div>
     </div>
   );

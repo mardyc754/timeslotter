@@ -4,7 +4,7 @@ import { company } from '@/constants/queryKeys';
 
 import { getCompanyById } from '@/api/company';
 
-import { Company } from '@/schemas/forms/company';
+import type { Company } from '@/schemas/api/company';
 
 export const useCompany = (id: Company['id']) => {
   const query = useQuery({
