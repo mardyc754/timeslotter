@@ -8,7 +8,6 @@ export const redirectIfUnauthenticated = async () => {
   const { userData } = await fetchUserData();
 
   if (!isAdminUser(userData)) {
-    console.log(userData);
     return redirect('/sign-in');
   }
 };

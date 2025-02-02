@@ -182,4 +182,18 @@ model Company {
   clients                       Client[]
   services                      Service[]
   managers                      Manager[]
+  bookingRules                  BookingRules?
+}
+
+
+model BookingRules {
+  id                              Int                           @id @default(autoincrement())
+  availableSlotOffset             Int                           @default(0)
+  workingFrom                     String                        
+  workingTo                       String                        
+  hoursWithoutFreeCancellation    Int                           @default(0)
+  percentageToPayOnCancellation   Int                           @default(0)
+  addressRequired                 Boolean                       @default(false)
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id])  
 }

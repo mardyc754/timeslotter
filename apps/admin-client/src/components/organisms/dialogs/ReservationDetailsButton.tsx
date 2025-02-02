@@ -16,7 +16,7 @@ import { Button } from '@/components/atoms/buttons';
 import { Spinner } from '@/components/molecules/status-indicators';
 import { DialogFooter } from '@/components/ui/dialog';
 
-import { ReservationDetails } from '../tables';
+import { ReservationDetails } from '../tables/ReservationDetails';
 import DialogTriggerButton from './DialogTriggerButton';
 
 type ReservationDetailsButtonProps = {

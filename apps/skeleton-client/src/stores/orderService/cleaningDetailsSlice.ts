@@ -309,9 +309,9 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
     });
   },
   getOrderedServicesIds: () =>
-    (
-      get().orderedServices.filter((service) => !!service) as OrderedService[]
-    ).map((service) => service.id),
+    get()
+      .orderedServices.filter((service) => !!service)
+      .map((service) => service.id),
   setAvailableEmployees: (employees) => {
     set(() => ({ availableEmployees: employees }));
   },

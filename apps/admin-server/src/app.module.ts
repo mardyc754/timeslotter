@@ -9,6 +9,7 @@ import { CompanyModule } from './company/company.module';
 import { ManagerModule } from './manager/manager.module';
 import { ServiceModule } from './service/service.module';
 import { UserModule } from './user/user.module';
+import { VisitPartModule } from './visit-part/visit-part.module';
 
 @Module({
   imports: [
@@ -17,7 +18,8 @@ import { UserModule } from './user/user.module';
     CompanyModule,
     UserModule,
     AuthModule,
-    ManagerModule
+    ManagerModule,
+    VisitPartModule
   ],
   controllers: [AppController],
   providers: [AppService]

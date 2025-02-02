@@ -40,3 +40,7 @@ export const validPriceString = z
   });
 
 export type BackendBasicErrorData = z.infer<typeof basicError>;
+
+export const timeSchema = z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, {
+  message: 'Invalid time format. Expected HH:mm.'
+});

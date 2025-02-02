@@ -9,6 +9,7 @@ import {
   type ValidDayjsDate,
   advanceByMinutes,
   dateWithHour,
+  dateWithTimeString,
   isAfter,
   isAfterOrSame,
   isBeforeOrSame,
@@ -63,16 +64,17 @@ export const timeslotsIntersection = (
 
 export function getDisplayedHours(
   currentDate: ValidDayjsDate,
-  start: number,
-  end: number,
+  start: string,
+  end: string,
   step: number
 ) {
   const hourList: string[] = [];
 
   const date = currentDate ?? nextDay(new Date());
 
-  const startHour = dateWithHour(date, start).toISOString();
-  const endHour = dateWithHour(date, end).toISOString();
+  // const startHour = dateWithHour(date, start).toISOString();
+  const startHour = dateWithTimeString(date, start).toISOString();
+  const endHour = dateWithTimeString(date, end).toISOString();
 
   const minutesDifference = minutesBetween(startHour, endHour);
 
@@ -86,17 +88,23 @@ export function getDisplayedHours(
 
 export function getHourAvailabilityData(
   currentDate: ValidDayjsDate,
-  busyHours: Timeslot[]
+  busyHours: Timeslot[],
+  startHour: string,
+  endHour: string,
+  step: number
 ) {
-  return getDisplayedHours(currentDate, 7, 19, 30).map((hour) => ({
-    hour,
-    available: busyHours.reduce((acc, busyHour) => {
-      const isBusy =
-        isAfterOrSame(hour, busyHour.startDate) &&
-        isBeforeOrSame(hour, busyHour.endDate);
-      return acc && !isBusy;
-    }, true)
-  }));
+  return getDisplayedHours(currentDate, startHour, endHour, step).map(
+    (hour) => ({
+      // return getDisplayedHours(currentDate, 7, 19, 30).map((hour) => ({
+      hour,
+      available: busyHours.reduce((acc, busyHour) => {
+        const isBusy =
+          isAfterOrSame(hour, busyHour.startDate) &&
+          isBeforeOrSame(hour, busyHour.endDate);
+        return acc && !isBusy;
+      }, true)
+    })
+  );
 }
 
 export function findMainService(services: Array<OrderedService | undefined>) {

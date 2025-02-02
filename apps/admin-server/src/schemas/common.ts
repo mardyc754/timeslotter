@@ -51,3 +51,7 @@ export const price = z
   .refine((val) => val < 10000, {
     message: 'Price must be less than 10000'
   });
+
+export const timeSchema = z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, {
+  message: 'Invalid time format. Expected HH:mm.'
+});

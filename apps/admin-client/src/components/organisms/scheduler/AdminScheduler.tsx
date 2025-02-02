@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 
-import type { Admin } from '@/schemas/api/employee';
+import { AuthenticatedUser, User } from '@/schemas/api/auth';
 import type { EmployeeWithVisits } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
@@ -21,6 +21,7 @@ import {
   getEventsForAdmin,
   getMaxEndDateFromReservationVisits
 } from '@/utils/scheduler';
+import { isAuthenticated } from '@/utils/userUtils';
 
 import Scheduler, { type SchedulerProps, type VisitEvent } from './Scheduler';
 
@@ -28,15 +29,21 @@ export type EmployeeWithVisitEvents = Omit<EmployeeWithVisits, 'visitParts'> & {
   visits: VisitEvent[];
 };
 
-type AdminSchedulerProps = {
-  employeeId: Admin['id'];
-} & Omit<SchedulerProps, 'length' | 'events' | 'userRole'>;
+type AdminSchedulerProps = Omit<
+  SchedulerProps,
+  'length' | 'events' | 'userRole'
+>;
 
-const AdminScheduler = ({ employeeId, ...props }: AdminSchedulerProps) => {
-  const { currentUser, isPending } = useAuth();
+type SchedulerComponentProps = {
+  currentUser: AuthenticatedUser;
+} & AdminSchedulerProps;
 
+const SchedulerComponent = ({
+  currentUser,
+  ...props
+}: SchedulerComponentProps) => {
   const { isLoading } = useEmployeeVisits({
-    employeeId
+    employeeId: currentUser.id
   });
 
   const { employeeList } = useEmployeeListWithVisits();
@@ -80,12 +87,6 @@ const AdminScheduler = ({ employeeId, ...props }: AdminSchedulerProps) => {
     return daysBetween(getMaxEndDateFromReservationVisits(visits), new Date());
   }, [visits]);
 
-  if (!currentUser && !isPending) {
-    return (
-      <IconIndicator variant="error" caption="Cannot load calendar data" />
-    );
-  }
-
   return isLoading ? (
     <Spinner caption="Loading events..." />
   ) : (
@@ -94,7 +95,7 @@ const AdminScheduler = ({ employeeId, ...props }: AdminSchedulerProps) => {
       events={visits}
       length={reservationsTimeslot}
       onClickDownloadIcs={() =>
-        generateIcsFileForAdmin(visits, currentUser!, {
+        generateIcsFileForAdmin(visits, currentUser, {
           calendarNameSuffix:
             selectedEmployee.name !== 'You' ? selectedEmployee.name : undefined
         })
@@ -112,4 +113,21 @@ const AdminScheduler = ({ employeeId, ...props }: AdminSchedulerProps) => {
   );
 };
 
-export default AdminScheduler;
+export const AdminScheduler = ({ ...props }: AdminSchedulerProps) => {
+  const { currentUser, isPending, isLoading } = useAuth();
+
+  if (!isAuthenticated(currentUser) && !isPending) {
+    return (
+      <IconIndicator variant="error" caption="Cannot load calendar data" />
+    );
+  }
+
+  return (
+    !isLoading && (
+      <SchedulerComponent
+        currentUser={currentUser as AuthenticatedUser}
+        {...props}
+      />
+    )
+  );
+};

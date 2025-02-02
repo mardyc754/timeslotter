@@ -1,5 +1,5 @@
-import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import clsx from 'clsx';
+import { Minus, Plus } from 'lucide-react';
 import React, { type ChangeEvent, type InputHTMLAttributes } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import type { SetRequired } from 'type-fest';
@@ -78,16 +78,6 @@ const NumericInput = ({
           className
         )}
       >
-        <NumericInputControl
-          variant={variant}
-          icon={faMinus}
-          onClick={() => {
-            const newValue = currentValue - step;
-            if (newValue < min) return;
-            setValue(name, newValue);
-            onChange?.(newValue);
-          }}
-        />
         <Input
           defaultValue={min}
           {...register(name, {
@@ -98,22 +88,34 @@ const NumericInput = ({
           })}
           className={clsx(
             'text-center',
-            variant === 'outlined' ? 'w-[150px] p-2 shadow-sm' : 'w-[80px] p-1'
+            variant === 'outlined' ? 'p-2 shadow-sm' : 'p-1'
           )}
           onChange={handleValueChange}
           {...props}
         />
-        <NumericInputControl
-          disabled={incrementDisabled}
-          variant={variant}
-          icon={faPlus}
-          onClick={() => {
-            const newValue = currentValue + step;
-            if (newValue > max) return;
-            setValue(name, newValue);
-            onChange?.(newValue);
-          }}
-        />
+        <div className="flex flex-col self-center">
+          <NumericInputControl
+            disabled={incrementDisabled}
+            variant={variant}
+            icon={Plus}
+            onClick={() => {
+              const newValue = currentValue + step;
+              if (newValue > max) return;
+              setValue(name, newValue);
+              onChange?.(newValue);
+            }}
+          />
+          <NumericInputControl
+            variant={variant}
+            icon={Minus}
+            onClick={() => {
+              const newValue = currentValue - step;
+              if (newValue < min) return;
+              setValue(name, newValue);
+              onChange?.(newValue);
+            }}
+          />
+        </div>
       </div>
       {variant === 'outlined' && <ErrorLabel>{errorLabel}</ErrorLabel>}
     </div>
