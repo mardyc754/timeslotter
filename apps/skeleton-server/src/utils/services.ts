@@ -11,7 +11,7 @@ type ServiceWithUnit = Service & {
   secondaryServices?: ServiceWithUnit[];
   primaryServices?: ServiceWithUnit[];
   employees?: Array<{ employee: Omit<Employee, 'password'> }>;
-  cleaningFrequencies?: Omit<Frequency, 'id'>[];
+  frequencies?: Omit<Frequency, 'id'>[];
 };
 
 function getSimplifiedServiceData(data: ServiceWithUnit) {

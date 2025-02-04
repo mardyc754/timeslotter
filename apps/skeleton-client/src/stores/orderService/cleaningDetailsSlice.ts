@@ -218,20 +218,23 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
     return mergeDayDateAndHourDate(new Date(startDate), new Date(hourDate));
   },
   onChangeCleaningFrequency: (cleaningFrequency, availableFrequencies) => {
-    set((state) => ({
-      cleaningFrequencyDisplayData:
-        availableFrequencies.find(
-          (frequency) => cleaningFrequency === frequency.value
-        ) ?? null,
-      hourDate: null,
-      orderedServices: resetAssignedEmployees(state.orderedServices),
-      isReservationAvailable: checkReservationAvailability(
-        state.startDate,
-        null,
-        state.orderedServices,
-        state.availableEmployees
-      )
-    }));
+    set((state) => {
+      console.log('changing cleaning frequency');
+      return {
+        cleaningFrequencyDisplayData:
+          availableFrequencies.find(
+            (frequency) => cleaningFrequency === frequency.value
+          ) ?? null,
+        hourDate: null,
+        orderedServices: resetAssignedEmployees(state.orderedServices),
+        isReservationAvailable: checkReservationAvailability(
+          state.startDate,
+          null,
+          state.orderedServices,
+          state.availableEmployees
+        )
+      };
+    });
   },
   onChangeStartDate: (startDate) => {
     set((state) => {

@@ -1,4 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable
+} from '@nestjs/common';
 import {
   Employee,
   FrequencyValue,
@@ -219,13 +223,13 @@ export class ReservationService {
     );
 
     if (conflicts.length > 0) {
-      throw new RequestError(
+      throw new ConflictException(
         'Cannot create reservation because of conflicting dates with other reservations'
       );
     }
 
     if (!lastEndDate) {
-      return null;
+      throw new BadRequestException('End date is required');
     }
 
     return await this.prisma.reservation.create({
@@ -252,7 +256,8 @@ export class ReservationService {
         client: {
           connectOrCreate: {
             where: {
-              id: bookerId
+              id: bookerId,
+              companyId_email: { companyId: 1, email: bookerEmail }
             },
             create: {
               email: bookerEmail,
@@ -267,6 +272,15 @@ export class ReservationService {
             data: services
           }
         }
+      },
+      include: {
+        visits: {
+          include: {
+            visitParts: visitPartWithEmployee
+          }
+        },
+        services: serviceInclude,
+        address: true
       }
     });
   }

@@ -1,3 +1,4 @@
+import { EmailService } from '@/email/email.service';
 import { Module } from '@nestjs/common';
 
 import { PrismaModule } from '@/common/prisma.module';
@@ -7,7 +8,7 @@ import { ReservationService } from './reservation.service';
 
 @Module({
   imports: [PrismaModule],
-  providers: [ReservationService],
+  providers: [ReservationService, EmailService],
   controllers: [ReservationController]
 })
 export class ReservationModule {}

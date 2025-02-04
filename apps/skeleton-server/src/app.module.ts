@@ -23,6 +23,7 @@ import { ServiceModule } from './service/service.module';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
 import { VisitModule } from './visit/visit.module';
+import { EmailService } from './email/email.service';
 
 @Module({
   imports: [
@@ -38,7 +39,7 @@ import { VisitModule } from './visit/visit.module';
     CompanyModule
   ],
   controllers: [SkeletonController],
-  providers: [SkeletonService, PrismaService]
+  providers: [SkeletonService, PrismaService, EmailService]
 })
 export class SkeletonModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

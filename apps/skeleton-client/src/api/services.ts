@@ -39,7 +39,7 @@ export const getServiceById = async (id: string) => {
     errorSchema: basicError,
     params: {
       includeSecondaryServices: true,
-      includeCleaningFrequencies: true
+      includefrequencies: true
     }
   });
 };

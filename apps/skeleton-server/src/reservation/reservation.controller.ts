@@ -1,3 +1,4 @@
+import { EmailService } from '@/email/email.service';
 import {
   BadRequestException,
   Body,
@@ -10,8 +11,6 @@ import {
   Put,
   UsePipes
 } from '@nestjs/common';
-
-import { RequestError } from '@/errors/RequestError';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
@@ -26,7 +25,10 @@ import { ReservationService } from './reservation.service';
 
 @Controller('reservations')
 export class ReservationController {
-  constructor(private reservationService: ReservationService) {}
+  constructor(
+    private reservationService: ReservationService,
+    private emailService: EmailService
+  ) {}
 
   @Get()
   async getAllReservations() {
@@ -65,27 +67,45 @@ export class ReservationController {
   @HttpCode(201)
   @UsePipes(new ZodValidationPipe(reservationCreationSchema))
   async createReservation(@Body() body: ReservationCreationData) {
-    try {
-      const reservation = await this.reservationService.createReservation(body);
+    const reservation = await this.reservationService.createReservation(body);
+    const { bookerEmail } = body;
 
-      return reservation;
-    } catch (err) {
-      if (err instanceof RequestError) {
-        throw new BadRequestException({
-          message: err.message
-        });
-      }
+    if (!reservation) {
       throw new BadRequestException({
         message: 'Error when creating reservation'
       });
     }
+
+    this.emailService.informClientAboutCreatedReservation(
+      bookerEmail,
+      reservation
+    );
+
+    const uniqueEmployeeEmails = new Set(
+      reservation.visits.flatMap((visit) =>
+        visit.visitParts.map((visitPart) => visitPart.employee.email)
+      )
+    );
+
+    uniqueEmployeeEmails.forEach((employeeEmail) => {
+      this.emailService.informEmployeeAboutUpcomingVisits(
+        employeeEmail,
+        reservation.visits.flatMap((visit) =>
+          visit.visitParts.filter(
+            (visitPart) => visitPart.employee.email === employeeEmail
+          )
+        )
+      );
+    });
+
+    return reservation;
   }
 
   @Put(':name/confirm')
-  @UsePipes(new ZodValidationPipe(reservationConfirmationSchema))
   async confirmReservation(
     @Param('name') name: string,
-    @Body() body: ReservationConfirmationData
+    @Body(new ZodValidationPipe(reservationConfirmationSchema))
+    body: ReservationConfirmationData
   ) {
     const { employeeId } = body;
 
@@ -100,6 +120,12 @@ export class ReservationController {
           message: `Reservation with name=${name} not found`
         });
       }
+
+      this.emailService.informClientAboutVisitStatusChange(
+        reservation.client.email,
+        reservation.visits[0]
+      );
+
       return reservation;
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (err) {
@@ -119,6 +145,28 @@ export class ReservationController {
           message: `Reservation with name=${name} not found`
         });
       }
+
+      this.emailService.informClientAboutCanceledReservation(
+        reservation.client.email,
+        reservation
+      );
+
+      const uniqueEmployeeEmails = new Set(
+        reservation.visits.flatMap((visit) =>
+          visit.visitParts.map((visitPart) => visitPart.employee.email)
+        )
+      );
+
+      uniqueEmployeeEmails.forEach((employeeEmail) => {
+        this.emailService.informEmployeeAboutVisitStatusChange(
+          employeeEmail,
+          reservation.visits.flatMap((visit) =>
+            visit.visitParts.filter(
+              (visitPart) => visitPart.employee.email === employeeEmail
+            )
+          )
+        );
+      });
 
       return reservation;
       // eslint-disable-next-line @typescript-eslint/no-unused-vars

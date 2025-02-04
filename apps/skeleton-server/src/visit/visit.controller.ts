@@ -7,8 +7,7 @@ import {
   NotFoundException,
   Param,
   ParseIntPipe,
-  Put,
-  UsePipes
+  Put
 } from '@nestjs/common';
 import { Visit } from '@prisma/client';
 
@@ -41,10 +40,9 @@ export class VisitController {
   }
 
   @Put(':id')
-  @UsePipes(new ZodValidationPipe(changeVisitDataSchema))
   async changeVisitData(
     @Param('id', ParseIntPipe) id: Visit['id'],
-    @Body() body: ChangeVisitData
+    @Body(new ZodValidationPipe(changeVisitDataSchema)) body: ChangeVisitData
   ) {
     try {
       const visit = await this.visitService.changeVisitData({

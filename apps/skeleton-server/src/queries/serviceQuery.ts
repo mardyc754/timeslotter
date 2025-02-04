@@ -85,6 +85,19 @@ export const serviceInclude =
     }
   });
 
+export const fullReservationDataInclude =
+  Prisma.validator<Prisma.ReservationDefaultArgs>()({
+    include: {
+      visits: {
+        include: {
+          visitParts: visitPartWithEmployee
+        }
+      },
+      services: serviceInclude,
+      address: true
+    }
+  });
+
 export const includeAllVisitData = Prisma.validator<Prisma.VisitDefaultArgs>()({
   include: {
     visitParts: visitPartWithEmployee
@@ -180,6 +193,14 @@ export const includeFullReservationDetails =
     include: {
       visits: includeAllVisitData,
       address: true,
-      services: serviceInclude
+      services: serviceInclude,
+      client: {
+        select: {
+          id: true,
+          email: true,
+          firstName: true,
+          lastName: true
+        }
+      }
     }
   });

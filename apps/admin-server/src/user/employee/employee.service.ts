@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
 import { omit, without } from 'lodash';
 
 import { PrismaService } from '@/common/prisma.service';
@@ -138,9 +139,11 @@ export class EmployeeService {
   public async createEmployee(
     data: Omit<EmployeeCreationData, 'confirmPassword'>
   ) {
+    const { password, ...restData } = data;
     return await this.prisma.employee.create({
       data: {
-        ...data,
+        ...restData,
+        password: await bcrypt.hash(password, 8),
         services: {
           connect: data.services?.map((id) => ({ id })) ?? []
         },

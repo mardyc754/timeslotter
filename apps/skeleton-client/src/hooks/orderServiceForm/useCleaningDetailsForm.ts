@@ -56,10 +56,7 @@ export function useCleaningDetailsForm({
     formState: { errors }
   } = methods;
 
-  const cleaningFrequencyData = useMemo(
-    () => data?.cleaningFrequencies ?? [],
-    [data]
-  );
+  const cleaningFrequencyData = useMemo(() => data?.frequencies ?? [], [data]);
 
   // initialize total cost value
   useEffect(() => {
