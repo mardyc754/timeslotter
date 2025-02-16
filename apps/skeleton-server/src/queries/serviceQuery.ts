@@ -71,7 +71,8 @@ export const visitPartWithEmployee = Prisma.validator<
   Prisma.VisitPartAggregateArgs & Prisma.VisitPartDefaultArgs
 >()({
   include: {
-    employee: selectEmployee
+    employee: selectEmployee,
+    service: serviceWithUnit
   },
   orderBy: {
     startDate: 'asc'

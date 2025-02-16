@@ -1,7 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
 import { Status, type Visit, VisitPart } from '@prisma/client';
 
-import { RequestError } from '@/errors/RequestError';
+import { prismaExclude } from '@/lib/prismaExclude';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -25,12 +29,20 @@ export class VisitService {
   }
 
   public async getVisitById(id: VisitPart['id']) {
-    return await this.prisma.visit.findUnique({
+    const visit = await this.prisma.visit.findUnique({
       where: { id },
       include: {
         visitParts: visitPartWithEmployee
       }
     });
+
+    if (!visit) {
+      throw new NotFoundException({
+        message: `Visit with id=${id} not found`
+      });
+    }
+
+    return visit;
   }
 
   public async changeVisitData(data: ChangeVisitData & { id: Visit['id'] }) {
@@ -44,20 +56,24 @@ export class VisitService {
         }
       });
 
-      if (!oldVisit) return null;
+      if (!oldVisit) {
+        throw new NotFoundException({
+          message: `Visit with id=${id} not found`
+        });
+      }
 
       const oldStartDate = oldVisit.visitParts[0]!.startDate;
 
       const newOldStartDateDifference = minutesBetween(oldStartDate, startDate);
 
       if (!oldVisit.canDateBeChanged && newOldStartDateDifference !== 0) {
-        throw new RequestError(
+        throw new BadRequestException(
           'Cannot change the date of a visit because it has been already changed'
         );
       }
 
       if (!isNewStartDateValid(startDate, oldStartDate)) {
-        throw new RequestError(
+        throw new BadRequestException(
           'New visit start date should be at most 7 days later from the initial one'
         );
       }
@@ -95,11 +111,18 @@ export class VisitService {
           }
         },
         include: {
-          visitParts: visitPartWithEmployee
+          visitParts: visitPartWithEmployee,
+          reservation: {
+            include: {
+              client: {
+                select: prismaExclude('Client', ['password'])
+              }
+            }
+          }
         }
       });
 
-      return visit;
+      return { oldVisit, visit };
     });
   }
 
@@ -112,7 +135,11 @@ export class VisitService {
         }
       });
 
-      if (!oldVisit) return null;
+      if (!oldVisit) {
+        throw new NotFoundException({
+          message: `Visit with id=${id} not found`
+        });
+      }
       const oldVisitData = oldVisit;
 
       const cancelledVisit = await tx.visit.update({
@@ -140,11 +167,24 @@ export class VisitService {
           }
         },
         include: {
-          visitParts: visitPartWithEmployee
+          visitParts: visitPartWithEmployee,
+          reservation: {
+            include: {
+              client: {
+                select: prismaExclude('Client', ['password'])
+              }
+            }
+          }
         }
       });
 
-      return cancelledVisit ?? null;
+      if (!cancelledVisit) {
+        throw new NotFoundException({
+          message: `Visit with id=${id} not found`
+        });
+      }
+
+      return cancelledVisit;
     });
   }
 }

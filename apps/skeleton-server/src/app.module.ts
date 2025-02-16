@@ -12,6 +12,7 @@ import { PrismaService } from '@/common/prisma.service';
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
 import { CompanyModule } from './company/company.module';
+import { EmailModule } from './email/email.module';
 import { CheckIfUserExistsMiddleware } from './middlewares/CheckIfUserExists.middleware';
 import {
   // checkIsAdmin,
@@ -23,7 +24,6 @@ import { ServiceModule } from './service/service.module';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
 import { VisitModule } from './visit/visit.module';
-import { EmailService } from './email/email.service';
 
 @Module({
   imports: [
@@ -36,10 +36,11 @@ import { EmailService } from './email/email.service';
     VisitPartModule,
     UserModule,
     ReservationModule,
-    CompanyModule
+    CompanyModule,
+    EmailModule
   ],
   controllers: [SkeletonController],
-  providers: [SkeletonService, PrismaService, EmailService]
+  providers: [SkeletonService, PrismaService]
 })
 export class SkeletonModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

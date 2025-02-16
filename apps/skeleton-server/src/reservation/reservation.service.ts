@@ -1,7 +1,8 @@
 import {
   BadRequestException,
   ConflictException,
-  Injectable
+  Injectable,
+  NotFoundException
 } from '@nestjs/common';
 import {
   Employee,
@@ -12,7 +13,7 @@ import {
 import short from 'short-uuid';
 import type { RequireAtLeastOne } from 'type-fest';
 
-import { RequestError } from '@/errors/RequestError';
+import { prismaExclude } from '@/lib/prismaExclude';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -22,6 +23,7 @@ import {
   includeFullReservationDetails,
   reservationWithGivenStatuses,
   serviceInclude,
+  serviceWithUnit,
   visitPartWithEmployee,
   visitPartstWithGivenStatuses
 } from '@/queries/serviceQuery';
@@ -232,7 +234,7 @@ export class ReservationService {
       throw new BadRequestException('End date is required');
     }
 
-    return await this.prisma.reservation.create({
+    const createdReservation = await this.prisma.reservation.create({
       data: {
         name: `reservation-${short.generate()}`,
         frequency,
@@ -276,18 +278,42 @@ export class ReservationService {
       include: {
         visits: {
           include: {
-            visitParts: visitPartWithEmployee
+            // visitParts: visitPartWithEmployee
+            visitParts: {
+              include: {
+                employee: {
+                  select: prismaExclude('Employee', ['password'])
+                },
+                service: serviceWithUnit
+              }
+            }
           }
-        },
-        services: serviceInclude,
-        address: true
+        }
+        // services: serviceInclude,
+        // address: true
       }
     });
+
+    const { visits, ...rest } = createdReservation;
+    const employees = visits.flatMap((visit) =>
+      visit.visitParts.map((visitPart) => visitPart.employee)
+    );
+
+    return {
+      reservation: rest,
+      // visitParts: visits.flatMap((visit) =>
+      //   visit.visitParts.map((part) => {
+      //     const { employee, ...rest } = part;
+      //     return rest;
+      //   })
+      // ),
+      visits,
+      employees
+    };
   }
 
   public async cancelReservation(name: Reservation['name']) {
     // return await this.prisma.$transaction(async (tx) => {
-    let reservation: Reservation | null = null;
     const oldReservation = await this.getReservationByName(name);
     if (!oldReservation) {
       return null;
@@ -316,7 +342,7 @@ export class ReservationService {
       )
       .map(({ id }) => id);
 
-    reservation = await this.prisma.reservation.update({
+    await this.prisma.reservation.update({
       where: { name },
       data: {
         visits: {
@@ -345,14 +371,15 @@ export class ReservationService {
       }
     });
 
-    const reservationVisitParts = await this.prisma.visitPart.findMany({
-      where: {
-        visit: { reservationId: reservation.id },
-        status: Status.CANCELLED
-      }
-    });
+    const canceledReservation = this.getReservationByName(name);
 
-    return this.getReservationByName(name);
+    if (!canceledReservation) {
+      throw new NotFoundException({
+        message: `Reservation with name=${name} not found`
+      });
+    }
+
+    return canceledReservation;
   }
 
   public async confirmReservation(
@@ -370,7 +397,26 @@ export class ReservationService {
         }
       });
 
-      return await this.getReservationByName(reservationName);
+      const reservation = await this.getReservationByName(reservationName);
+
+      if (!reservation) {
+        throw new NotFoundException({
+          message: `Reservation with name=${reservationName} not found`
+        });
+      }
+
+      const employee = await this.prisma.employee.findUnique({
+        where: { id: employeeId },
+        select: { email: true }
+      });
+
+      if (!employee) {
+        throw new NotFoundException({
+          message: `Employee with id=${employeeId} not found`
+        });
+      }
+
+      return reservation;
     });
   }
 }

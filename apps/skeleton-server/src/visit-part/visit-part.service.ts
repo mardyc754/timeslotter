@@ -1,10 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Reservation, Status, type Visit, VisitPart } from '@prisma/client';
 import { omit } from 'lodash';
 
 import { PrismaService } from '@/common/prisma.service';
 
-import { selectEmployee } from '@/queries/serviceQuery';
+import { selectEmployee, serviceWithUnit } from '@/queries/serviceQuery';
 
 @Injectable()
 export class VisitPartService {
@@ -23,13 +23,17 @@ export class VisitPartService {
       }
     });
 
-    return visitPart
-      ? {
-          ...omit(visitPart, 'employeeService', 'visit'),
-          includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
-          employee: omit(visitPart.employee, 'password')
-        }
-      : null;
+    if (!visitPart) {
+      throw new NotFoundException({
+        message: `Visit part with id=${id} not found`
+      });
+    }
+
+    return {
+      ...omit(visitPart, 'employeeService', 'visit'),
+      includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
+      employee: omit(visitPart.employee, 'password')
+    };
   }
 
   public async cancelVisitPart(id: VisitPart['id']) {
@@ -42,17 +46,34 @@ export class VisitPartService {
       include: {
         visit: {
           select: {
-            detergentsCost: true
+            detergentsCost: true,
+            reservation: {
+              select: {
+                client: {
+                  select: {
+                    email: true
+                  }
+                }
+              }
+            }
           }
         },
-        employee: selectEmployee
+        employee: selectEmployee,
+        service: serviceWithUnit
       }
     });
+
+    if (!canceledVisitPart) {
+      throw new NotFoundException({
+        message: `Visit part with id=${id} not found`
+      });
+    }
 
     return {
       ...omit(canceledVisitPart, 'employeeService', 'visit'),
       includeDetergents: canceledVisitPart.visit.detergentsCost.toNumber() > 0,
-      employee: canceledVisitPart.employee
+      employee: canceledVisitPart.employee,
+      clientEmail: canceledVisitPart.visit.reservation.client.email
     };
   }
 

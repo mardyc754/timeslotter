@@ -1,6 +1,5 @@
 import { EmailService } from '@/email/email.service';
 import {
-  BadRequestException,
   Body,
   Controller,
   Get,
@@ -32,71 +31,29 @@ export class ReservationController {
 
   @Get()
   async getAllReservations() {
-    try {
-      return await this.reservationService.getAllReservations();
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
-      throw new BadRequestException({
-        message: 'Error when receiving all reservations'
-      });
-    }
+    return await this.reservationService.getAllReservations();
   }
 
   @Get(':name')
   async getReservationByName(@Param('name') name: string) {
-    try {
-      const reservation =
-        await this.reservationService.getReservationByName(name);
-
-      if (!reservation) {
-        throw new NotFoundException({
-          message: `Reservation with name=${name} not found`
-        });
-      }
-
-      return reservation;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
-      throw new BadRequestException({
-        message: `Error when creating reservation with name=${name}`
-      });
-    }
+    return await this.reservationService.getReservationByName(name);
   }
 
   @Post()
   @HttpCode(201)
   @UsePipes(new ZodValidationPipe(reservationCreationSchema))
   async createReservation(@Body() body: ReservationCreationData) {
-    const reservation = await this.reservationService.createReservation(body);
+    const { reservation, visits, employees } =
+      await this.reservationService.createReservation(body);
     const { bookerEmail } = body;
-
-    if (!reservation) {
-      throw new BadRequestException({
-        message: 'Error when creating reservation'
-      });
-    }
 
     this.emailService.informClientAboutCreatedReservation(
       bookerEmail,
-      reservation
+      reservation,
+      visits
     );
 
-    const uniqueEmployeeEmails = new Set(
-      reservation.visits.flatMap((visit) =>
-        visit.visitParts.map((visitPart) => visitPart.employee.email)
-      )
-    );
-
-    uniqueEmployeeEmails.forEach((employeeEmail) => {
-      this.emailService.informEmployeeAboutUpcomingVisits(
-        employeeEmail,
-        reservation.visits.flatMap((visit) =>
-          visit.visitParts.filter(
-            (visitPart) => visitPart.employee.email === employeeEmail
-          )
-        )
-      );
-    });
+    this.emailService.informEmployeesAboutNewReservation(employees, visits);
 
     return reservation;
   }
@@ -109,71 +66,38 @@ export class ReservationController {
   ) {
     const { employeeId } = body;
 
-    try {
-      const reservation = await this.reservationService.confirmReservation(
-        name,
-        employeeId
-      );
+    const reservation = await this.reservationService.confirmReservation(
+      name,
+      employeeId
+    );
 
-      if (!reservation) {
-        throw new NotFoundException({
-          message: `Reservation with name=${name} not found`
-        });
-      }
+    this.emailService.informClientAboutReservationStatusChange(
+      reservation.client.email,
+      reservation
+    );
 
-      this.emailService.informClientAboutVisitStatusChange(
-        reservation.client.email,
-        reservation.visits[0]
-      );
+    this.emailService.informEmployeesAboutReservationStatusChange(reservation);
 
-      return reservation;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
-      throw new BadRequestException({
-        message: `Error on confirm reservation name=${name}`
-      });
-    }
+    return reservation;
   }
 
   @Put(':name/cancel')
   async cancelReservation(@Param('name') name: string) {
-    try {
-      const reservation = await this.reservationService.cancelReservation(name);
+    const reservation = await this.reservationService.cancelReservation(name);
 
-      if (!reservation) {
-        throw new NotFoundException({
-          message: `Reservation with name=${name} not found`
-        });
-      }
-
-      this.emailService.informClientAboutCanceledReservation(
-        reservation.client.email,
-        reservation
-      );
-
-      const uniqueEmployeeEmails = new Set(
-        reservation.visits.flatMap((visit) =>
-          visit.visitParts.map((visitPart) => visitPart.employee.email)
-        )
-      );
-
-      uniqueEmployeeEmails.forEach((employeeEmail) => {
-        this.emailService.informEmployeeAboutVisitStatusChange(
-          employeeEmail,
-          reservation.visits.flatMap((visit) =>
-            visit.visitParts.filter(
-              (visitPart) => visitPart.employee.email === employeeEmail
-            )
-          )
-        );
-      });
-
-      return reservation;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
-      throw new BadRequestException({
-        message: `Error when cancelling reservation with name=${name}`
+    if (!reservation) {
+      throw new NotFoundException({
+        message: `Reservation with name=${name} not found`
       });
     }
+
+    this.emailService.informClientAboutCanceledReservation(
+      reservation.client.email,
+      reservation
+    );
+
+    this.emailService.informEmployeesAboutReservationStatusChange(reservation);
+
+    return reservation;
   }
 }
