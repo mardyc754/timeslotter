@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import type { Service } from '@/schemas/api/services';
 
@@ -16,10 +17,12 @@ export const useOrderServicePageLoading = ({
   const [serviceIdChecked, setServiceIdChecked] = useState(false);
 
   const { initializeWithNewServiceId, onChangeCleaningFrequency } =
-    useOrderServiceFormStore((state) => ({
-      initializeWithNewServiceId: state.initializeWithNewServiceId,
-      onChangeCleaningFrequency: state.onChangeCleaningFrequency
-    }));
+    useOrderServiceFormStore(
+      useShallow((state) => ({
+        initializeWithNewServiceId: state.initializeWithNewServiceId,
+        onChangeCleaningFrequency: state.onChangeCleaningFrequency
+      }))
+    );
 
   useEffect(() => {
     if (data) {

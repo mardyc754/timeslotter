@@ -1,0 +1,75 @@
+'use client';
+
+import { type InputHTMLAttributes, useEffect } from 'react';
+import { useFormContext } from 'react-hook-form';
+import { PhoneInput } from 'react-international-phone';
+import 'react-international-phone/style.css';
+import type { SetRequired } from 'type-fest';
+
+import { cn } from '@/lib/shadcn';
+
+import { ErrorLabel, Label } from '@/components/atoms/forms';
+
+type TextfieldProps = {
+  label: string;
+  wrapperProps?: string;
+  errorLabel?: string;
+  onChange?: (value: string) => void;
+  defaultValue?: string;
+} & SetRequired<
+  Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value'>,
+  'name'
+>;
+
+const PhoneNumberInput = ({
+  name,
+  label,
+  wrapperProps = '',
+  errorLabel,
+  defaultValue,
+  onChange,
+  className,
+  ...props
+}: TextfieldProps) => {
+  const { register, setValue } = useFormContext();
+
+  useEffect(() => {
+    if (defaultValue) {
+      setValue(name, defaultValue);
+      onChange?.(defaultValue);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultValue, name, setValue]);
+
+  return (
+    <div className={cn('flex flex-col', !errorLabel && 'pb-4', wrapperProps)}>
+      <Label htmlFor={name}>{label}</Label>
+
+      <PhoneInput
+        defaultCountry="pl"
+        placeholder={label}
+        {...register(name)}
+        onChange={(newValue) => {
+          setValue(name, newValue);
+          onChange?.(newValue);
+        }}
+        inputProps={{
+          className: cn('rounded-r-lg p-2 focus:outline-none', className),
+          ...props
+        }}
+        className={cn(
+          'rounded-lg border-2 border-muted shadow-sm',
+          className,
+          errorLabel && 'border-red-500'
+        )}
+        countrySelectorStyleProps={{
+          className: 'bg-white pl-2 rounded-l-lg',
+          buttonClassName: '!border-none'
+        }}
+      />
+      <ErrorLabel>{errorLabel ?? ''}</ErrorLabel>
+    </div>
+  );
+};
+
+export default PhoneNumberInput;

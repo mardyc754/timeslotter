@@ -16,6 +16,7 @@ import { useServices } from '@/hooks/adminForms/useServices';
 import { Button } from '@/components/atoms/buttons';
 import { ErrorLabel } from '@/components/atoms/forms';
 import { Heading2 } from '@/components/atoms/typography/headings';
+import { PhoneNumberInput } from '@/components/molecules/form-fields';
 import { Textfield } from '@/components/molecules/form-fields';
 import {
   Card,
@@ -102,7 +103,11 @@ const EmployeeForm = ({
                 placeholder="Email"
                 errorLabel={errors.email?.message}
               />
-              <Textfield label="Phone" name="phone" placeholder="Phone" />
+              <PhoneNumberInput
+                label="Phone"
+                name="phone"
+                placeholder="Phone"
+              />
               <Textfield
                 type="password"
                 label="Password"

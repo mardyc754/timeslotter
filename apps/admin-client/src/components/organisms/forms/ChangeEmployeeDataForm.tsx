@@ -22,7 +22,10 @@ import { useServices } from '@/hooks/adminForms/useServices';
 import { Button } from '@/components/atoms/buttons';
 import { ErrorLabel, FormCheckbox } from '@/components/atoms/forms';
 import { Heading2 } from '@/components/atoms/typography/headings';
-import { Textfield } from '@/components/molecules/form-fields';
+import {
+  PhoneNumberInput,
+  Textfield
+} from '@/components/molecules/form-fields';
 import {
   Card,
   CardContent,
@@ -41,7 +44,7 @@ export const ChangeEmployeeDataForm = ({
 }: ChangeEmployeeDataFormProps) => {
   const queryClient = useQueryClient();
   const router = useRouter();
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
   const { services } = useServices();
 
   const methods = useForm<EmployeeChangeData>({
@@ -121,7 +124,11 @@ export const ChangeEmployeeDataForm = ({
                 placeholder="Last Name"
                 errorLabel={errors.lastName?.message}
               />
-              <Textfield label="Phone" name="phone" placeholder="Phone" />
+              <PhoneNumberInput
+                label="Phone"
+                name="phone"
+                placeholder="Phone"
+              />
               <FormCheckbox caption="Is admin" name="isAdmin" />
             </CardContent>
           </Card>

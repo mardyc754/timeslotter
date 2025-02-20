@@ -21,7 +21,7 @@ export const prefetchUserQuery = async (
       const res = await fetcher.get<AxiosResponse<User>>('auth/user', {
         withCredentials: true,
         headers: {
-          Cookie: ctx ? ctx.req.headers.cookie : headers().get('cookie')
+          Cookie: ctx ? ctx.req.headers.cookie : (await headers()).get('cookie')
         }
       });
 
@@ -43,7 +43,9 @@ export const fetchUserQuery = async (
         const res = await fetcher.get<AxiosResponse<User>>('auth/user', {
           withCredentials: true,
           headers: {
-            Cookie: ctx ? ctx.req.headers.cookie : headers().get('cookie')
+            Cookie: ctx
+              ? ctx.req.headers.cookie
+              : (await headers()).get('cookie')
           }
         });
 

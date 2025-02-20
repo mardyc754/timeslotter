@@ -1,6 +1,7 @@
 'use client';
 
 import { FormProvider } from 'react-hook-form';
+import { useShallow } from 'zustand/react/shallow';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -10,6 +11,7 @@ import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrder
 
 import { Heading3 } from '@/components/atoms/typography/headings';
 import { TextArea, Textfield } from '@/components/molecules/form-fields';
+import PhoneNumberInput from '@/components/molecules/form-fields/PhoneNumberInput';
 
 import { StepButtons } from '../form-fields';
 
@@ -21,11 +23,13 @@ const ContactDetailsForm = () => {
   });
 
   const { onChangeClientData, onChangeAddressData, onChangeExtraInfo } =
-    useOrderServiceFormStore((state) => ({
-      onChangeAddressData: state.onChangeAddressData,
-      onChangeClientData: state.onChangeClientData,
-      onChangeExtraInfo: state.onChangeExtraInfo
-    }));
+    useOrderServiceFormStore(
+      useShallow((state) => ({
+        onChangeAddressData: state.onChangeAddressData,
+        onChangeClientData: state.onChangeClientData,
+        onChangeExtraInfo: state.onChangeExtraInfo
+      }))
+    );
 
   return (
     <FormProvider {...methods}>
@@ -68,7 +72,7 @@ const ContactDetailsForm = () => {
             }}
             errorLabel={errors.email?.message}
           />
-          <Textfield
+          <PhoneNumberInput
             wrapperProps="md:col-span-4 row-span-1 col-span-3"
             label="Phone number"
             type="tel"

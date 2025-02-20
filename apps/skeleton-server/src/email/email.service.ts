@@ -34,7 +34,7 @@ export class EmailService {
 
   public sendEmail(to: string, subject: string, text: string) {
     return this.transporter.sendMail({
-      from: `Company name <${process.env.EMAIL_USER}>`, // TODO: change to company name
+      from: `Company name <${process.env.EMAIL_USER}>`, // TODO: change to actual company name
       to,
       subject,
       text

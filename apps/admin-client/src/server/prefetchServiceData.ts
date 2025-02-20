@@ -15,7 +15,7 @@ export const prefetchServiceQuery = async (
     queryKey: service.find(serviceId),
     queryFn: async () => {
       const res = await getServiceById(serviceId, {
-        Cookie: headers().get('cookie')
+        Cookie: (await headers()).get('cookie')
       });
 
       return res;
@@ -32,7 +32,7 @@ export const fetchServiceQuery = async (
     queryKey: service.find(serviceId),
     queryFn: async () => {
       const res = await getServiceById(serviceId, {
-        Cookie: headers().get('cookie')
+        Cookie: (await headers()).get('cookie')
       });
 
       return res;
@@ -69,7 +69,7 @@ export const fetchAllServicesQuery = async (queryClient: QueryClient) => {
     queryKey: service.all,
     queryFn: async () => {
       const res = await getAllServices(undefined, {
-        Cookie: headers().get('cookie')
+        Cookie: (await headers()).get('cookie')
       });
 
       return res;

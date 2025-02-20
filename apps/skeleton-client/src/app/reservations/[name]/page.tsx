@@ -21,10 +21,12 @@ export const metadata: Metadata = {
 export default async function ReservationPage({
   params
 }: PageProps<{ name: string }>) {
-  if (!params) return notFound();
+  const awaitedParams = await params;
+
+  if (!awaitedParams) return notFound();
 
   const { reservationData, dehydratedState } = await fetchReservationDetails(
-    params.name
+    awaitedParams.name
   );
 
   if (!reservationData || Object.keys(reservationData).length === 0) {

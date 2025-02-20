@@ -1,6 +1,6 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
 import { fetchEmployeeData } from '@/server/prefetchEmployeeData';
 import { fetchUserData } from '@/server/prefetchUserData';
@@ -9,11 +9,8 @@ import { getAllEmployees } from '@/api/employee';
 
 import type { Employee } from '@/schemas/api/employee';
 
-import { Heading1 } from '@/components/atoms/typography/headings';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ChangeEmployeeDataForm } from '@/components/organisms/forms/ChangeEmployeeDataForm';
-
-import { isAdminUser } from '@/utils/userUtils';
 
 import type { PageProps } from '@/types/general';
 
@@ -29,7 +26,7 @@ export default async function ChangeEmployeeDataPage({
     return notFound();
   }
 
-  const { employeeData } = await fetchEmployeeData(params.id);
+  const { employeeData } = await fetchEmployeeData((await params).id);
   const { userData, dehydratedState } = await fetchUserData();
 
   if (!employeeData) {
