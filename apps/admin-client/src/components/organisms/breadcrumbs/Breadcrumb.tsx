@@ -12,12 +12,7 @@ import {
   Breadcrumb as ShadcnBreadcumb
 } from '@/components/ui/breadcrumb';
 
-const kebabToTitle = (kebab: string) => {
-  return kebab
-    .split('-')
-    .map((word) => word[0].toUpperCase() + word.slice(1))
-    .join(' ');
-};
+import { kebabToTitle } from '@/utils/stringUtils';
 
 export const Breadcrumb = () => {
   const paths = usePathname();

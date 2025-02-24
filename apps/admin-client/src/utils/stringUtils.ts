@@ -9,3 +9,10 @@ export function convertToCamelCase(str: string) {
     })
     .join('');
 }
+
+export const kebabToTitle = (kebab: string) => {
+  return kebab
+    .split('-')
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(' ');
+};

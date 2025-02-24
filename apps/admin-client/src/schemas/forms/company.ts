@@ -13,3 +13,15 @@ const companyChangeDataSchema = z.object({
 export type CompanyChangeData = z.infer<typeof companyChangeDataSchema>;
 
 export const companyChangeDataResolver = zodResolver(companyChangeDataSchema);
+
+const emailServerDataSchema = z.object({
+  host: z.string().min(1, { message: 'Host is required' }),
+  port: z.coerce.number().int().min(1, { message: 'Port is required' }),
+  useSSL: z.boolean(),
+  username: z.string().min(1, { message: 'Username is required' }),
+  password: z.string().min(1, { message: 'Password is required' })
+});
+
+export type EmailServerData = z.infer<typeof emailServerDataSchema>;
+
+export const emailServerDataResolver = zodResolver(emailServerDataSchema);
