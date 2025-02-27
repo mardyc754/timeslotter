@@ -18,15 +18,15 @@ export class VisitPartController {
 
   @Put(':id/cancel')
   async cancelVisitPart(@Param('id', ParseIntPipe) id: VisitPart['id']) {
-    const { service, clientEmail, ...visitPart } =
+    const { service, client, ...visitPart } =
       await this.visitPartService.cancelVisitPart(id);
 
-    this.emailService.informEmployeeAboutCanceledVisitPart(
-      visitPart.employee.email,
-      { service, ...visitPart }
-    );
+    this.emailService.informEmployeeAboutCanceledVisitPart(visitPart.employee, {
+      service,
+      ...visitPart
+    });
 
-    this.emailService.informClientAboutCanceledVisitPart(clientEmail, {
+    this.emailService.informClientAboutCanceledVisitPart(client, {
       service,
       ...visitPart
     });

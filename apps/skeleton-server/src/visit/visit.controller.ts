@@ -38,7 +38,7 @@ export class VisitController {
     });
 
     this.emailService.informClientAboutVisitDataChange(
-      visit.reservation.client.email,
+      visit.reservation.client,
       oldVisit,
       visit
     );
@@ -53,7 +53,7 @@ export class VisitController {
     const visit = await this.visitService.cancelVisit(id);
 
     this.emailService.informClientAboutVisitStatusChange(
-      visit.reservation.client.email,
+      visit.reservation.client,
       visit
     );
 

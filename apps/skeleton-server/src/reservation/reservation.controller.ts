@@ -43,12 +43,11 @@ export class ReservationController {
   @HttpCode(201)
   @UsePipes(new ZodValidationPipe(reservationCreationSchema))
   async createReservation(@Body() body: ReservationCreationData) {
-    const { reservation, visits, employees } =
+    const { reservation, visits, employees, client } =
       await this.reservationService.createReservation(body);
-    const { bookerEmail } = body;
 
     this.emailService.informClientAboutCreatedReservation(
-      bookerEmail,
+      client,
       reservation,
       visits
     );
@@ -72,7 +71,7 @@ export class ReservationController {
     );
 
     this.emailService.informClientAboutReservationStatusChange(
-      reservation.client.email,
+      reservation.client,
       reservation
     );
 
@@ -92,7 +91,7 @@ export class ReservationController {
     }
 
     this.emailService.informClientAboutCanceledReservation(
-      reservation.client.email,
+      reservation.client,
       reservation
     );
 

@@ -45,10 +45,10 @@ type FetchingData<
       headers?: Record<string, string | null>;
     };
 
-function handleTypeErrors(err: unknown, typeErrorMessage: string) {
+function handleTypeErrors(err: unknown, path: string) {
   if (err instanceof ZodError) {
     // eslint-disable-next-line no-console
-    console.error(err.errors);
+    console.error(path, err.errors);
     return { message: 'Type error of received data', hasError: true };
   } else {
     throw err;
@@ -96,7 +96,7 @@ export async function handleFetchingData<
         throw new ResponseError(responseData.message!, responseData);
       }
 
-      responseData = handleTypeErrors(err, 'Type error of received data') as
+      responseData = handleTypeErrors(err, path) as
         | SuccessData
         | (ErrorData & { hasError: true });
 

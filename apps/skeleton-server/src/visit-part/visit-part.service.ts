@@ -51,7 +51,9 @@ export class VisitPartService {
               select: {
                 client: {
                   select: {
-                    email: true
+                    id: true,
+                    email: true,
+                    companyId: true
                   }
                 }
               }
@@ -73,7 +75,7 @@ export class VisitPartService {
       ...omit(canceledVisitPart, 'employeeService', 'visit'),
       includeDetergents: canceledVisitPart.visit.detergentsCost.toNumber() > 0,
       employee: canceledVisitPart.employee,
-      clientEmail: canceledVisitPart.visit.reservation.client.email
+      client: canceledVisitPart.visit.reservation.client
     };
   }
 

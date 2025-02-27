@@ -32,3 +32,15 @@ export const changeBookingRulesSchema = z.object({
 });
 
 export type ChangeBookingRules = z.infer<typeof changeBookingRulesSchema>;
+
+export const emailServerConfigUpsertSchema = z.object({
+  host: z.string(),
+  secure: z.boolean(),
+  port: z.number().int(),
+  authUser: z.string().email(),
+  authPassword: z.string()
+});
+
+export type EmailServerConfigUpsert = z.infer<
+  typeof emailServerConfigUpsertSchema
+>;

@@ -288,19 +288,23 @@ export class ReservationService {
               }
             }
           }
+        },
+        client: {
+          select: { id: true, email: true, companyId: true }
         }
         // services: serviceInclude,
         // address: true
       }
     });
 
-    const { visits, ...rest } = createdReservation;
+    const { visits, client, ...rest } = createdReservation;
     const employees = visits.flatMap((visit) =>
       visit.visitParts.map((visitPart) => visitPart.employee)
     );
 
     return {
       reservation: rest,
+      client,
       // visitParts: visits.flatMap((visit) =>
       //   visit.visitParts.map((part) => {
       //     const { employee, ...rest } = part;

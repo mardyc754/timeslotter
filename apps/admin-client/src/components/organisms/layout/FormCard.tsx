@@ -40,7 +40,7 @@ export const FormCard = <T extends FieldValues>({
           <CardHeader>
             <Heading2>{cardTitle}</Heading2>
           </CardHeader>
-          <CardContent className={cn('grid max-w-xl', cardContentClassName)}>
+          <CardContent className={cn('grid max-w-5xl', cardContentClassName)}>
             {children}
           </CardContent>
           <CardFooter className={cn('flex justify-end p-4', footerClassName)}>

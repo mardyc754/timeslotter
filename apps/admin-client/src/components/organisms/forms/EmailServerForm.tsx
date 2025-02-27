@@ -1,7 +1,16 @@
 'use client';
 
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 
+import { company } from '@/constants/queryKeys';
+
+import { changeEmailServerConfig } from '@/api/company';
+import { ResponseError } from '@/api/errors/ResponseError';
+
+import { Company, EmailServerConfig } from '@/schemas/api/company';
+import { BackendBasicErrorData } from '@/schemas/common';
 import {
   EmailServerData,
   emailServerDataResolver
@@ -12,8 +21,17 @@ import { Textfield } from '@/components/molecules/form-fields';
 
 import { FormCard } from '../layout/FormCard';
 
-export const EmailServerForm = () => {
+type EmailServerFormProps = {
+  companyData: Company;
+};
+
+export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
+  const queryClient = useQueryClient();
+
   const methods = useForm<EmailServerData>({
+    defaultValues: {
+      ...companyData.emailServerConfig
+    },
     resolver: emailServerDataResolver
   });
 
@@ -22,15 +40,42 @@ export const EmailServerForm = () => {
     formState: { errors }
   } = methods;
 
+  const mutation = useMutation<
+    EmailServerConfig,
+    ResponseError<BackendBasicErrorData>,
+    EmailServerData
+  >({
+    mutationFn: (data: EmailServerData) =>
+      changeEmailServerConfig(companyData.id, data), // TODO: make companyId dynamic
+    onSuccess: () => {
+      return toast.promise(
+        (async () => {
+          await queryClient.invalidateQueries({
+            queryKey: company.all
+          });
+          // router.refresh();
+        })(),
+        {
+          loading: 'Changing booking rules...',
+          success: 'Booking rules changed successfully',
+          error: 'Failed to change booking rules'
+        }
+      );
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    }
+  });
+
   return (
     <FormCard
       cardTitle="Configure Email Server"
       methods={methods}
       onSubmit={handleSubmit((data, e) => {
+        console.log(data);
         e?.preventDefault();
-        console.log(data); // TODO: to be changed
 
-        // mutation.mutate(data);
+        mutation.mutate(data);
       })}
     >
       <Textfield
@@ -47,19 +92,19 @@ export const EmailServerForm = () => {
         placeholder="Port"
         errorLabel={errors.port?.message}
       />
-      <FormCheckbox label="Use SSL" name="useSSL" caption="Use SSL" />
+      <FormCheckbox label="Secure" name="secure" caption="Use SSL" />
       <Textfield
         label="Username"
-        name="username"
+        name="authUser"
         placeholder="Username"
-        errorLabel={errors.username?.message}
+        errorLabel={errors.authUser?.message}
       />
       <Textfield
         label="Password"
-        name="password"
+        name="authPassword"
         type="password"
         placeholder="Password"
-        errorLabel={errors.password?.message}
+        errorLabel={errors.authPassword?.message}
       />
     </FormCard>
   );

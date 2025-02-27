@@ -67,16 +67,13 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
     }
   });
 
-  console.log('>>> currentFormState', methods.watch());
-  console.log('>>> errors', errors);
-
   return (
     <FormProvider {...methods}>
       <form
         className="flex flex-col"
         onSubmit={handleSubmit((data, e) => {
-          // e?.preventDefault();
-          console.log(data);
+          e?.preventDefault();
+
           mutation.mutate(data);
         })}
       >

@@ -1,7 +1,9 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
-import { fetchUserData } from '@/server/prefetchUserData';
+import { fetchCompanyData } from '@/server/prefetchCompanyData';
+
+import { redirectIfUnauthenticated } from '@/hooks/auth/redirectIfUnauthenticated';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { EmailServerForm } from '@/components/organisms/forms/EmailServerForm';
@@ -12,7 +14,10 @@ export const metadata: Metadata = {
 };
 
 const EmailSettingsForm = async () => {
-  const { userData, dehydratedState } = await fetchUserData();
+  const { dehydratedState, companyData } = await fetchCompanyData(1); // TODO: Hardcoded ID for now, make it dynamic
+
+  // eslint-disable-next-line no-undef
+  await redirectIfUnauthenticated();
 
   // if (!isAdminUser(userData)) {
   //   return redirect('/sign-in');
@@ -21,7 +26,7 @@ const EmailSettingsForm = async () => {
   return (
     <HydrationBoundary state={dehydratedState}>
       <WrapperWithHeading title="Email notifications">
-        <EmailServerForm />
+        <EmailServerForm companyData={companyData} />
       </WrapperWithHeading>
     </HydrationBoundary>
   );

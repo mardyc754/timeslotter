@@ -13,7 +13,9 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 import {
   ChangeBookingRules,
   CompanyChangeData,
-  companyChangeDataSchema
+  EmailServerConfigUpsert,
+  companyChangeDataSchema,
+  emailServerConfigUpsertSchema
 } from '@/schemas/company';
 
 import { CompanyService } from './company.service';
@@ -23,8 +25,8 @@ export class CompanyController {
   constructor(private companyService: CompanyService) {}
 
   @Get(':id')
-  async getCompanyById(@Param('id') id: string) {
-    const company = await this.companyService.getCompanyById(parseInt(id));
+  async getCompanyById(@Param('id', ParseIntPipe) id: Company['id']) {
+    const company = await this.companyService.getCompanyById(id);
     return company;
   }
 
@@ -55,5 +57,14 @@ export class CompanyController {
       companyId: id,
       ...body
     });
+  }
+
+  @Put(':id/email-server-config')
+  async createOrUpdateEmailServerConfig(
+    @Param('id', ParseIntPipe) id: Company['id'],
+    @Body(new ZodValidationPipe(emailServerConfigUpsertSchema))
+    body: EmailServerConfigUpsert
+  ) {
+    return await this.companyService.createOrUpdateEmailServerConfig(id, body);
   }
 }

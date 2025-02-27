@@ -1,8 +1,11 @@
-import { Injectable } from '@nestjs/common';
-import type { Client, Employee, Prisma, Reservation } from '@prisma/client';
-import { Transporter, createTransport } from 'nodemailer';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import type { Company, Prisma, Reservation } from '@prisma/client';
+import { createTransport } from 'nodemailer';
 
+import { PrismaService } from '@/common/prisma.service';
 import type {
+  ClientBasicData,
+  EmployeeBasicData,
   ReservationWithDetailedVisitParts,
   ReservationWithVisitPartsWithServices,
   VisitPartWithService,
@@ -17,32 +20,58 @@ import { getVisitStatusDescription } from '@/utils/visitUtils';
 
 @Injectable()
 export class EmailService {
-  private transporter: Transporter;
+  constructor(private prismaService: PrismaService) {}
 
-  constructor() {
-    this.transporter = createTransport({
-      host: 'smtp.gmail.com',
-      service: 'gmail',
-      port: 587, // or 465 for secure
-      secure: process.env.EMAIL_SECURE === 'true',
+  private async sendEmail(
+    to: string,
+    subject: string,
+    text: string,
+    companyId: Company['id']
+  ) {
+    const companyData = await this.prismaService.company.findUnique({
+      where: { id: companyId },
+      include: { emailServerConfig: true }
+    });
+
+    if (!companyData || !companyData.emailServerConfig) {
+      throw new NotFoundException(
+        'Email server config not found or not configured for requested company'
+      );
+    }
+
+    const { emailServerConfig } = companyData;
+
+    // example config
+    // const transporter = createTransport({
+    //   host: 'smtp.gmail.com',
+    //   // service: 'gmail',
+    //   port: 587, // or 465 for secure
+    //   secure: process.env.EMAIL_SECURE === 'true',
+    //   auth: {
+    //     user: process.env.EMAIL_USER,
+    //     pass: process.env.EMAIL_PASS
+    //   }
+    // });
+    const transporter = createTransport({
+      host: emailServerConfig.host,
+      port: emailServerConfig.port,
+      secure: emailServerConfig.secure,
       auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
+        user: emailServerConfig.authUser,
+        pass: emailServerConfig.authPassword
       }
     });
-  }
 
-  public sendEmail(to: string, subject: string, text: string) {
-    return this.transporter.sendMail({
-      from: `Company name <${process.env.EMAIL_USER}>`, // TODO: change to actual company name
+    return transporter.sendMail({
+      from: `${companyData.name} <${process.env.EMAIL_USER}>`, // TODO: change to actual company name
       to,
       subject,
       text
     });
   }
 
-  public informClientAboutCreatedReservation(
-    email: Client['email'],
+  public async informClientAboutCreatedReservation(
+    client: ClientBasicData,
     reservation: Reservation,
     visits: VisitWithDetailedVisitPartsAndServices[]
   ) {
@@ -51,8 +80,8 @@ export class EmailService {
     const firstVisitPart = visits[0].visitParts[0];
     const lastVisit = visits[visits.length - 1];
     const lastVisitPart = lastVisit.visitParts[lastVisit.visitParts.length - 1];
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      client.email,
       `Reservation with ${name} has been created`,
       `Your reservation with name ${name} has been created
 Details:
@@ -69,16 +98,17 @@ Details:
       )
     )
     .join('')}
-Thank you for using our service.`
+Thank you for using our service.`,
+      client.companyId
     );
   }
 
-  public informEmployeesAboutNewReservation(
-    employees: Omit<Employee, 'password'>[],
+  public async informEmployeesAboutNewReservation(
+    employees: EmployeeBasicData[],
     visits: VisitWithDetailedVisitParts[]
   ) {
-    employees.forEach((employee) => {
-      this.sendEmail(
+    employees.forEach(async (employee) => {
+      await this.sendEmail(
         employee.email,
         'Upcoming visits',
         `You have upcoming visits
@@ -92,17 +122,18 @@ Thank you for using our service.`
                   `<li>${visitPart.service.name}: ${visitPart.startDate} - ${visitPart.endDate}</li>`
               )}
           </ul>
-        `
+        `,
+        employee.companyId
       );
     });
   }
 
-  public informEmployeeAboutReservationStatusChange(
-    email: string,
+  public async informEmployeeAboutReservationStatusChange(
+    employee: EmployeeBasicData,
     reservation: ReservationWithVisitPartsWithServices
   ) {
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      employee.email,
       'Reservation status change',
       `Following visits changed status:
       <ul>
@@ -116,26 +147,30 @@ Thank you for using our service.`
           .join('')}
       </ul>
       From client: ${reservation.bookerFirstName} ${reservation.bookerLastName}
-      `
+      `,
+      employee.companyId
     );
   }
 
-  public informEmployeesAboutReservationStatusChange(
+  public async informEmployeesAboutReservationStatusChange(
     reservation: ReservationWithDetailedVisitParts
   ) {
-    const employeeEmails = new Set(
-      reservation.visits.flatMap((visit) =>
-        visit.visitParts.map((visitPart) => visitPart.employee.email)
+    const uniqueEmployees = reservation.visits
+      .flatMap((visit) =>
+        visit.visitParts.map((visitPart) => visitPart.employee)
       )
-    );
+      .filter(
+        (emp, index, self) =>
+          index === self.findIndex((employee) => employee.id === emp.id)
+      );
 
-    employeeEmails.forEach((email) => {
-      this.informEmployeeAboutReservationStatusChange(email, reservation);
+    uniqueEmployees.forEach((employee) => {
+      this.informEmployeeAboutReservationStatusChange(employee, reservation);
     });
   }
 
-  public informEmployeeAboutUpcomingVisits(
-    email: string,
+  public async informEmployeeAboutUpcomingVisits(
+    employee: EmployeeBasicData,
     visits: Prisma.EmployeeGetPayload<{
       include: { visitParts: { include: { service: true } } };
     }>['visitParts']
@@ -147,36 +182,38 @@ Thank you for using our service.`
         isAfter(visit.startDate, now) && isAfter(endOfDay(now), visit.endDate)
     );
 
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      employee.email,
       'Upcoming visits',
       `You have upcoming visits
         Details:
         <ul>
           ${todayVisits.map((visit) => `<li>${visit.service.name} - ${visit.startDate} - ${visit.endDate}</li>`)}
         </ul>
-      `
+      `,
+      employee.companyId
     );
   }
 
-  public informClientAboutReservationStatusChange(
-    email: string,
+  public async informClientAboutReservationStatusChange(
+    client: ClientBasicData,
     reservation: ReservationWithVisitPartsWithServices
   ) {
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      client.email,
       'Reservation status change',
-      `Your reservation with name ${reservation.name} has changed status to ${getVisitStatusDescription(reservation.visits.flatMap((visit) => visit.visitParts))}`
+      `Your reservation with name ${reservation.name} has changed status to ${getVisitStatusDescription(reservation.visits.flatMap((visit) => visit.visitParts))}`,
+      client.companyId
     );
   }
 
-  public informClientAboutVisitStatusChange(
-    email: string,
+  public async informClientAboutVisitStatusChange(
+    client: ClientBasicData,
     visit: VisitWithVisitPartsWithServices
   ) {
     const { id, visitParts } = visit;
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      client.email,
       'Visit status change',
       `Your visit with id ${id} from ${visit.visitParts[0].startDate} has changed status to ${getVisitStatusDescription(visitParts)}
       Affected services:
@@ -188,18 +225,19 @@ Thank you for using our service.`
           )
           .join('')}
       </ul>
-      `
+      `,
+      client.companyId
     );
   }
 
-  public informClientAboutVisitDataChange(
-    email: string,
+  public async informClientAboutVisitDataChange(
+    client: ClientBasicData,
     oldVisit: VisitWithVisitPartsWithServices,
     newVisit: VisitWithVisitPartsWithServices
   ) {
     const { id, visitParts } = newVisit;
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      client.email,
       'Visit data change',
       `Your visit with id ${id} from ${newVisit.visitParts[0].startDate} has changed data.
       Old visit data:
@@ -221,24 +259,25 @@ Thank you for using our service.`
           )
           .join('')}
       </ul>
-      `
+      `,
+      client.companyId
     );
   }
 
-  public informEmployeeAboutVisitDataChange(
-    email: string,
+  public async informEmployeeAboutVisitDataChange(
+    employee: EmployeeBasicData,
     oldVisit: VisitWithVisitPartsWithEmployeeEmail,
     newVisit: VisitWithVisitPartsWithEmployeeEmail
   ) {
     const startDate = newVisit.visitParts[0].startDate;
 
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      employee.email,
       'Visit data change',
       `Following visits from ${startDate} have data changed:
       <ul>
       ${oldVisit.visitParts
-        .filter((visitPart) => visitPart.employee.email === email)
+        .filter((visitPart) => visitPart.employee.email === employee.email)
         .map(
           (visitPart) =>
             `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
@@ -248,71 +287,79 @@ Thank you for using our service.`
       New data:
       <ul>
         ${newVisit.visitParts
-          .filter((visitPart) => visitPart.employee.email === email)
+          .filter((visitPart) => visitPart.employee.email === employee.email)
           .map(
             (visitPart) =>
               `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
           )
           .join('')}
       </ul>
-    `
+    `,
+      employee.companyId
     );
   }
 
-  public informEmployeesAboutVisitDataChange(
+  public async informEmployeesAboutVisitDataChange(
     oldVisit: VisitWithVisitPartsWithEmployeeEmail,
     newVisit: VisitWithVisitPartsWithEmployeeEmail
   ) {
-    const employeeEmails = new Set(
-      newVisit.visitParts.map((visitPart) => visitPart.employee.email)
-    );
+    const uniqueEmployees = newVisit.visitParts
+      .map((visitPart) => visitPart.employee)
+      .filter(
+        (emp, index, self) =>
+          index === self.findIndex((employee) => employee.id === emp.id)
+      );
 
-    employeeEmails.forEach((email) => {
-      this.informEmployeeAboutVisitDataChange(email, oldVisit, newVisit);
+    uniqueEmployees.forEach((employee) => {
+      this.informEmployeeAboutVisitDataChange(employee, oldVisit, newVisit);
     });
   }
 
-  public informEmployeeAboutVisitStatusChange(
-    email: string,
+  public async informEmployeeAboutVisitStatusChange(
+    employee: EmployeeBasicData,
     visit: VisitWithVisitPartsWithEmployeeEmail
   ) {
     const startDate = visit.visitParts[0].startDate;
 
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      employee.email,
       'Visit status change',
       `Following visits from ${startDate} have changed status:
       <ul>
         ${visit.visitParts
-          .filter((visitPart) => visitPart.employee.email === email)
+          .filter((visitPart) => visitPart.employee.email === employee.email)
           .map(
             (visitPart) =>
               `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
           )
           .join('')}
       </ul>
-    `
+    `,
+      employee.companyId
     );
   }
 
-  public informEmployeesAboutVisitStatusChange(
+  public async informEmployeesAboutVisitStatusChange(
     visit: VisitWithVisitPartsWithEmployeeEmail
   ) {
-    const employeeEmails = new Set(
-      visit.visitParts.map((visitPart) => visitPart.employee.email)
-    );
+    const uniqueEmployees = visit.visitParts
+      .map((visitPart) => visitPart.employee)
+      .filter(
+        (emp, index, self) =>
+          index === self.findIndex((employee) => employee.id === emp.id)
+      );
 
-    employeeEmails.forEach((email) => {
+    uniqueEmployees.forEach((email) => {
       this.informEmployeeAboutVisitStatusChange(email, visit);
     });
   }
 
-  public informClientAboutCanceledReservation(
-    email: string,
+  public async informClientAboutCanceledReservation(
+    client: ClientBasicData,
     reservationData: ReservationWithVisitPartsWithServices
   ) {
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      client.email,
       'Reservation canceled',
       `Your reservation with name ${reservationData.name} has been canceled
       Canceled visits:
@@ -325,37 +372,40 @@ Thank you for using our service.`
             )
           )
           .join('')}
-      </ul>`
+      </ul>`,
+      client.companyId
     );
   }
 
-  public informClientAboutCanceledVisitPart(
-    email: string,
+  public async informClientAboutCanceledVisitPart(
+    client: ClientBasicData,
     visitPart: VisitPartWithService
   ) {
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      client.email,
       'Visit part canceled',
       `Your visit part with id ${visitPart.id} has been canceled
       Service: ${visitPart.service.name}
       Start: ${visitPart.startDate}
       End: ${visitPart.endDate}
-      `
+      `,
+      client.companyId
     );
   }
 
-  public informEmployeeAboutCanceledVisitPart(
-    email: string,
+  public async informEmployeeAboutCanceledVisitPart(
+    employee: EmployeeBasicData,
     visitPart: VisitPartWithService
   ) {
-    return this.sendEmail(
-      email,
+    return await this.sendEmail(
+      employee.email,
       'Visit part canceled',
       `Visit part with id ${visitPart.id} has been canceled
       Service: ${visitPart.service.name}
       Start: ${visitPart.startDate}
       End: ${visitPart.endDate}
-      `
+      `,
+      employee.companyId
     );
   }
 }

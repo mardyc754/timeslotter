@@ -183,6 +183,7 @@ model Company {
   services                      Service[]
   managers                      Manager[]
   bookingRules                  BookingRules?
+  emailServerConfig             EmailServerConfig?
 }
 
 
@@ -194,6 +195,17 @@ model BookingRules {
   hoursWithoutFreeCancellation    Int                           @default(0)
   percentageToPayOnCancellation   Int                           @default(0)
   addressRequired                 Boolean                       @default(false)
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id])  
+}
+
+model EmailServerConfig {
+  id                              Int                           @id @default(autoincrement())
+  host                            String                        
+  port                            Int
+  secure                          Boolean
+  authUser                        String
+  authPassword                    String
   companyId                       Int                           @unique
   company                         Company?                      @relation(fields: [companyId], references: [id])  
 }
