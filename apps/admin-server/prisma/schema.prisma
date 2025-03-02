@@ -184,6 +184,7 @@ model Company {
   managers                      Manager[]
   bookingRules                  BookingRules?
   emailServerConfig             EmailServerConfig?
+  emailNotifications            EmailNotification[]
 }
 
 
@@ -208,4 +209,23 @@ model EmailServerConfig {
   authPassword                    String
   companyId                       Int                           @unique
   company                         Company?                      @relation(fields: [companyId], references: [id])  
+}
+
+
+model EmailNotification {
+  id                              Int                           @id @default(autoincrement())
+  subject                         String
+  emailBody                       String                        @db.Text
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id])
+  notificationEventId             Int
+  notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
+  enabledForClient                Boolean                       @default(false)
+  enabledForEmployee              Boolean                       @default(false)
+}
+
+model NotificationEvent {
+  id                              Int                           @id @default(autoincrement())
+  name                            String
+  emailNotifications              EmailNotification[]
 }

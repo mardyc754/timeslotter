@@ -149,3 +149,15 @@ INSERT INTO "public"."_CleaningFrequencyToService" VALUES
 
 -- delete all subservices
 -- DELETE FROM "public"."_PrimarySecondaryService"
+
+INSERT INTO "public"."NotificationEvent" ("name") VALUES
+  ('Reservation created'),
+  ('Reservation confirmed'),
+  ('Reservation cancelled'),
+  ('Visit status changed'),
+  ('Visit data changed'),
+  ('Visit cancelled'),
+  ('Visit part cancelled');
+
+
+Update 

@@ -73,3 +73,13 @@ export const employeeReservationStatusMap = new Map([
   [Status.CANCELLED, { label: 'Cancelled', style: 'text-stone-500' }],
   [Status.UNKNOWN, { label: 'Unknown', style: '' }]
 ]);
+
+export const notificationEventType = {
+  RESERVATION_CREATED: 'Reservation created',
+  RESERVATION_CONFIRMED: 'Reservation confirmed',
+  RESERVATION_CANCELLED: 'Reservation canceled',
+  VISIT_STATUS_CHANGED: 'Visit status change',
+  VISIT_DATA_CHANGED: 'Visit data change',
+  VISIT_CANCELLED: 'Visit canceled',
+  VISIT_PART_CANCELLED: 'Visit part canceled'
+};

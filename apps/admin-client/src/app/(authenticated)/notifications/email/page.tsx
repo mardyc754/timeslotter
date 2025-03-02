@@ -6,11 +6,12 @@ import { fetchCompanyData } from '@/server/prefetchCompanyData';
 import { redirectIfUnauthenticated } from '@/hooks/auth/redirectIfUnauthenticated';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
+import { EmailNotificationEventsCard } from '@/components/organisms/forms/EmailNotificationEventsCard';
 import { EmailServerForm } from '@/components/organisms/forms/EmailServerForm';
 
 export const metadata: Metadata = {
-  title: 'Create Employee | Clean and Tidy',
-  description: 'Professional cleaning services'
+  title: 'Configure Email Notifications | Timeslotter',
+  description: 'Configure email notifications for your company on Timeslotter'
 };
 
 const EmailSettingsForm = async () => {
@@ -27,6 +28,7 @@ const EmailSettingsForm = async () => {
     <HydrationBoundary state={dehydratedState}>
       <WrapperWithHeading title="Email notifications">
         <EmailServerForm companyData={companyData} />
+        <EmailNotificationEventsCard companyData={companyData} />
       </WrapperWithHeading>
     </HydrationBoundary>
   );

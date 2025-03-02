@@ -56,9 +56,9 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
           // router.refresh();
         })(),
         {
-          loading: 'Changing booking rules...',
-          success: 'Booking rules changed successfully',
-          error: 'Failed to change booking rules'
+          loading: 'Changing email server settings...',
+          success: 'Email server settings changed successfully',
+          error: 'Failed to change email server settings'
         }
       );
     },
