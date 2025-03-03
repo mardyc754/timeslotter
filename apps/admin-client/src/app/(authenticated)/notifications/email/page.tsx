@@ -28,7 +28,7 @@ const EmailSettingsForm = async () => {
     <HydrationBoundary state={dehydratedState}>
       <WrapperWithHeading title="Email notifications">
         <EmailServerForm companyData={companyData} />
-        <EmailNotificationEventsCard companyData={companyData} />
+        <EmailNotificationEventsCard />
       </WrapperWithHeading>
     </HydrationBoundary>
   );

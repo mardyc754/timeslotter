@@ -1,27 +1,29 @@
 'use client';
 
-import { notificationEventType } from '@/constants/mappings';
-
-import { Company } from '@/schemas/api/company';
+import { useCompany } from '@/hooks/company/companyQueries';
+import { useNotificationEvents } from '@/hooks/notification-events/notificationEventsQueries';
 
 import { Accordion } from '../accordions/Accordion';
 import { CardWrapper } from '../layout/CardWrapper';
 import { EmailNotificationEventForm } from './EmailNotificationEventForm';
 
-type EmailNotificationEventsCardProps = {
-  companyData: Company;
-};
+export const EmailNotificationEventsCard = () => {
+  const { data: emailNotificationEventsData } = useNotificationEvents();
+  const { data: companyData } = useCompany(1); // TODO: Hardcoded ID for now, make it dynamic
 
-export const EmailNotificationEventsCard = ({
-  companyData
-}: EmailNotificationEventsCardProps) => {
   return (
     <CardWrapper cardTitle="Configure Email Notification Events">
-      {Object.values(notificationEventType).map((type) => (
-        <Accordion key={type} title={type}>
-          <EmailNotificationEventForm companyData={companyData} />
-        </Accordion>
-      ))}
+      {emailNotificationEventsData &&
+        Object.values(emailNotificationEventsData).map(({ name, id }) => (
+          <Accordion key={name} title={name}>
+            {companyData && (
+              <EmailNotificationEventForm
+                companyData={companyData}
+                notificationEventId={id}
+              />
+            )}
+          </Accordion>
+        ))}
     </CardWrapper>
   );
 };

@@ -6,7 +6,9 @@ import type { SetRequired } from 'type-fest';
 
 import { cn } from '@/lib/shadcn';
 
-import { ErrorLabel, Label } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 
 type TextAreaProps = {
   label: string;
@@ -36,16 +38,19 @@ const TextArea = ({
   return (
     <div
       className={cn(
-        'flex h-full flex-col',
+        'flex h-full flex-col gap-1.5',
         !errorLabel && 'pb-4',
         wrapperProps
       )}
     >
       <Label htmlFor={name}>{label}</Label>
       {sublabel && <p className="pb-2 text-xs">{sublabel}</p>}
-      <textarea
+      <Textarea
         placeholder={placeholder ?? label}
-        className={`resize-none rounded-lg p-4 outline-none ${className}`}
+        className={cn(
+          'resize-none rounded-lg border-2 border-muted p-2 shadow-sm outline-none',
+          className
+        )}
         {...register(name)}
         onChange={(e) => {
           const newValue = e.target.value;

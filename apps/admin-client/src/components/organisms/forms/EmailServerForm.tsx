@@ -6,15 +6,16 @@ import toast from 'react-hot-toast';
 
 import { company } from '@/constants/queryKeys';
 
-import { changeEmailServerConfig } from '@/api/company';
+import { changeEmailServerConfig } from '@/api/emailNotification';
 import { ResponseError } from '@/api/errors/ResponseError';
 
-import { Company, EmailServerConfig } from '@/schemas/api/company';
+import { Company } from '@/schemas/api/company';
+import { EmailServerConfig } from '@/schemas/api/emailNotification';
 import { BackendBasicErrorData } from '@/schemas/common';
 import {
   EmailServerData,
   emailServerDataResolver
-} from '@/schemas/forms/company';
+} from '@/schemas/forms/email';
 
 import { FormCheckbox } from '@/components/atoms/forms';
 import { Textfield } from '@/components/molecules/form-fields';
@@ -72,7 +73,6 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
       cardTitle="Configure Email Server"
       methods={methods}
       onSubmit={handleSubmit((data, e) => {
-        console.log(data);
         e?.preventDefault();
 
         mutation.mutate(data);
@@ -88,7 +88,8 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
         label="Port"
         name="port"
         defaultValue="587"
-        type="number"
+        inputMode="numeric"
+        pattern="[0-9]*"
         placeholder="Port"
         errorLabel={errors.port?.message}
       />

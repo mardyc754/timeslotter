@@ -1,83 +1,58 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
-
-import { company } from '@/constants/queryKeys';
-
-import { ResponseError } from '@/api/errors/ResponseError';
 
 import { Company } from '@/schemas/api/company';
-import { BackendBasicErrorData } from '@/schemas/common';
+import { NotificationEvent } from '@/schemas/api/emailNotification';
 import {
-  EmailServerData,
-  emailServerDataResolver
-} from '@/schemas/forms/company';
+  EmailNotificationEventData,
+  emailNotificationEventResolver
+} from '@/schemas/forms/email';
 
+import { useChangeEmailNotificationMutation } from '@/hooks/email-notifcation/emailNotificationMutations';
+
+import { Button } from '@/components/atoms/buttons';
 import { FormCheckbox } from '@/components/atoms/forms';
-import { Textfield } from '@/components/molecules/form-fields';
+import { TextArea, Textfield } from '@/components/molecules/form-fields';
 
-import { FormCard } from '../layout/FormCard';
 import { FormWrapper } from '../wrappers/FormWrapper';
 
 type EmailNotificationEventProps = {
   companyData: Company;
+  notificationEventId: NotificationEvent['id'];
 };
 
 export const EmailNotificationEventForm = ({
-  companyData
+  companyData,
+  notificationEventId
 }: EmailNotificationEventProps) => {
-  const queryClient = useQueryClient();
-  const methods = useForm();
+  const methods = useForm<EmailNotificationEventData>({
+    resolver: emailNotificationEventResolver,
+    defaultValues: companyData.emailNotifications.find(
+      (event) => event.id === notificationEventId
+    )
+  });
 
-  // const methods = useForm<EmailServerData>({
-  //   defaultValues: {
-  //     ...companyData.emailServerConfig
-  //   },
-  //   resolver: emailServerDataResolver
-  // });
+  const {
+    handleSubmit,
+    formState: { errors }
+  } = methods;
 
-  // const {
-  //   handleSubmit,
-  //   formState: { errors }
-  // } = methods;
-
-  // const mutation = useMutation<
-  //   EmailServerConfig,
-  //   ResponseError<BackendBasicErrorData>,
-  //   EmailServerData
-  // >({
-  //   mutationFn: (data: EmailServerData) =>
-  //     changeEmailServerConfig(companyData.id, data), // TODO: make companyId dynamic
-  //   onSuccess: () => {
-  //     return toast.promise(
-  //       (async () => {
-  //         await queryClient.invalidateQueries({
-  //           queryKey: company.all
-  //         });
-  //         // router.refresh();
-  //       })(),
-  //       {
-  //         loading: 'Changing email server settings...',
-  //         success: 'Email server settings changed successfully',
-  //         error: 'Failed to change email server settings'
-  //       }
-  //     );
-  //   },
-  //   onError: (error) => {
-  //     toast.error(error.message);
-  //   }
-  // });
+  const mutation = useChangeEmailNotificationMutation({
+    companyId: companyData.id,
+    notificationEventId
+  });
 
   return (
     <FormWrapper
       methods={methods}
-      onSubmit={() => {
-        // TODO
-      }}
+      onSubmit={handleSubmit((data, e) => {
+        e?.preventDefault();
+
+        mutation.mutate(data);
+      })}
     >
-      <div className="grid md:grid-cols-2">
+      <div className="grid grid-cols-2 items-center">
         <FormCheckbox
           caption="Enable email notification for client"
           name="enabledForClient"
@@ -86,6 +61,24 @@ export const EmailNotificationEventForm = ({
           caption="Enable email notification for employee"
           name="enabledForEmployee"
         />
+        <Textfield
+          wrapperProps="col-span-2"
+          label="Email subject"
+          name="subject"
+          placeholder="Email subject"
+          errorLabel={errors.subject?.message}
+        />
+        <TextArea
+          wrapperProps="col-span-2"
+          label="Email body"
+          className="h-48"
+          name="emailBody"
+          placeholder="Email body"
+          errorLabel={errors.emailBody?.message}
+        />
+        <div className="col-span-2 flex justify-end">
+          <Button type="submit">Save</Button>
+        </div>
       </div>
     </FormWrapper>
   );

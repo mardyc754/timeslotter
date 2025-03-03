@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
-import { emailServerDataSchema } from '../forms/company';
+import { emailServerDataSchema } from '../forms/email';
+import { emailNotificationConfigSchema } from './emailNotification';
 
 export const bookingRulesSchema = z.object({
   id: z.number().int(),
@@ -18,13 +19,8 @@ export const companySchema = z.object({
   phone: z.string(),
   email: z.string().email(),
   bookingRules: bookingRulesSchema.nullable(),
-  emailServerConfig: emailServerDataSchema.nullable()
+  emailServerConfig: emailServerDataSchema.nullable(),
+  emailNotifications: emailNotificationConfigSchema.array()
 });
 
 export type Company = z.infer<typeof companySchema>;
-
-export const emailServerConfigSchema = emailServerDataSchema.extend({
-  id: z.number().int()
-});
-
-export type EmailServerConfig = z.infer<typeof emailServerConfigSchema>;

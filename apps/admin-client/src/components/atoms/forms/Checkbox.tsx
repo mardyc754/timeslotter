@@ -1,6 +1,5 @@
-import React, { type InputHTMLAttributes, forwardRef } from 'react';
+import React, { type InputHTMLAttributes } from 'react';
 
-import { Label } from '@/components/atoms/forms';
 import { Checkbox as ShadcnCheckbox } from '@/components/ui/checkbox';
 
 interface CheckboxProps
@@ -15,28 +14,6 @@ interface CheckboxProps
   // onChange?: (value: boolean) => void;
 }
 
-type CheckboxWrapperProps = {
-  name: string;
-  label?: string;
-  className?: string;
-  children: React.ReactNode;
-};
-
-const CheckboxWrapper = ({
-  name,
-  label,
-  className = '',
-  children
-}: CheckboxWrapperProps) =>
-  label ? (
-    <div className={`flex flex-col ${className}`}>
-      <Label htmlFor={name}>{label}</Label>
-      {children}
-    </div>
-  ) : (
-    <>{children}</>
-  );
-
 const Checkbox = ({
   name,
   label,
@@ -45,26 +22,21 @@ const Checkbox = ({
   ref,
   ...props
 }: CheckboxProps) => {
-  const content = (
-    <div className="flex items-center">
-      <ShadcnCheckbox ref={ref} {...props} />
-      <div className="p-1">
-        <label htmlFor={name} className="text-xs">
+  return (
+    <div className={`flex flex-col gap-1.5 py-4 ${className}`}>
+      {label && (
+        <p className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+          {label}
+        </p>
+      )}
+      <div className="flex items-center gap-1">
+        <ShadcnCheckbox ref={ref} {...props} />
+        <label htmlFor={name} className="text-sm">
           {caption}
         </label>
       </div>
     </div>
   );
-
-  if (label) {
-    return (
-      <CheckboxWrapper name={name} label={label} className={className}>
-        {content}
-      </CheckboxWrapper>
-    );
-  }
-
-  return content;
 };
 
 export default Checkbox;

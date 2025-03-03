@@ -44,3 +44,14 @@ export const emailServerConfigUpsertSchema = z.object({
 export type EmailServerConfigUpsert = z.infer<
   typeof emailServerConfigUpsertSchema
 >;
+
+export const emailNotificationUpsertSchema = z.object({
+  enabledForClient: z.boolean(),
+  enabledForEmployee: z.boolean(),
+  subject: z.string().min(1, { message: 'Subject is required' }),
+  emailBody: z.string().min(1, { message: 'Body is required' })
+});
+
+export type EmailNotificationUpsertData = z.infer<
+  typeof emailNotificationUpsertSchema
+>;
