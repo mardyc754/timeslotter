@@ -16,7 +16,20 @@ import type {
 } from '@/common/prismaTypes';
 
 import { endOfDay, isAfter } from '@/utils/dateUtils';
-import { getVisitStatusDescription } from '@/utils/visitUtils';
+
+import {
+  canceledReservationForClient,
+  canceledVisitPartForClient,
+  canceledVisitPartForEmployee,
+  createdReservationForClient,
+  createdReservationForEmployee,
+  reservationStatusChangedForClient,
+  reservationStatusChangedForEmployee,
+  visitDataChangedForClient,
+  visitDataChangedForEmployee,
+  visitStatusChangedForClient,
+  visitStatusChangedForEmployee
+} from './defaultEmailTemplates';
 
 @Injectable()
 export class EmailService {
@@ -75,30 +88,15 @@ export class EmailService {
     reservation: Reservation,
     visits: VisitWithDetailedVisitPartsAndServices[]
   ) {
-    const { name } = reservation;
+    const { subject, emailBody } = createdReservationForClient(
+      reservation,
+      visits
+    );
 
-    const firstVisitPart = visits[0].visitParts[0];
-    const lastVisit = visits[visits.length - 1];
-    const lastVisitPart = lastVisit.visitParts[lastVisit.visitParts.length - 1];
     return await this.sendEmail(
       client.email,
-      `Reservation with ${name} has been created`,
-      `Your reservation with name ${name} has been created
-Details:
-Start: ${firstVisitPart.startDate}
-End: ${lastVisitPart?.endDate}
-
-Details:
-<ul>
-  ${visits
-    .map((visit) =>
-      visit.visitParts.map(
-        (visitPart) =>
-          `<li>${visitPart.service.name}: ${visitPart.startDate} - ${visitPart.endDate}, ${visitPart.employee.firstName} ${visitPart.employee.lastName}</li>`
-      )
-    )
-    .join('')}
-Thank you for using our service.`,
+      subject,
+      emailBody,
       client.companyId
     );
   }
@@ -108,21 +106,15 @@ Thank you for using our service.`,
     visits: VisitWithDetailedVisitParts[]
   ) {
     employees.forEach(async (employee) => {
+      const { subject, emailBody } = createdReservationForEmployee(
+        employee,
+        visits
+      );
+
       await this.sendEmail(
         employee.email,
-        'Upcoming visits',
-        `You have upcoming visits
-          Details:
-          <ul>
-            ${visits
-              .flatMap((visit) => visit.visitParts)
-              .filter((visitPart) => visitPart.employeeId === employee.id)
-              .map(
-                (visitPart) =>
-                  `<li>${visitPart.service.name}: ${visitPart.startDate} - ${visitPart.endDate}</li>`
-              )}
-          </ul>
-        `,
+        subject,
+        emailBody,
         employee.companyId
       );
     });
@@ -132,22 +124,13 @@ Thank you for using our service.`,
     employee: EmployeeBasicData,
     reservation: ReservationWithVisitPartsWithServices
   ) {
+    const { subject, emailBody } =
+      reservationStatusChangedForEmployee(reservation);
+
     return await this.sendEmail(
       employee.email,
-      'Reservation status change',
-      `Following visits changed status:
-      <ul>
-        ${reservation.visits
-          .flatMap((visit) =>
-            visit.visitParts.map(
-              (visitPart) =>
-                `<li>${visitPart.service.name}: ${visitPart.startDate} - ${visitPart.endDate} - status changed to ${visitPart.status}</li>`
-            )
-          )
-          .join('')}
-      </ul>
-      From client: ${reservation.bookerFirstName} ${reservation.bookerLastName}
-      `,
+      subject,
+      emailBody,
       employee.companyId
     );
   }
@@ -169,6 +152,7 @@ Thank you for using our service.`,
     });
   }
 
+  // TODO: improve this method
   public async informEmployeeAboutUpcomingVisits(
     employee: EmployeeBasicData,
     visits: Prisma.EmployeeGetPayload<{
@@ -199,10 +183,12 @@ Thank you for using our service.`,
     client: ClientBasicData,
     reservation: ReservationWithVisitPartsWithServices
   ) {
+    const { subject, emailBody } =
+      reservationStatusChangedForClient(reservation);
     return await this.sendEmail(
       client.email,
-      'Reservation status change',
-      `Your reservation with name ${reservation.name} has changed status to ${getVisitStatusDescription(reservation.visits.flatMap((visit) => visit.visitParts))}`,
+      subject,
+      emailBody,
       client.companyId
     );
   }
@@ -211,21 +197,12 @@ Thank you for using our service.`,
     client: ClientBasicData,
     visit: VisitWithVisitPartsWithServices
   ) {
-    const { id, visitParts } = visit;
+    const { subject, emailBody } = visitStatusChangedForClient(visit);
+
     return await this.sendEmail(
       client.email,
-      'Visit status change',
-      `Your visit with id ${id} from ${visit.visitParts[0].startDate} has changed status to ${getVisitStatusDescription(visitParts)}
-      Affected services:
-      <ul>
-        ${visitParts
-          .map(
-            (visitPart) =>
-              `<li>${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
-          )
-          .join('')}
-      </ul>
-      `,
+      subject,
+      emailBody,
       client.companyId
     );
   }
@@ -235,31 +212,15 @@ Thank you for using our service.`,
     oldVisit: VisitWithVisitPartsWithServices,
     newVisit: VisitWithVisitPartsWithServices
   ) {
-    const { id, visitParts } = newVisit;
+    const { subject, emailBody } = visitDataChangedForClient(
+      oldVisit,
+      newVisit
+    );
+
     return await this.sendEmail(
       client.email,
-      'Visit data change',
-      `Your visit with id ${id} from ${newVisit.visitParts[0].startDate} has changed data.
-      Old visit data:
-      <ul>
-        ${oldVisit.visitParts
-          .map(
-            (visitPart) =>
-              `<li>${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
-          )
-          .join('')}
-      </ul>
-      
-      New visit data:
-      <ul>
-        ${visitParts
-          .map(
-            (visitPart) =>
-              `<li>${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
-          )
-          .join('')}
-      </ul>
-      `,
+      subject,
+      emailBody,
       client.companyId
     );
   }
@@ -269,32 +230,16 @@ Thank you for using our service.`,
     oldVisit: VisitWithVisitPartsWithEmployeeEmail,
     newVisit: VisitWithVisitPartsWithEmployeeEmail
   ) {
-    const startDate = newVisit.visitParts[0].startDate;
+    const { subject, emailBody } = visitDataChangedForEmployee(
+      employee,
+      oldVisit,
+      newVisit
+    );
 
     return await this.sendEmail(
       employee.email,
-      'Visit data change',
-      `Following visits from ${startDate} have data changed:
-      <ul>
-      ${oldVisit.visitParts
-        .filter((visitPart) => visitPart.employee.email === employee.email)
-        .map(
-          (visitPart) =>
-            `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
-        )
-        .join('')}
-      </ul>
-      New data:
-      <ul>
-        ${newVisit.visitParts
-          .filter((visitPart) => visitPart.employee.email === employee.email)
-          .map(
-            (visitPart) =>
-              `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
-          )
-          .join('')}
-      </ul>
-    `,
+      subject,
+      emailBody,
       employee.companyId
     );
   }
@@ -319,22 +264,15 @@ Thank you for using our service.`,
     employee: EmployeeBasicData,
     visit: VisitWithVisitPartsWithEmployeeEmail
   ) {
-    const startDate = visit.visitParts[0].startDate;
+    const { subject, emailBody } = visitStatusChangedForEmployee(
+      employee,
+      visit
+    );
 
     return await this.sendEmail(
       employee.email,
-      'Visit status change',
-      `Following visits from ${startDate} have changed status:
-      <ul>
-        ${visit.visitParts
-          .filter((visitPart) => visitPart.employee.email === employee.email)
-          .map(
-            (visitPart) =>
-              `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
-          )
-          .join('')}
-      </ul>
-    `,
+      subject,
+      emailBody,
       employee.companyId
     );
   }
@@ -358,21 +296,13 @@ Thank you for using our service.`,
     client: ClientBasicData,
     reservationData: ReservationWithVisitPartsWithServices
   ) {
+    const { subject, emailBody } =
+      canceledReservationForClient(reservationData);
+
     return await this.sendEmail(
       client.email,
-      'Reservation canceled',
-      `Your reservation with name ${reservationData.name} has been canceled
-      Canceled visits:
-      <ul>
-        ${reservationData.visits
-          .flatMap((visit) =>
-            visit.visitParts.map(
-              (visitPart) =>
-                `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
-            )
-          )
-          .join('')}
-      </ul>`,
+      subject,
+      emailBody,
       client.companyId
     );
   }
@@ -381,14 +311,12 @@ Thank you for using our service.`,
     client: ClientBasicData,
     visitPart: VisitPartWithService
   ) {
+    const { subject, emailBody } = canceledVisitPartForClient(visitPart);
+
     return await this.sendEmail(
       client.email,
-      'Visit part canceled',
-      `Your visit part with id ${visitPart.id} has been canceled
-      Service: ${visitPart.service.name}
-      Start: ${visitPart.startDate}
-      End: ${visitPart.endDate}
-      `,
+      subject,
+      emailBody,
       client.companyId
     );
   }
@@ -397,14 +325,12 @@ Thank you for using our service.`,
     employee: EmployeeBasicData,
     visitPart: VisitPartWithService
   ) {
+    const { subject, emailBody } = canceledVisitPartForEmployee(visitPart);
+
     return await this.sendEmail(
       employee.email,
-      'Visit part canceled',
-      `Visit part with id ${visitPart.id} has been canceled
-      Service: ${visitPart.service.name}
-      Start: ${visitPart.startDate}
-      End: ${visitPart.endDate}
-      `,
+      subject,
+      emailBody,
       employee.companyId
     );
   }
