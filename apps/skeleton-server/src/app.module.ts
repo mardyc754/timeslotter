@@ -5,6 +5,7 @@ import {
   RequestMethod
 } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 import { PrismaModule } from '@/common/prisma.module';
 import { PrismaService } from '@/common/prisma.service';
@@ -30,6 +31,7 @@ import { VisitModule } from './visit/visit.module';
     ConfigModule.forRoot({
       isGlobal: true
     }),
+    EventEmitterModule.forRoot(),
     PrismaModule,
     ServiceModule,
     VisitModule,
