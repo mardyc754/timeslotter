@@ -13,11 +13,9 @@ import {
 import { getVisitStatusDescription } from '@/utils/visitUtils';
 
 export const createdReservationForClient = (
-  reservation: Reservation,
+  reservationName: Reservation['name'],
   visits: VisitWithDetailedVisitPartsAndServices[]
 ) => {
-  const { name } = reservation;
-
   const firstVisitPart = visits[0].visitParts[0];
   const lastVisit = visits[visits.length - 1];
   const lastVisitPart = lastVisit.visitParts[lastVisit.visitParts.length - 1];
@@ -44,21 +42,20 @@ Thank you for using our service.`
 };
 
 export const createdReservationForEmployee = (
-  employee: EmployeeBasicData,
-  visits: VisitWithDetailedVisitParts[]
+  reservationName: Reservation['name'],
+  visits: VisitWithDetailedVisitPartsAndServices[]
 ) => {
   return {
     subject: 'Upcoming visits',
     emailBody: `You have upcoming visits
           Details:
           <ul>
-            ${visits
-              .flatMap((visit) => visit.visitParts)
-              .filter((visitPart) => visitPart.employeeId === employee.id)
-              .map(
+            ${visits.map((visit) =>
+              visit.visitParts.map(
                 (visitPart) =>
                   `<li>${visitPart.service.name}: ${visitPart.startDate} - ${visitPart.endDate}</li>`
-              )}
+              )
+            )}
           </ul>
         `
   };
@@ -116,8 +113,7 @@ export const visitStatusChangedForClient = (
 };
 
 export const visitStatusChangedForEmployee = (
-  employee: EmployeeBasicData,
-  visit: VisitWithVisitPartsWithEmployeeEmail
+  visit: VisitWithVisitPartsWithServices
 ) => {
   const startDate = visit.visitParts[0].startDate;
 
@@ -126,7 +122,6 @@ export const visitStatusChangedForEmployee = (
     emailBody: `Following visits from ${startDate} have changed status:
     <ul>
       ${visit.visitParts
-        .filter((visitPart) => visitPart.employee.email === employee.email)
         .map(
           (visitPart) =>
             `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
@@ -169,9 +164,8 @@ export const visitDataChangedForClient = (
 };
 
 export const visitDataChangedForEmployee = (
-  employee: EmployeeBasicData,
-  oldVisit: VisitWithVisitPartsWithEmployeeEmail,
-  newVisit: VisitWithVisitPartsWithEmployeeEmail
+  oldVisit: VisitWithVisitPartsWithServices,
+  newVisit: VisitWithVisitPartsWithServices
 ) => {
   const startDate = newVisit.visitParts[0].startDate;
 
@@ -180,7 +174,6 @@ export const visitDataChangedForEmployee = (
     emailBody: `Following visits from ${startDate} have data changed:
           <ul>
           ${oldVisit.visitParts
-            .filter((visitPart) => visitPart.employee.email === employee.email)
             .map(
               (visitPart) =>
                 `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`
@@ -190,9 +183,6 @@ export const visitDataChangedForEmployee = (
           New data:
           <ul>
             ${newVisit.visitParts
-              .filter(
-                (visitPart) => visitPart.employee.email === employee.email
-              )
               .map(
                 (visitPart) =>
                   `<li>${visitPart.id}: ${visitPart.service.name} ${visitPart.startDate} - ${visitPart.endDate}</li>`

@@ -76,7 +76,7 @@ export class EmailService {
     });
 
     return transporter.sendMail({
-      from: `${companyData.name} <${process.env.EMAIL_USER}>`, // TODO: change to actual company name
+      from: `${companyData.name} <${emailServerConfig.authUser}>`,
       to,
       subject,
       text
@@ -89,7 +89,7 @@ export class EmailService {
     visits: VisitWithDetailedVisitPartsAndServices[]
   ) {
     const { subject, emailBody } = createdReservationForClient(
-      reservation,
+      reservation.name,
       visits
     );
 
@@ -103,12 +103,19 @@ export class EmailService {
 
   public async informEmployeesAboutNewReservation(
     employees: EmployeeBasicData[],
-    visits: VisitWithDetailedVisitParts[]
+    visits: VisitWithDetailedVisitPartsAndServices[]
   ) {
     employees.forEach(async (employee) => {
+      const employeeVisits = visits.filter(
+        (visit) =>
+          visit.visitParts.find(
+            (visitPart) => visitPart.employeeId === employee.id
+          ) !== undefined
+      );
+
       const { subject, emailBody } = createdReservationForEmployee(
-        employee,
-        visits
+        'aaaa', // TODO: change this
+        employeeVisits
       );
 
       await this.sendEmail(
@@ -122,7 +129,7 @@ export class EmailService {
 
   public async informEmployeeAboutReservationStatusChange(
     employee: EmployeeBasicData,
-    reservation: ReservationWithVisitPartsWithServices
+    reservation: ReservationWithDetailedVisitParts
   ) {
     const { subject, emailBody } =
       reservationStatusChangedForEmployee(reservation);
@@ -231,9 +238,18 @@ export class EmailService {
     newVisit: VisitWithVisitPartsWithEmployeeEmail
   ) {
     const { subject, emailBody } = visitDataChangedForEmployee(
-      employee,
-      oldVisit,
-      newVisit
+      {
+        ...oldVisit,
+        visitParts: oldVisit.visitParts.filter(
+          (visitPart) => visitPart.employee.email === employee.email
+        )
+      },
+      {
+        ...newVisit,
+        visitParts: newVisit.visitParts.filter(
+          (visitPart) => visitPart.employee.email === employee.email
+        )
+      }
     );
 
     return await this.sendEmail(
@@ -264,10 +280,12 @@ export class EmailService {
     employee: EmployeeBasicData,
     visit: VisitWithVisitPartsWithEmployeeEmail
   ) {
-    const { subject, emailBody } = visitStatusChangedForEmployee(
-      employee,
-      visit
-    );
+    const { subject, emailBody } = visitStatusChangedForEmployee({
+      ...visit,
+      visitParts: visit.visitParts.filter(
+        (visitPart) => visitPart.employeeId === employee.id
+      )
+    });
 
     return await this.sendEmail(
       employee.email,

@@ -1,4 +1,4 @@
-import { Prisma, Reservation, Visit } from '@prisma/client';
+import { Company, Prisma, Reservation, Visit } from '@prisma/client';
 
 export type VisitWithDetailedVisitParts = Visit &
   Prisma.VisitGetPayload<{
@@ -113,3 +113,8 @@ export type ClientBasicData = Prisma.ClientGetPayload<{
     companyId: true;
   };
 }>;
+
+export type CompanyWithEmailServerConfig = Company &
+  Prisma.CompanyGetPayload<{
+    include: { emailServerConfig: true };
+  }>;
