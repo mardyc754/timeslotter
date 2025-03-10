@@ -5,18 +5,17 @@ import {
   visitDataChangedForEmployee,
   visitStatusChangedForEmployee
 } from '@/email/defaultEmailTemplates';
-import { Reservation } from '@prisma/client';
 import type { createTransport } from 'nodemailer';
 
-import {
-  CompanyWithEmailServerConfig,
-  ReservationWithDetailedVisitParts,
-  VisitPartWithService,
-  VisitWithDetailedVisitParts,
-  VisitWithVisitPartsWithServices
-} from '@/common/prismaTypes';
+import { CompanyWithEmailServerConfig } from '@/common/prismaTypes';
 
 import { EmailNotifier } from './EmailNotifier';
+import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from './events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from './events/reservation-created.event';
+import { VisitCancelledEvent } from './events/visit-cancelled.event';
+import { VisitDataChangedEvent } from './events/visit-data-changed.event';
+import { VisitStatusChangedEvent } from './events/visit-status-changed.event';
 
 export class EmployeeEmailNotifier extends EmailNotifier {
   constructor(
@@ -26,11 +25,11 @@ export class EmployeeEmailNotifier extends EmailNotifier {
     super(transporter, companyData);
   }
 
-  informAboutCreatedReservation(
-    email: string,
-    reservationName: Reservation['name'],
-    visits: VisitWithDetailedVisitParts[]
-  ) {
+  informAboutCreatedReservation({
+    email,
+    reservationName,
+    visits
+  }: ReservationCreatedEvent) {
     const { subject, emailBody } = createdReservationForEmployee(
       reservationName,
       visits
@@ -39,40 +38,37 @@ export class EmployeeEmailNotifier extends EmailNotifier {
     this.sendEmail(email, subject, emailBody);
   }
 
-  informAboutConfirmedReservation(
-    email: string,
-    reservation: ReservationWithDetailedVisitParts
-  ) {
+  informAboutConfirmedReservation({
+    email,
+    reservation
+  }: ReservationConfirmedEvent) {
     const { subject, emailBody } =
       reservationStatusChangedForEmployee(reservation);
 
     this.sendEmail(email, subject, emailBody);
   }
 
-  informAboutCancelledReservation(
-    email: string,
-    reservation: ReservationWithDetailedVisitParts
-  ) {
+  informAboutCancelledReservation({
+    email,
+    reservation
+  }: ReservationCancelledEvent) {
     const { subject, emailBody } =
       reservationStatusChangedForEmployee(reservation);
 
     this.sendEmail(email, subject, emailBody);
   }
 
-  informAboutChangedVisitStatus(
-    email: string,
-    visit: VisitWithVisitPartsWithServices
-  ) {
+  informAboutChangedVisitStatus({ email, visit }: VisitStatusChangedEvent) {
     const { subject, emailBody } = visitStatusChangedForEmployee(visit);
 
     this.sendEmail(email, subject, emailBody);
   }
 
-  informAboutChangedVisitData(
-    email: string,
-    oldVisit: VisitWithVisitPartsWithServices,
-    newVisit: VisitWithVisitPartsWithServices
-  ) {
+  informAboutChangedVisitData({
+    email,
+    oldVisit,
+    newVisit
+  }: VisitDataChangedEvent) {
     const { subject, emailBody } = visitDataChangedForEmployee(
       oldVisit,
       newVisit
@@ -81,16 +77,13 @@ export class EmployeeEmailNotifier extends EmailNotifier {
     this.sendEmail(email, subject, emailBody);
   }
 
-  informAboutCancelledVisit(email: string, visitPart: VisitPartWithService) {
+  informAboutCancelledVisit({ email, visitPart }: VisitCancelledEvent) {
     const { subject, emailBody } = canceledVisitPartForEmployee(visitPart);
 
     this.sendEmail(email, subject, emailBody);
   }
 
-  informAboutCancelledVisitPart(
-    email: string,
-    visitPart: VisitPartWithService
-  ) {
+  informAboutCancelledVisitPart({ email, visitPart }: VisitCancelledEvent) {
     const { subject, emailBody } = canceledVisitPartForEmployee(visitPart);
 
     this.sendEmail(email, subject, emailBody);

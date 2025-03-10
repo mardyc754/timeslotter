@@ -5,12 +5,12 @@ import { Checkbox as ShadcnCheckbox } from '@/components/ui/checkbox';
 interface CheckboxProps
   extends Omit<
     InputHTMLAttributes<HTMLButtonElement>,
-    'type' | 'onChange' | 'name'
+    'type' | 'onChange' | 'name' | 'id'
   > {
   name: string;
   label?: string;
   caption: string;
-  ref: React.Ref<HTMLButtonElement>;
+  ref?: React.Ref<HTMLButtonElement>;
   // onChange?: (value: boolean) => void;
 }
 
@@ -30,7 +30,7 @@ const Checkbox = ({
         </p>
       )}
       <div className="flex items-center gap-1">
-        <ShadcnCheckbox ref={ref} {...props} />
+        <ShadcnCheckbox ref={ref} {...props} id={name} />
         <label htmlFor={name} className="text-sm">
           {caption}
         </label>

@@ -1,47 +1,60 @@
-import { Reservation } from '@prisma/client';
+import { NotImplementedException } from '@nestjs/common';
 
-import {
-  ReservationWithDetailedVisitParts,
-  VisitPartWithService,
-  VisitWithDetailedVisitParts,
-  VisitWithVisitPartsWithServices
-} from '@/common/prismaTypes';
+import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from './events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from './events/reservation-created.event';
+import { VisitCancelledEvent } from './events/visit-cancelled.event';
+import { VisitDataChangedEvent } from './events/visit-data-changed.event';
+import { VisitPartCancelledEvent } from './events/visit-part-cancelled.event';
+import { VisitStatusChangedEvent } from './events/visit-status-changed.event';
 
 export abstract class Notifier {
-  abstract informAboutCreatedReservation(
-    email: string,
-    reservationName: Reservation['name'],
-    visits: VisitWithDetailedVisitParts[]
-  ): void;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  informAboutCreatedReservation(_: ReservationCreatedEvent) {
+    throw new NotImplementedException(
+      'informAboutCreatedReservation method not implemented'
+    );
+  }
 
-  abstract informAboutConfirmedReservation(
-    email: string,
-    reservation: ReservationWithDetailedVisitParts
-  ): void;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  informAboutConfirmedReservation(_: ReservationConfirmedEvent) {
+    throw new NotImplementedException(
+      'informAboutConfirmedReservation method not implemented'
+    );
+  }
 
-  abstract informAboutCancelledReservation(
-    email: string,
-    reservation: ReservationWithDetailedVisitParts
-  ): void;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  informAboutCancelledReservation(_: ReservationCancelledEvent) {
+    throw new NotImplementedException(
+      'informAboutCancelledReservation method not implemented'
+    );
+  }
 
-  abstract informAboutChangedVisitStatus(
-    email: string,
-    visit: VisitWithVisitPartsWithServices
-  ): void;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  informAboutChangedVisitStatus(_: VisitStatusChangedEvent) {
+    throw new NotImplementedException(
+      'informAboutChangedVisitStatus method not implemented'
+    );
+  }
 
-  abstract informAboutChangedVisitData(
-    email: string,
-    oldVisit: VisitWithVisitPartsWithServices,
-    newVisit: VisitWithVisitPartsWithServices
-  ): void;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  informAboutChangedVisitData(_: VisitDataChangedEvent) {
+    throw new NotImplementedException(
+      'informAboutChangedVisitData method not implemented'
+    );
+  }
 
-  abstract informAboutCancelledVisit(
-    email: string,
-    visitPart: VisitPartWithService
-  ): void;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  informAboutCancelledVisit(_: VisitCancelledEvent) {
+    throw new NotImplementedException(
+      'informAboutCancelledVisit method not implemented'
+    );
+  }
 
-  abstract informAboutCancelledVisitPart(
-    email: string,
-    visitPart: VisitPartWithService
-  ): void;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  informAboutCancelledVisitPart(_: VisitPartCancelledEvent) {
+    throw new NotImplementedException(
+      'informAboutCancelledVisitPart method not implemented'
+    );
+  }
 }
