@@ -1,12 +1,9 @@
 import { Reservation } from '@prisma/client';
 
 import {
-  EmployeeBasicData,
   ReservationWithVisitPartsWithServices,
   VisitPartWithService,
-  VisitWithDetailedVisitParts,
   VisitWithDetailedVisitPartsAndServices,
-  VisitWithVisitPartsWithEmployeeEmail,
   VisitWithVisitPartsWithServices
 } from '@/common/prismaTypes';
 
@@ -21,8 +18,8 @@ export const createdReservationForClient = (
   const lastVisitPart = lastVisit.visitParts[lastVisit.visitParts.length - 1];
 
   return {
-    subject: `Reservation with ${name} has been created`,
-    emailBody: `Your reservation with name ${name} has been created
+    subject: `Reservation with the name ${reservationName} has been created`,
+    emailBody: `Your reservation with name ${reservationName} has been created
 Details:
 Start: ${firstVisitPart.startDate}
 End: ${lastVisitPart?.endDate}

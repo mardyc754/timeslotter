@@ -19,7 +19,7 @@ export class NotificationChannel {
     for (const notifier of this.notifiers) {
       const callback = notifier[methodName];
       if (typeof callback === 'function') {
-        (callback as (...args: unknown[]) => void)(...args);
+        (callback as (...args: unknown[]) => void).bind(notifier)(...args);
       } else {
         throw new InternalServerErrorException(
           `Method ${String(methodName)} does not exist or is not callable.`

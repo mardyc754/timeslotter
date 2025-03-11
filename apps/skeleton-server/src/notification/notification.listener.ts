@@ -23,7 +23,7 @@ export class NotificationListener {
         [ClientEmailNotifier, EmployeeEmailNotifier],
         {
           emailServerConfig: {
-            host: process.env.EMAIL_HOST as string,
+            host: 'smtp.gmail.com',
             port: 587,
             secure: process.env.EMAIL_SECURE === 'true',
             authUser: process.env.EMAIL_USER!,
@@ -32,7 +32,7 @@ export class NotificationListener {
             companyId: 1
           },
           name: 'Company name',
-          email: 'test@example.com',
+          email: process.env.EMAIL_USER!, // it can be different than authUser
           id: 1,
           phone: '123456789'
         }
@@ -44,11 +44,10 @@ export class NotificationListener {
     methodName: keyof NotificationChannel,
     ...args: unknown[]
   ) {
-    console.log('invokeMethodOnNotificationManagers', methodName, args);
     for (const manager of this.notificationChannels) {
       const callback = manager[methodName];
       if (typeof callback === 'function') {
-        (callback as (...args: unknown[]) => void)(...args);
+        (callback as (...args: unknown[]) => void).bind(manager)(...args);
       } else {
         throw new Error(
           `Method ${String(methodName)} does not exist or is not callable.`
