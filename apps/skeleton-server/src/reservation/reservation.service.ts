@@ -1,9 +1,12 @@
+import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
+import { ReservationCreatedEvent } from '@/notification/events/reservation-created.event';
 import {
   BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException
 } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   Employee,
   FrequencyValue,
@@ -48,7 +51,10 @@ export type ReservationQueryOptions = RequireAtLeastOne<{
 
 @Injectable()
 export class ReservationService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private eventEmitter: EventEmitter2
+  ) {}
 
   public async getAllReservations(statuses: Status[] = []) {
     return await this.prisma.$transaction(async (tx) => {
@@ -302,7 +308,7 @@ export class ReservationService {
       visit.visitParts.map((visitPart) => visitPart.employee)
     );
 
-    return {
+    const createdReservationData = {
       reservation: rest,
       client,
       // visitParts: visits.flatMap((visit) =>
@@ -314,6 +320,18 @@ export class ReservationService {
       visits,
       employees
     };
+
+    this.eventEmitter.emit(
+      'reservation.created',
+      new ReservationCreatedEvent(
+        client.email,
+        createdReservationData.reservation.name,
+        visits,
+        employees
+      )
+    );
+
+    return createdReservationData.reservation;
   }
 
   public async cancelReservation(name: Reservation['name']) {

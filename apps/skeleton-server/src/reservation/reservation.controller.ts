@@ -43,18 +43,7 @@ export class ReservationController {
   @HttpCode(201)
   @UsePipes(new ZodValidationPipe(reservationCreationSchema))
   async createReservation(@Body() body: ReservationCreationData) {
-    const { reservation, visits, employees, client } =
-      await this.reservationService.createReservation(body);
-
-    this.emailService.informClientAboutCreatedReservation(
-      client,
-      reservation,
-      visits
-    );
-
-    this.emailService.informEmployeesAboutNewReservation(employees, visits);
-
-    return reservation;
+    return await this.reservationService.createReservation(body);
   }
 
   @Put(':name/confirm')

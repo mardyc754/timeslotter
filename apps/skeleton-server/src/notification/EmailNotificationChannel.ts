@@ -1,4 +1,3 @@
-import { InternalServerErrorException } from '@nestjs/common';
 import { EmailServerConfig } from '@prisma/client';
 import { createTransport } from 'nodemailer';
 import { OverrideProperties } from 'type-fest';
@@ -50,18 +49,5 @@ export class EmailNotificationChannel extends NotificationChannel {
         companyData: CompanyWithEmailServerConfig
       ) => EmailNotifier)[]
     ).map((Notifier) => new Notifier(this.transporter, companyData));
-  }
-
-  invokeMethodOnNotifiers(methodName: keyof EmailNotifier, ...args: unknown[]) {
-    for (const notifier of this.notifiers) {
-      const callback = notifier[methodName];
-      if (typeof callback === 'function') {
-        (callback as (...args: unknown[]) => void)(...args);
-      } else {
-        throw new InternalServerErrorException(
-          `Method ${String(methodName)} does not exist or is not callable.`
-        );
-      }
-    }
   }
 }

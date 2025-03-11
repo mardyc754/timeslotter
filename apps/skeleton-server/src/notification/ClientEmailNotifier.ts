@@ -27,7 +27,7 @@ export class ClientEmailNotifier extends EmailNotifier {
   }
 
   informAboutCreatedReservation({
-    email,
+    clientEmail,
     reservationName,
     visits
   }: ReservationCreatedEvent) {
@@ -36,7 +36,7 @@ export class ClientEmailNotifier extends EmailNotifier {
       visits
     );
 
-    this.sendEmail(email, subject, emailBody);
+    this.sendEmail(clientEmail, subject, emailBody);
   }
 
   informAboutConfirmedReservation({

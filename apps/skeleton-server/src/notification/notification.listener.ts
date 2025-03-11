@@ -44,6 +44,7 @@ export class NotificationListener {
     methodName: keyof NotificationChannel,
     ...args: unknown[]
   ) {
+    console.log('invokeMethodOnNotificationManagers', methodName, args);
     for (const manager of this.notificationChannels) {
       const callback = manager[methodName];
       if (typeof callback === 'function') {
@@ -60,9 +61,7 @@ export class NotificationListener {
   async handleReservationCreatedEvent(payload: ReservationCreatedEvent) {
     await this.invokeMethodOnNotificationManagers(
       'informAboutCreatedReservation',
-      payload.email,
-      payload.reservationName,
-      payload.visits
+      payload
     );
   }
 
@@ -70,8 +69,7 @@ export class NotificationListener {
   async handleReservationConfirmedEvent(payload: ReservationConfirmedEvent) {
     await this.invokeMethodOnNotificationManagers(
       'informAboutConfirmedReservation',
-      payload.email,
-      payload.reservation
+      payload
     );
   }
 
@@ -79,8 +77,7 @@ export class NotificationListener {
   async handleReservationCancelledEvent(payload: ReservationCancelledEvent) {
     await this.invokeMethodOnNotificationManagers(
       'informAboutCancelledReservation',
-      payload.email,
-      payload.reservation
+      payload
     );
   }
 
@@ -88,8 +85,7 @@ export class NotificationListener {
   async handleVisitStatusChangedEvent(payload: VisitStatusChangedEvent) {
     await this.invokeMethodOnNotificationManagers(
       'informAboutChangedVisitStatus',
-      payload.email,
-      payload.visit
+      payload
     );
   }
 
@@ -97,9 +93,7 @@ export class NotificationListener {
   async handleVisitDataChangedEvent(payload: VisitDataChangedEvent) {
     await this.invokeMethodOnNotificationManagers(
       'informAboutChangedVisitData',
-      payload.email,
-      payload.oldVisit,
-      payload.newVisit
+      payload
     );
   }
 
@@ -107,8 +101,7 @@ export class NotificationListener {
   async handleVisitCancelledEvent(payload: VisitCancelledEvent) {
     await this.invokeMethodOnNotificationManagers(
       'informAboutCancelledVisit',
-      payload.email,
-      payload.visitPart
+      payload
     );
   }
 
@@ -116,8 +109,7 @@ export class NotificationListener {
   async handleVisitPartCancelledEvent(payload: VisitPartCancelledEvent) {
     await this.invokeMethodOnNotificationManagers(
       'informAboutCancelledVisitPart',
-      payload.email,
-      payload.visitPart
+      payload
     );
   }
 }

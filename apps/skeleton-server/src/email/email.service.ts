@@ -9,7 +9,6 @@ import type {
   ReservationWithDetailedVisitParts,
   ReservationWithVisitPartsWithServices,
   VisitPartWithService,
-  VisitWithDetailedVisitParts,
   VisitWithDetailedVisitPartsAndServices,
   VisitWithVisitPartsWithEmployeeEmail,
   VisitWithVisitPartsWithServices

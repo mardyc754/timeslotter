@@ -26,16 +26,24 @@ export class EmployeeEmailNotifier extends EmailNotifier {
   }
 
   informAboutCreatedReservation({
-    email,
-    reservationName,
-    visits
+    visits,
+    employees
   }: ReservationCreatedEvent) {
-    const { subject, emailBody } = createdReservationForEmployee(
-      reservationName,
-      visits
-    );
+    employees.forEach(async (employee) => {
+      const employeeVisits = visits.filter(
+        (visit) =>
+          visit.visitParts.find(
+            (visitPart) => visitPart.employeeId === employee.id
+          ) !== undefined
+      );
 
-    this.sendEmail(email, subject, emailBody);
+      const { subject, emailBody } = createdReservationForEmployee(
+        'aaaa', // TODO: change this
+        employeeVisits
+      );
+
+      await this.sendEmail(employee.email, subject, emailBody);
+    });
   }
 
   informAboutConfirmedReservation({
