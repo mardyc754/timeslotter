@@ -1,4 +1,3 @@
-import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
 import { ReservationCreatedEvent } from '@/notification/events/reservation-created.event';
 import {
   BadRequestException,
@@ -327,7 +326,8 @@ export class ReservationService {
         client.email,
         createdReservationData.reservation.name,
         visits,
-        employees
+        employees,
+        1 // TODO: hardcoded companyId for now, make it dynamic, passed from the request
       )
     );
 

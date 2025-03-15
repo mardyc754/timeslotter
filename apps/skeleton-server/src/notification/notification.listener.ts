@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 
-import { EmailNotificationChannel } from './channels/email-notification.channel';
-import { NotificationChannel } from './channels/notification.channel';
+import { INotifier } from './common/INotifier';
+import { ClientEmailNotifier } from './email/client-email.notifier';
+import { EmployeeEmailNotifier } from './email/employee-email.notifier';
 import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from './events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from './events/reservation-created.event';
@@ -10,44 +11,29 @@ import { VisitCancelledEvent } from './events/visit-cancelled.event';
 import { VisitDataChangedEvent } from './events/visit-data-changed.event';
 import { VisitPartCancelledEvent } from './events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from './events/visit-status-changed.event';
-import { ClientEmailNotifier } from './notifiers/client-email.notifier';
-import { EmployeeEmailNotifier } from './notifiers/employee-email.notifier';
 
 @Injectable()
 export class NotificationListener {
-  private notificationChannels: NotificationChannel[] = [];
+  private notificationChannels: INotifier[] = [];
 
-  constructor() {
+  constructor(
+    private clientEmailNotifier: ClientEmailNotifier,
+    private employeeEmailNotifier: EmployeeEmailNotifier
+  ) {
     this.notificationChannels = [
-      new EmailNotificationChannel(
-        [ClientEmailNotifier, EmployeeEmailNotifier],
-        {
-          emailServerConfig: {
-            host: 'smtp.gmail.com',
-            port: 587,
-            secure: process.env.EMAIL_SECURE === 'true',
-            authUser: process.env.EMAIL_USER!,
-            authPassword: process.env.EMAIL_PASS!,
-            id: 1,
-            companyId: 1
-          },
-          name: 'Company name',
-          email: process.env.EMAIL_USER!, // it can be different than authUser
-          id: 1,
-          phone: '123456789'
-        }
-      )
+      this.clientEmailNotifier,
+      this.employeeEmailNotifier
     ];
   }
 
-  private async invokeMethodOnNotificationManagers(
-    methodName: keyof NotificationChannel,
+  private async invokeMethodOnNotifiers(
+    methodName: keyof INotifier,
     ...args: unknown[]
   ) {
-    for (const manager of this.notificationChannels) {
-      const callback = manager[methodName];
+    for (const channel of this.notificationChannels) {
+      const callback = channel[methodName];
       if (typeof callback === 'function') {
-        (callback as (...args: unknown[]) => void).bind(manager)(...args);
+        (callback as (...args: unknown[]) => void).bind(channel)(...args);
       } else {
         throw new Error(
           `Method ${String(methodName)} does not exist or is not callable.`
@@ -58,7 +44,7 @@ export class NotificationListener {
 
   @OnEvent('reservation.created')
   async handleReservationCreatedEvent(payload: ReservationCreatedEvent) {
-    await this.invokeMethodOnNotificationManagers(
+    await this.invokeMethodOnNotifiers(
       'informAboutCreatedReservation',
       payload
     );
@@ -66,7 +52,7 @@ export class NotificationListener {
 
   @OnEvent('reservation.confirmed')
   async handleReservationConfirmedEvent(payload: ReservationConfirmedEvent) {
-    await this.invokeMethodOnNotificationManagers(
+    await this.invokeMethodOnNotifiers(
       'informAboutConfirmedReservation',
       payload
     );
@@ -74,7 +60,7 @@ export class NotificationListener {
 
   @OnEvent('reservation.cancelled')
   async handleReservationCancelledEvent(payload: ReservationCancelledEvent) {
-    await this.invokeMethodOnNotificationManagers(
+    await this.invokeMethodOnNotifiers(
       'informAboutCancelledReservation',
       payload
     );
@@ -82,7 +68,7 @@ export class NotificationListener {
 
   @OnEvent('visit.status.changed')
   async handleVisitStatusChangedEvent(payload: VisitStatusChangedEvent) {
-    await this.invokeMethodOnNotificationManagers(
+    await this.invokeMethodOnNotifiers(
       'informAboutChangedVisitStatus',
       payload
     );
@@ -90,23 +76,17 @@ export class NotificationListener {
 
   @OnEvent('visit.data.changed')
   async handleVisitDataChangedEvent(payload: VisitDataChangedEvent) {
-    await this.invokeMethodOnNotificationManagers(
-      'informAboutChangedVisitData',
-      payload
-    );
+    await this.invokeMethodOnNotifiers('informAboutChangedVisitData', payload);
   }
 
   @OnEvent('visit.cancelled')
   async handleVisitCancelledEvent(payload: VisitCancelledEvent) {
-    await this.invokeMethodOnNotificationManagers(
-      'informAboutCancelledVisit',
-      payload
-    );
+    await this.invokeMethodOnNotifiers('informAboutCancelledVisit', payload);
   }
 
   @OnEvent('visitPart.cancelled')
   async handleVisitPartCancelledEvent(payload: VisitPartCancelledEvent) {
-    await this.invokeMethodOnNotificationManagers(
+    await this.invokeMethodOnNotifiers(
       'informAboutCancelledVisitPart',
       payload
     );
