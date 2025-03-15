@@ -9,13 +9,13 @@ import type { createTransport } from 'nodemailer';
 
 import { CompanyWithEmailServerConfig } from '@/common/prismaTypes';
 
-import { EmailNotifier } from './EmailNotifier';
-import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
-import { ReservationConfirmedEvent } from './events/reservation-confirmed.event';
-import { ReservationCreatedEvent } from './events/reservation-created.event';
-import { VisitCancelledEvent } from './events/visit-cancelled.event';
-import { VisitDataChangedEvent } from './events/visit-data-changed.event';
-import { VisitStatusChangedEvent } from './events/visit-status-changed.event';
+import { ReservationCancelledEvent } from '../events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from '../events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from '../events/reservation-created.event';
+import { VisitCancelledEvent } from '../events/visit-cancelled.event';
+import { VisitDataChangedEvent } from '../events/visit-data-changed.event';
+import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
+import { EmailNotifier } from './email.notifier';
 
 export class EmployeeEmailNotifier extends EmailNotifier {
   constructor(

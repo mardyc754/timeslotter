@@ -4,8 +4,8 @@ import { OverrideProperties } from 'type-fest';
 
 import { CompanyWithEmailServerConfig } from '@/common/prismaTypes';
 
-import { EmailNotifier } from './EmailNotifier';
-import { NotificationChannel } from './NotificationChannel';
+import { EmailNotifier } from '../notifiers/email.notifier';
+import { NotificationChannel } from './notification.channel';
 
 export class EmailNotificationChannel extends NotificationChannel {
   private transporter: ReturnType<typeof createTransport>;

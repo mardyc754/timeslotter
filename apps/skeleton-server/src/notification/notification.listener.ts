@@ -1,10 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 
-import { ClientEmailNotifier } from './ClientEmailNotifier';
-import { EmailNotificationChannel } from './EmailNotificationChannel';
-import { EmployeeEmailNotifier } from './EmployeeEmailNotifier';
-import { NotificationChannel } from './NotificationChannel';
+import { EmailNotificationChannel } from './channels/email-notification.channel';
+import { NotificationChannel } from './channels/notification.channel';
 import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from './events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from './events/reservation-created.event';
@@ -12,6 +10,8 @@ import { VisitCancelledEvent } from './events/visit-cancelled.event';
 import { VisitDataChangedEvent } from './events/visit-data-changed.event';
 import { VisitPartCancelledEvent } from './events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from './events/visit-status-changed.event';
+import { ClientEmailNotifier } from './notifiers/client-email.notifier';
+import { EmployeeEmailNotifier } from './notifiers/employee-email.notifier';
 
 @Injectable()
 export class NotificationListener {
