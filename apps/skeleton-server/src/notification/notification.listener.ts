@@ -66,6 +66,7 @@ export class NotificationListener {
     );
   }
 
+  // TODO: we don't have a handler for this event yet or maybe we don't need it
   @OnEvent('visit.status.changed')
   async handleVisitStatusChangedEvent(payload: VisitStatusChangedEvent) {
     await this.invokeMethodOnNotifiers(

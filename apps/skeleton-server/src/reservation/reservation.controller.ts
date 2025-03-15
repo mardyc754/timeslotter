@@ -1,10 +1,8 @@
-import { EmailService } from '@/email/email.service';
 import {
   Body,
   Controller,
   Get,
   HttpCode,
-  NotFoundException,
   Param,
   Post,
   Put,
@@ -24,10 +22,7 @@ import { ReservationService } from './reservation.service';
 
 @Controller('reservations')
 export class ReservationController {
-  constructor(
-    private reservationService: ReservationService,
-    private emailService: EmailService
-  ) {}
+  constructor(private reservationService: ReservationService) {}
 
   @Get()
   async getAllReservations() {
@@ -52,40 +47,14 @@ export class ReservationController {
     @Body(new ZodValidationPipe(reservationConfirmationSchema))
     body: ReservationConfirmationData
   ) {
-    const { employeeId } = body;
-
-    const reservation = await this.reservationService.confirmReservation(
+    return await this.reservationService.confirmReservation(
       name,
-      employeeId
+      body.employeeId
     );
-
-    this.emailService.informClientAboutReservationStatusChange(
-      reservation.client,
-      reservation
-    );
-
-    this.emailService.informEmployeesAboutReservationStatusChange(reservation);
-
-    return reservation;
   }
 
   @Put(':name/cancel')
   async cancelReservation(@Param('name') name: string) {
-    const reservation = await this.reservationService.cancelReservation(name);
-
-    if (!reservation) {
-      throw new NotFoundException({
-        message: `Reservation with name=${name} not found`
-      });
-    }
-
-    this.emailService.informClientAboutCanceledReservation(
-      reservation.client,
-      reservation
-    );
-
-    this.emailService.informEmployeesAboutReservationStatusChange(reservation);
-
-    return reservation;
+    return await this.reservationService.cancelReservation(name);
   }
 }

@@ -3,16 +3,16 @@ import type { Company } from '@prisma/client';
 import { ReservationWithDetailedVisitParts } from '@/common/prismaTypes';
 
 export class ReservationConfirmedEvent {
-  email: string;
+  clientEmail: string;
   reservation: ReservationWithDetailedVisitParts;
   companyId: Company['id'];
 
   constructor(
-    email: string,
+    clientEmail: string,
     reservation: ReservationWithDetailedVisitParts,
     companyId: Company['id']
   ) {
-    this.email = email;
+    this.clientEmail = clientEmail;
     this.reservation = reservation;
     this.companyId = companyId;
   }

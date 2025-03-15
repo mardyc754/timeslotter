@@ -1,3 +1,5 @@
+import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from '@/notification/events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from '@/notification/events/reservation-created.event';
 import {
   BadRequestException,
@@ -302,43 +304,32 @@ export class ReservationService {
       }
     });
 
-    const { visits, client, ...rest } = createdReservation;
+    const { visits, client, ...createdReservationData } = createdReservation;
     const employees = visits.flatMap((visit) =>
       visit.visitParts.map((visitPart) => visitPart.employee)
     );
-
-    const createdReservationData = {
-      reservation: rest,
-      client,
-      // visitParts: visits.flatMap((visit) =>
-      //   visit.visitParts.map((part) => {
-      //     const { employee, ...rest } = part;
-      //     return rest;
-      //   })
-      // ),
-      visits,
-      employees
-    };
 
     this.eventEmitter.emit(
       'reservation.created',
       new ReservationCreatedEvent(
         client.email,
-        createdReservationData.reservation.name,
+        createdReservation.name,
         visits,
         employees,
         1 // TODO: hardcoded companyId for now, make it dynamic, passed from the request
       )
     );
 
-    return createdReservationData.reservation;
+    return createdReservationData;
   }
 
   public async cancelReservation(name: Reservation['name']) {
     // return await this.prisma.$transaction(async (tx) => {
     const oldReservation = await this.getReservationByName(name);
     if (!oldReservation) {
-      return null;
+      throw new NotFoundException({
+        message: `Reservation with name=${name} not found`
+      });
     }
 
     const reservationVisits = await this.prisma.visit.findMany({
@@ -352,13 +343,7 @@ export class ReservationService {
       return oldReservation;
     }
 
-    const visits = reservationVisits;
-
-    if (!visits) {
-      return oldReservation;
-    }
-
-    const visitPartsAfterNow = visits
+    const visitPartsAfterNow = reservationVisits
       .flatMap(({ visitParts }) =>
         visitParts.filter(({ startDate }) => isAfter(startDate, new Date()))
       )
@@ -393,13 +378,22 @@ export class ReservationService {
       }
     });
 
-    const canceledReservation = this.getReservationByName(name);
+    const canceledReservation = await this.getReservationByName(name);
 
     if (!canceledReservation) {
       throw new NotFoundException({
         message: `Reservation with name=${name} not found`
       });
     }
+
+    this.eventEmitter.emit(
+      'reservation.cancelled',
+      new ReservationCancelledEvent(
+        canceledReservation.client.email,
+        canceledReservation,
+        1 // TODO: hardcoded companyId for now, make it dynamic, passed from the request
+      )
+    );
 
     return canceledReservation;
   }
@@ -427,16 +421,14 @@ export class ReservationService {
         });
       }
 
-      const employee = await this.prisma.employee.findUnique({
-        where: { id: employeeId },
-        select: { email: true }
-      });
-
-      if (!employee) {
-        throw new NotFoundException({
-          message: `Employee with id=${employeeId} not found`
-        });
-      }
+      this.eventEmitter.emit(
+        'reservation.confirmed',
+        new ReservationConfirmedEvent(
+          reservation.client.email,
+          reservation,
+          1 // TODO: hardcoded companyId for now, make it dynamic, passed from the request
+        )
+      );
 
       return reservation;
     });

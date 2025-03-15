@@ -3,16 +3,16 @@ import { Company } from '@prisma/client';
 import { VisitWithVisitPartsWithServices } from '@/common/prismaTypes';
 
 export class VisitStatusChangedEvent {
-  email: string;
+  clientEmail: string;
   visit: VisitWithVisitPartsWithServices;
   companyId: Company['id'];
 
   constructor(
-    email: string,
+    clientEmail: string,
     visit: VisitWithVisitPartsWithServices,
     companyId: Company['id']
   ) {
-    this.email = email;
+    this.clientEmail = clientEmail;
     this.visit = visit;
     this.companyId = companyId;
   }

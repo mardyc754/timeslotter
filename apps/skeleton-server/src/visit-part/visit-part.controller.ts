@@ -1,4 +1,3 @@
-import { EmailService } from '@/email/email.service';
 import { Controller, Get, Param, ParseIntPipe, Put } from '@nestjs/common';
 import { VisitPart } from '@prisma/client';
 
@@ -6,10 +5,7 @@ import { VisitPartService } from './visit-part.service';
 
 @Controller('visit-parts')
 export class VisitPartController {
-  constructor(
-    private visitPartService: VisitPartService,
-    private emailService: EmailService
-  ) {}
+  constructor(private visitPartService: VisitPartService) {}
 
   @Get(':id')
   async getVisitPartById(@Param('id', ParseIntPipe) id: VisitPart['id']) {
@@ -18,19 +14,6 @@ export class VisitPartController {
 
   @Put(':id/cancel')
   async cancelVisitPart(@Param('id', ParseIntPipe) id: VisitPart['id']) {
-    const { service, client, ...visitPart } =
-      await this.visitPartService.cancelVisitPart(id);
-
-    this.emailService.informEmployeeAboutCanceledVisitPart(visitPart.employee, {
-      service,
-      ...visitPart
-    });
-
-    this.emailService.informClientAboutCanceledVisitPart(client, {
-      service,
-      ...visitPart
-    });
-
-    return visitPart;
+    return await this.visitPartService.cancelVisitPart(id);
   }
 }

@@ -4,6 +4,7 @@ import {
   ReservationWithVisitPartsWithServices,
   VisitPartWithService,
   VisitWithDetailedVisitPartsAndServices,
+  VisitWithReservationAndVisitParts,
   VisitWithVisitPartsWithServices
 } from '@/common/prismaTypes';
 
@@ -197,6 +198,30 @@ export const canceledVisitPartForClient = (visitPart: VisitPartWithService) => {
     Service: ${visitPart.service.name}
     Start: ${visitPart.startDate}
     End: ${visitPart.endDate}
+    `
+  };
+};
+
+export const canceledVisitForClient = (
+  visit: VisitWithReservationAndVisitParts
+) => {
+  return {
+    subject: 'Visit canceled',
+    emailBody: `Your visit with id ${visit.id} has been canceled
+    Start: ${visit.visitParts[0].startDate}
+    End: ${visit.visitParts[visit.visitParts.length - 1].endDate}
+    `
+  };
+};
+
+export const canceledVisitForEmployee = (
+  visit: VisitWithReservationAndVisitParts
+) => {
+  return {
+    subject: 'Visit canceled',
+    emailBody: `Visit with id ${visit.id} has been canceled
+    Start: ${visit.visitParts[0].startDate}
+    End: ${visit.visitParts[visit.visitParts.length - 1].endDate}
     `
   };
 };

@@ -3,7 +3,7 @@ import { Company } from '@prisma/client';
 import { ReservationWithDetailedVisitParts } from '@/common/prismaTypes';
 
 export class ReservationCancelledEvent {
-  email: string;
+  clientEmail: string;
   reservation: ReservationWithDetailedVisitParts;
   companyId: Company['id'];
 
@@ -12,7 +12,7 @@ export class ReservationCancelledEvent {
     reservation: ReservationWithDetailedVisitParts,
     companyId: Company['id']
   ) {
-    this.email = email;
+    this.clientEmail = email;
     this.reservation = reservation;
     this.companyId = companyId;
   }

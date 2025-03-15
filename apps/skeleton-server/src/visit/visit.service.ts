@@ -3,6 +3,7 @@ import {
   Injectable,
   NotFoundException
 } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Status, type Visit, VisitPart } from '@prisma/client';
 
 import { prismaExclude } from '@/lib/prismaExclude';
@@ -22,7 +23,10 @@ import {
 
 @Injectable()
 export class VisitService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private eventEmitter: EventEmitter2
+  ) {}
 
   public async getAllVisits() {
     return await this.prisma.visit.findMany();
@@ -122,7 +126,14 @@ export class VisitService {
         }
       });
 
-      return { oldVisit, visit };
+      this.eventEmitter.emit('visit.data.changed', {
+        clientEmail: visit.reservation.client.email,
+        oldVisit,
+        visit,
+        companyId: 1
+      });
+
+      return visit;
     });
   }
 
@@ -183,6 +194,12 @@ export class VisitService {
           message: `Visit with id=${id} not found`
         });
       }
+
+      this.eventEmitter.emit('visit.cancelled', {
+        email: cancelledVisit.reservation.client.email,
+        visit: cancelledVisit,
+        companyId: 1
+      });
 
       return cancelledVisit;
     });

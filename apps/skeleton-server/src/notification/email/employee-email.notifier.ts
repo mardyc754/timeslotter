@@ -1,10 +1,11 @@
 import {
+  canceledVisitForEmployee,
   canceledVisitPartForEmployee,
   createdReservationForEmployee,
   reservationStatusChangedForEmployee,
   visitDataChangedForEmployee,
   visitStatusChangedForEmployee
-} from '@/email/defaultEmailTemplates';
+} from '@/notification/utils/defaultEmailTemplates';
 import { Injectable } from '@nestjs/common';
 
 import { INotifier } from '../common/INotifier';
@@ -13,6 +14,7 @@ import { ReservationConfirmedEvent } from '../events/reservation-confirmed.event
 import { ReservationCreatedEvent } from '../events/reservation-created.event';
 import { VisitCancelledEvent } from '../events/visit-cancelled.event';
 import { VisitDataChangedEvent } from '../events/visit-data-changed.event';
+import { VisitPartCancelledEvent } from '../events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
 import { EmailConfigService } from './email-config.service';
 
@@ -51,95 +53,145 @@ export class EmployeeEmailNotifier implements INotifier {
   }
 
   async informAboutConfirmedReservation({
-    email,
     reservation,
     companyId
   }: ReservationConfirmedEvent) {
-    const { subject, emailBody } =
-      reservationStatusChangedForEmployee(reservation);
+    const uniqueEmployees = reservation.visits
+      .flatMap((visit) =>
+        visit.visitParts.map((visitPart) => visitPart.employee)
+      )
+      .filter(
+        (emp, index, self) =>
+          index === self.findIndex((employee) => employee.id === emp.id)
+      );
 
-    await this.emailConfigService.sendEmail(
-      email,
-      subject,
-      emailBody,
-      companyId
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        const { subject, emailBody } =
+          reservationStatusChangedForEmployee(reservation);
+
+        await this.emailConfigService.sendEmail(
+          employee.email,
+          subject,
+          emailBody,
+          companyId
+        );
+      })
     );
   }
 
   async informAboutCancelledReservation({
-    email,
     reservation,
     companyId
   }: ReservationCancelledEvent) {
-    const { subject, emailBody } =
-      reservationStatusChangedForEmployee(reservation);
+    const uniqueEmployees = reservation.visits
+      .flatMap((visit) =>
+        visit.visitParts.map((visitPart) => visitPart.employee)
+      )
+      .filter(
+        (emp, index, self) =>
+          index === self.findIndex((employee) => employee.id === emp.id)
+      );
 
-    await this.emailConfigService.sendEmail(
-      email,
-      subject,
-      emailBody,
-      companyId
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        const { subject, emailBody } =
+          reservationStatusChangedForEmployee(reservation);
+
+        await this.emailConfigService.sendEmail(
+          employee.email,
+          subject,
+          emailBody,
+          companyId
+        );
+      })
     );
   }
 
   async informAboutChangedVisitStatus({
-    email,
     visit,
     companyId
   }: VisitStatusChangedEvent) {
-    const { subject, emailBody } = visitStatusChangedForEmployee(visit);
+    const uniqueEmployees = visit.visitParts
+      .map((visitPart) => visitPart.employee)
+      .filter(
+        (emp, index, self) =>
+          index === self.findIndex((employee) => employee.id === emp.id)
+      );
 
-    await this.emailConfigService.sendEmail(
-      email,
-      subject,
-      emailBody,
-      companyId
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        const { subject, emailBody } = visitStatusChangedForEmployee(visit);
+
+        await this.emailConfigService.sendEmail(
+          employee.email,
+          subject,
+          emailBody,
+          companyId
+        );
+      })
     );
   }
 
   async informAboutChangedVisitData({
-    email,
     oldVisit,
     newVisit,
     companyId
   }: VisitDataChangedEvent) {
-    const { subject, emailBody } = visitDataChangedForEmployee(
-      oldVisit,
-      newVisit
-    );
+    const uniqueEmployees = newVisit.visitParts
+      .map((visitPart) => visitPart.employee)
+      .filter(
+        (emp, index, self) =>
+          index === self.findIndex((employee) => employee.id === emp.id)
+      );
 
-    await this.emailConfigService.sendEmail(
-      email,
-      subject,
-      emailBody,
-      companyId
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        const { subject, emailBody } = visitDataChangedForEmployee(
+          oldVisit,
+          newVisit
+        );
+
+        await this.emailConfigService.sendEmail(
+          employee.email,
+          subject,
+          emailBody,
+          companyId
+        );
+      })
     );
   }
 
-  async informAboutCancelledVisit({
-    email,
-    visitPart,
-    companyId
-  }: VisitCancelledEvent) {
-    const { subject, emailBody } = canceledVisitPartForEmployee(visitPart);
+  async informAboutCancelledVisit({ visit, companyId }: VisitCancelledEvent) {
+    const uniqueEmployees = visit.visitParts
+      .map((visitPart) => visitPart.employee)
+      .filter(
+        (emp, index, self) =>
+          index === self.findIndex((employee) => employee.id === emp.id)
+      );
 
-    await this.emailConfigService.sendEmail(
-      email,
-      subject,
-      emailBody,
-      companyId
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        const { subject, emailBody } = canceledVisitForEmployee(visit);
+
+        await this.emailConfigService.sendEmail(
+          employee.email,
+          subject,
+          emailBody,
+          companyId
+        );
+      })
     );
   }
 
   async informAboutCancelledVisitPart({
-    email,
     visitPart,
     companyId
-  }: VisitCancelledEvent) {
+  }: VisitPartCancelledEvent) {
     const { subject, emailBody } = canceledVisitPartForEmployee(visitPart);
 
     await this.emailConfigService.sendEmail(
-      email,
+      visitPart.employee.email,
       subject,
       emailBody,
       companyId

@@ -1,11 +1,12 @@
 import {
   canceledReservationForClient,
+  canceledVisitForClient,
   canceledVisitPartForClient,
   createdReservationForClient,
   reservationStatusChangedForClient,
   visitDataChangedForClient,
   visitStatusChangedForClient
-} from '@/email/defaultEmailTemplates';
+} from '@/notification/utils/defaultEmailTemplates';
 import { Injectable } from '@nestjs/common';
 
 import { INotifier } from '../common/INotifier';
@@ -14,6 +15,7 @@ import { ReservationConfirmedEvent } from '../events/reservation-confirmed.event
 import { ReservationCreatedEvent } from '../events/reservation-created.event';
 import { VisitCancelledEvent } from '../events/visit-cancelled.event';
 import { VisitDataChangedEvent } from '../events/visit-data-changed.event';
+import { VisitPartCancelledEvent } from '../events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
 import { EmailConfigService } from './email-config.service';
 
@@ -41,14 +43,14 @@ export class ClientEmailNotifier implements INotifier {
   }
 
   async informAboutConfirmedReservation({
-    email,
+    clientEmail,
     reservation,
     companyId
   }: ReservationConfirmedEvent) {
     const { subject, emailBody } =
       reservationStatusChangedForClient(reservation);
     await this.emailConfigService.sendEmail(
-      email,
+      clientEmail,
       subject,
       emailBody,
       companyId
@@ -56,14 +58,14 @@ export class ClientEmailNotifier implements INotifier {
   }
 
   async informAboutCancelledReservation({
-    email,
+    clientEmail,
     reservation,
     companyId
   }: ReservationCancelledEvent) {
     const { subject, emailBody } = canceledReservationForClient(reservation);
 
     await this.emailConfigService.sendEmail(
-      email,
+      clientEmail,
       subject,
       emailBody,
       companyId
@@ -71,14 +73,14 @@ export class ClientEmailNotifier implements INotifier {
   }
 
   async informAboutChangedVisitStatus({
-    email,
+    clientEmail,
     visit,
     companyId
   }: VisitStatusChangedEvent) {
     const { subject, emailBody } = visitStatusChangedForClient(visit);
 
     return await this.emailConfigService.sendEmail(
-      email,
+      clientEmail,
       subject,
       emailBody,
       companyId
@@ -86,7 +88,7 @@ export class ClientEmailNotifier implements INotifier {
   }
 
   async informAboutChangedVisitData({
-    email,
+    clientEmail,
     oldVisit,
     newVisit,
     companyId
@@ -97,7 +99,7 @@ export class ClientEmailNotifier implements INotifier {
     );
 
     await this.emailConfigService.sendEmail(
-      email,
+      clientEmail,
       subject,
       emailBody,
       companyId
@@ -105,14 +107,14 @@ export class ClientEmailNotifier implements INotifier {
   }
 
   async informAboutCancelledVisit({
-    email,
-    visitPart,
+    clientEmail,
+    visit,
     companyId
   }: VisitCancelledEvent) {
-    const { subject, emailBody } = canceledVisitPartForClient(visitPart);
+    const { subject, emailBody } = canceledVisitForClient(visit);
 
     await this.emailConfigService.sendEmail(
-      email,
+      clientEmail,
       subject,
       emailBody,
       companyId
@@ -120,14 +122,14 @@ export class ClientEmailNotifier implements INotifier {
   }
 
   async informAboutCancelledVisitPart({
-    email,
+    clientEmail,
     visitPart,
     companyId
-  }: VisitCancelledEvent) {
+  }: VisitPartCancelledEvent) {
     const { subject, emailBody } = canceledVisitPartForClient(visitPart);
 
     await this.emailConfigService.sendEmail(
-      email,
+      clientEmail,
       subject,
       emailBody,
       companyId

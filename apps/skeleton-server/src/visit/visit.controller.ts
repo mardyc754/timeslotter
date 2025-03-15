@@ -1,4 +1,3 @@
-import { EmailService } from '@/email/email.service';
 import {
   Body,
   Controller,
@@ -17,10 +16,7 @@ import { VisitService } from './visit.service';
 
 @Controller('visits')
 export class VisitController {
-  constructor(
-    private visitService: VisitService,
-    private emailService: EmailService
-  ) {}
+  constructor(private visitService: VisitService) {}
 
   @Get(':id')
   async getVisitById(@Param('id', ParseIntPipe) id: Visit['id']) {
@@ -32,33 +28,14 @@ export class VisitController {
     @Param('id', ParseIntPipe) id: Visit['id'],
     @Body(new ZodValidationPipe(changeVisitDataSchema)) body: ChangeVisitData
   ) {
-    const { oldVisit, visit } = await this.visitService.changeVisitData({
+    return await this.visitService.changeVisitData({
       ...body,
       id
     });
-
-    this.emailService.informClientAboutVisitDataChange(
-      visit.reservation.client,
-      oldVisit,
-      visit
-    );
-
-    this.emailService.informEmployeesAboutVisitDataChange(oldVisit, visit);
-
-    return visit;
   }
 
   @Put(':id/cancel')
   async cancelVisit(@Param('id', ParseIntPipe) id: Visit['id']) {
-    const visit = await this.visitService.cancelVisit(id);
-
-    this.emailService.informClientAboutVisitStatusChange(
-      visit.reservation.client,
-      visit
-    );
-
-    this.emailService.informEmployeesAboutVisitStatusChange(visit);
-
-    return visit;
+    return await this.visitService.cancelVisit(id);
   }
 }

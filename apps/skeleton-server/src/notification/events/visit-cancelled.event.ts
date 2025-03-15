@@ -1,19 +1,19 @@
 import { Company } from '@prisma/client';
 
-import { VisitPartWithService } from '@/common/prismaTypes';
+import { VisitWithReservationAndVisitParts } from '@/common/prismaTypes';
 
 export class VisitCancelledEvent {
-  email: string;
-  visitPart: VisitPartWithService;
+  clientEmail: string;
+  visit: VisitWithReservationAndVisitParts;
   companyId: Company['id'];
 
   constructor(
-    email: string,
-    visitPart: VisitPartWithService,
+    clientEmail: string,
+    visit: VisitWithReservationAndVisitParts,
     companyId: Company['id']
   ) {
-    this.email = email;
-    this.visitPart = visitPart;
+    this.clientEmail = clientEmail;
+    this.visit = visit;
     this.companyId = companyId;
   }
 }

@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Reservation, Status, type Visit, VisitPart } from '@prisma/client';
 import { omit } from 'lodash';
 
@@ -8,7 +9,10 @@ import { selectEmployee, serviceWithUnit } from '@/queries/serviceQuery';
 
 @Injectable()
 export class VisitPartService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private eventEmitter: EventEmitter2
+  ) {}
 
   public async getVisitPartById(id: VisitPart['id']) {
     const visitPart = await this.prisma.visitPart.findUnique({
@@ -71,11 +75,15 @@ export class VisitPartService {
       });
     }
 
+    this.eventEmitter.emit('visitPart.cancelled', {
+      email: canceledVisitPart.visit.reservation.client.email,
+      visitPart: canceledVisitPart
+    });
+
     return {
-      ...omit(canceledVisitPart, 'employeeService', 'visit'),
+      ...omit(canceledVisitPart, 'employeeService', 'visit', 'service'),
       includeDetergents: canceledVisitPart.visit.detergentsCost.toNumber() > 0,
-      employee: canceledVisitPart.employee,
-      client: canceledVisitPart.visit.reservation.client
+      employee: canceledVisitPart.employee
     };
   }
 

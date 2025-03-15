@@ -17,7 +17,6 @@ export class EmailConfigService {
   ) {
     const companyData = await this.prismaService.company.findUnique({
       where: { id: companyId },
-      // where: { id: 1 },
       include: { emailServerConfig: true }
     });
 
