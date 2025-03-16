@@ -25,8 +25,7 @@ export class EmailNotificationService {
       await this.prismaService.notificationEvent.findFirst({
         where: {
           name: notificationType
-        },
-        select: { id: true }
+        }
       });
 
     if (!notificationEvent) return null;
@@ -37,9 +36,6 @@ export class EmailNotificationService {
           companyId_notificationEventId: {
             companyId: payload.companyId,
             notificationEventId: notificationEvent.id
-          },
-          notificationEvent: {
-            name: notificationType
           }
         }
       });
@@ -47,7 +43,9 @@ export class EmailNotificationService {
     return emailNotificationConfig
       ? {
           subject: emailNotificationConfig.subject,
-          emailBody: emailNotificationConfig.emailBody
+          emailBody: emailNotificationConfig.emailBody,
+          enabledForClient: emailNotificationConfig.enabledForClient,
+          enabledForEmployee: emailNotificationConfig.enabledForEmployee
         }
       : null;
   }

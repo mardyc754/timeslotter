@@ -1,0 +1,97 @@
+import { NotificationEvent } from '@/notification/events/notification.event';
+import { Injectable } from '@nestjs/common';
+
+import { INotifier } from '../../common/INotifier';
+import { ReservationCancelledEvent } from '../../events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from '../../events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from '../../events/reservation-created.event';
+import { VisitCancelledEvent } from '../../events/visit-cancelled.event';
+import { VisitDataChangedEvent } from '../../events/visit-data-changed.event';
+import { VisitPartCancelledEvent } from '../../events/visit-part-cancelled.event';
+import { VisitStatusChangedEvent } from '../../events/visit-status-changed.event';
+import { EmailConfigService } from '../email-config.service';
+import { EmailNotificationService } from '../email-notification.service';
+import { EmailNotificationData, EmailPayloadSendData } from './types';
+
+@Injectable()
+export class ClientEmailNotifier implements INotifier {
+  constructor(
+    private emailConfigService: EmailConfigService,
+    private emailNotificationService: EmailNotificationService
+  ) {}
+
+  private async sendEmailIfEnabled<T extends NotificationEvent>(
+    callback: (payload: T) => Promise<EmailNotificationData | null>,
+    payload: T,
+    payloadSendData: EmailPayloadSendData
+  ) {
+    const result = await callback(payload);
+    if (!result?.enabledForClient) return null;
+
+    const { subject, emailBody } = result;
+    const { email, companyId } = payloadSendData;
+
+    return await this.emailConfigService.sendEmail(
+      email,
+      subject,
+      emailBody,
+      companyId
+    );
+  }
+
+  async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.reservationCreated,
+      payload,
+      { email: payload.clientEmail, companyId: payload.companyId }
+    );
+  }
+
+  async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.reservationConfirmed,
+      payload,
+      { email: payload.clientEmail, companyId: payload.companyId }
+    );
+  }
+
+  async informAboutCancelledReservation(payload: ReservationCancelledEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.reservationCancelled,
+      payload,
+      { email: payload.clientEmail, companyId: payload.companyId }
+    );
+  }
+
+  async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.visitStatusChanged,
+      payload,
+      { email: payload.clientEmail, companyId: payload.companyId }
+    );
+  }
+
+  async informAboutChangedVisitData(payload: VisitDataChangedEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.visitDataChanged,
+      payload,
+      { email: payload.clientEmail, companyId: payload.companyId }
+    );
+  }
+
+  async informAboutCancelledVisit(payload: VisitCancelledEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.visitCancelled,
+      payload,
+      { email: payload.clientEmail, companyId: payload.companyId }
+    );
+  }
+
+  async informAboutCancelledVisitPart(payload: VisitPartCancelledEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.visitPartCancelled,
+      payload,
+      { email: payload.clientEmail, companyId: payload.companyId }
+    );
+  }
+}

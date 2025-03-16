@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 
 import { INotifier } from './common/INotifier';
-import { ClientEmailNotifier } from './email/client-email.notifier';
-import { EmployeeEmailNotifier } from './email/employee-email.notifier';
+import { ClientEmailNotifier } from './email/notifiers/client-email.notifier';
+import { EmployeeEmailNotifier } from './email/notifiers/employee-email.notifier';
 import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from './events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from './events/reservation-created.event';
