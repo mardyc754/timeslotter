@@ -23,7 +23,7 @@ const OrderServicePage = async ({
   const data = await getServiceById((await params).id);
 
   const currentStep = isFinite(parseInt((await searchParams).currentStep))
-    ? parseInt(searchParams.currentStep)
+    ? parseInt(await searchParams.currentStep)
     : 0;
 
   return (

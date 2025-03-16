@@ -34,7 +34,7 @@ const OrderErrorPage = async ({ searchParams }: OrderErrorPageProps) => {
         <p>Error when adding a new order service:</p>
         <p>
           <span className="font-emphasize">Error message:</span>{' '}
-          {searchParams.message}
+          {await searchParams.message}
         </p>
       </ResultPageWrapper>
     </HydrationBoundary>
