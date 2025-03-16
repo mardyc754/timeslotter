@@ -38,7 +38,9 @@ export class EmailNotificationService {
     data: EmailNotificationUpsertData
   ) {
     return await this.prisma.emailNotification.upsert({
-      where: { companyId, notificationEventId },
+      where: {
+        companyId_notificationEventId: { companyId, notificationEventId }
+      },
       create: {
         companyId: companyId,
         notificationEventId: notificationEventId,

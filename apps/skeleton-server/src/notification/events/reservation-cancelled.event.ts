@@ -2,18 +2,21 @@ import { Company } from '@prisma/client';
 
 import { ReservationWithDetailedVisitParts } from '@/common/prismaTypes';
 
-export class ReservationCancelledEvent {
+import { NotificationType } from '../common/constants';
+import { NotificationEvent } from './notification.event';
+
+export class ReservationCancelledEvent extends NotificationEvent {
   clientEmail: string;
   reservation: ReservationWithDetailedVisitParts;
-  companyId: Company['id'];
 
   constructor(
     email: string,
     reservation: ReservationWithDetailedVisitParts,
     companyId: Company['id']
   ) {
+    super(NotificationType.RESERVATION_CANCELLED, companyId);
+
     this.clientEmail = email;
     this.reservation = reservation;
-    this.companyId = companyId;
   }
 }

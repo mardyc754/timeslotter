@@ -1,0 +1,100 @@
+import { Injectable } from '@nestjs/common';
+import { ValueOf } from 'type-fest';
+
+import { PrismaService } from '@/common/prisma.service';
+
+import { NotificationType } from '../common/constants';
+import { NotificationEvent } from '../events/notification.event';
+import { ReservationCancelledEvent } from '../events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from '../events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from '../events/reservation-created.event';
+import { VisitCancelledEvent } from '../events/visit-cancelled.event';
+import { VisitDataChangedEvent } from '../events/visit-data-changed.event';
+import { VisitPartCancelledEvent } from '../events/visit-part-cancelled.event';
+import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
+
+@Injectable()
+export class EmailNotificationService {
+  constructor(private prismaService: PrismaService) {}
+
+  private async getEmailData<T extends NotificationEvent>(
+    payload: T,
+    notificationType: ValueOf<typeof NotificationType>
+  ) {
+    const notificationEvent =
+      await this.prismaService.notificationEvent.findFirst({
+        where: {
+          name: notificationType
+        },
+        select: { id: true }
+      });
+
+    if (!notificationEvent) return null;
+
+    const emailNotificationConfig =
+      await this.prismaService.emailNotification.findUnique({
+        where: {
+          companyId_notificationEventId: {
+            companyId: payload.companyId,
+            notificationEventId: notificationEvent.id
+          },
+          notificationEvent: {
+            name: notificationType
+          }
+        }
+      });
+
+    return emailNotificationConfig
+      ? {
+          subject: emailNotificationConfig.subject,
+          emailBody: emailNotificationConfig.emailBody
+        }
+      : null;
+  }
+
+  async reservationCreated(payload: ReservationCreatedEvent) {
+    return await this.getEmailData(
+      payload,
+      NotificationType.RESERVATION_CREATED
+    );
+  }
+
+  async reservationConfirmed(payload: ReservationConfirmedEvent) {
+    return await this.getEmailData(
+      payload,
+      NotificationType.RESERVATION_CONFIRMED
+    );
+  }
+
+  async reservationCancelled(payload: ReservationCancelledEvent) {
+    return await this.getEmailData(
+      payload,
+      NotificationType.RESERVATION_CANCELLED
+    );
+  }
+
+  async visitStatusChanged(payload: VisitStatusChangedEvent) {
+    return await this.getEmailData(
+      payload,
+      NotificationType.VISIT_STATUS_CHANGED
+    );
+  }
+
+  async visitDataChanged(payload: VisitDataChangedEvent) {
+    return await this.getEmailData(
+      payload,
+      NotificationType.VISIT_DATA_CHANGED
+    );
+  }
+
+  async visitCancelled(payload: VisitCancelledEvent) {
+    return await this.getEmailData(payload, NotificationType.VISIT_CANCELLED);
+  }
+
+  async visitPartCancelled(payload: VisitPartCancelledEvent) {
+    return await this.getEmailData(
+      payload,
+      NotificationType.VISIT_PART_CANCELLED
+    );
+  }
+}

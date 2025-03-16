@@ -216,16 +216,18 @@ model EmailNotification {
   id                              Int                           @id @default(autoincrement())
   subject                         String
   emailBody                       String                        @db.Text
-  companyId                       Int                           @unique
+  companyId                       Int                           
   company                         Company?                      @relation(fields: [companyId], references: [id])
   notificationEventId             Int
   notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
   enabledForClient                Boolean                       @default(false)
   enabledForEmployee              Boolean                       @default(false)
+
+  @@unique([companyId, notificationEventId])
 }
 
 model NotificationEvent {
   id                              Int                           @id @default(autoincrement())
-  name                            String
+  name                            String                        @unique
   emailNotifications              EmailNotification[]
 }

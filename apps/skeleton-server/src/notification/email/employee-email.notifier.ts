@@ -5,7 +5,7 @@ import {
   reservationStatusChangedForEmployee,
   visitDataChangedForEmployee,
   visitStatusChangedForEmployee
-} from '@/notification/utils/defaultEmailTemplates';
+} from '@/notification/utils/employeeEmailTemplates';
 import { Injectable } from '@nestjs/common';
 
 import { INotifier } from '../common/INotifier';
@@ -17,17 +17,18 @@ import { VisitDataChangedEvent } from '../events/visit-data-changed.event';
 import { VisitPartCancelledEvent } from '../events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
 import { EmailConfigService } from './email-config.service';
+import { EmailNotificationService } from './email-notification.service';
 
 @Injectable()
 export class EmployeeEmailNotifier implements INotifier {
-  constructor(private emailConfigService: EmailConfigService) {}
+  constructor(
+    private emailConfigService: EmailConfigService,
+    private emailNotificationService: EmailNotificationService
+  ) {}
 
-  async informAboutCreatedReservation({
-    visits,
-    employees,
-    reservationName,
-    companyId
-  }: ReservationCreatedEvent) {
+  async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
+    const { visits, employees, reservationName, companyId } = payload;
+
     await Promise.all(
       employees.map(async (employee) => {
         const employeeVisits = visits.filter(
@@ -37,10 +38,9 @@ export class EmployeeEmailNotifier implements INotifier {
             ) !== undefined
         );
 
-        const { subject, emailBody } = createdReservationForEmployee(
-          reservationName,
-          employeeVisits
-        );
+        const { subject, emailBody } =
+          (await this.emailNotificationService.reservationCreated(payload)) ??
+          createdReservationForEmployee(reservationName, employeeVisits);
 
         await this.emailConfigService.sendEmail(
           employee.email,
@@ -52,10 +52,9 @@ export class EmployeeEmailNotifier implements INotifier {
     );
   }
 
-  async informAboutConfirmedReservation({
-    reservation,
-    companyId
-  }: ReservationConfirmedEvent) {
+  async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
+    const { reservation, companyId } = payload;
+
     const uniqueEmployees = reservation.visits
       .flatMap((visit) =>
         visit.visitParts.map((visitPart) => visitPart.employee)
@@ -68,6 +67,7 @@ export class EmployeeEmailNotifier implements INotifier {
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
         const { subject, emailBody } =
+          (await this.emailNotificationService.reservationConfirmed(payload)) ??
           reservationStatusChangedForEmployee(reservation);
 
         await this.emailConfigService.sendEmail(
@@ -80,10 +80,9 @@ export class EmployeeEmailNotifier implements INotifier {
     );
   }
 
-  async informAboutCancelledReservation({
-    reservation,
-    companyId
-  }: ReservationCancelledEvent) {
+  async informAboutCancelledReservation(payload: ReservationCancelledEvent) {
+    const { reservation, companyId } = payload;
+
     const uniqueEmployees = reservation.visits
       .flatMap((visit) =>
         visit.visitParts.map((visitPart) => visitPart.employee)
@@ -96,6 +95,7 @@ export class EmployeeEmailNotifier implements INotifier {
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
         const { subject, emailBody } =
+          (await this.emailNotificationService.reservationCancelled(payload)) ??
           reservationStatusChangedForEmployee(reservation);
 
         await this.emailConfigService.sendEmail(
@@ -108,10 +108,9 @@ export class EmployeeEmailNotifier implements INotifier {
     );
   }
 
-  async informAboutChangedVisitStatus({
-    visit,
-    companyId
-  }: VisitStatusChangedEvent) {
+  async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
+    const { visit, companyId } = payload;
+
     const uniqueEmployees = visit.visitParts
       .map((visitPart) => visitPart.employee)
       .filter(
@@ -121,7 +120,9 @@ export class EmployeeEmailNotifier implements INotifier {
 
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
-        const { subject, emailBody } = visitStatusChangedForEmployee(visit);
+        const { subject, emailBody } =
+          (await this.emailNotificationService.visitStatusChanged(payload)) ??
+          visitStatusChangedForEmployee(visit);
 
         await this.emailConfigService.sendEmail(
           employee.email,
@@ -133,11 +134,8 @@ export class EmployeeEmailNotifier implements INotifier {
     );
   }
 
-  async informAboutChangedVisitData({
-    oldVisit,
-    newVisit,
-    companyId
-  }: VisitDataChangedEvent) {
+  async informAboutChangedVisitData(payload: VisitDataChangedEvent) {
+    const { oldVisit, newVisit, companyId } = payload;
     const uniqueEmployees = newVisit.visitParts
       .map((visitPart) => visitPart.employee)
       .filter(
@@ -147,10 +145,9 @@ export class EmployeeEmailNotifier implements INotifier {
 
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
-        const { subject, emailBody } = visitDataChangedForEmployee(
-          oldVisit,
-          newVisit
-        );
+        const { subject, emailBody } =
+          (await this.emailNotificationService.visitDataChanged(payload)) ??
+          visitDataChangedForEmployee(oldVisit, newVisit);
 
         await this.emailConfigService.sendEmail(
           employee.email,
@@ -162,7 +159,9 @@ export class EmployeeEmailNotifier implements INotifier {
     );
   }
 
-  async informAboutCancelledVisit({ visit, companyId }: VisitCancelledEvent) {
+  async informAboutCancelledVisit(payload: VisitCancelledEvent) {
+    const { visit, companyId } = payload;
+
     const uniqueEmployees = visit.visitParts
       .map((visitPart) => visitPart.employee)
       .filter(
@@ -172,7 +171,9 @@ export class EmployeeEmailNotifier implements INotifier {
 
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
-        const { subject, emailBody } = canceledVisitForEmployee(visit);
+        const { subject, emailBody } =
+          (await this.emailNotificationService.visitCancelled(payload)) ??
+          canceledVisitForEmployee(visit);
 
         await this.emailConfigService.sendEmail(
           employee.email,
@@ -184,11 +185,12 @@ export class EmployeeEmailNotifier implements INotifier {
     );
   }
 
-  async informAboutCancelledVisitPart({
-    visitPart,
-    companyId
-  }: VisitPartCancelledEvent) {
-    const { subject, emailBody } = canceledVisitPartForEmployee(visitPart);
+  async informAboutCancelledVisitPart(payload: VisitPartCancelledEvent) {
+    const { visitPart, companyId } = payload;
+
+    const { subject, emailBody } =
+      (await this.emailNotificationService.visitPartCancelled(payload)) ??
+      canceledVisitPartForEmployee(visitPart);
 
     await this.emailConfigService.sendEmail(
       visitPart.employee.email,

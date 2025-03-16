@@ -14,12 +14,12 @@ export enum LoginRole {
   EMPLOYEE = 'employee'
 }
 
-export const NotificationTypes = {
+export const NotificationType = {
   RESERVATION_CREATED: 'Reservation created',
   RESERVATION_CONFIRMED: 'Reservation confirmed',
-  RESERVATION_CANCELLED: 'Reservation canceled',
-  VISIT_STATUS_CHANGED: 'Visit status change',
-  VISIT_DATA_CHANGED: 'Visit data change',
-  VISIT_CANCELLED: 'Visit canceled',
-  VISIT_PART_CANCELLED: 'Visit part canceled'
+  RESERVATION_CANCELLED: 'Reservation cancelled',
+  VISIT_STATUS_CHANGED: 'Visit status changed',
+  VISIT_DATA_CHANGED: 'Visit data changed',
+  VISIT_CANCELLED: 'Visit cancelled',
+  VISIT_PART_CANCELLED: 'Visit part cancelled'
 };
