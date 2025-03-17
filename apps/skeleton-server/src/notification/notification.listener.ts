@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 
-import { INotifier } from './common/INotifier';
+import { Notifier } from './base/Notifier';
 import { ClientEmailNotifier } from './email/notifiers/client-email.notifier';
 import { EmployeeEmailNotifier } from './email/notifiers/employee-email.notifier';
 import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
@@ -14,7 +14,7 @@ import { VisitStatusChangedEvent } from './events/visit-status-changed.event';
 
 @Injectable()
 export class NotificationListener {
-  private notificationChannels: INotifier[] = [];
+  private notificationChannels: Notifier[] = [];
 
   constructor(
     private clientEmailNotifier: ClientEmailNotifier,
@@ -27,7 +27,7 @@ export class NotificationListener {
   }
 
   private async invokeMethodOnNotifiers(
-    methodName: keyof INotifier,
+    methodName: keyof Notifier,
     ...args: unknown[]
   ) {
     for (const channel of this.notificationChannels) {

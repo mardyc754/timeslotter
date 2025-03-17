@@ -1,7 +1,6 @@
 import { NotificationEvent } from '@/notification/events/notification.event';
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 
-import { INotifier } from '../../common/INotifier';
 import { ReservationCancelledEvent } from '../../events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from '../../events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from '../../events/reservation-created.event';
@@ -11,22 +10,30 @@ import { VisitPartCancelledEvent } from '../../events/visit-part-cancelled.event
 import { VisitStatusChangedEvent } from '../../events/visit-status-changed.event';
 import { EmailConfigService } from '../email-config.service';
 import { EmailNotificationService } from '../email-notification.service';
+import { EmailNotifier } from './email.notifier';
 import { EmailNotificationData, EmailPayloadSendData } from './types';
 
 @Injectable()
-export class ClientEmailNotifier implements INotifier {
+export class ClientEmailNotifier extends EmailNotifier {
   constructor(
     private emailConfigService: EmailConfigService,
     private emailNotificationService: EmailNotificationService
-  ) {}
+  ) {
+    super(new Logger(ClientEmailNotifier.name));
+  }
 
-  private async sendEmailIfEnabled<T extends NotificationEvent>(
+  protected async sendEmailIfEnabled<T extends NotificationEvent>(
     callback: (payload: T) => Promise<EmailNotificationData | null>,
     payload: T,
     payloadSendData: EmailPayloadSendData
   ) {
     const result = await callback(payload);
-    if (!result?.enabledForClient) return null;
+    if (!result?.enabledForClient) {
+      this.logger.verbose(
+        `Email notification is disabled for client for ${payload.name} event`
+      );
+      return;
+    }
 
     const { subject, emailBody } = result;
     const { email, companyId } = payloadSendData;

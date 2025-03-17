@@ -50,49 +50,49 @@ export class EmailNotificationService {
       : null;
   }
 
-  async reservationCreated(payload: ReservationCreatedEvent) {
+  reservationCreated = async (payload: ReservationCreatedEvent) => {
     return await this.getEmailData(
       payload,
       NotificationType.RESERVATION_CREATED
     );
-  }
+  };
 
-  async reservationConfirmed(payload: ReservationConfirmedEvent) {
+  reservationConfirmed = async (payload: ReservationConfirmedEvent) => {
     return await this.getEmailData(
       payload,
       NotificationType.RESERVATION_CONFIRMED
     );
-  }
+  };
 
-  async reservationCancelled(payload: ReservationCancelledEvent) {
+  reservationCancelled = async (payload: ReservationCancelledEvent) => {
     return await this.getEmailData(
       payload,
       NotificationType.RESERVATION_CANCELLED
     );
-  }
+  };
 
-  async visitStatusChanged(payload: VisitStatusChangedEvent) {
+  visitStatusChanged = async (payload: VisitStatusChangedEvent) => {
     return await this.getEmailData(
       payload,
       NotificationType.VISIT_STATUS_CHANGED
     );
-  }
+  };
 
-  async visitDataChanged(payload: VisitDataChangedEvent) {
+  visitDataChanged = async (payload: VisitDataChangedEvent) => {
     return await this.getEmailData(
       payload,
       NotificationType.VISIT_DATA_CHANGED
     );
-  }
+  };
 
-  async visitCancelled(payload: VisitCancelledEvent) {
+  visitCancelled = async (payload: VisitCancelledEvent) => {
     return await this.getEmailData(payload, NotificationType.VISIT_CANCELLED);
-  }
+  };
 
-  async visitPartCancelled(payload: VisitPartCancelledEvent) {
+  visitPartCancelled = async (payload: VisitPartCancelledEvent) => {
     return await this.getEmailData(
       payload,
       NotificationType.VISIT_PART_CANCELLED
     );
-  }
+  };
 }
