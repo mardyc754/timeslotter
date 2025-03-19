@@ -1,0 +1,154 @@
+import { NotificationEvent } from '@/notification/events/notification.event';
+import { Injectable, Logger } from '@nestjs/common';
+
+import { ReservationCancelledEvent } from '../../events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from '../../events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from '../../events/reservation-created.event';
+import { VisitCancelledEvent } from '../../events/visit-cancelled.event';
+import { VisitDataChangedEvent } from '../../events/visit-data-changed.event';
+import { VisitPartCancelledEvent } from '../../events/visit-part-cancelled.event';
+import { VisitStatusChangedEvent } from '../../events/visit-status-changed.event';
+import { EmailConfigService } from '../email-config.service';
+import { EmailNotificationService } from '../email-notification.service';
+import { EmailNotifier } from './email.notifier';
+import { EmailNotificationData, EmailPayloadSendData } from './types';
+import {
+  getUniqueEmployeesFromReservation,
+  getUniqueEmployeesFromVisit
+} from './utils';
+
+@Injectable()
+export class EmployeeEmailNotifier extends EmailNotifier {
+  constructor(
+    private emailConfigService: EmailConfigService,
+    private emailNotificationService: EmailNotificationService
+  ) {
+    super(new Logger(EmployeeEmailNotifier.name));
+  }
+
+  protected async sendEmailIfEnabled<T extends NotificationEvent>(
+    callback: (payload: T) => Promise<EmailNotificationData | null>,
+    payload: T,
+    payloadSendData: EmailPayloadSendData
+  ) {
+    const result = await callback(payload);
+    if (!result?.enabledForEmployee) {
+      this.logger.verbose(
+        `Email notification is disabled for employees for ${payload.name} event`
+      );
+      return;
+    }
+
+    const { subject, emailBody } = result;
+    const { email, companyId } = payloadSendData;
+
+    return await this.emailConfigService.sendEmail(
+      email,
+      subject,
+      emailBody,
+      companyId
+    );
+  }
+
+  async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
+    const { employees, companyId } = payload;
+
+    await Promise.all(
+      employees.map(async (employee) => {
+        await this.sendEmailIfEnabled(
+          this.emailNotificationService.reservationCreated,
+          payload,
+          { email: employee.email, companyId }
+        );
+      })
+    );
+  }
+
+  async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
+    const { reservation, companyId } = payload;
+
+    const uniqueEmployees = getUniqueEmployeesFromReservation(reservation);
+
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        await this.sendEmailIfEnabled(
+          this.emailNotificationService.reservationConfirmed,
+          payload,
+          { email: employee.email, companyId }
+        );
+      })
+    );
+  }
+
+  async informAboutCancelledReservation(payload: ReservationCancelledEvent) {
+    const { reservation, companyId } = payload;
+
+    const uniqueEmployees = getUniqueEmployeesFromReservation(reservation);
+
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        await this.sendEmailIfEnabled(
+          this.emailNotificationService.reservationCancelled,
+          payload,
+          { email: employee.email, companyId }
+        );
+      })
+    );
+  }
+
+  async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
+    const { visit, companyId } = payload;
+
+    const uniqueEmployees = getUniqueEmployeesFromVisit(visit);
+
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        await this.sendEmailIfEnabled(
+          this.emailNotificationService.visitStatusChanged,
+          payload,
+          { email: employee.email, companyId }
+        );
+      })
+    );
+  }
+
+  async informAboutChangedVisitData(payload: VisitDataChangedEvent) {
+    const { newVisit, companyId } = payload;
+    const uniqueEmployees = getUniqueEmployeesFromVisit(newVisit);
+
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        await this.sendEmailIfEnabled(
+          this.emailNotificationService.visitDataChanged,
+          payload,
+          { email: employee.email, companyId }
+        );
+      })
+    );
+  }
+
+  async informAboutCancelledVisit(payload: VisitCancelledEvent) {
+    const { visit, companyId } = payload;
+
+    const uniqueEmployees = getUniqueEmployeesFromVisit(visit);
+
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        await this.sendEmailIfEnabled(
+          this.emailNotificationService.visitCancelled,
+          payload,
+          { email: employee.email, companyId }
+        );
+      })
+    );
+  }
+
+  async informAboutCancelledVisitPart(payload: VisitPartCancelledEvent) {
+    const { companyId, visitPart } = payload;
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.visitPartCancelled,
+      payload,
+      { email: visitPart.employee.email, companyId: companyId }
+    );
+  }
+}

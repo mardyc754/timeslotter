@@ -21,7 +21,7 @@ type SuccessPageProps = PageProps<
 const Success = async ({ searchParams }: SuccessPageProps) => {
   const { dehydratedState } = await getServerSideUserData();
 
-  const { reservationName, email } = searchParams;
+  const { reservationName, email } = await searchParams;
   return (
     <HydrationBoundary state={dehydratedState}>
       <ResultPageWrapper

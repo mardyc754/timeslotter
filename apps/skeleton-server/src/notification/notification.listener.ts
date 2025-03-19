@@ -1,0 +1,95 @@
+import { Injectable } from '@nestjs/common';
+import { OnEvent } from '@nestjs/event-emitter';
+
+import { Notifier } from './base/Notifier';
+import { ClientEmailNotifier } from './email/notifiers/client-email.notifier';
+import { EmployeeEmailNotifier } from './email/notifiers/employee-email.notifier';
+import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from './events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from './events/reservation-created.event';
+import { VisitCancelledEvent } from './events/visit-cancelled.event';
+import { VisitDataChangedEvent } from './events/visit-data-changed.event';
+import { VisitPartCancelledEvent } from './events/visit-part-cancelled.event';
+import { VisitStatusChangedEvent } from './events/visit-status-changed.event';
+
+@Injectable()
+export class NotificationListener {
+  private notificationChannels: Notifier[] = [];
+
+  constructor(
+    private clientEmailNotifier: ClientEmailNotifier,
+    private employeeEmailNotifier: EmployeeEmailNotifier
+  ) {
+    this.notificationChannels = [
+      this.clientEmailNotifier,
+      this.employeeEmailNotifier
+    ];
+  }
+
+  private async invokeMethodOnNotifiers(
+    methodName: keyof Notifier,
+    ...args: unknown[]
+  ) {
+    for (const channel of this.notificationChannels) {
+      const callback = channel[methodName];
+      if (typeof callback === 'function') {
+        (callback as (...args: unknown[]) => void).bind(channel)(...args);
+      } else {
+        throw new Error(
+          `Method ${String(methodName)} does not exist or is not callable.`
+        );
+      }
+    }
+  }
+
+  @OnEvent('reservation.created')
+  async handleReservationCreatedEvent(payload: ReservationCreatedEvent) {
+    await this.invokeMethodOnNotifiers(
+      'informAboutCreatedReservation',
+      payload
+    );
+  }
+
+  @OnEvent('reservation.confirmed')
+  async handleReservationConfirmedEvent(payload: ReservationConfirmedEvent) {
+    await this.invokeMethodOnNotifiers(
+      'informAboutConfirmedReservation',
+      payload
+    );
+  }
+
+  @OnEvent('reservation.cancelled')
+  async handleReservationCancelledEvent(payload: ReservationCancelledEvent) {
+    await this.invokeMethodOnNotifiers(
+      'informAboutCancelledReservation',
+      payload
+    );
+  }
+
+  // TODO: we don't have a handler for this event yet or maybe we don't need it
+  @OnEvent('visit.status.changed')
+  async handleVisitStatusChangedEvent(payload: VisitStatusChangedEvent) {
+    await this.invokeMethodOnNotifiers(
+      'informAboutChangedVisitStatus',
+      payload
+    );
+  }
+
+  @OnEvent('visit.data.changed')
+  async handleVisitDataChangedEvent(payload: VisitDataChangedEvent) {
+    await this.invokeMethodOnNotifiers('informAboutChangedVisitData', payload);
+  }
+
+  @OnEvent('visit.cancelled')
+  async handleVisitCancelledEvent(payload: VisitCancelledEvent) {
+    await this.invokeMethodOnNotifiers('informAboutCancelledVisit', payload);
+  }
+
+  @OnEvent('visitPart.cancelled')
+  async handleVisitPartCancelledEvent(payload: VisitPartCancelledEvent) {
+    await this.invokeMethodOnNotifiers(
+      'informAboutCancelledVisitPart',
+      payload
+    );
+  }
+}

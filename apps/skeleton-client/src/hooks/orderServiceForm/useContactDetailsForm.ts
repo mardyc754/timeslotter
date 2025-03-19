@@ -1,4 +1,5 @@
 import { useForm } from 'react-hook-form';
+import { useShallow } from 'zustand/react/shallow';
 
 import { getAddress } from '@/api/address';
 import { ResponseError } from '@/api/errors/ResponseError';
@@ -16,9 +17,11 @@ type UseContactDetailsFormProps = {
 export function useContactDetailsForm({
   submitHandler
 }: UseContactDetailsFormProps) {
-  const { contactDetailsFormData } = useOrderServiceFormStore((state) => ({
-    contactDetailsFormData: state.contactDetailsFormData
-  }));
+  const { contactDetailsFormData } = useOrderServiceFormStore(
+    useShallow((state) => ({
+      contactDetailsFormData: state.contactDetailsFormData
+    }))
+  );
 
   const methods = useForm<ContactDetailsFormData>({
     resolver: contactDetailsResolver,

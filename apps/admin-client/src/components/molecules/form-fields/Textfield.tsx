@@ -6,7 +6,8 @@ import type { SetRequired } from 'type-fest';
 
 import { cn } from '@/lib/shadcn';
 
-import { ErrorLabel, Input, Label } from '@/components/atoms/forms';
+import { ErrorLabel, Input } from '@/components/atoms/forms';
+import { Label } from '@/components/ui/label';
 
 type TextfieldProps = {
   label: string;
@@ -40,9 +41,16 @@ const Textfield = ({
   }, [defaultValue, name, setValue]);
 
   return (
-    <div className={cn('flex flex-col', !errorLabel && 'pb-4', wrapperProps)}>
+    <div
+      className={cn(
+        'flex flex-col gap-1.5 pt-4',
+        !errorLabel && 'pb-4',
+        wrapperProps
+      )}
+    >
       <Label htmlFor={name}>{label}</Label>
       <Input
+        id={name}
         placeholder={label}
         {...register(name)}
         onChange={(e) => {

@@ -10,7 +10,7 @@ export type AllServicesQueryOptions = RequireAtLeastOne<{
 export type ServiceQueryOptions = RequireAtLeastOne<{
   includeSecondaryServices: boolean;
   includePrimaryServices: boolean;
-  includeCleaningFrequencies: boolean;
+  includefrequencies: boolean;
 }>;
 
 export type ReservationQueryOptions = RequireAtLeastOne<{

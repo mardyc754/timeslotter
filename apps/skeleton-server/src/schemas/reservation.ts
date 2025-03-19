@@ -30,6 +30,7 @@ export const reservationServiceSchema = z
   })
   .strict();
 
+// TODO: Add companyId to reservationCreationSchema
 export const reservationCreationSchema = z
   .object({
     frequency: FrequencySchema,

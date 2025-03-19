@@ -1,18 +1,12 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Get,
-  InternalServerErrorException,
-  NotFoundException,
   Param,
   ParseIntPipe,
-  Put,
-  UsePipes
+  Put
 } from '@nestjs/common';
 import { Visit } from '@prisma/client';
-
-import { RequestError } from '@/errors/RequestError';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
@@ -26,66 +20,22 @@ export class VisitController {
 
   @Get(':id')
   async getVisitById(@Param('id', ParseIntPipe) id: Visit['id']) {
-    try {
-      const visit = await this.visitService.getVisitById(id);
-      if (!visit) {
-        throw new NotFoundException({
-          message: `Visit with id=${id} not found`
-        });
-      }
-      return visit;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
-      throw new BadRequestException({ message: 'Error when finding visit' });
-    }
+    return await this.visitService.getVisitById(id);
   }
 
   @Put(':id')
-  @UsePipes(new ZodValidationPipe(changeVisitDataSchema))
   async changeVisitData(
     @Param('id', ParseIntPipe) id: Visit['id'],
-    @Body() body: ChangeVisitData
+    @Body(new ZodValidationPipe(changeVisitDataSchema)) body: ChangeVisitData
   ) {
-    try {
-      const visit = await this.visitService.changeVisitData({
-        ...body,
-        id
-      });
-
-      if (!visit) {
-        throw new NotFoundException({
-          message: `Visit with id=${id} not found`
-        });
-      }
-
-      return visit;
-    } catch (error) {
-      if (error instanceof RequestError) {
-        throw new BadRequestException({ message: error.message });
-      }
-      throw new InternalServerErrorException({
-        message: 'Unexpected error occured'
-      });
-    }
+    return await this.visitService.changeVisitData({
+      ...body,
+      id
+    });
   }
 
   @Put(':id/cancel')
   async cancelVisit(@Param('id', ParseIntPipe) id: Visit['id']) {
-    try {
-      const visit = await this.visitService.cancelVisit(id);
-
-      if (!visit) {
-        throw new NotFoundException({
-          message: `Visit with id=${id} not found`
-        });
-      }
-
-      return visit;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
-      throw new BadRequestException({
-        message: 'Error when canceling the visit'
-      });
-    }
+    return await this.visitService.cancelVisit(id);
   }
 }

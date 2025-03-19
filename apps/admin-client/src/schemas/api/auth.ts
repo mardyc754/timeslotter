@@ -59,15 +59,7 @@ export const employeeUserSchema = employeeSchema.extend({
   role: z.union([z.literal(UserRole.EMPLOYEE), z.literal(UserRole.ADMIN)])
 });
 
-export const userSchema = z
-  .discriminatedUnion('role', [
-    adminUserSchema,
-    regularEmployeeUserSchema,
-    clientUserSchema
-  ])
-  .or(z.object({}).strict());
-
-// export const userSchema = employeeUserSchema;
+export const userSchema = adminUserSchema.or(z.object({}).strict());
 
 export type RegistrationSuccessData = z.infer<typeof registrationSuccess>;
 

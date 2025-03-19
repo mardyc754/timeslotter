@@ -8,6 +8,8 @@ import type {
   VisitQueryOptions
 } from '@/api/types';
 
+import { Company } from '@/schemas/api/company';
+import { NotificationEvent } from '@/schemas/api/emailNotification';
 import type { Reservation, Visit } from '@/schemas/api/reservation';
 
 import type { Status } from '@/types/enums';
@@ -98,4 +100,17 @@ export const service = {
 export const company = {
   all: ['companies'] as const,
   find: (id: number) => [...company.all, { id }] as const
+};
+
+export const emailNotificationEvent = {
+  all: ['emailNotificationEvents'] as const,
+  find: (
+    companyId: Company['id'],
+    notificationEventId: NotificationEvent['id']
+  ) =>
+    [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
+};
+
+export const notificationEvent = {
+  all: ['notificationEvents'] as const
 };

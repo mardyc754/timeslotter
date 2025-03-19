@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import type { Service } from '@/schemas/api/services';
 
@@ -6,18 +7,22 @@ import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceForm
 
 type UseOrderServicePageLoadingProps = {
   data: Service | null;
+  currentStep: number;
 };
 
 export const useOrderServicePageLoading = ({
-  data
+  data,
+  currentStep
 }: UseOrderServicePageLoadingProps) => {
   const [serviceIdChecked, setServiceIdChecked] = useState(false);
 
   const { initializeWithNewServiceId, onChangeCleaningFrequency } =
-    useOrderServiceFormStore((state) => ({
-      initializeWithNewServiceId: state.initializeWithNewServiceId,
-      onChangeCleaningFrequency: state.onChangeCleaningFrequency
-    }));
+    useOrderServiceFormStore(
+      useShallow((state) => ({
+        initializeWithNewServiceId: state.initializeWithNewServiceId,
+        onChangeCleaningFrequency: state.onChangeCleaningFrequency
+      }))
+    );
 
   useEffect(() => {
     if (data) {
@@ -27,13 +32,10 @@ export const useOrderServicePageLoading = ({
   }, [data?.id, initializeWithNewServiceId, data]);
 
   useEffect(() => {
-    if (data?.cleaningFrequencies?.length == 1) {
-      onChangeCleaningFrequency(
-        data.cleaningFrequencies[0]!.value,
-        data.cleaningFrequencies
-      );
+    if (data?.frequencies?.length == 1 && currentStep === 1) {
+      onChangeCleaningFrequency(data.frequencies[0]!.value, data.frequencies);
     }
-  }, [data?.cleaningFrequencies, onChangeCleaningFrequency]);
+  }, [data?.frequencies, onChangeCleaningFrequency, currentStep]);
 
   return { serviceIdChecked };
 };

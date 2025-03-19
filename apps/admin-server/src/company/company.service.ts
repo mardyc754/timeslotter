@@ -10,7 +10,11 @@ export class CompanyService {
   public async getCompanyById(id: Company['id']) {
     return await this.prisma.company.findUnique({
       where: { id },
-      include: { bookingRules: true }
+      include: {
+        bookingRules: true,
+        emailServerConfig: true,
+        emailNotifications: true
+      }
     });
   }
 

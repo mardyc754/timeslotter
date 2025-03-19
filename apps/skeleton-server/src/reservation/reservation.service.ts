@@ -1,4 +1,13 @@
-import { Injectable } from '@nestjs/common';
+import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from '@/notification/events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from '@/notification/events/reservation-created.event';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   Employee,
   FrequencyValue,
@@ -8,7 +17,7 @@ import {
 import short from 'short-uuid';
 import type { RequireAtLeastOne } from 'type-fest';
 
-import { RequestError } from '@/errors/RequestError';
+import { prismaExclude } from '@/lib/prismaExclude';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -18,6 +27,7 @@ import {
   includeFullReservationDetails,
   reservationWithGivenStatuses,
   serviceInclude,
+  serviceWithUnit,
   visitPartWithEmployee,
   visitPartstWithGivenStatuses
 } from '@/queries/serviceQuery';
@@ -42,7 +52,10 @@ export type ReservationQueryOptions = RequireAtLeastOne<{
 
 @Injectable()
 export class ReservationService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private eventEmitter: EventEmitter2
+  ) {}
 
   public async getAllReservations(statuses: Status[] = []) {
     return await this.prisma.$transaction(async (tx) => {
@@ -219,16 +232,16 @@ export class ReservationService {
     );
 
     if (conflicts.length > 0) {
-      throw new RequestError(
+      throw new ConflictException(
         'Cannot create reservation because of conflicting dates with other reservations'
       );
     }
 
     if (!lastEndDate) {
-      return null;
+      throw new BadRequestException('End date is required');
     }
 
-    return await this.prisma.reservation.create({
+    const createdReservation = await this.prisma.reservation.create({
       data: {
         name: `reservation-${short.generate()}`,
         frequency,
@@ -252,7 +265,8 @@ export class ReservationService {
         client: {
           connectOrCreate: {
             where: {
-              id: bookerId
+              id: bookerId,
+              companyId_email: { companyId: 1, email: bookerEmail }
             },
             create: {
               email: bookerEmail,
@@ -267,16 +281,55 @@ export class ReservationService {
             data: services
           }
         }
+      },
+      include: {
+        visits: {
+          include: {
+            // visitParts: visitPartWithEmployee
+            visitParts: {
+              include: {
+                employee: {
+                  select: prismaExclude('Employee', ['password'])
+                },
+                service: serviceWithUnit
+              }
+            }
+          }
+        },
+        client: {
+          select: { id: true, email: true, companyId: true }
+        }
+        // services: serviceInclude,
+        // address: true
       }
     });
+
+    const { visits, client, ...createdReservationData } = createdReservation;
+    const employees = visits.flatMap((visit) =>
+      visit.visitParts.map((visitPart) => visitPart.employee)
+    );
+
+    this.eventEmitter.emit(
+      'reservation.created',
+      new ReservationCreatedEvent(
+        client.email,
+        createdReservation.name,
+        visits,
+        employees,
+        1 // TODO: hardcoded companyId for now, make it dynamic, passed from the request
+      )
+    );
+
+    return createdReservationData;
   }
 
   public async cancelReservation(name: Reservation['name']) {
     // return await this.prisma.$transaction(async (tx) => {
-    let reservation: Reservation | null = null;
     const oldReservation = await this.getReservationByName(name);
     if (!oldReservation) {
-      return null;
+      throw new NotFoundException({
+        message: `Reservation with name=${name} not found`
+      });
     }
 
     const reservationVisits = await this.prisma.visit.findMany({
@@ -290,19 +343,13 @@ export class ReservationService {
       return oldReservation;
     }
 
-    const visits = reservationVisits;
-
-    if (!visits) {
-      return oldReservation;
-    }
-
-    const visitPartsAfterNow = visits
+    const visitPartsAfterNow = reservationVisits
       .flatMap(({ visitParts }) =>
         visitParts.filter(({ startDate }) => isAfter(startDate, new Date()))
       )
       .map(({ id }) => id);
 
-    reservation = await this.prisma.reservation.update({
+    await this.prisma.reservation.update({
       where: { name },
       data: {
         visits: {
@@ -331,14 +378,24 @@ export class ReservationService {
       }
     });
 
-    const reservationVisitParts = await this.prisma.visitPart.findMany({
-      where: {
-        visit: { reservationId: reservation.id },
-        status: Status.CANCELLED
-      }
-    });
+    const canceledReservation = await this.getReservationByName(name);
 
-    return this.getReservationByName(name);
+    if (!canceledReservation) {
+      throw new NotFoundException({
+        message: `Reservation with name=${name} not found`
+      });
+    }
+
+    this.eventEmitter.emit(
+      'reservation.cancelled',
+      new ReservationCancelledEvent(
+        canceledReservation.client.email,
+        canceledReservation,
+        1 // TODO: hardcoded companyId for now, make it dynamic, passed from the request
+      )
+    );
+
+    return canceledReservation;
   }
 
   public async confirmReservation(
@@ -356,7 +413,24 @@ export class ReservationService {
         }
       });
 
-      return await this.getReservationByName(reservationName);
+      const reservation = await this.getReservationByName(reservationName);
+
+      if (!reservation) {
+        throw new NotFoundException({
+          message: `Reservation with name=${reservationName} not found`
+        });
+      }
+
+      this.eventEmitter.emit(
+        'reservation.confirmed',
+        new ReservationConfirmedEvent(
+          reservation.client.email,
+          reservation,
+          1 // TODO: hardcoded companyId for now, make it dynamic, passed from the request
+        )
+      );
+
+      return reservation;
     });
   }
 }

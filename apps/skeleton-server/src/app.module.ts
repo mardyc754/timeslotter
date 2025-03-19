@@ -5,6 +5,7 @@ import {
   RequestMethod
 } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 import { PrismaModule } from '@/common/prisma.module';
 import { PrismaService } from '@/common/prisma.service';
@@ -18,6 +19,7 @@ import {
   checkIsClient,
   checkIsEmployee
 } from './middlewares/auth.middleware';
+import { NotificationModule } from './notification/notification.module';
 import { ReservationModule } from './reservation/reservation.module';
 import { ServiceModule } from './service/service.module';
 import { UserModule } from './user/user.module';
@@ -29,18 +31,21 @@ import { VisitModule } from './visit/visit.module';
     ConfigModule.forRoot({
       isGlobal: true
     }),
+    EventEmitterModule.forRoot(),
     PrismaModule,
     ServiceModule,
     VisitModule,
     VisitPartModule,
     UserModule,
     ReservationModule,
-    CompanyModule
+    CompanyModule,
+    NotificationModule
   ],
   controllers: [SkeletonController],
   providers: [SkeletonService, PrismaService]
 })
 export class SkeletonModule implements NestModule {
+  // TODO: Legacy implementation - replace auth middlewares with guards
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(checkIsEmployee)

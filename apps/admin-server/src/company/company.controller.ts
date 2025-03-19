@@ -23,8 +23,8 @@ export class CompanyController {
   constructor(private companyService: CompanyService) {}
 
   @Get(':id')
-  async getCompanyById(@Param('id') id: string) {
-    const company = await this.companyService.getCompanyById(parseInt(id));
+  async getCompanyById(@Param('id', ParseIntPipe) id: Company['id']) {
+    const company = await this.companyService.getCompanyById(id);
     return company;
   }
 

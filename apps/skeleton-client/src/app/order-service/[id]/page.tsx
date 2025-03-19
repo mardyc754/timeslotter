@@ -2,7 +2,6 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
 import { prefetchUserData } from '@/server/app-router/prefetchUserData';
-import { fetchCompanyData, prefetchCompanyData } from '@/server/companyData';
 
 import { getAllServices, getServiceById } from '@/api/services';
 
@@ -21,10 +20,10 @@ const OrderServicePage = async ({
 }: PageProps<{ id: string }, { currentStep: string }>) => {
   const { dehydratedState } = await prefetchUserData();
   // const { companyData } = await fetchCompanyData(1); // TODO: get company id from user data
-  const data = await getServiceById(params.id);
+  const data = await getServiceById((await params).id);
 
-  const currentStep = isFinite(parseInt(searchParams.currentStep))
-    ? parseInt(searchParams.currentStep)
+  const currentStep = isFinite(parseInt((await searchParams).currentStep))
+    ? parseInt(await searchParams.currentStep)
     : 0;
 
   return (

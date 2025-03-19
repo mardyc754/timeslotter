@@ -19,8 +19,12 @@ module.exports = {
   	},
   	extend: {
   		fontFamily: {
-  			emphasize: ['var(--font-outfit-semi-bold)'],
-  			link: ['var(--font-roboto-bold)']
+  			emphasize: [
+  				'var(--font-outfit-semi-bold)'
+  			],
+  			link: [
+  				'var(--font-roboto-bold)'
+  			]
   		},
   		colors: {
   			border: 'hsl(var(--border))',

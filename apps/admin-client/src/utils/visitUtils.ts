@@ -1,5 +1,4 @@
 import { reservationStatusMap } from '@/constants/mappings';
-import { DETERGENT_COST } from '@/constants/primitives';
 
 import type { Employee } from '@/schemas/api/employee';
 import type {
@@ -8,6 +7,7 @@ import type {
   VisitPart,
   VisitWithEmployees
 } from '@/schemas/api/reservation';
+import { ServiceWithUnit } from '@/schemas/api/services';
 
 import { Status } from '@/types/enums';
 

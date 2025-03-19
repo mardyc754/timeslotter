@@ -6,10 +6,12 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { CompanyModule } from './company/company.module';
+import { EmailNotificationModule } from './email-notification/email-notification.module';
 import { ManagerModule } from './manager/manager.module';
 import { ServiceModule } from './service/service.module';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
+import { NotificationEventModule } from './notification-event/notification-event.module';
 
 @Module({
   imports: [
@@ -19,7 +21,9 @@ import { VisitPartModule } from './visit-part/visit-part.module';
     UserModule,
     AuthModule,
     ManagerModule,
-    VisitPartModule
+    VisitPartModule,
+    EmailNotificationModule,
+    NotificationEventModule
   ],
   controllers: [AppController],
   providers: [AppService]

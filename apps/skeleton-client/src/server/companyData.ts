@@ -15,7 +15,7 @@ export const prefetchCompanyQuery = async (
     queryKey: company.find(companyId),
     queryFn: async () => {
       const res = await getCompanyById(companyId, {
-        Cookie: headers().get('cookie')
+        Cookie: (await headers()).get('cookie')
       });
 
       return res;
@@ -32,7 +32,7 @@ export const fetchCompanyQuery = async (
     queryKey: company.find(companyId),
     queryFn: async () => {
       const res = await getCompanyById(companyId, {
-        Cookie: headers().get('cookie')
+        Cookie: (await headers()).get('cookie')
       });
 
       return res;

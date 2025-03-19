@@ -16,7 +16,10 @@ import {
 import { useAuth } from '@/hooks/auth/useAuth';
 
 import { Button } from '@/components/atoms/buttons';
-import { Textfield } from '@/components/molecules/form-fields';
+import {
+  PhoneNumberInput,
+  Textfield
+} from '@/components/molecules/form-fields';
 
 const ChangeUserDataForm = () => {
   const queryClient = useQueryClient();
@@ -83,7 +86,7 @@ const ChangeUserDataForm = () => {
           className="rounded-md border-2 border-input"
           errorLabel={errors.lastName?.message}
         />
-        <Textfield
+        <PhoneNumberInput
           name="phone"
           label="Phone number"
           className="rounded-md border-2 border-input"

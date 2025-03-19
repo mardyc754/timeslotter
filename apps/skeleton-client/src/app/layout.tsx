@@ -24,8 +24,14 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html lang="en">
-      <body className={`${outfitSemiBold.variable} ${robotoBold.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning // recommended by next-themes documentation
+    >
+      <body
+        className={`${outfitSemiBold.variable} ${robotoBold.variable}`}
+        suppressHydrationWarning // to ignore grammarly extension adding tags
+      >
         <Providers>
           <Toaster
             toastOptions={

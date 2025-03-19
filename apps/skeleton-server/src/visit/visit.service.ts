@@ -1,7 +1,12 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Status, type Visit, VisitPart } from '@prisma/client';
 
-import { RequestError } from '@/errors/RequestError';
+import { prismaExclude } from '@/lib/prismaExclude';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -18,89 +23,125 @@ import {
 
 @Injectable()
 export class VisitService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private eventEmitter: EventEmitter2
+  ) {}
 
   public async getAllVisits() {
     return await this.prisma.visit.findMany();
   }
 
   public async getVisitById(id: VisitPart['id']) {
-    return await this.prisma.visit.findUnique({
+    const visit = await this.prisma.visit.findUnique({
       where: { id },
       include: {
         visitParts: visitPartWithEmployee
       }
     });
+
+    if (!visit) {
+      throw new NotFoundException({
+        message: `Visit with id=${id} not found`
+      });
+    }
+
+    return visit;
   }
 
   public async changeVisitData(data: ChangeVisitData & { id: Visit['id'] }) {
     const { id, startDate } = data;
 
-    return await this.prisma.$transaction(async (tx) => {
-      const oldVisit = await tx.visit.findUnique({
-        where: { id },
-        include: {
-          visitParts: visitPartWithEmployee
-        }
-      });
-
-      if (!oldVisit) return null;
-
-      const oldStartDate = oldVisit.visitParts[0]!.startDate;
-
-      const newOldStartDateDifference = minutesBetween(oldStartDate, startDate);
-
-      if (!oldVisit.canDateBeChanged && newOldStartDateDifference !== 0) {
-        throw new RequestError(
-          'Cannot change the date of a visit because it has been already changed'
-        );
-      }
-
-      if (!isNewStartDateValid(startDate, oldStartDate)) {
-        throw new RequestError(
-          'New visit start date should be at most 7 days later from the initial one'
-        );
-      }
-
-      const visit = await tx.visit.update({
-        where: { id },
-        data: {
-          canDateBeChanged:
-            oldVisit.canDateBeChanged &&
-            newOldStartDateDifference === 0 &&
-            !oldVisit.visitParts.every(
-              (visitPart) =>
-                visitPart.status === Status.CLOSED ||
-                visitPart.status === Status.CANCELLED
-            ),
-          visitParts: {
-            update: oldVisit.visitParts.map((visitPart) => {
-              const newStartDate = advanceDateByMinutes(
-                visitPart.startDate,
-                newOldStartDateDifference
-              );
-              const newEndDate = advanceDateByMinutes(
-                visitPart.endDate,
-                newOldStartDateDifference
-              );
-              return {
-                where: { id: visitPart.id },
-                data: {
-                  status: Status.TO_BE_CONFIRMED,
-                  startDate: newStartDate.toISOString(),
-                  endDate: newEndDate.toISOString()
-                }
-              };
-            })
+    const { oldVisit, newVisit } = await this.prisma.$transaction(
+      async (tx) => {
+        const oldVisit = await tx.visit.findUnique({
+          where: { id },
+          include: {
+            visitParts: visitPartWithEmployee
           }
-        },
-        include: {
-          visitParts: visitPartWithEmployee
-        }
-      });
+        });
 
-      return visit;
+        if (!oldVisit) {
+          throw new NotFoundException({
+            message: `Visit with id=${id} not found`
+          });
+        }
+
+        const oldStartDate = oldVisit.visitParts[0]!.startDate;
+
+        const newOldStartDateDifference = minutesBetween(
+          oldStartDate,
+          startDate
+        );
+
+        if (!oldVisit.canDateBeChanged && newOldStartDateDifference !== 0) {
+          throw new BadRequestException(
+            'Cannot change the date of a visit because it has been already changed'
+          );
+        }
+
+        if (!isNewStartDateValid(startDate, oldStartDate)) {
+          throw new BadRequestException(
+            'New visit start date should be at most 7 days later from the initial one'
+          );
+        }
+
+        const visit = await tx.visit.update({
+          where: { id },
+          data: {
+            canDateBeChanged:
+              oldVisit.canDateBeChanged &&
+              newOldStartDateDifference === 0 &&
+              !oldVisit.visitParts.every(
+                (visitPart) =>
+                  visitPart.status === Status.CLOSED ||
+                  visitPart.status === Status.CANCELLED
+              ),
+            visitParts: {
+              update: oldVisit.visitParts.map((visitPart) => {
+                const newStartDate = advanceDateByMinutes(
+                  visitPart.startDate,
+                  newOldStartDateDifference
+                );
+                const newEndDate = advanceDateByMinutes(
+                  visitPart.endDate,
+                  newOldStartDateDifference
+                );
+                return {
+                  where: { id: visitPart.id },
+                  data: {
+                    status: Status.TO_BE_CONFIRMED,
+                    startDate: newStartDate.toISOString(),
+                    endDate: newEndDate.toISOString()
+                  }
+                };
+              })
+            }
+          },
+          include: {
+            visitParts: visitPartWithEmployee,
+            reservation: {
+              include: {
+                client: {
+                  select: prismaExclude('Client', ['password'])
+                }
+              }
+            }
+          }
+        });
+
+        return { oldVisit, newVisit: visit };
+      }
+    );
+
+    this.eventEmitter.emit('visit.data.changed', {
+      clientEmail: newVisit.reservation.client.email,
+      oldVisit,
+      newVisit,
+      companyId: 1
     });
+
+    return newVisit;
   }
 
   public async cancelVisit(id: Visit['id']) {
@@ -112,7 +153,11 @@ export class VisitService {
         }
       });
 
-      if (!oldVisit) return null;
+      if (!oldVisit) {
+        throw new NotFoundException({
+          message: `Visit with id=${id} not found`
+        });
+      }
       const oldVisitData = oldVisit;
 
       const cancelledVisit = await tx.visit.update({
@@ -140,11 +185,30 @@ export class VisitService {
           }
         },
         include: {
-          visitParts: visitPartWithEmployee
+          visitParts: visitPartWithEmployee,
+          reservation: {
+            include: {
+              client: {
+                select: prismaExclude('Client', ['password'])
+              }
+            }
+          }
         }
       });
 
-      return cancelledVisit ?? null;
+      if (!cancelledVisit) {
+        throw new NotFoundException({
+          message: `Visit with id=${id} not found`
+        });
+      }
+
+      this.eventEmitter.emit('visit.cancelled', {
+        email: cancelledVisit.reservation.client.email,
+        visit: cancelledVisit,
+        companyId: 1
+      });
+
+      return cancelledVisit;
     });
   }
 }

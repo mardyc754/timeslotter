@@ -6,6 +6,8 @@ import {
   CalendarCog,
   HandHelping,
   Home,
+  Mail,
+  MessageCircle,
   MessageSquareDot,
   Store,
   Users
@@ -25,6 +27,7 @@ import {
 
 import { AppLogo } from './AppLogo';
 import { SidebarButton } from './SidebarButton';
+import { SidebarDropdown } from './SidebarDropdown';
 
 // here will be the sidebar item configuration
 const data = {
@@ -84,7 +87,20 @@ const data = {
     {
       title: 'Notification settings',
       url: '/notifications',
-      icon: MessageSquareDot
+      icon: MessageSquareDot,
+      // isActive: true,
+      items: [
+        {
+          title: 'Email notifications',
+          url: '/notifications/email',
+          Icon: Mail
+        },
+        {
+          title: 'SMS notifications',
+          url: '/notifications/sms',
+          Icon: MessageCircle
+        }
+      ]
     },
     {
       title: 'Payments',
@@ -106,17 +122,16 @@ export function AppSidebar() {
           {/* <SidebarGroupLabel>Application</SidebarGroupLabel> */}
           <SidebarGroupContent>
             <SidebarMenu>
-              {data.navMain.map(
-                (item) => (
-                  // item.items ? (
-                  //   <SidebarDropdown
-                  //     url={item.url}
-                  //     key={item.title}
-                  //     title={item.title}
-                  //     icon={item.icon}
-                  //     items={item.items}
-                  //   />
-                  // ) : (
+              {data.navMain.map((item) =>
+                item.items ? (
+                  <SidebarDropdown
+                    url={item.url}
+                    key={item.title}
+                    title={item.title}
+                    icon={item.icon}
+                    items={item.items}
+                  />
+                ) : (
                   <SidebarButton
                     key={item.title}
                     title={item.title}
@@ -124,7 +139,6 @@ export function AppSidebar() {
                     icon={item.icon}
                   />
                 )
-                // )
               )}
             </SidebarMenu>
           </SidebarGroupContent>

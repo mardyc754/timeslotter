@@ -1,14 +1,18 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Reservation, Status, type Visit, VisitPart } from '@prisma/client';
 import { omit } from 'lodash';
 
 import { PrismaService } from '@/common/prisma.service';
 
-import { selectEmployee } from '@/queries/serviceQuery';
+import { selectEmployee, serviceWithUnit } from '@/queries/serviceQuery';
 
 @Injectable()
 export class VisitPartService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private eventEmitter: EventEmitter2
+  ) {}
 
   public async getVisitPartById(id: VisitPart['id']) {
     const visitPart = await this.prisma.visitPart.findUnique({
@@ -23,13 +27,17 @@ export class VisitPartService {
       }
     });
 
-    return visitPart
-      ? {
-          ...omit(visitPart, 'employeeService', 'visit'),
-          includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
-          employee: omit(visitPart.employee, 'password')
-        }
-      : null;
+    if (!visitPart) {
+      throw new NotFoundException({
+        message: `Visit part with id=${id} not found`
+      });
+    }
+
+    return {
+      ...omit(visitPart, 'employeeService', 'visit'),
+      includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
+      employee: omit(visitPart.employee, 'password')
+    };
   }
 
   public async cancelVisitPart(id: VisitPart['id']) {
@@ -42,15 +50,38 @@ export class VisitPartService {
       include: {
         visit: {
           select: {
-            detergentsCost: true
+            detergentsCost: true,
+            reservation: {
+              select: {
+                client: {
+                  select: {
+                    id: true,
+                    email: true,
+                    companyId: true
+                  }
+                }
+              }
+            }
           }
         },
-        employee: selectEmployee
+        employee: selectEmployee,
+        service: serviceWithUnit
       }
     });
 
+    if (!canceledVisitPart) {
+      throw new NotFoundException({
+        message: `Visit part with id=${id} not found`
+      });
+    }
+
+    this.eventEmitter.emit('visitPart.cancelled', {
+      email: canceledVisitPart.visit.reservation.client.email,
+      visitPart: canceledVisitPart
+    });
+
     return {
-      ...omit(canceledVisitPart, 'employeeService', 'visit'),
+      ...omit(canceledVisitPart, 'employeeService', 'visit', 'service'),
       includeDetergents: canceledVisitPart.visit.detergentsCost.toNumber() > 0,
       employee: canceledVisitPart.employee
     };

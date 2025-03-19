@@ -40,6 +40,7 @@ import {
 type SidebarDropdownItem = {
   title: string;
   url: string;
+  Icon: LucideIcon;
 };
 
 type SidebarDropdownProps = {
@@ -72,6 +73,7 @@ export function SidebarDropdown({
               <SidebarMenuSubItem key={subItem.title}>
                 <SidebarMenuSubButton asChild>
                   <a href={subItem.url}>
+                    <subItem.Icon />
                     <span>{subItem.title}</span>
                   </a>
                 </SidebarMenuSubButton>

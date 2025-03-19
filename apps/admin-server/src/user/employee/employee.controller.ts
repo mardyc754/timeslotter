@@ -52,7 +52,6 @@ export class EmployeeController {
     data: EmployeeCreationData
   ) {
     try {
-      console.log('data', data);
       const newEmployee = await this.employeeService.createEmployee(
         omit(data, 'confirmPassword')
       );

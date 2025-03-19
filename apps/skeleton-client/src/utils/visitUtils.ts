@@ -1,5 +1,4 @@
 import { reservationStatusMap } from '@/constants/mappings';
-import { DETERGENT_COST } from '@/constants/primitives';
 
 import type { Employee } from '@/schemas/api/employee';
 import type {

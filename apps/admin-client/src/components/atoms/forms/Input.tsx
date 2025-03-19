@@ -1,12 +1,11 @@
 import clsx from 'clsx';
-import { type InputHTMLAttributes, forwardRef } from 'react';
+import { type InputHTMLAttributes } from 'react';
 
-import { Input as ShadcnInput } from '@/components/ui/input';
+type InputProps = InputHTMLAttributes<HTMLInputElement> & {
+  ref: React.Ref<HTMLInputElement>;
+};
 
-const Input = forwardRef<
-  HTMLInputElement,
-  InputHTMLAttributes<HTMLInputElement>
->(({ className = '', ...props }, ref) => {
+const Input = ({ className = '', ref, ...props }: InputProps) => {
   return (
     // <ShadcnInput
     <input
@@ -15,8 +14,6 @@ const Input = forwardRef<
       ref={ref}
     />
   );
-});
-
-Input.displayName = 'Input';
+};
 
 export default Input;

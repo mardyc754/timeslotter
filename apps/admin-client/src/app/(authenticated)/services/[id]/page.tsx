@@ -30,7 +30,7 @@ const ChangeServiceDataPage = async ({
   params,
   searchParams
 }: PageProps<{ id: string }, { currentStep: string }>) => {
-  const data = await getServiceById(parseInt(params.id));
+  const data = await getServiceById(parseInt((await params).id));
   if (!data) {
     return notFound();
   }

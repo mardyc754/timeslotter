@@ -9,15 +9,16 @@ import { company } from '@/constants/queryKeys';
 import { changeCompanyData } from '@/api/company';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
+import type { Company } from '@/schemas/api/company';
 import type { BackendBasicErrorData } from '@/schemas/common';
 import {
-  Company,
   CompanyChangeData,
   companyChangeDataResolver
 } from '@/schemas/forms/company';
 
 import { Button } from '@/components/atoms/buttons';
 import { Heading2 } from '@/components/atoms/typography/headings';
+import { PhoneNumberInput } from '@/components/molecules/form-fields';
 import { Textfield } from '@/components/molecules/form-fields';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 
@@ -91,7 +92,7 @@ export const CompanyInfoForm = ({
               placeholder="Company Name"
               errorLabel={errors.name?.message}
             />
-            <Textfield
+            <PhoneNumberInput
               label="Phone Number"
               name="phone"
               placeholder="Phone Number"

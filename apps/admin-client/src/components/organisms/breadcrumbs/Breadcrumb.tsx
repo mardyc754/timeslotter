@@ -1,3 +1,8 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import React from 'react';
+
 import {
   BreadcrumbItem,
   BreadcrumbLink,
@@ -7,18 +12,40 @@ import {
   Breadcrumb as ShadcnBreadcumb
 } from '@/components/ui/breadcrumb';
 
-// TODO: Make this component dynamic, based on the current page
-export const Breadcrumb = ({ children, ...props }: React.PropsWithChildren) => {
+import { kebabToTitle } from '@/utils/stringUtils';
+
+export const Breadcrumb = () => {
+  const paths = usePathname();
+  const pathNames = paths.split('/').filter((path) => path);
+
   return (
     <ShadcnBreadcumb>
       <BreadcrumbList>
         <BreadcrumbItem className="hidden md:block">
-          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+          <BreadcrumbLink href={'/'}>Home</BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator className="hidden md:block" />
-        <BreadcrumbItem>
-          <BreadcrumbPage>Services</BreadcrumbPage>
-        </BreadcrumbItem>
+        {pathNames.length > 0 && (
+          <BreadcrumbSeparator className="hidden md:block" />
+        )}
+        {pathNames.map((link, index) => {
+          let href = `/${pathNames.slice(0, index + 1).join('/')}`;
+          return (
+            <React.Fragment key={index}>
+              <BreadcrumbItem className="hidden md:block">
+                {index === pathNames.length - 1 ? (
+                  <BreadcrumbPage>{kebabToTitle(link)}</BreadcrumbPage>
+                ) : (
+                  <BreadcrumbLink href={href}>
+                    {kebabToTitle(link)}
+                  </BreadcrumbLink>
+                )}
+              </BreadcrumbItem>
+              {pathNames.length !== index + 1 && (
+                <BreadcrumbSeparator className="hidden md:block" />
+              )}
+            </React.Fragment>
+          );
+        })}
       </BreadcrumbList>
     </ShadcnBreadcumb>
   );

@@ -2,7 +2,7 @@
 
 import { GalleryVerticalEnd, Store } from 'lucide-react';
 
-import { useCompany } from '@/hooks/company/useCompany';
+import { useCompany } from '@/hooks/company/companyQueries';
 
 import { Separator } from '@/components/ui/separator';
 import {

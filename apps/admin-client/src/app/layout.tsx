@@ -28,8 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${outfitSemiBold.variable} ${robotoBold.variable}`}>
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`${outfitSemiBold.variable} ${robotoBold.variable}`}
+        suppressHydrationWarning
+      >
         <Providers>
           <Toaster />
           {children}
