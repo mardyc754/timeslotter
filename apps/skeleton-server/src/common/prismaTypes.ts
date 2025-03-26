@@ -1,4 +1,5 @@
 import { Company, Prisma, Reservation, Visit } from '@prisma/client';
+import { SetNonNullable } from 'type-fest';
 
 export type VisitWithDetailedVisitParts = Visit &
   Prisma.VisitGetPayload<{
@@ -9,6 +10,9 @@ export type VisitWithDetailedVisitParts = Visit &
             select: {
               firstName: true;
               lastName: true;
+              id: true;
+              companyId: true;
+              email: true;
             };
           };
           service: {
@@ -32,7 +36,11 @@ export type VisitWithDetailedVisitPartsAndServices = Visit &
               lastName: true;
             };
           };
-          service: true;
+          service: {
+            include: {
+              unit: true;
+            };
+          };
         };
       };
     };
@@ -171,3 +179,15 @@ export type VisitWithReservationAndVisitParts = Visit &
       };
     };
   }>;
+
+export type ClientData = SetNonNullable<
+  Prisma.ClientGetPayload<{
+    select: {
+      id: true;
+      email: true;
+      firstName: true;
+      lastName: true;
+      phone: true;
+    };
+  }>
+>;

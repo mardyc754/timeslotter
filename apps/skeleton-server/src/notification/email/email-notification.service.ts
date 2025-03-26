@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { render } from '@react-email/components';
+import { ReservationCreated } from 'transactional/emails/ReservationCreated';
 import { ValueOf } from 'type-fest';
 
 import { PrismaService } from '@/common/prisma.service';
@@ -51,10 +53,43 @@ export class EmailNotificationService {
   }
 
   reservationCreated = async (payload: ReservationCreatedEvent) => {
-    return await this.getEmailData(
+    const emailData = await this.getEmailData(
       payload,
       NotificationType.RESERVATION_CREATED
     );
+
+    const emailHTML = await render(
+      ReservationCreated({
+        reservationName: payload.reservationName,
+        clientData: payload.clientData,
+        // @ts-expect-error this is ugly, but this is made to prevent the decimal price being passed as an object
+        // the type for employeeData is not correct, but it's not used in the email
+        visits: payload.visits.map((visit) => ({
+          ...visit,
+          visitParts: visit.visitParts.map((visitPart) => ({
+            ...visitPart,
+            service: {
+              ...visitPart.service,
+              unit: visitPart.service.unit
+                ? {
+                    ...visitPart.service.unit,
+                    price: visitPart.service.unit.price.toNumber()
+                  }
+                : null
+            }
+          }))
+        })),
+        frequency: payload.frequency,
+        companyData: payload.companyData
+      })
+    );
+
+    return emailData
+      ? {
+          ...emailData,
+          emailBody: emailHTML
+        }
+      : null;
   };
 
   reservationConfirmed = async (payload: ReservationConfirmedEvent) => {

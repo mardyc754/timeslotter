@@ -306,14 +306,29 @@ export class ReservationService {
           }
         },
         client: {
-          select: { id: true, email: true, companyId: true }
+          select: {
+            id: true,
+            email: true,
+            company: {
+              select: {
+                id: true,
+                name: true,
+                email: true,
+                phone: true
+              }
+            }
+          }
         }
         // services: serviceInclude,
         // address: true
       }
     });
 
-    const { visits, client, ...createdReservationData } = createdReservation;
+    const {
+      visits,
+      client: { company, ...clientData },
+      ...createdReservationData
+    } = createdReservation;
     const employees = visits.flatMap((visit) =>
       visit.visitParts.map((visitPart) => visitPart.employee)
     );
@@ -321,11 +336,20 @@ export class ReservationService {
     this.eventEmitter.emit(
       'reservation.created',
       new ReservationCreatedEvent(
-        client.email,
+        clientData.email,
         createdReservation.name,
         visits,
         employees,
-        1 // TODO: hardcoded companyId for now, make it dynamic, passed from the request
+        1, // TODO: hardcoded companyId for now, make it dynamic, passed from the request
+        {
+          ...clientData,
+          phone: contactDetails.phone,
+          firstName: contactDetails.firstName,
+          lastName: contactDetails.lastName,
+          email: contactDetails.email
+        },
+        createdReservation.frequency,
+        company
       )
     );
 

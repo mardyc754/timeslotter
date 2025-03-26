@@ -5,6 +5,7 @@ export const visitPartFixtures = [
     id: 1,
     startDate: "2021-01-01T10:00:00",
     endDate: "2021-01-01T10:30:00",
+    numberOfUnits: 1,
     service: {
       id: 1,
       name: "Haircut",
@@ -28,6 +29,7 @@ export const visitPartFixtures = [
     id: 2,
     startDate: "2021-01-01T10:30:00",
     endDate: "2021-01-01T12:30:00",
+    numberOfUnits: 1,
     service: {
       id: 2,
       name: "Hair coloring",

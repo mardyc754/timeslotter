@@ -1,5 +1,4 @@
 import { Column, Heading, Hr, Row, Section } from "@react-email/components";
-import { Service } from "../utils/types";
 import { AggregatedService, calculateTotalPrice } from "../utils/serviceUtils";
 
 type ServiceDetailsSectionProps = {
@@ -22,9 +21,9 @@ export const ServiceDetailsSection = ({
       {services.map((service) => (
         <Row key={`service-${service.id}`}>
           <Column className="w-1/2">
-            {service.name} x {service.duration} {service.unitName}
+            {service.name} x {service.numberOfUnits} {service.unitName}
           </Column>
-          <Column className="w-1/2">{service.price} PLN</Column>
+          <Column className="w-1/2">{service.price.toFixed(2)} PLN</Column>
         </Row>
       ))}
       {!hideTotalPrice && (
@@ -33,7 +32,7 @@ export const ServiceDetailsSection = ({
           <Row className="font-bold">
             <Column className="w-1/2">Total</Column>
             <Column className="w-1/2">
-              {calculateTotalPrice(services)} PLN
+              {calculateTotalPrice(services).toFixed(2)} PLN
             </Column>
           </Row>
         </>

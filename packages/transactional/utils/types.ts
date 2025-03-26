@@ -25,7 +25,7 @@ export type Unit = {
 export type Service = {
   id: number;
   name: string;
-  unit: Unit;
+  unit: Unit | null;
 };
 
 export type VisitPart = {
@@ -34,6 +34,7 @@ export type VisitPart = {
   employee: Employee;
   startDate: string;
   endDate: string;
+  numberOfUnits: number;
 };
 
 export type Visit = {
