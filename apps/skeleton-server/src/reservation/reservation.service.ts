@@ -14,7 +14,6 @@ import {
   type Reservation,
   Status
 } from '@prisma/client';
-import short from 'short-uuid';
 import type { RequireAtLeastOne } from 'type-fest';
 
 import { prismaExclude } from '@/lib/prismaExclude';
@@ -39,7 +38,8 @@ import {
 } from '@/utils/dateUtils';
 import {
   checkReservationConflict,
-  createVisits
+  createVisits,
+  formatSixDigitNumber
 } from '@/utils/reservationUtils';
 import { flattenNestedReservationServices } from '@/utils/visits';
 
@@ -241,9 +241,18 @@ export class ReservationService {
       throw new BadRequestException('End date is required');
     }
 
+    const highestIdReservation = await this.prisma.reservation.findFirst({
+      orderBy: {
+        id: 'desc'
+      },
+      select: {
+        id: true
+      }
+    });
+
     const createdReservation = await this.prisma.reservation.create({
       data: {
-        name: `reservation-${short.generate()}`,
+        name: formatSixDigitNumber((highestIdReservation?.id ?? 0) + 1),
         frequency,
         bookerFirstName,
         bookerLastName,

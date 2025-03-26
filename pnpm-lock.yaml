@@ -732,9 +732,6 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.1
-      short-uuid:
-        specifier: ^5.2.0
-        version: 5.2.0
       type-fest:
         specifier: ^4.26.0
         version: 4.31.0
