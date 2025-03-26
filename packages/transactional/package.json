@@ -2,12 +2,28 @@
   "name": "transactional",
   "version": "1.0.0",
   "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "./dist/**"
+  ],
   "workspaces": [
     ".react-email"
   ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./*": {
+      "import": "./dist/*.js",
+      "require": "./dist/*.js"
+    }
+  },
   "scripts": {
     "dev": "email dev -p 3003",
-    "export": "email export"
+    "export": "email export",
+    "build": "tsc -b -v"
   },
   "devDependencies": {
     "@timeslotter/eslint-config": "workspace:*",

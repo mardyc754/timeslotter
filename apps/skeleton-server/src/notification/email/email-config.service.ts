@@ -1,7 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Company } from '@prisma/client';
+import { render } from '@react-email/components';
 // import type { Company } from '@prisma/client';
 import { createTransport } from 'nodemailer';
+import { ReservationCreated } from 'transactional/emails/ReservationCreated';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -25,6 +27,8 @@ export class EmailConfigService {
         'Email server config not found or not configured for requested company'
       );
     }
+
+    const emailHTML = await render(ReservationCreated());
 
     const { emailServerConfig } = companyData;
 
@@ -53,7 +57,7 @@ export class EmailConfigService {
       from: `${companyData.name} <${emailServerConfig.authUser}>`,
       to,
       subject,
-      text
+      html: emailHTML
     });
 
     // transporter.close();

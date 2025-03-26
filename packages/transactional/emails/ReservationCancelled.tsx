@@ -3,7 +3,7 @@ import { ReservationCodeSection } from "../components/ReservationCodeSection";
 import { ServiceDetailsSection } from "../components/ServiceDetailsSection";
 import { CreateAccountSection } from "../components/CreateAccountSection";
 
-export const ReservationCreated = () => {
+export const ReservationCancelled = () => {
   return (
     <EmailWrapper
       emailTitle="Reservation was cancelled"
@@ -16,4 +16,4 @@ export const ReservationCreated = () => {
   );
 };
 
-export default ReservationCreated;
+export default ReservationCancelled;
