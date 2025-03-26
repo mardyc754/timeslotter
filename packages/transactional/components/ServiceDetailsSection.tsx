@@ -1,10 +1,15 @@
 import { Column, Heading, Hr, Row, Section } from "@react-email/components";
+import { Service } from "../utils/types";
+import { AggregatedService, calculateTotalPrice } from "../utils/serviceUtils";
 
 type ServiceDetailsSectionProps = {
   hideTotalPrice?: boolean;
+  services: AggregatedService[];
 };
+
 export const ServiceDetailsSection = ({
   hideTotalPrice = false,
+  services,
 }: ServiceDetailsSectionProps) => {
   return (
     <Section className="pt-8">
@@ -14,24 +19,22 @@ export const ServiceDetailsSection = ({
         <Column className="w-1/2">Service</Column>
         <Column className="w-1/2">Price</Column>
       </Row>
-      <Row>
-        <Column className="w-1/2">Service 1 x 2 unit</Column>
-        <Column className="w-1/2">20 PLN</Column>
-      </Row>
-      <Row>
-        <Column className="w-1/2">Service 2 x 20 unit</Column>
-        <Column className="w-1/2">50 PLN</Column>
-      </Row>
-      <Row>
-        <Column className="w-1/2">Service 3 x 40 unit</Column>
-        <Column className="w-1/2">100 PLN</Column>
-      </Row>
+      {services.map((service) => (
+        <Row key={`service-${service.id}`}>
+          <Column className="w-1/2">
+            {service.name} x {service.duration} {service.unitName}
+          </Column>
+          <Column className="w-1/2">{service.price} PLN</Column>
+        </Row>
+      ))}
       {!hideTotalPrice && (
         <>
           <Hr className="border-t-8 border-slate-500" />
           <Row className="font-bold">
             <Column className="w-1/2">Total</Column>
-            <Column className="w-1/2">170 PLN</Column>
+            <Column className="w-1/2">
+              {calculateTotalPrice(services)} PLN
+            </Column>
           </Row>
         </>
       )}

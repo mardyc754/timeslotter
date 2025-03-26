@@ -4,19 +4,64 @@ import { ClientDataSection } from "../components/ClientDataSection";
 import { CreateAccountSection } from "../components/CreateAccountSection";
 
 import { EmailWrapper } from "../components/EmailWrapper";
+import { Client, Company, FrequencyValue, Visit } from "../utils/types";
+import { extractServiceDataFromVisits } from "../utils/serviceUtils";
+import {
+  getFrequencyDescription,
+  getStartEndDateFromVisits,
+} from "../utils/reservationUtils";
+import {
+  clientFixture,
+  companyDataFixture,
+  visitPartFixtures,
+} from "../utils/fixtures";
 
-export const ReservationCreated = () => {
+type ReservationCreatedProps = {
+  reservationName: string;
+  frequency: FrequencyValue;
+  visits: Visit[];
+  clientData: Client;
+  companyData: Company;
+};
+
+export const ReservationCreated = ({
+  reservationName,
+  clientData,
+  visits,
+  frequency,
+  companyData,
+}: ReservationCreatedProps) => {
   return (
     <EmailWrapper
       emailTitle="Reservation was created"
       emailSubtitle="The reservation was created successfully."
+      companyData={companyData}
     >
-      <ReservationCodeSection />
-      <ServiceDetailsSection />
-      <ClientDataSection />
+      <ReservationCodeSection reservationName={reservationName} />
+      <ServiceDetailsSection services={extractServiceDataFromVisits(visits)} />
+      <ClientDataSection
+        clientData={clientData}
+        reservationData={{
+          ...getStartEndDateFromVisits(visits),
+          frequency: getFrequencyDescription(frequency),
+        }}
+      />
       <CreateAccountSection />
     </EmailWrapper>
   );
 };
+
+ReservationCreated.PreviewProps = {
+  reservationName: "123456",
+  frequency: "ONCE",
+  visits: [
+    {
+      id: 1,
+      visitParts: visitPartFixtures,
+    },
+  ],
+  clientData: clientFixture,
+  companyData: companyDataFixture,
+} as ReservationCreatedProps;
 
 export default ReservationCreated;

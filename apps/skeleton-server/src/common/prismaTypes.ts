@@ -11,7 +11,11 @@ export type VisitWithDetailedVisitParts = Visit &
               lastName: true;
             };
           };
-          service: true;
+          service: {
+            include: {
+              unit: true;
+            };
+          };
         };
       };
     };

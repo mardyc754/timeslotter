@@ -1,5 +1,9 @@
 import { Heading } from "@react-email/components";
 
-export const Header = () => {
-  return <Heading as="h2">Company name</Heading>;
+type HeaderProps = {
+  title: string;
+};
+
+export const Header = ({ title }: HeaderProps) => {
+  return <Heading as="h2">{title}</Heading>;
 };

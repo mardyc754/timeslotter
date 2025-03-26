@@ -15,9 +15,9 @@
       "import": "./dist/index.js",
       "require": "./dist/index.js"
     },
-    "./*": {
-      "import": "./dist/*.js",
-      "require": "./dist/*.js"
+    "./emails/*": {
+      "import": "./dist/emails/*.js",
+      "require": "./dist/emails/*.js"
     }
   },
   "scripts": {

@@ -6,8 +6,24 @@ import {
   Row,
   Section,
 } from "@react-email/components";
+import { Client } from "../utils/types";
 
-export const ClientDataSection = () => {
+type ClientDataSectionProps = {
+  clientData: Client;
+  reservationData: {
+    startDate: string;
+    endDate: string;
+    frequency: string;
+  };
+};
+
+export const ClientDataSection = ({
+  clientData,
+  reservationData,
+}: ClientDataSectionProps) => {
+  const { firstName, lastName, email, phone } = clientData;
+  const { startDate, endDate, frequency } = reservationData;
+
   return (
     <Section className="pt-8">
       <Hr className="border-t-2 border-gray-300" />
@@ -16,32 +32,36 @@ export const ClientDataSection = () => {
         {/* <Column>Reservation name</Column>
   <Column>{username}</Column> */}
         <Column className="w-1/2">First name</Column>
-        <Column className="w-1/2">John</Column>
+        <Column className="w-1/2">{firstName}</Column>
       </Row>
       <Row>
         <Column className="w-1/2">Last name</Column>
-        <Column className="w-1/2">Doe</Column>
-      </Row>
-
-      <Row>
-        <Column className="w-1/2">Reservation start date</Column>
-        <Column className="w-1/2">2022-01-01</Column>
-      </Row>
-
-      <Row>
-        <Column className="w-1/2">Reservation end date</Column>
-        <Column className="w-1/2">2022-01-02</Column>
+        <Column className="w-1/2">{lastName}</Column>
       </Row>
       <Row>
         <Column className="w-1/2">Email</Column>
         <Column className="w-1/2">
-          test@example.com
-          {/* <Link href={`mailto:${invitedByEmail}`}>{invitedByEmail}</Link> */}
+          <Link href={`mailto:${email}`}>{email}</Link>
         </Column>
       </Row>
       <Row>
+        <Column className="w-1/2">Phone</Column>
+        <Column className="w-1/2">{phone}</Column>
+      </Row>
+
+      <Row>
+        <Column className="w-1/2">Reservation start date</Column>
+        <Column className="w-1/2">{startDate}</Column>
+      </Row>
+
+      <Row>
+        <Column className="w-1/2">Reservation end date</Column>
+        <Column className="w-1/2">{endDate}</Column>
+      </Row>
+
+      <Row>
         <Column className="w-1/2">Visit frequency</Column>
-        <Column className="w-1/2">Every day</Column>
+        <Column className="w-1/2">{frequency}</Column>
       </Row>
     </Section>
   );

@@ -1,11 +1,18 @@
 import { Heading, Section, Text, Button } from "@react-email/components";
+import { URLPath } from "../utils/url";
 
-export const ReservationCodeSection = () => {
+type ReservationCodeSectionProps = {
+  reservationName: string;
+};
+
+export const ReservationCodeSection = ({
+  reservationName,
+}: ReservationCodeSectionProps) => {
   return (
     <Section className="pt-8">
       <Heading as="h3">The code of your reservation is</Heading>
       <Text className="text-center p-4 text-white bg-slate-500 text-3xl font-bold">
-        123456
+        {reservationName}
       </Text>
       <Section className="text-center">
         <Text>
@@ -14,7 +21,7 @@ export const ReservationCodeSection = () => {
         </Text>
         <Button
           className="bg-black text-white p-3 rounded"
-          href="/check-reservation"
+          href={URLPath.checkReservation()}
         >
           Check reservation status
         </Button>

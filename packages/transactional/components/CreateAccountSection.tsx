@@ -6,6 +6,7 @@ import {
   Row,
   Section,
 } from "@react-email/components";
+import { URLPath } from "../utils/url";
 
 export const CreateAccountSection = () => {
   return (
@@ -15,7 +16,10 @@ export const CreateAccountSection = () => {
       <Row className="py-2">
         Create an account to manage all of your reservations.
       </Row>
-      <Button className="bg-black text-white p-3 rounded" href="/register">
+      <Button
+        className="bg-black text-white p-3 rounded"
+        href={URLPath.signUp()}
+      >
         Sign up
       </Button>
     </Section>

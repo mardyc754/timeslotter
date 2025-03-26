@@ -11,16 +11,19 @@ import { EmailSubtitle } from "./EmailSubtitle";
 import { EmailTitle } from "./EmailTitle";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Company } from "../utils/types";
 
 type EmailWrapperProps = {
   emailTitle: string;
   emailSubtitle: string;
   children?: ContainerProps["children"];
+  companyData: Company;
 };
 
 export const EmailWrapper = ({
   emailTitle,
   emailSubtitle,
+  companyData,
   children,
 }: EmailWrapperProps) => {
   return (
@@ -29,11 +32,11 @@ export const EmailWrapper = ({
       <Tailwind>
         <Body className="bg-white my-auto mx-auto font-sans px-2">
           <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto px-12 py-8">
-            <Header />
+            <Header title={companyData.name} />
             <EmailTitle>{emailTitle}</EmailTitle>
             <EmailSubtitle>{emailSubtitle}</EmailSubtitle>
             {children}
-            <Footer />
+            <Footer companyData={companyData} />
           </Container>
         </Body>
       </Tailwind>

@@ -1,18 +1,23 @@
 import { Hr, Row, Section, Text, Link } from "@react-email/components";
+import { Company } from "../utils/types";
 
-export const Footer = () => {
+export type FooterProps = {
+  companyData: Company;
+};
+export const Footer = ({ companyData }: FooterProps) => {
+  const { name, phone, email } = companyData;
   return (
     <Section className="mt-4 pb-4">
       <Hr className="border-t-2 border-gray-300" />
       <Row>
-        <Text className="font-bold text-lg">Company name</Text>
+        <Text className="font-bold text-lg">{name}</Text>
       </Row>
+      {/* TODO: provide valid address */}
       <Row>Teststret 123, 00-000 City, Country</Row>
-      <Row>Phone: 123 456 789</Row>
+      <Row>Phone: {phone}</Row>
       <Row>
         {`Email: `}
-        {/* <Link href={`mailto:${invitedByEmail}`}>{invitedByEmail}</Link> */}
-        test@example.com
+        <Link href={`mailto:${email}`}>{email}</Link>
       </Row>
     </Section>
   );
