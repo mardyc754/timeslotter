@@ -62,8 +62,7 @@ export class EmailNotificationService {
       ReservationCreated({
         reservationName: payload.reservationName,
         clientData: payload.clientData,
-        // @ts-expect-error this is ugly, but this is made to prevent the decimal price being passed as an object
-        // the type for employeeData is not correct, but it's not used in the email
+        // this is ugly, but this is made to prevent the decimal price being passed as an object
         visits: payload.visits.map((visit) => ({
           ...visit,
           visitParts: visit.visitParts.map((visitPart) => ({

@@ -1,20 +1,20 @@
 import { FrequencyValue, Visit } from "./types";
 
-function formatDate(date: string | undefined) {
-  return date ? new Date(date).toLocaleString() : "--.--.----, --:--";
+function formatDate(date: Date | undefined) {
+  return date ? date.toLocaleString() : "--.--.----, --:--";
 }
 
-export function extractHoursFromDate(date: string | undefined) {
-  return date
-    ? new Date(date).toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      })
-    : "--:--";
+export function extractHoursFromDate(date: Date | undefined) {
+  return (
+    date?.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    }) ?? "--:--"
+  );
 }
 
-export function extractDateFromDate(date: string | undefined) {
-  return date ? new Date(date).toLocaleDateString() : "--.--.----";
+export function extractDateFromDate(date: Date | undefined) {
+  return date?.toLocaleDateString() ?? "--.--.----";
 }
 
 export function getStartEndDateFromVisits(visits: Visit[]) {
@@ -24,11 +24,11 @@ export function getStartEndDateFromVisits(visits: Visit[]) {
       acc.push(visitPart.endDate);
 
       return acc;
-    }, [] as string[]);
+    }, [] as Date[]);
   });
 
   startEndDates.sort((a, b) => {
-    return new Date(a).getTime() - new Date(b).getTime();
+    return a.getTime() - b.getTime();
   });
 
   return {

@@ -31,9 +31,9 @@ export type Service = {
 export type VisitPart = {
   id: number;
   service: Service;
-  employee: Employee;
-  startDate: string;
-  endDate: string;
+  // employee: Employee;
+  startDate: Date;
+  endDate: Date;
   numberOfUnits: number;
 };
 

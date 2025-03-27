@@ -1,4 +1,4 @@
-import { Client, Company, Employee, Reservation } from '@prisma/client';
+import { Client, Company, Reservation } from '@prisma/client';
 
 import { ClientData, VisitWithDetailedVisitParts } from '@/common/prismaTypes';
 
@@ -8,7 +8,6 @@ import { NotificationEvent } from './notification.event';
 export class ReservationCreatedEvent extends NotificationEvent {
   reservationName: Reservation['name'];
   visits: VisitWithDetailedVisitParts[];
-  employees: Omit<Employee, 'password'>[];
   clientData: ClientData;
   frequency: Reservation['frequency'];
   companyData: Company;
@@ -17,7 +16,6 @@ export class ReservationCreatedEvent extends NotificationEvent {
     clientEmail: Client['email'],
     reservationName: Reservation['name'],
     visits: VisitWithDetailedVisitParts[],
-    employees: Omit<Employee, 'password'>[],
     companyId: Company['id'],
     clientData: ClientData,
     frequency: Reservation['frequency'],
@@ -26,7 +24,6 @@ export class ReservationCreatedEvent extends NotificationEvent {
     super(NotificationType.RESERVATION_CREATED, companyId, clientEmail);
     this.reservationName = reservationName;
     this.visits = visits;
-    this.employees = employees;
     this.clientData = clientData;
     this.frequency = frequency;
     this.companyData = companyData;

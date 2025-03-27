@@ -3,8 +3,8 @@ import { Service, VisitPart } from "./types";
 export const visitPartFixtures = [
   {
     id: 1,
-    startDate: "2021-01-01T10:00:00",
-    endDate: "2021-01-01T10:30:00",
+    startDate: new Date("2021-01-01T10:00:00"),
+    endDate: new Date("2021-01-01T10:30:00"),
     numberOfUnits: 1,
     service: {
       id: 1,
@@ -17,18 +17,18 @@ export const visitPartFixtures = [
         duration: 30,
       },
     },
-    employee: {
-      id: 1,
-      firstName: "John",
-      lastName: "Doe",
-      email: "test@example.com",
-      companyId: 1,
-    },
+    // employee: {
+    //   id: 1,
+    //   firstName: "John",
+    //   lastName: "Doe",
+    //   email: "test@example.com",
+    //   companyId: 1,
+    // },
   },
   {
     id: 2,
-    startDate: "2021-01-01T10:30:00",
-    endDate: "2021-01-01T12:30:00",
+    startDate: new Date("2021-01-01T10:30:00"),
+    endDate: new Date("2021-01-01T12:30:00"),
     numberOfUnits: 1,
     service: {
       id: 2,
@@ -41,13 +41,13 @@ export const visitPartFixtures = [
         duration: 120,
       },
     },
-    employee: {
-      id: 1,
-      firstName: "John",
-      lastName: "Doe",
-      email: "test@example.com",
-      companyId: 1,
-    },
+    // employee: {
+    //   id: 1,
+    //   firstName: "John",
+    //   lastName: "Doe",
+    //   email: "test@example.com",
+    //   companyId: 1,
+    // },
   },
 ] satisfies [VisitPart, VisitPart];
 

@@ -329,9 +329,6 @@ export class ReservationService {
       client: { company, ...clientData },
       ...createdReservationData
     } = createdReservation;
-    const employees = visits.flatMap((visit) =>
-      visit.visitParts.map((visitPart) => visitPart.employee)
-    );
 
     this.eventEmitter.emit(
       'reservation.created',
@@ -339,7 +336,6 @@ export class ReservationService {
         clientData.email,
         createdReservation.name,
         visits,
-        employees,
         1, // TODO: hardcoded companyId for now, make it dynamic, passed from the request
         {
           ...clientData,

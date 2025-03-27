@@ -51,7 +51,10 @@ export class EmployeeEmailNotifier extends EmailNotifier {
   }
 
   async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
-    const { employees, companyId } = payload;
+    const { visits, companyId } = payload;
+    const employees = visits.flatMap((visit) =>
+      visit.visitParts.map((visitPart) => visitPart.employee)
+    );
 
     await Promise.all(
       employees.map(async (employee) => {
