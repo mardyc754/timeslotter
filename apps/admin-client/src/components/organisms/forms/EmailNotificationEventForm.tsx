@@ -68,14 +68,16 @@ export const EmailNotificationEventForm = ({
           placeholder="Email subject"
           errorLabel={errors.subject?.message}
         />
-        <TextArea
+        {/* TODO instead of typing email body manually, add a radio group field for selecting the template of proper appearance
+          Or simply display the preview of the email body */}
+        {/* <TextArea
           wrapperProps="col-span-2"
           label="Email body"
           className="h-48"
           name="emailBody"
           placeholder="Email body"
           errorLabel={errors.emailBody?.message}
-        />
+        /> */}
         <div className="col-span-2 flex justify-end">
           <Button type="submit">Save</Button>
         </div>

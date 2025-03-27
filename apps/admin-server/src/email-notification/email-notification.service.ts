@@ -44,6 +44,7 @@ export class EmailNotificationService {
       create: {
         companyId: companyId,
         notificationEventId: notificationEventId,
+        emailBody: '', // TODO: consider removing this field
         ...data
       },
       update: { ...data }
