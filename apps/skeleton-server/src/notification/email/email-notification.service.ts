@@ -6,13 +6,18 @@ import {
   ReservationCreated,
   VisitCancelled,
   VisitDataChanged,
+  VisitPartCancelled,
   VisitStatusChanged
-} from 'transactional/emails';
+} from '@timeslotter/email-templates';
+import { JSX } from 'react';
 import { ValueOf } from 'type-fest';
 
 import { PrismaService } from '@/common/prisma.service';
 
-import { convertPriceToNumberFromVisit } from '@/utils/visitUtils';
+import {
+  convertPriceToNumberFromVisit,
+  convertPriceToNumberFromVisitPart
+} from '@/utils/visitUtils';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from '../events/notification.event';
@@ -30,7 +35,8 @@ export class EmailNotificationService {
 
   private async getEmailData<T extends NotificationEvent>(
     payload: T,
-    notificationType: ValueOf<typeof NotificationType>
+    notificationType: ValueOf<typeof NotificationType>,
+    EmailBodyComponent: JSX.Element
   ) {
     const notificationEvent =
       await this.prismaService.notificationEvent.findFirst({
@@ -51,23 +57,22 @@ export class EmailNotificationService {
         }
       });
 
-    return emailNotificationConfig
-      ? {
-          subject: emailNotificationConfig.subject,
-          emailBody: emailNotificationConfig.emailBody,
-          enabledForClient: emailNotificationConfig.enabledForClient,
-          enabledForEmployee: emailNotificationConfig.enabledForEmployee
-        }
-      : null;
+    if (!emailNotificationConfig) return null;
+
+    const emailHTML = await render(EmailBodyComponent);
+
+    return {
+      subject: emailNotificationConfig.subject,
+      emailBody: emailHTML,
+      enabledForClient: emailNotificationConfig.enabledForClient,
+      enabledForEmployee: emailNotificationConfig.enabledForEmployee
+    };
   }
 
   reservationCreated = async (payload: ReservationCreatedEvent) => {
-    const emailData = await this.getEmailData(
+    return await this.getEmailData(
       payload,
-      NotificationType.RESERVATION_CREATED
-    );
-
-    const emailHTML = await render(
+      NotificationType.RESERVATION_CREATED,
       ReservationCreated({
         reservationName: payload.reservationName,
         clientData: payload.clientData,
@@ -76,24 +81,12 @@ export class EmailNotificationService {
         companyData: payload.companyData
       })
     );
-
-    return emailData
-      ? {
-          ...emailData,
-          emailBody: emailHTML
-        }
-      : null;
   };
 
   reservationConfirmed = async (payload: ReservationConfirmedEvent) => {
-    const emailData = await this.getEmailData(
+    return await this.getEmailData(
       payload,
-      NotificationType.RESERVATION_CONFIRMED
-    );
-
-    if (!emailData) return null;
-
-    const emailHTML = await render(
+      NotificationType.RESERVATION_CONFIRMED,
       ReservationConfirmed({
         reservationName: payload.reservation.name,
         clientData: payload.reservation.client,
@@ -102,22 +95,12 @@ export class EmailNotificationService {
         companyData: payload.companyData
       })
     );
-
-    return {
-      ...emailData,
-      emailBody: emailHTML
-    };
   };
 
   reservationCancelled = async (payload: ReservationCancelledEvent) => {
-    const emailData = await this.getEmailData(
+    return await this.getEmailData(
       payload,
-      NotificationType.RESERVATION_CANCELLED
-    );
-
-    if (!emailData) return null;
-
-    const emailHTML = await render(
+      NotificationType.RESERVATION_CANCELLED,
       ReservationCancelled({
         reservationName: payload.reservation.name,
         clientData: payload.reservation.client,
@@ -126,22 +109,12 @@ export class EmailNotificationService {
         companyData: payload.companyData
       })
     );
-
-    return {
-      ...emailData,
-      emailBody: emailHTML
-    };
   };
 
   visitStatusChanged = async (payload: VisitStatusChangedEvent) => {
-    const emailData = await this.getEmailData(
+    return await this.getEmailData(
       payload,
-      NotificationType.VISIT_STATUS_CHANGED
-    );
-
-    if (!emailData) return null;
-
-    const emailHTML = await render(
+      NotificationType.VISIT_STATUS_CHANGED,
       VisitStatusChanged({
         reservationName: payload.reservationName,
         visitData: convertPriceToNumberFromVisit(payload.visit),
@@ -150,22 +123,12 @@ export class EmailNotificationService {
         clientData: payload.clientData
       })
     );
-
-    return {
-      ...emailData,
-      emailBody: emailHTML
-    };
   };
 
   visitDataChanged = async (payload: VisitDataChangedEvent) => {
-    const emailData = await this.getEmailData(
+    return await this.getEmailData(
       payload,
-      NotificationType.VISIT_DATA_CHANGED
-    );
-
-    if (!emailData) return null;
-
-    const emailHTML = await render(
+      NotificationType.VISIT_DATA_CHANGED,
       VisitDataChanged({
         reservationName: payload.reservationName,
         clientData: payload.clientData,
@@ -174,39 +137,29 @@ export class EmailNotificationService {
         companyData: payload.companyData
       })
     );
-
-    return {
-      ...emailData,
-      emailBody: emailHTML
-    };
   };
 
   visitCancelled = async (payload: VisitCancelledEvent) => {
-    const emailData = await this.getEmailData(
+    return await this.getEmailData(
       payload,
-      NotificationType.VISIT_CANCELLED
-    );
-
-    if (!emailData) return null;
-
-    const emailHTML = await render(
+      NotificationType.VISIT_CANCELLED,
       VisitCancelled({
         reservationName: payload.reservationName,
         visitData: convertPriceToNumberFromVisit(payload.visit),
         companyData: payload.companyData
       })
     );
-
-    return {
-      ...emailData,
-      emailBody: emailHTML
-    };
   };
 
   visitPartCancelled = async (payload: VisitPartCancelledEvent) => {
     return await this.getEmailData(
       payload,
-      NotificationType.VISIT_PART_CANCELLED
+      NotificationType.VISIT_PART_CANCELLED,
+      VisitPartCancelled({
+        reservationName: payload.reservationName,
+        visitData: convertPriceToNumberFromVisitPart(payload.visitPart),
+        companyData: payload.companyData
+      })
     );
   };
 }

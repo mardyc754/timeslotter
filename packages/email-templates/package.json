@@ -1,5 +1,5 @@
 {
-  "name": "transactional",
+  "name": "@timeslotter/email-templates",
   "version": "1.0.0",
   "private": true,
   "main": "./dist/index.js",
@@ -11,13 +11,9 @@
     ".react-email"
   ],
   "exports": {
-    "./emails/*": {
-      "import": "./dist/emails/*.js",
-      "require": "./dist/emails/*.js"
-    },
-    "./emails": {
-      "import": "./dist/emails/index.js",
-      "require": "./dist/emails/index.js"
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
     }
   },
   "scripts": {

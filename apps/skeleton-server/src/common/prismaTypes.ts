@@ -1,5 +1,4 @@
 import { Company, Prisma, Reservation, Visit } from '@prisma/client';
-import { SetNonNullable } from 'type-fest';
 
 export type VisitWithDetailedVisitParts = Visit &
   Prisma.VisitGetPayload<{
@@ -137,7 +136,11 @@ export type VisitWithVisitPartsWithEmployeeEmail = Visit &
 
 export type VisitPartWithService = Prisma.VisitPartGetPayload<{
   include: {
-    service: true;
+    service: {
+      include: {
+        unit: true;
+      };
+    };
     employee: {
       select: {
         id: true;

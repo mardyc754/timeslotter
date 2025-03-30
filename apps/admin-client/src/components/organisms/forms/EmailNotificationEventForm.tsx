@@ -13,7 +13,7 @@ import { useChangeEmailNotificationMutation } from '@/hooks/email-notifcation/em
 
 import { Button } from '@/components/atoms/buttons';
 import { FormCheckbox } from '@/components/atoms/forms';
-import { TextArea, Textfield } from '@/components/molecules/form-fields';
+import { Textfield } from '@/components/molecules/form-fields';
 
 import { FormWrapper } from '../wrappers/FormWrapper';
 
