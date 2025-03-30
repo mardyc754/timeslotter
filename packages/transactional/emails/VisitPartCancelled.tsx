@@ -1,26 +1,20 @@
-import { VisitDataSection } from "../components/VisitDataSection";
 import { EmailWrapper } from "../components/EmailWrapper";
 import { ReservationCodeSection } from "../components/ReservationCodeSection";
 import { CreateAccountSection } from "../components/CreateAccountSection";
 
-import { Client, Company, Visit } from "../utils/types";
-import {
-  clientFixture,
-  companyDataFixture,
-  visitPartFixtures,
-} from "../utils/fixtures";
+import { Company, VisitPart } from "../utils/types";
+import { companyDataFixture, visitPartFixtures } from "../utils/fixtures";
+import { VisitPartDataSection } from "../components/VisitPartDataSection";
 
 type VisitPartCancelledProps = {
   reservationName: string;
-  visitData: Visit;
-  clientData: Client;
+  visitData: VisitPart;
   companyData: Company;
 };
 
 export const VisitPartCancelled = ({
   reservationName,
   visitData,
-  clientData,
   companyData,
 }: VisitPartCancelledProps) => {
   return (
@@ -30,7 +24,10 @@ export const VisitPartCancelled = ({
       companyData={companyData}
     >
       <ReservationCodeSection reservationName={reservationName} />
-      <VisitDataSection title="Cancelled visit data" visitData={visitData} />
+      <VisitPartDataSection
+        title="Cancelled visit data"
+        visitPart={visitData}
+      />
       <CreateAccountSection />
     </EmailWrapper>
   );
@@ -38,11 +35,7 @@ export const VisitPartCancelled = ({
 
 VisitPartCancelled.PreviewProps = {
   reservationName: "123456",
-  visitData: {
-    id: 1,
-    visitParts: visitPartFixtures,
-  },
-  clientData: clientFixture,
+  visitData: visitPartFixtures[0],
   companyData: companyDataFixture,
 } as VisitPartCancelledProps;
 

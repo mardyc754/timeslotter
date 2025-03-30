@@ -11,9 +11,9 @@ export class ReservationConfirmedEvent extends NotificationEvent {
   constructor(
     clientEmail: Client['email'],
     reservation: ReservationWithDetailedVisitParts,
-    companyId: Company['id']
+    companyData: Company
   ) {
-    super(NotificationType.RESERVATION_CONFIRMED, companyId, clientEmail);
+    super(NotificationType.RESERVATION_CONFIRMED, companyData, clientEmail);
     this.reservation = reservation;
   }
 }

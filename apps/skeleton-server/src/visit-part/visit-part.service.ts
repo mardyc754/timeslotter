@@ -1,3 +1,4 @@
+import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancelled.event';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Reservation, Status, type Visit, VisitPart } from '@prisma/client';
@@ -53,11 +54,13 @@ export class VisitPartService {
             detergentsCost: true,
             reservation: {
               select: {
+                name: true,
                 client: {
                   select: {
                     id: true,
                     email: true,
-                    companyId: true
+                    companyId: true,
+                    company: true
                   }
                 }
               }
@@ -75,10 +78,20 @@ export class VisitPartService {
       });
     }
 
-    this.eventEmitter.emit('visitPart.cancelled', {
-      email: canceledVisitPart.visit.reservation.client.email,
-      visitPart: canceledVisitPart
-    });
+    const {
+      client: { company: companyData, ...clientData },
+      name: reservationName
+    } = canceledVisitPart.visit.reservation;
+
+    this.eventEmitter.emit(
+      'visitPart.cancelled',
+      new VisitPartCancelledEvent(
+        clientData.email,
+        canceledVisitPart,
+        reservationName,
+        companyData
+      )
+    );
 
     return {
       ...omit(canceledVisitPart, 'employeeService', 'visit', 'service'),

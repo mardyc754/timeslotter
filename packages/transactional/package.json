@@ -11,13 +11,13 @@
     ".react-email"
   ],
   "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
-    },
     "./emails/*": {
       "import": "./dist/emails/*.js",
       "require": "./dist/emails/*.js"
+    },
+    "./emails": {
+      "import": "./dist/emails/index.js",
+      "require": "./dist/emails/index.js"
     }
   },
   "scripts": {

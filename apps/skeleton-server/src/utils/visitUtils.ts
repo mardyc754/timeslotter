@@ -15,6 +15,8 @@ import {
   type VisitPart
 } from '@prisma/client';
 
+import { VisitWithVisitPartsWithServices } from '@/common/prismaTypes';
+
 import { minutesBetween } from './dateUtils';
 
 // export function getVisitEmployees(visitParts: ) {
@@ -149,3 +151,24 @@ export const getServicesWithNumberOfUnitsFromReservation = (
     };
   });
 };
+
+export function convertPriceToNumberFromVisit(
+  visit: VisitWithVisitPartsWithServices
+) {
+  // this is ugly, but this is made to prevent the decimal price being passed as an object
+  return {
+    ...visit,
+    visitParts: visit.visitParts.map((visitPart) => ({
+      ...visitPart,
+      service: {
+        ...visitPart.service,
+        unit: visitPart.service.unit
+          ? {
+              ...visitPart.service.unit,
+              price: visitPart.service.unit.price.toNumber()
+            }
+          : null
+      }
+    }))
+  };
+}

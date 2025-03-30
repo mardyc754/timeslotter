@@ -201,7 +201,9 @@ export const includeFullReservationDetails =
           email: true,
           firstName: true,
           lastName: true,
-          companyId: true
+          companyId: true,
+          phone: true,
+          company: true
         }
       }
     }

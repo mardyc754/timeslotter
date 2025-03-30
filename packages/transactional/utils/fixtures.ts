@@ -57,6 +57,7 @@ export const clientFixture = {
   lastName: "Doe",
   email: "test@example.com",
   phone: "+48123456789",
+  companyId: 1,
 };
 
 export const employeeFixture = {

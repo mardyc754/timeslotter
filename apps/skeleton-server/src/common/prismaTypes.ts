@@ -60,7 +60,11 @@ export type ReservationWithDetailedVisitParts = Reservation &
         include: {
           visitParts: {
             include: {
-              service: true;
+              service: {
+                include: {
+                  unit: true;
+                };
+              };
               employee: {
                 select: {
                   id: true;
@@ -74,6 +78,16 @@ export type ReservationWithDetailedVisitParts = Reservation &
           };
         };
       };
+      client: {
+        select: {
+          id: true;
+          email: true;
+          firstName: true;
+          lastName: true;
+          companyId: true;
+          phone: true;
+        };
+      };
     };
   }>;
 
@@ -82,7 +96,11 @@ export type VisitWithVisitPartsWithServices = Visit &
     include: {
       visitParts: {
         include: {
-          service: true;
+          service: {
+            include: {
+              unit: true;
+            };
+          };
           employee: {
             select: {
               id: true;
@@ -180,14 +198,13 @@ export type VisitWithReservationAndVisitParts = Visit &
     };
   }>;
 
-export type ClientData = SetNonNullable<
-  Prisma.ClientGetPayload<{
-    select: {
-      id: true;
-      email: true;
-      firstName: true;
-      lastName: true;
-      phone: true;
-    };
-  }>
->;
+export type ClientData = Prisma.ClientGetPayload<{
+  select: {
+    id: true;
+    email: true;
+    firstName: true;
+    lastName: true;
+    phone: true;
+    companyId: true;
+  };
+}>;

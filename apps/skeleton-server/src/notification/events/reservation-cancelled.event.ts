@@ -11,9 +11,9 @@ export class ReservationCancelledEvent extends NotificationEvent {
   constructor(
     email: Client['email'],
     reservation: ReservationWithDetailedVisitParts,
-    companyId: Company['id']
+    companyData: Company
   ) {
-    super(NotificationType.RESERVATION_CANCELLED, companyId, email);
+    super(NotificationType.RESERVATION_CANCELLED, companyData, email);
     this.reservation = reservation;
   }
 }
