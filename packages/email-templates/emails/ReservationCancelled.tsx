@@ -22,6 +22,7 @@ type ReservationCancelledProps = {
   visits: Visit[];
   clientData: Client;
   companyData: Company;
+  isPreview?: boolean;
 };
 
 export const ReservationCancelled = ({
@@ -30,14 +31,19 @@ export const ReservationCancelled = ({
   visits,
   frequency,
   companyData,
+  isPreview = false,
 }: ReservationCancelledProps) => {
   return (
     <EmailWrapper
+      isPreview={isPreview}
       emailTitle="Reservation was cancelled"
       emailSubtitle={`The status of your reservation no. ${reservationName} was changed to Cancelled.`}
       companyData={companyData}
     >
-      <ReservationCodeSection reservationName={reservationName} />
+      <ReservationCodeSection
+        reservationName={reservationName}
+        isPreview={isPreview}
+      />
       <ServiceDetailsSection services={extractServiceDataFromVisits(visits)} />
       <ClientDataSection
         clientData={clientData}
@@ -45,8 +51,9 @@ export const ReservationCancelled = ({
           ...getStartEndDateFromVisits(visits),
           frequency: getFrequencyDescription(frequency),
         }}
+        isPreview={isPreview}
       />
-      <CreateAccountSection />
+      <CreateAccountSection isPreview={isPreview} />
     </EmailWrapper>
   );
 };
@@ -62,6 +69,7 @@ ReservationCancelled.PreviewProps = {
   ],
   clientData: clientFixture,
   companyData: companyDataFixture,
+  isPreview: true,
 } as ReservationCancelledProps;
 
 export default ReservationCancelled;

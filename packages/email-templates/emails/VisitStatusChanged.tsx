@@ -3,19 +3,15 @@ import { EmailWrapper } from "../components/EmailWrapper";
 import { ReservationCodeSection } from "../components/ReservationCodeSection";
 import { CreateAccountSection } from "../components/CreateAccountSection";
 
-import { Client, Company, Visit } from "../utils/types";
-import {
-  clientFixture,
-  companyDataFixture,
-  visitPartFixtures,
-} from "../utils/fixtures";
+import { Company, Visit } from "../utils/types";
+import { companyDataFixture, visitPartFixtures } from "../utils/fixtures";
 
 type VisitStatusChangedProps = {
   reservationName: string;
   visitData: Visit;
-  clientData: Client;
   companyData: Company;
   newStatus: string;
+  isPreview?: boolean;
 };
 
 export const VisitStatusChanged = ({
@@ -23,16 +19,21 @@ export const VisitStatusChanged = ({
   visitData,
   companyData,
   newStatus,
+  isPreview = false,
 }: VisitStatusChangedProps) => {
   return (
     <EmailWrapper
+      isPreview={isPreview}
       emailTitle="Visit status changed"
       emailSubtitle={`Your visit for reservation no. ${reservationName} changed status to: ${newStatus}.`}
       companyData={companyData}
     >
-      <ReservationCodeSection reservationName={reservationName} />
+      <ReservationCodeSection
+        reservationName={reservationName}
+        isPreview={isPreview}
+      />
       <VisitDataSection title="Visit data" visitData={visitData} />
-      <CreateAccountSection />
+      <CreateAccountSection isPreview={isPreview} />
     </EmailWrapper>
   );
 };
@@ -43,9 +44,9 @@ VisitStatusChanged.PreviewProps = {
     id: 1,
     visitParts: visitPartFixtures,
   },
-  clientData: clientFixture,
   companyData: companyDataFixture,
   newStatus: "Confirmed",
+  isPreview: true,
 } as VisitStatusChangedProps;
 
 export default VisitStatusChanged;

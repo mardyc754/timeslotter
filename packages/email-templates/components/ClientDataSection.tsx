@@ -15,11 +15,13 @@ type ClientDataSectionProps = {
     endDate: string;
     frequency: string;
   };
+  isPreview: boolean;
 };
 
 export const ClientDataSection = ({
   clientData,
   reservationData,
+  isPreview,
 }: ClientDataSectionProps) => {
   const { firstName, lastName, email, phone } = clientData;
   const { startDate, endDate, frequency } = reservationData;
@@ -41,7 +43,7 @@ export const ClientDataSection = ({
       <Row>
         <Column className="w-1/2">Email</Column>
         <Column className="w-1/2">
-          <Link href={`mailto:${email}`}>{email}</Link>
+          <Link href={!isPreview ? `mailto:${email}` : undefined}>{email}</Link>
         </Column>
       </Row>
       <Row>

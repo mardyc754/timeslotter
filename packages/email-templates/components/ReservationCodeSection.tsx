@@ -3,10 +3,12 @@ import { URLPath } from "../utils/url";
 
 type ReservationCodeSectionProps = {
   reservationName: string;
+  isPreview: boolean;
 };
 
 export const ReservationCodeSection = ({
   reservationName,
+  isPreview,
 }: ReservationCodeSectionProps) => {
   return (
     <Section className="pt-8">
@@ -21,7 +23,7 @@ export const ReservationCodeSection = ({
         </Text>
         <Button
           className="bg-black text-white p-3 rounded"
-          href={URLPath.checkReservation()}
+          href={!isPreview ? URLPath.checkReservation() : undefined}
         >
           Check reservation status
         </Button>

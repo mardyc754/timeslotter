@@ -18,6 +18,7 @@ type EmailWrapperProps = {
   emailSubtitle: string;
   children?: ContainerProps["children"];
   companyData: Company;
+  isPreview: boolean;
 };
 
 export const EmailWrapper = ({
@@ -25,6 +26,7 @@ export const EmailWrapper = ({
   emailSubtitle,
   companyData,
   children,
+  isPreview,
 }: EmailWrapperProps) => {
   return (
     <Html>
@@ -36,7 +38,7 @@ export const EmailWrapper = ({
             <EmailTitle>{emailTitle}</EmailTitle>
             <EmailSubtitle>{emailSubtitle}</EmailSubtitle>
             {children}
-            <Footer companyData={companyData} />
+            <Footer companyData={companyData} isPreview={isPreview} />
           </Container>
         </Body>
       </Tailwind>

@@ -1,5 +1,6 @@
 'use client';
 
+import { EmailPreview, getEmailPreview } from '@timeslotter/email-templates';
 import { useForm } from 'react-hook-form';
 
 import { Company } from '@/schemas/api/company';
@@ -20,10 +21,12 @@ import { FormWrapper } from '../wrappers/FormWrapper';
 type EmailNotificationEventProps = {
   companyData: Company;
   notificationEventId: NotificationEvent['id'];
+  notificationEventName: NotificationEvent['name'];
 };
 
 export const EmailNotificationEventForm = ({
   companyData,
+  notificationEventName,
   notificationEventId
 }: EmailNotificationEventProps) => {
   const methods = useForm<EmailNotificationEventData>({
@@ -68,16 +71,13 @@ export const EmailNotificationEventForm = ({
           placeholder="Email subject"
           errorLabel={errors.subject?.message}
         />
-        {/* TODO instead of typing email body manually, add a radio group field for selecting the template of proper appearance
-          Or simply display the preview of the email body */}
-        {/* <TextArea
-          wrapperProps="col-span-2"
-          label="Email body"
-          className="h-48"
-          name="emailBody"
-          placeholder="Email body"
-          errorLabel={errors.emailBody?.message}
-        /> */}
+        <div className="col-span-2 mb-8 flex flex-col justify-center">
+          <p className="font-semibold">Email preview</p>
+          <EmailPreview
+            className="max-h-[400px] w-full overflow-auto"
+            emailURLPromise={getEmailPreview(notificationEventName)}
+          />
+        </div>
         <div className="col-span-2 flex justify-end">
           <Button type="submit">Save</Button>
         </div>

@@ -22,6 +22,7 @@ type ReservationCreatedProps = {
   visits: Visit[];
   clientData: Client;
   companyData: Company;
+  isPreview?: boolean;
 };
 
 export const ReservationCreated = ({
@@ -30,14 +31,19 @@ export const ReservationCreated = ({
   visits,
   frequency,
   companyData,
+  isPreview = false,
 }: ReservationCreatedProps) => {
   return (
     <EmailWrapper
+      isPreview={isPreview}
       emailTitle="Reservation was created"
       emailSubtitle="The reservation was created successfully."
       companyData={companyData}
     >
-      <ReservationCodeSection reservationName={reservationName} />
+      <ReservationCodeSection
+        reservationName={reservationName}
+        isPreview={isPreview}
+      />
       <ServiceDetailsSection services={extractServiceDataFromVisits(visits)} />
       <ClientDataSection
         clientData={clientData}
@@ -45,8 +51,9 @@ export const ReservationCreated = ({
           ...getStartEndDateFromVisits(visits),
           frequency: getFrequencyDescription(frequency),
         }}
+        isPreview={isPreview}
       />
-      <CreateAccountSection />
+      <CreateAccountSection isPreview={isPreview} />
     </EmailWrapper>
   );
 };
@@ -62,6 +69,7 @@ ReservationCreated.PreviewProps = {
   ],
   clientData: clientFixture,
   companyData: companyDataFixture,
+  isPreview: true,
 } as ReservationCreatedProps;
 
 export default ReservationCreated;

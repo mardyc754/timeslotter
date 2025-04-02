@@ -19,6 +19,7 @@ export const EmailNotificationEventsCard = () => {
             {companyData && (
               <EmailNotificationEventForm
                 companyData={companyData}
+                notificationEventName={name}
                 notificationEventId={id}
               />
             )}

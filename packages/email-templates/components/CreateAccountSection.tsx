@@ -1,14 +1,13 @@
-import {
-  Button,
-  Heading,
-  Hr,
-  Link,
-  Row,
-  Section,
-} from "@react-email/components";
+import { Button, Heading, Hr, Row, Section } from "@react-email/components";
 import { URLPath } from "../utils/url";
 
-export const CreateAccountSection = () => {
+type CreateAccountSectionProps = {
+  isPreview: boolean;
+};
+
+export const CreateAccountSection = ({
+  isPreview,
+}: CreateAccountSectionProps) => {
   return (
     <Section className="pt-8">
       <Hr className="border-t-2 border-gray-300" />
@@ -18,7 +17,7 @@ export const CreateAccountSection = () => {
       </Row>
       <Button
         className="bg-black text-white p-3 rounded"
-        href={URLPath.signUp()}
+        href={!isPreview ? URLPath.signUp() : undefined}
       >
         Sign up
       </Button>

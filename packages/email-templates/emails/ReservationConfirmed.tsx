@@ -22,6 +22,7 @@ type ReservationConfirmedProps = {
   visits: Visit[];
   clientData: Client;
   companyData: Company;
+  isPreview?: boolean;
 };
 
 export const ReservationConfirmed = ({
@@ -30,14 +31,19 @@ export const ReservationConfirmed = ({
   visits,
   frequency,
   companyData,
+  isPreview = false,
 }: ReservationConfirmedProps) => {
   return (
     <EmailWrapper
+      isPreview={isPreview}
       emailTitle="Reservation status changed"
       emailSubtitle={`Your reservation no. ${reservationName} changed the status to: Confirmed.`}
       companyData={companyData}
     >
-      <ReservationCodeSection reservationName={reservationName} />
+      <ReservationCodeSection
+        reservationName={reservationName}
+        isPreview={isPreview}
+      />
       <ServiceDetailsSection services={extractServiceDataFromVisits(visits)} />
       <ClientDataSection
         clientData={clientData}
@@ -45,8 +51,9 @@ export const ReservationConfirmed = ({
           ...getStartEndDateFromVisits(visits),
           frequency: getFrequencyDescription(frequency),
         }}
+        isPreview={isPreview}
       />
-      <CreateAccountSection />
+      <CreateAccountSection isPreview={isPreview} />
     </EmailWrapper>
   );
 };
@@ -62,6 +69,7 @@ ReservationConfirmed.PreviewProps = {
   ],
   clientData: clientFixture,
   companyData: companyDataFixture,
+  isPreview: true,
 } as ReservationConfirmedProps;
 
 export default ReservationConfirmed;

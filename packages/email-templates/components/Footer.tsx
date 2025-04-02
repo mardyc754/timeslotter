@@ -3,9 +3,11 @@ import { Company } from "../utils/types";
 
 export type FooterProps = {
   companyData: Company;
+  isPreview: boolean;
 };
-export const Footer = ({ companyData }: FooterProps) => {
+export const Footer = ({ companyData, isPreview }: FooterProps) => {
   const { name, phone, email } = companyData;
+
   return (
     <Section className="mt-4 pb-4">
       <Hr className="border-t-2 border-gray-300" />
@@ -17,7 +19,7 @@ export const Footer = ({ companyData }: FooterProps) => {
       <Row>Phone: {phone}</Row>
       <Row>
         {`Email: `}
-        <Link href={`mailto:${email}`}>{email}</Link>
+        <Link href={!isPreview ? `mailto:${email}` : undefined}>{email}</Link>
       </Row>
     </Section>
   );
