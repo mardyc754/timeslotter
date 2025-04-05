@@ -12,7 +12,7 @@ export class EmailConfigService {
   async sendEmail(
     to: string,
     subject: string,
-    text: string,
+    html: string,
     companyId: Company['id']
   ) {
     const companyData = await this.prismaService.company.findUnique({
@@ -53,9 +53,9 @@ export class EmailConfigService {
       from: `${companyData.name} <${emailServerConfig.authUser}>`,
       to,
       subject,
-      text
+      html
     });
 
-    // transporter.close();
+    transporter.close();
   }
 }

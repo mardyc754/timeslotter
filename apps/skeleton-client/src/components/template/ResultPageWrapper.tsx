@@ -20,7 +20,7 @@ export const ResultPageWrapper = ({
   return (
     <div className="p-16">
       <IconIndicator variant={variant} size="large" />
-      <div className="flex flex-col items-center py-8">
+      <div className="flex flex-col items-center space-y-4 py-8">
         <Heading1>{heading}</Heading1>
         {caption && <p className="text-center">{caption}</p>}
         <div className="flex flex-col p-8 text-xl">{children}</div>

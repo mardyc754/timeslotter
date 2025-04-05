@@ -5,16 +5,16 @@ import { NotificationType } from '../common/constants';
 
 export abstract class NotificationEvent {
   readonly name: string;
-  readonly companyId: Company['id'];
+  readonly companyData: Company;
   clientEmail: Client['email'];
 
   constructor(
     name: ValueOf<typeof NotificationType>,
-    companyId: Company['id'],
+    companyData: Company,
     clientEmail: Client['email']
   ) {
     this.name = name;
-    this.companyId = companyId;
+    this.companyData = companyData;
     this.clientEmail = clientEmail;
   }
 }

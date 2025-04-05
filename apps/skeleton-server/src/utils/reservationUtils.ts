@@ -136,3 +136,9 @@ export const checkReservationConflict = (
     ])
   );
 };
+
+export function formatSixDigitNumber(num: number) {
+  const intNum = Math.abs(Math.trunc(num));
+
+  return intNum.toString().padStart(6, '0');
+}

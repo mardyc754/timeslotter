@@ -50,7 +50,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.reservationCreated,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyId }
+      { email: payload.clientEmail, companyId: payload.companyData.id }
     );
   }
 
@@ -58,7 +58,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.reservationConfirmed,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyId }
+      { email: payload.clientEmail, companyId: payload.companyData.id }
     );
   }
 
@@ -66,7 +66,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.reservationCancelled,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyId }
+      { email: payload.clientEmail, companyId: payload.companyData.id }
     );
   }
 
@@ -74,7 +74,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitStatusChanged,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyId }
+      { email: payload.clientEmail, companyId: payload.companyData.id }
     );
   }
 
@@ -82,7 +82,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitDataChanged,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyId }
+      { email: payload.clientEmail, companyId: payload.companyData.id }
     );
   }
 
@@ -90,7 +90,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitCancelled,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyId }
+      { email: payload.clientEmail, companyId: payload.companyData.id }
     );
   }
 
@@ -98,7 +98,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitPartCancelled,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyId }
+      { email: payload.clientEmail, companyId: payload.companyData.id }
     );
   }
 }

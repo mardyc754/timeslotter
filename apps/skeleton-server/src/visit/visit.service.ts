@@ -1,3 +1,5 @@
+import { VisitCancelledEvent } from '@/notification/events/visit-cancelled.event';
+import { VisitDataChangedEvent } from '@/notification/events/visit-data-changed.event';
 import {
   BadRequestException,
   Injectable,
@@ -5,8 +7,6 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Status, type Visit, VisitPart } from '@prisma/client';
-
-import { prismaExclude } from '@/lib/prismaExclude';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -52,8 +52,8 @@ export class VisitService {
   public async changeVisitData(data: ChangeVisitData & { id: Visit['id'] }) {
     const { id, startDate } = data;
 
-    const { oldVisit, newVisit } = await this.prisma.$transaction(
-      async (tx) => {
+    const { oldVisit, newVisit, clientData, companyData } =
+      await this.prisma.$transaction(async (tx) => {
         const oldVisit = await tx.visit.findUnique({
           where: { id },
           include: {
@@ -123,92 +123,119 @@ export class VisitService {
             reservation: {
               include: {
                 client: {
-                  select: prismaExclude('Client', ['password'])
+                  select: {
+                    id: true,
+                    firstName: true,
+                    lastName: true,
+                    email: true,
+                    phone: true,
+                    companyId: true,
+                    company: true
+                  }
                 }
               }
             }
           }
         });
 
-        return { oldVisit, newVisit: visit };
-      }
-    );
+        const {
+          client: { company, ...clientData }
+        } = visit.reservation;
 
-    this.eventEmitter.emit('visit.data.changed', {
-      clientEmail: newVisit.reservation.client.email,
-      oldVisit,
-      newVisit,
-      companyId: 1
-    });
+        return { oldVisit, newVisit: visit, companyData: company, clientData };
+      });
+
+    this.eventEmitter.emit(
+      'visit.data.changed',
+      new VisitDataChangedEvent(
+        clientData,
+        oldVisit,
+        newVisit,
+        newVisit.reservation.name,
+        companyData
+      )
+    );
 
     return newVisit;
   }
 
   public async cancelVisit(id: Visit['id']) {
-    return await this.prisma.$transaction(async (tx) => {
-      const oldVisit = await tx.visit.findUnique({
-        where: { id },
-        include: {
-          visitParts: visitPartWithEmployee
-        }
-      });
-
-      if (!oldVisit) {
-        throw new NotFoundException({
-          message: `Visit with id=${id} not found`
-        });
+    const oldVisit = await this.prisma.visit.findUnique({
+      where: { id },
+      include: {
+        visitParts: visitPartWithEmployee
       }
-      const oldVisitData = oldVisit;
+    });
 
-      const cancelledVisit = await tx.visit.update({
-        where: { id },
-        data: {
-          detergentsCost: isAtLeastOneDayBetween(
-            new Date(),
-            oldVisitData.visitParts[0]!.startDate
-          )
-            ? 0
-            : (oldVisitData.detergentsCost?.toNumber() ?? 0) / 2,
-          canDateBeChanged: false,
-          visitParts: {
-            update: oldVisitData.visitParts.map((visitPart) => {
-              return {
-                where: { id: visitPart.id },
-                data: {
-                  status: Status.CANCELLED,
-                  cost: isAtLeastOneDayBetween(new Date(), visitPart.startDate)
-                    ? 0
-                    : visitPart.cost.toNumber() / 2
-                }
-              };
-            })
-          }
-        },
-        include: {
-          visitParts: visitPartWithEmployee,
-          reservation: {
-            include: {
-              client: {
-                select: prismaExclude('Client', ['password'])
+    if (!oldVisit) {
+      throw new NotFoundException({
+        message: `Visit with id=${id} not found`
+      });
+    }
+    const oldVisitData = oldVisit;
+
+    const cancelledVisit = await this.prisma.visit.update({
+      where: { id },
+      data: {
+        detergentsCost: isAtLeastOneDayBetween(
+          new Date(),
+          oldVisitData.visitParts[0]!.startDate
+        )
+          ? 0
+          : (oldVisitData.detergentsCost?.toNumber() ?? 0) / 2,
+        canDateBeChanged: false,
+        visitParts: {
+          update: oldVisitData.visitParts.map((visitPart) => {
+            return {
+              where: { id: visitPart.id },
+              data: {
+                status: Status.CANCELLED,
+                cost: isAtLeastOneDayBetween(new Date(), visitPart.startDate)
+                  ? 0
+                  : visitPart.cost.toNumber() / 2
+              }
+            };
+          })
+        }
+      },
+      include: {
+        visitParts: visitPartWithEmployee,
+        reservation: {
+          include: {
+            client: {
+              select: {
+                email: true,
+                company: true
               }
             }
           }
         }
-      });
-
-      if (!cancelledVisit) {
-        throw new NotFoundException({
-          message: `Visit with id=${id} not found`
-        });
       }
-
-      this.eventEmitter.emit('visit.cancelled', {
-        email: cancelledVisit.reservation.client.email,
-        visit: cancelledVisit,
-        companyId: 1
-      });
-
-      return cancelledVisit;
     });
+
+    if (!cancelledVisit) {
+      throw new NotFoundException({
+        message: `Visit with id=${id} not found`
+      });
+    }
+
+    const {
+      reservation: {
+        client: { company }
+      },
+      ...cancelledVisitData
+    } = cancelledVisit;
+
+    this.eventEmitter.emit(
+      'visit.cancelled',
+      new VisitCancelledEvent(
+        cancelledVisit.reservation.client.email,
+        cancelledVisitData,
+        cancelledVisit.reservation.name,
+        company
+      )
+    );
+
+    return cancelledVisit;
   }
 }

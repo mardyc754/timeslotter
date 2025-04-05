@@ -51,21 +51,24 @@ export class EmployeeEmailNotifier extends EmailNotifier {
   }
 
   async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
-    const { employees, companyId } = payload;
+    const { visits, companyData } = payload;
+    const employees = visits.flatMap((visit) =>
+      visit.visitParts.map((visitPart) => visitPart.employee)
+    );
 
     await Promise.all(
       employees.map(async (employee) => {
         await this.sendEmailIfEnabled(
           this.emailNotificationService.reservationCreated,
           payload,
-          { email: employee.email, companyId }
+          { email: employee.email, companyId: companyData.id }
         );
       })
     );
   }
 
   async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
-    const { reservation, companyId } = payload;
+    const { reservation, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromReservation(reservation);
 
@@ -74,14 +77,14 @@ export class EmployeeEmailNotifier extends EmailNotifier {
         await this.sendEmailIfEnabled(
           this.emailNotificationService.reservationConfirmed,
           payload,
-          { email: employee.email, companyId }
+          { email: employee.email, companyId: companyData.id }
         );
       })
     );
   }
 
   async informAboutCancelledReservation(payload: ReservationCancelledEvent) {
-    const { reservation, companyId } = payload;
+    const { reservation, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromReservation(reservation);
 
@@ -90,14 +93,14 @@ export class EmployeeEmailNotifier extends EmailNotifier {
         await this.sendEmailIfEnabled(
           this.emailNotificationService.reservationCancelled,
           payload,
-          { email: employee.email, companyId }
+          { email: employee.email, companyId: companyData.id }
         );
       })
     );
   }
 
   async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
-    const { visit, companyId } = payload;
+    const { visit, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromVisit(visit);
 
@@ -106,14 +109,14 @@ export class EmployeeEmailNotifier extends EmailNotifier {
         await this.sendEmailIfEnabled(
           this.emailNotificationService.visitStatusChanged,
           payload,
-          { email: employee.email, companyId }
+          { email: employee.email, companyId: companyData.id }
         );
       })
     );
   }
 
   async informAboutChangedVisitData(payload: VisitDataChangedEvent) {
-    const { newVisit, companyId } = payload;
+    const { newVisit, companyData } = payload;
     const uniqueEmployees = getUniqueEmployeesFromVisit(newVisit);
 
     await Promise.all(
@@ -121,14 +124,14 @@ export class EmployeeEmailNotifier extends EmailNotifier {
         await this.sendEmailIfEnabled(
           this.emailNotificationService.visitDataChanged,
           payload,
-          { email: employee.email, companyId }
+          { email: employee.email, companyId: companyData.id }
         );
       })
     );
   }
 
   async informAboutCancelledVisit(payload: VisitCancelledEvent) {
-    const { visit, companyId } = payload;
+    const { visit, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromVisit(visit);
 
@@ -137,18 +140,18 @@ export class EmployeeEmailNotifier extends EmailNotifier {
         await this.sendEmailIfEnabled(
           this.emailNotificationService.visitCancelled,
           payload,
-          { email: employee.email, companyId }
+          { email: employee.email, companyId: companyData.id }
         );
       })
     );
   }
 
   async informAboutCancelledVisitPart(payload: VisitPartCancelledEvent) {
-    const { companyId, visitPart } = payload;
+    const { visitPart, companyData } = payload;
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitPartCancelled,
       payload,
-      { email: visitPart.employee.email, companyId: companyId }
+      { email: visitPart.employee.email, companyId: companyData.id }
     );
   }
 }

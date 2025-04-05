@@ -7,9 +7,9 @@ const iconIndicatorVariantData = {
 };
 
 const iconSizeData = {
-  small: 'text-7xl',
-  medium: 'text-8xl',
-  large: 'text-9xl'
+  small: 72,
+  medium: 96,
+  large: 120
 };
 
 interface IconIndicatorProps {
@@ -32,7 +32,7 @@ const IconIndicator = ({
         caption && 'space-y-4'
       )}
     >
-      <Icon className={clsx(iconSizeData[size], color)} />
+      <Icon className={color} size={iconSizeData[size]} />
       {caption && <p>{caption}</p>}
     </div>
   );

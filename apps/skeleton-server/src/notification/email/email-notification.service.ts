@@ -1,7 +1,23 @@
 import { Injectable } from '@nestjs/common';
+import { render } from '@react-email/components';
+import {
+  ReservationCancelled,
+  ReservationConfirmed,
+  ReservationCreated,
+  VisitCancelled,
+  VisitDataChanged,
+  VisitPartCancelled,
+  VisitStatusChanged
+} from '@timeslotter/email-templates';
+import { JSX } from 'react';
 import { ValueOf } from 'type-fest';
 
 import { PrismaService } from '@/common/prisma.service';
+
+import {
+  convertPriceToNumberFromVisit,
+  convertPriceToNumberFromVisitPart
+} from '@/utils/visitUtils';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from '../events/notification.event';
@@ -19,7 +35,8 @@ export class EmailNotificationService {
 
   private async getEmailData<T extends NotificationEvent>(
     payload: T,
-    notificationType: ValueOf<typeof NotificationType>
+    notificationType: ValueOf<typeof NotificationType>,
+    EmailBodyComponent: JSX.Element
   ) {
     const notificationEvent =
       await this.prismaService.notificationEvent.findFirst({
@@ -34,65 +51,115 @@ export class EmailNotificationService {
       await this.prismaService.emailNotification.findUnique({
         where: {
           companyId_notificationEventId: {
-            companyId: payload.companyId,
+            companyId: payload.companyData.id,
             notificationEventId: notificationEvent.id
           }
         }
       });
 
-    return emailNotificationConfig
-      ? {
-          subject: emailNotificationConfig.subject,
-          emailBody: emailNotificationConfig.emailBody,
-          enabledForClient: emailNotificationConfig.enabledForClient,
-          enabledForEmployee: emailNotificationConfig.enabledForEmployee
-        }
-      : null;
+    if (!emailNotificationConfig) return null;
+
+    const emailHTML = await render(EmailBodyComponent);
+
+    return {
+      subject: emailNotificationConfig.subject,
+      emailBody: emailHTML,
+      enabledForClient: emailNotificationConfig.enabledForClient,
+      enabledForEmployee: emailNotificationConfig.enabledForEmployee
+    };
   }
 
   reservationCreated = async (payload: ReservationCreatedEvent) => {
     return await this.getEmailData(
       payload,
-      NotificationType.RESERVATION_CREATED
+      NotificationType.RESERVATION_CREATED,
+      ReservationCreated({
+        reservationName: payload.reservationName,
+        clientData: payload.clientData,
+        visits: payload.visits.map(convertPriceToNumberFromVisit),
+        frequency: payload.frequency,
+        companyData: payload.companyData
+      })
     );
   };
 
   reservationConfirmed = async (payload: ReservationConfirmedEvent) => {
     return await this.getEmailData(
       payload,
-      NotificationType.RESERVATION_CONFIRMED
+      NotificationType.RESERVATION_CONFIRMED,
+      ReservationConfirmed({
+        reservationName: payload.reservation.name,
+        clientData: payload.reservation.client,
+        visits: payload.reservation.visits.map(convertPriceToNumberFromVisit),
+        frequency: payload.reservation.frequency,
+        companyData: payload.companyData
+      })
     );
   };
 
   reservationCancelled = async (payload: ReservationCancelledEvent) => {
     return await this.getEmailData(
       payload,
-      NotificationType.RESERVATION_CANCELLED
+      NotificationType.RESERVATION_CANCELLED,
+      ReservationCancelled({
+        reservationName: payload.reservation.name,
+        clientData: payload.reservation.client,
+        visits: payload.reservation.visits.map(convertPriceToNumberFromVisit),
+        frequency: payload.reservation.frequency,
+        companyData: payload.companyData
+      })
     );
   };
 
   visitStatusChanged = async (payload: VisitStatusChangedEvent) => {
     return await this.getEmailData(
       payload,
-      NotificationType.VISIT_STATUS_CHANGED
+      NotificationType.VISIT_STATUS_CHANGED,
+      VisitStatusChanged({
+        reservationName: payload.reservationName,
+        visitData: convertPriceToNumberFromVisit(payload.visit),
+        companyData: payload.companyData,
+        newStatus: payload.newStatus,
+        clientData: payload.clientData
+      })
     );
   };
 
   visitDataChanged = async (payload: VisitDataChangedEvent) => {
     return await this.getEmailData(
       payload,
-      NotificationType.VISIT_DATA_CHANGED
+      NotificationType.VISIT_DATA_CHANGED,
+      VisitDataChanged({
+        reservationName: payload.reservationName,
+        clientData: payload.clientData,
+        oldVisitData: convertPriceToNumberFromVisit(payload.oldVisit),
+        newVisitData: convertPriceToNumberFromVisit(payload.newVisit),
+        companyData: payload.companyData
+      })
     );
   };
 
   visitCancelled = async (payload: VisitCancelledEvent) => {
-    return await this.getEmailData(payload, NotificationType.VISIT_CANCELLED);
+    return await this.getEmailData(
+      payload,
+      NotificationType.VISIT_CANCELLED,
+      VisitCancelled({
+        reservationName: payload.reservationName,
+        visitData: convertPriceToNumberFromVisit(payload.visit),
+        companyData: payload.companyData
+      })
+    );
   };
 
   visitPartCancelled = async (payload: VisitPartCancelledEvent) => {
     return await this.getEmailData(
       payload,
-      NotificationType.VISIT_PART_CANCELLED
+      NotificationType.VISIT_PART_CANCELLED,
+      VisitPartCancelled({
+        reservationName: payload.reservationName,
+        visitData: convertPriceToNumberFromVisitPart(payload.visitPart),
+        companyData: payload.companyData
+      })
     );
   };
 }

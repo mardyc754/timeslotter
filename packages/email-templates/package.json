@@ -1,0 +1,38 @@
+{
+  "name": "@timeslotter/email-templates",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "./dist/**"
+  ],
+  "workspaces": [
+    ".react-email"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "email dev -p 3003",
+    "export": "email export",
+    "build": "tsc -b -v"
+  },
+  "devDependencies": {
+    "@timeslotter/eslint-config": "workspace:*",
+    "@timeslotter/typescript-config": "workspace:*",
+    "@types/react": "19.0.12",
+    "@types/react-dom": "19.0.4",
+    "react-email": "3.0.7",
+    "type-fest": "^4.38.0"
+  },
+  "dependencies": {
+    "@react-email/components": "0.0.34",
+    "html-to-image": "^1.11.13",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

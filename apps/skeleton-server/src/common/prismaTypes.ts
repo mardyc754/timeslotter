@@ -9,9 +9,16 @@ export type VisitWithDetailedVisitParts = Visit &
             select: {
               firstName: true;
               lastName: true;
+              id: true;
+              companyId: true;
+              email: true;
             };
           };
-          service: true;
+          service: {
+            include: {
+              unit: true;
+            };
+          };
         };
       };
     };
@@ -28,7 +35,11 @@ export type VisitWithDetailedVisitPartsAndServices = Visit &
               lastName: true;
             };
           };
-          service: true;
+          service: {
+            include: {
+              unit: true;
+            };
+          };
         };
       };
     };
@@ -48,7 +59,11 @@ export type ReservationWithDetailedVisitParts = Reservation &
         include: {
           visitParts: {
             include: {
-              service: true;
+              service: {
+                include: {
+                  unit: true;
+                };
+              };
               employee: {
                 select: {
                   id: true;
@@ -62,6 +77,16 @@ export type ReservationWithDetailedVisitParts = Reservation &
           };
         };
       };
+      client: {
+        select: {
+          id: true;
+          email: true;
+          firstName: true;
+          lastName: true;
+          companyId: true;
+          phone: true;
+        };
+      };
     };
   }>;
 
@@ -70,7 +95,11 @@ export type VisitWithVisitPartsWithServices = Visit &
     include: {
       visitParts: {
         include: {
-          service: true;
+          service: {
+            include: {
+              unit: true;
+            };
+          };
           employee: {
             select: {
               id: true;
@@ -107,7 +136,11 @@ export type VisitWithVisitPartsWithEmployeeEmail = Visit &
 
 export type VisitPartWithService = Prisma.VisitPartGetPayload<{
   include: {
-    service: true;
+    service: {
+      include: {
+        unit: true;
+      };
+    };
     employee: {
       select: {
         id: true;
@@ -167,3 +200,14 @@ export type VisitWithReservationAndVisitParts = Visit &
       };
     };
   }>;
+
+export type ClientData = Prisma.ClientGetPayload<{
+  select: {
+    id: true;
+    email: true;
+    firstName: true;
+    lastName: true;
+    phone: true;
+    companyId: true;
+  };
+}>;
