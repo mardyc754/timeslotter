@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 
 import { Company } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
-import { EmailNotificationEventData } from '@/schemas/forms/email';
+import { SmsNotificationEventData } from '@/schemas/forms/sms';
 
 import { Button } from '@/components/atoms/buttons';
 import { FormCheckbox } from '@/components/atoms/forms';
@@ -21,7 +21,7 @@ export const SMSNotificationEventForm = ({
   companyData,
   notificationEventId
 }: EmailNotificationEventProps) => {
-  const methods = useForm<EmailNotificationEventData>({
+  const methods = useForm<SmsNotificationEventData>({
     // resolver: emailNotificationEventResolver,
     // defaultValues: companyData.emailNotifications.find(
     //   (event) => event.id === notificationEventId
@@ -57,20 +57,13 @@ export const SMSNotificationEventForm = ({
           className="col-span-2 md:col-span-1"
           name="enabledForEmployee"
         />
-        {/* <Textfield
-          wrapperProps="col-span-2"
-          label="SMS subject"
-          name="subject"
-          placeholder="Email subject"
-          errorLabel={errors.subject?.message}
-        /> */}
         <TextArea
           wrapperProps="col-span-2"
           label="SMS body"
           className="h-48"
-          name="smsBody"
+          name="body"
           placeholder="SMS body"
-          errorLabel={errors.emailBody?.message}
+          errorLabel={errors.body?.message}
         />
         <div className="col-span-2 flex justify-end">
           <Button type="submit">Save</Button>

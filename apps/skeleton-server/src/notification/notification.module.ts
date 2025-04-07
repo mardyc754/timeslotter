@@ -7,6 +7,10 @@ import { EmailNotificationService } from './email/email-notification.service';
 import { ClientEmailNotifier } from './email/notifiers/client-email.notifier';
 import { EmployeeEmailNotifier } from './email/notifiers/employee-email.notifier';
 import { NotificationListener } from './notification.listener';
+import { ClientSmsNotifier } from './sms/notifiers/client-sms.notifier';
+import { EmployeeSmsNotifier } from './sms/notifiers/employee-sms.notifier';
+import { SmsConfigService } from './sms/sms-config.service';
+import { SmsNotificationService } from './sms/sms-notification.service';
 
 @Module({
   imports: [PrismaModule],
@@ -15,7 +19,11 @@ import { NotificationListener } from './notification.listener';
     ClientEmailNotifier,
     EmployeeEmailNotifier,
     EmailConfigService,
-    EmailNotificationService
+    EmailNotificationService,
+    ClientSmsNotifier,
+    EmployeeSmsNotifier,
+    SmsConfigService,
+    SmsNotificationService
   ]
 })
 export class NotificationModule {}

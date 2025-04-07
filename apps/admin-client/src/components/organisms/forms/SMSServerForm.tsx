@@ -4,12 +4,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 
 import { Company } from '@/schemas/api/company';
-import {
-  EmailServerData,
-  emailServerDataResolver
-} from '@/schemas/forms/email';
+import { SmsGatewayData, smsGatewayDataResolver } from '@/schemas/forms/sms';
 
-import { Textfield } from '@/components/molecules/form-fields';
+import {
+  PhoneNumberInput,
+  Textfield
+} from '@/components/molecules/form-fields';
 
 import { FormCard } from '../layout/FormCard';
 
@@ -20,11 +20,11 @@ type SMSServerFormProps = {
 export const SMSServerForm = ({ companyData }: SMSServerFormProps) => {
   const queryClient = useQueryClient();
 
-  const methods = useForm<EmailServerData>({
-    defaultValues: {
-      ...companyData.emailServerConfig
-    },
-    resolver: emailServerDataResolver
+  const methods = useForm<SmsGatewayData>({
+    // defaultValues: {
+    //   ...companyData.emailServerConfig
+    // },
+    resolver: smsGatewayDataResolver
   });
 
   const {
@@ -70,10 +70,22 @@ export const SMSServerForm = ({ companyData }: SMSServerFormProps) => {
       })}
     >
       <Textfield
-        label="Enter API Key"
-        name="apiKey"
-        placeholder="Enter API Key"
-        errorLabel={errors.host?.message}
+        label="Enter Account SID"
+        name="accountSid"
+        placeholder="Enter Account SID"
+        errorLabel={errors.accountSid?.message}
+      />
+      <Textfield
+        label="Enter Auth Token"
+        name="authToken"
+        placeholder="Enter Auth Token"
+        errorLabel={errors.authToken?.message}
+      />
+      <PhoneNumberInput
+        label="Enter From Number"
+        name="from"
+        placeholder="Enter From Number"
+        errorLabel={errors.from?.message}
       />
     </FormCard>
   );

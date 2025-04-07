@@ -119,8 +119,7 @@ export class EmailNotificationService {
         reservationName: payload.reservationName,
         visitData: convertPriceToNumberFromVisit(payload.visit),
         companyData: payload.companyData,
-        newStatus: payload.newStatus,
-        clientData: payload.clientData
+        newStatus: payload.newStatus
       })
     );
   };
@@ -131,7 +130,6 @@ export class EmailNotificationService {
       NotificationType.VISIT_DATA_CHANGED,
       VisitDataChanged({
         reservationName: payload.reservationName,
-        clientData: payload.clientData,
         oldVisitData: convertPriceToNumberFromVisit(payload.oldVisit),
         newVisitData: convertPriceToNumberFromVisit(payload.newVisit),
         companyData: payload.companyData

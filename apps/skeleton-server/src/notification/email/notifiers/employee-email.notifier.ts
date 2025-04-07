@@ -1,6 +1,10 @@
 import { NotificationEvent } from '@/notification/events/notification.event';
 import { Injectable, Logger } from '@nestjs/common';
 
+import {
+  getUniqueEmployeesFromReservation,
+  getUniqueEmployeesFromVisit
+} from '../../common/utils';
 import { ReservationCancelledEvent } from '../../events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from '../../events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from '../../events/reservation-created.event';
@@ -12,10 +16,6 @@ import { EmailConfigService } from '../email-config.service';
 import { EmailNotificationService } from '../email-notification.service';
 import { EmailNotifier } from './email.notifier';
 import { EmailNotificationData, EmailPayloadSendData } from './types';
-import {
-  getUniqueEmployeesFromReservation,
-  getUniqueEmployeesFromVisit
-} from './utils';
 
 @Injectable()
 export class EmployeeEmailNotifier extends EmailNotifier {
