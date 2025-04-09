@@ -2,7 +2,7 @@ import { Notifier } from '@/notification/base/Notifier';
 import { Logger } from '@nestjs/common';
 
 import { NotificationEvent } from '../../events/notification.event';
-import { EmailNotificationData, EmailPayloadSendData } from './types';
+import { SmsNotificationData, SmsPayloadSendData } from './types';
 
 export abstract class SmsNotifier extends Notifier {
   constructor(logger: Logger) {
@@ -10,8 +10,8 @@ export abstract class SmsNotifier extends Notifier {
   }
 
   protected sendSmsIfEnabled<T extends NotificationEvent>(
-    callback: (payload: T) => Promise<EmailNotificationData | null>,
+    callback: (payload: T) => Promise<SmsNotificationData | null>,
     payload: T,
-    payloadSendData: EmailPayloadSendData
+    payloadSendData: SmsPayloadSendData
   ) {}
 }

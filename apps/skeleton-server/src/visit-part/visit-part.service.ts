@@ -60,7 +60,10 @@ export class VisitPartService {
                     id: true,
                     email: true,
                     companyId: true,
-                    company: true
+                    company: true,
+                    firstName: true,
+                    lastName: true,
+                    phone: true
                   }
                 }
               }
@@ -86,7 +89,7 @@ export class VisitPartService {
     this.eventEmitter.emit(
       'visitPart.cancelled',
       new VisitPartCancelledEvent(
-        clientData.email,
+        clientData,
         canceledVisitPart,
         reservationName,
         companyData

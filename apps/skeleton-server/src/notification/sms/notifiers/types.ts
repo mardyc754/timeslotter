@@ -1,11 +1,11 @@
-import { Company, EmailNotification } from '@prisma/client';
+import { Company, SmsNotification } from '@prisma/client';
 
-export type EmailNotificationData = Pick<
-  EmailNotification,
-  'subject' | 'emailBody' | 'enabledForClient' | 'enabledForEmployee'
+export type SmsNotificationData = Pick<
+  SmsNotification,
+  'body' | 'enabledForClient' | 'enabledForEmployee'
 >;
 
-export type EmailPayloadSendData = {
-  email: string;
+export type SmsPayloadSendData = {
+  to: string | null;
   companyId: Company['id'];
 };

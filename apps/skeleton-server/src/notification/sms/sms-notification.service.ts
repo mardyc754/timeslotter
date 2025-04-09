@@ -30,8 +30,8 @@ export class SmsNotificationService {
 
     if (!notificationEvent) return null;
 
-    const emailNotificationConfig =
-      await this.prismaService.emailNotification.findUnique({
+    const smsNotificationConfig =
+      await this.prismaService.smsNotification.findUnique({
         where: {
           companyId_notificationEventId: {
             companyId: payload.companyData.id,
@@ -40,14 +40,12 @@ export class SmsNotificationService {
         }
       });
 
-    if (!emailNotificationConfig) return null;
+    if (!smsNotificationConfig) return null;
 
     return {
-      subject: emailNotificationConfig.subject,
-      body: emailNotificationConfig.emailBody,
-      enabledForClient: emailNotificationConfig.enabledForClient,
-      enabledForEmployee: emailNotificationConfig.enabledForEmployee,
-      emailBody: emailNotificationConfig.emailBody // TEMPORARY: to be removed
+      body: smsNotificationConfig.body,
+      enabledForClient: smsNotificationConfig.enabledForClient,
+      enabledForEmployee: smsNotificationConfig.enabledForEmployee
     };
   }
 

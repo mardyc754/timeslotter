@@ -11,7 +11,7 @@ import { VisitStatusChangedEvent } from '../../events/visit-status-changed.event
 import { SmsConfigService } from '../sms-config.service';
 import { SmsNotificationService } from '../sms-notification.service';
 import { SmsNotifier } from './sms.notifier';
-import { EmailNotificationData, EmailPayloadSendData } from './types';
+import { SmsNotificationData, SmsPayloadSendData } from './types';
 
 @Injectable()
 export class ClientSmsNotifier extends SmsNotifier {
@@ -23,34 +23,40 @@ export class ClientSmsNotifier extends SmsNotifier {
   }
 
   protected async sendSmsIfEnabled<T extends NotificationEvent>(
-    callback: (payload: T) => Promise<EmailNotificationData | null>,
+    callback: (payload: T) => Promise<SmsNotificationData | null>,
     payload: T,
-    payloadSendData: EmailPayloadSendData
+    payloadSendData: SmsPayloadSendData
   ) {
     const result = await callback(payload);
     if (!result?.enabledForClient) {
       this.logger.verbose(
-        `Email notification is disabled for client for ${payload.name} event`
+        `SMS notification is disabled for client for ${payload.name} event`
       );
       return;
     }
 
-    const { subject, emailBody } = result;
-    const { email, companyId } = payloadSendData;
+    const from = '+48123456789'; // TODO: get from config
+    const { body } = result;
+    const { to, companyId } = payloadSendData;
 
-    return await this.smsConfigService.sendSms(
-      email,
-      subject,
-      emailBody,
-      companyId
-    );
+    if (!to) {
+      this.logger.verbose(
+        `SMS notification is disabled for client for ${payload.name} event. No phone number provided`
+      );
+      return;
+    }
+
+    this.logger.verbose(`Sending SMS from ${from} to ${to} with body: ${body}`);
+    this.logger.log(body);
+
+    return await this.smsConfigService.sendSms(to, body, companyId);
   }
 
   async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.reservationCreated,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyData.id }
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
     );
   }
 
@@ -58,7 +64,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.reservationConfirmed,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyData.id }
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
     );
   }
 
@@ -66,7 +72,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.reservationCancelled,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyData.id }
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
     );
   }
 
@@ -74,7 +80,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitStatusChanged,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyData.id }
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
     );
   }
 
@@ -82,7 +88,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitDataChanged,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyData.id }
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
     );
   }
 
@@ -90,7 +96,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitCancelled,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyData.id }
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
     );
   }
 
@@ -98,7 +104,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitPartCancelled,
       payload,
-      { email: payload.clientEmail, companyId: payload.companyData.id }
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
     );
   }
 }

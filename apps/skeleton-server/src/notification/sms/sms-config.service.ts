@@ -1,28 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Company } from '@prisma/client';
-// import type { Company } from '@prisma/client';
-import { createTransport } from 'nodemailer';
 
+// import type { Company } from '@prisma/client';
 import { PrismaService } from '@/common/prisma.service';
 
 @Injectable()
 export class SmsConfigService {
   constructor(private prismaService: PrismaService) {}
 
-  async sendSms(
-    from: string,
-    to: string,
-    body: string,
-    companyId: Company['id']
-  ) {
+  async sendSms(to: string, body: string, companyId: Company['id']) {
     const companyData = await this.prismaService.company.findUnique({
       where: { id: companyId },
-      include: { emailServerConfig: true }
+      include: { smsGatewayConfig: true }
     });
 
-    if (!companyData || !companyData.emailServerConfig) {
+    if (!companyData || !companyData.smsGatewayConfig) {
       throw new NotFoundException(
-        'Email server config not found or not configured for requested company'
+        'SMS gateway config not found for this company'
       );
     }
 

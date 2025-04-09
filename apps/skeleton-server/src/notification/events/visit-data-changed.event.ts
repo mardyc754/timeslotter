@@ -21,7 +21,7 @@ export class VisitDataChangedEvent extends NotificationEvent {
     reservationName: Reservation['name'],
     companyData: Company
   ) {
-    super(NotificationType.VISIT_DATA_CHANGED, companyData, clientData.email);
+    super(NotificationType.VISIT_DATA_CHANGED, companyData, clientData);
 
     this.oldVisit = oldVisit;
     this.newVisit = newVisit;

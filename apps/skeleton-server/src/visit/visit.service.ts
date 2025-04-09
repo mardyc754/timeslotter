@@ -204,7 +204,12 @@ export class VisitService {
           include: {
             client: {
               select: {
+                id: true,
                 email: true,
+                firstName: true,
+                lastName: true,
+                phone: true,
+                companyId: true,
                 company: true
               }
             }
@@ -229,7 +234,7 @@ export class VisitService {
     this.eventEmitter.emit(
       'visit.cancelled',
       new VisitCancelledEvent(
-        cancelledVisit.reservation.client.email,
+        cancelledVisit.reservation.client,
         cancelledVisitData,
         cancelledVisit.reservation.name,
         company

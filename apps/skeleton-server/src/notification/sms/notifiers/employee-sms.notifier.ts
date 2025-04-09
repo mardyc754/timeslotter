@@ -15,21 +15,21 @@ import { VisitStatusChangedEvent } from '../../events/visit-status-changed.event
 import { SmsConfigService } from '../sms-config.service';
 import { SmsNotificationService } from '../sms-notification.service';
 import { SmsNotifier } from './sms.notifier';
-import { EmailNotificationData, EmailPayloadSendData } from './types';
+import { SmsNotificationData, SmsPayloadSendData } from './types';
 
 @Injectable()
 export class EmployeeSmsNotifier extends SmsNotifier {
   constructor(
-    private emailConfigService: SmsConfigService,
-    private emailNotificationService: SmsNotificationService
+    private smsConfigService: SmsConfigService,
+    private smsNotificationService: SmsNotificationService
   ) {
     super(new Logger(EmployeeSmsNotifier.name));
   }
 
   protected async sendSmsIfEnabled<T extends NotificationEvent>(
-    callback: (payload: T) => Promise<EmailNotificationData | null>,
+    callback: (payload: T) => Promise<SmsNotificationData | null>,
     payload: T,
-    payloadSendData: EmailPayloadSendData
+    payloadSendData: SmsPayloadSendData
   ) {
     const result = await callback(payload);
     if (!result?.enabledForEmployee) {
@@ -39,15 +39,17 @@ export class EmployeeSmsNotifier extends SmsNotifier {
       return;
     }
 
-    const { subject, emailBody } = result;
-    const { email, companyId } = payloadSendData;
+    const { body } = result;
+    const { to, companyId } = payloadSendData;
 
-    return await this.emailConfigService.sendSms(
-      email,
-      subject,
-      emailBody,
-      companyId
-    );
+    if (!to) {
+      this.logger.verbose(
+        `Sms notification is disabled for employees for ${payload.name} event. No phone number provided`
+      );
+      return;
+    }
+
+    return await this.smsConfigService.sendSms(to, body, companyId);
   }
 
   async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
@@ -59,9 +61,9 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     await Promise.all(
       employees.map(async (employee) => {
         await this.sendSmsIfEnabled(
-          this.emailNotificationService.reservationCreated,
+          this.smsNotificationService.reservationCreated,
           payload,
-          { email: employee.email, companyId: companyData.id }
+          { to: employee.phone, companyId: companyData.id }
         );
       })
     );
@@ -75,9 +77,9 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
         await this.sendSmsIfEnabled(
-          this.emailNotificationService.reservationConfirmed,
+          this.smsNotificationService.reservationConfirmed,
           payload,
-          { email: employee.email, companyId: companyData.id }
+          { to: employee.phone, companyId: companyData.id }
         );
       })
     );
@@ -91,9 +93,9 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
         await this.sendSmsIfEnabled(
-          this.emailNotificationService.reservationCancelled,
+          this.smsNotificationService.reservationCancelled,
           payload,
-          { email: employee.email, companyId: companyData.id }
+          { to: employee.phone, companyId: companyData.id }
         );
       })
     );
@@ -107,9 +109,9 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
         await this.sendSmsIfEnabled(
-          this.emailNotificationService.visitStatusChanged,
+          this.smsNotificationService.visitStatusChanged,
           payload,
-          { email: employee.email, companyId: companyData.id }
+          { to: employee.phone, companyId: companyData.id }
         );
       })
     );
@@ -122,9 +124,9 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
         await this.sendSmsIfEnabled(
-          this.emailNotificationService.visitDataChanged,
+          this.smsNotificationService.visitDataChanged,
           payload,
-          { email: employee.email, companyId: companyData.id }
+          { to: employee.phone, companyId: companyData.id }
         );
       })
     );
@@ -138,9 +140,9 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     await Promise.all(
       uniqueEmployees.map(async (employee) => {
         await this.sendSmsIfEnabled(
-          this.emailNotificationService.visitCancelled,
+          this.smsNotificationService.visitCancelled,
           payload,
-          { email: employee.email, companyId: companyData.id }
+          { to: employee.phone, companyId: companyData.id }
         );
       })
     );
@@ -149,9 +151,9 @@ export class EmployeeSmsNotifier extends SmsNotifier {
   async informAboutCancelledVisitPart(payload: VisitPartCancelledEvent) {
     const { visitPart, companyData } = payload;
     await this.sendSmsIfEnabled(
-      this.emailNotificationService.visitPartCancelled,
+      this.smsNotificationService.visitPartCancelled,
       payload,
-      { email: visitPart.employee.email, companyId: companyData.id }
+      { to: visitPart.employee.phone, companyId: companyData.id }
     );
   }
 }
