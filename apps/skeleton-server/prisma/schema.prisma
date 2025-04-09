@@ -215,7 +215,7 @@ model EmailServerConfig {
 
 model SmsGatewayConfig {
   id                              Int                           @id @default(autoincrement())
-  accoundSid                      String                        @db.VarChar(100)
+  accountSid                      String                        @db.VarChar(100)
   authToken                       String                        @db.VarChar(200)
   from                            String                        @db.VarChar(50)
   companyId                       Int                           @unique

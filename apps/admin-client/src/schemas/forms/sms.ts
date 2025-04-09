@@ -11,16 +11,12 @@ export type SmsGatewayData = z.infer<typeof smsGatewaySchema>;
 
 export const smsGatewayDataResolver = zodResolver(smsGatewaySchema);
 
-export const smsNotificationEventDataSchema = z.object({
+export const smsNotificationSchema = z.object({
   enabledForClient: z.boolean(),
   enabledForEmployee: z.boolean(),
   body: z.string().min(1, { message: 'Body is required' })
 });
 
-export type SmsNotificationEventData = z.infer<
-  typeof smsNotificationEventDataSchema
->;
+export type SmsNotificationData = z.infer<typeof smsNotificationSchema>;
 
-export const smsNotificationEventResolver = zodResolver(
-  smsNotificationEventDataSchema
-);
+export const smsNotificationEventResolver = zodResolver(smsNotificationSchema);

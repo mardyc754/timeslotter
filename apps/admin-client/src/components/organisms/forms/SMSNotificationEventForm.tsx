@@ -4,7 +4,12 @@ import { useForm } from 'react-hook-form';
 
 import { Company } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
-import { SmsNotificationEventData } from '@/schemas/forms/sms';
+import {
+  SmsNotificationData,
+  smsNotificationEventResolver
+} from '@/schemas/forms/sms';
+
+import { useChangeSmsNotificationMutation } from '@/hooks/sms-notification/smsNotificationMutations';
 
 import { Button } from '@/components/atoms/buttons';
 import { FormCheckbox } from '@/components/atoms/forms';
@@ -12,7 +17,7 @@ import { TextArea } from '@/components/molecules/form-fields';
 
 import { FormWrapper } from '../wrappers/FormWrapper';
 
-type EmailNotificationEventProps = {
+type SMSNotificationEventProps = {
   companyData: Company;
   notificationEventId: NotificationEvent['id'];
 };
@@ -20,12 +25,12 @@ type EmailNotificationEventProps = {
 export const SMSNotificationEventForm = ({
   companyData,
   notificationEventId
-}: EmailNotificationEventProps) => {
-  const methods = useForm<SmsNotificationEventData>({
-    // resolver: emailNotificationEventResolver,
-    // defaultValues: companyData.emailNotifications.find(
-    //   (event) => event.id === notificationEventId
-    // )
+}: SMSNotificationEventProps) => {
+  const methods = useForm<SmsNotificationData>({
+    resolver: smsNotificationEventResolver,
+    defaultValues: companyData.smsNotifications.find(
+      (event) => event.id === notificationEventId
+    )
   });
 
   const {
@@ -33,17 +38,17 @@ export const SMSNotificationEventForm = ({
     formState: { errors }
   } = methods;
 
-  // const mutation = useChangeEmailNotificationMutation({
-  //   companyId: companyData.id,
-  //   notificationEventId
-  // });
+  const mutation = useChangeSmsNotificationMutation({
+    companyId: companyData.id,
+    notificationEventId
+  });
 
   return (
     <FormWrapper
       methods={methods}
       onSubmit={handleSubmit((data, e) => {
-        // e?.preventDefault();
-        // mutation.mutate(data);
+        e?.preventDefault();
+        mutation.mutate(data);
       })}
     >
       <div className="grid grid-cols-2 items-center gap-4">

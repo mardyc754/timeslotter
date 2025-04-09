@@ -2,8 +2,15 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
+
+import { company } from '@/constants/queryKeys';
+
+import { ResponseError } from '@/api/errors/ResponseError';
+import { changeSmsGatewayConfig } from '@/api/smsNotification';
 
 import { Company } from '@/schemas/api/company';
+import { BackendBasicErrorData } from '@/schemas/common';
 import { SmsGatewayData, smsGatewayDataResolver } from '@/schemas/forms/sms';
 
 import {
@@ -13,17 +20,17 @@ import {
 
 import { FormCard } from '../layout/FormCard';
 
-type SMSServerFormProps = {
+type SMSGatewayFormProps = {
   companyData: Company;
 };
 
-export const SMSServerForm = ({ companyData }: SMSServerFormProps) => {
+export const SMSGatewayForm = ({ companyData }: SMSGatewayFormProps) => {
   const queryClient = useQueryClient();
 
   const methods = useForm<SmsGatewayData>({
-    // defaultValues: {
-    //   ...companyData.emailServerConfig
-    // },
+    defaultValues: {
+      ...companyData.smsGatewayConfig
+    },
     resolver: smsGatewayDataResolver
   });
 
@@ -32,32 +39,32 @@ export const SMSServerForm = ({ companyData }: SMSServerFormProps) => {
     formState: { errors }
   } = methods;
 
-  // const mutation = useMutation<
-  //   EmailServerConfig,
-  //   ResponseError<BackendBasicErrorData>,
-  //   EmailServerData
-  // >({
-  //   mutationFn: (data: EmailServerData) =>
-  //     changeEmailServerConfig(companyData.id, data), // TODO: make companyId dynamic
-  //   onSuccess: () => {
-  //     return toast.promise(
-  //       (async () => {
-  //         await queryClient.invalidateQueries({
-  //           queryKey: company.all
-  //         });
-  //         // router.refresh();
-  //       })(),
-  //       {
-  //         loading: 'Changing email server settings...',
-  //         success: 'Email server settings changed successfully',
-  //         error: 'Failed to change email server settings'
-  //       }
-  //     );
-  //   },
-  //   onError: (error) => {
-  //     toast.error(error.message);
-  //   }
-  // });
+  const mutation = useMutation<
+    SmsGatewayData,
+    ResponseError<BackendBasicErrorData>,
+    SmsGatewayData
+  >({
+    mutationFn: (data: SmsGatewayData) =>
+      changeSmsGatewayConfig(companyData.id, data),
+    onSuccess: () => {
+      return toast.promise(
+        (async () => {
+          await queryClient.invalidateQueries({
+            queryKey: company.all
+          });
+          // router.refresh();
+        })(),
+        {
+          loading: 'Changing SMS Gateway settings...',
+          success: 'SMS Gateway settings changed successfully',
+          error: 'Failed to change SMS Gateway settings'
+        }
+      );
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    }
+  });
 
   return (
     <FormCard
@@ -66,7 +73,7 @@ export const SMSServerForm = ({ companyData }: SMSServerFormProps) => {
       onSubmit={handleSubmit((data, e) => {
         e?.preventDefault();
 
-        // mutation.mutate(data);
+        mutation.mutate(data);
       })}
     >
       <Textfield

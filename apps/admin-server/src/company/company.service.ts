@@ -13,7 +13,9 @@ export class CompanyService {
       include: {
         bookingRules: true,
         emailServerConfig: true,
-        emailNotifications: true
+        emailNotifications: true,
+        smsGatewayConfig: true,
+        smsNotifications: true
       }
     });
   }
