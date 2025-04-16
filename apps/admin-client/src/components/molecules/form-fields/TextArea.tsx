@@ -10,10 +10,11 @@ import { ErrorLabel } from '@/components/atoms/forms';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
-type TextAreaProps = {
+export type TextAreaProps = {
   label: string;
   className?: string;
   sublabel?: string;
+  middleContent?: React.ReactNode | React.ReactNode[];
   wrapperProps?: string;
   errorLabel?: string;
   onChange?: (value: string) => void;
@@ -30,6 +31,7 @@ const TextArea = ({
   wrapperProps = '',
   errorLabel,
   sublabel,
+  middleContent,
   onChange,
   ...props
 }: TextAreaProps) => {
@@ -38,13 +40,14 @@ const TextArea = ({
   return (
     <div
       className={cn(
-        'flex h-full flex-col gap-1.5',
+        'flex h-full flex-col gap-2',
         !errorLabel && 'pb-4',
         wrapperProps
       )}
     >
       <Label htmlFor={name}>{label}</Label>
       {sublabel && <p className="pb-2 text-xs">{sublabel}</p>}
+      <div className="flex">{middleContent}</div>
       <Textarea
         placeholder={placeholder ?? label}
         className={cn(

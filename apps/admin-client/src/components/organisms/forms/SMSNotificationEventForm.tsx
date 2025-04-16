@@ -13,18 +13,22 @@ import { useChangeSmsNotificationMutation } from '@/hooks/sms-notification/smsNo
 
 import { Button } from '@/components/atoms/buttons';
 import { FormCheckbox } from '@/components/atoms/forms';
-import { TextArea } from '@/components/molecules/form-fields';
+import { SMSBodyTextArea } from '@/components/molecules/form-fields/SMSBodyTextArea';
+
+import { filterSmsParametersByNotificationEventType } from '@/utils/smsUtils';
 
 import { FormWrapper } from '../wrappers/FormWrapper';
 
 type SMSNotificationEventProps = {
   companyData: Company;
   notificationEventId: NotificationEvent['id'];
+  notificationEventName: NotificationEvent['name'];
 };
 
 export const SMSNotificationEventForm = ({
   companyData,
-  notificationEventId
+  notificationEventId,
+  notificationEventName
 }: SMSNotificationEventProps) => {
   const methods = useForm<SmsNotificationData>({
     resolver: smsNotificationEventResolver,
@@ -35,7 +39,9 @@ export const SMSNotificationEventForm = ({
 
   const {
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
+    getValues,
+    setValue
   } = methods;
 
   const mutation = useChangeSmsNotificationMutation({
@@ -62,13 +68,23 @@ export const SMSNotificationEventForm = ({
           className="col-span-2 md:col-span-1"
           name="enabledForEmployee"
         />
-        <TextArea
+        <SMSBodyTextArea
           wrapperProps="col-span-2"
           label="SMS body"
           className="h-48"
           name="body"
           placeholder="SMS body"
           errorLabel={errors.body?.message}
+          buttonData={Object.entries(
+            filterSmsParametersByNotificationEventType(notificationEventName)
+          ).map(([key, value]) => ({
+            label: value,
+            onClick: () => {
+              const currentValue = getValues('body');
+              const newValue = `${currentValue} {{${key}}}`;
+              setValue('body', newValue);
+            }
+          }))}
         />
         <div className="col-span-2 flex justify-end">
           <Button type="submit">Save</Button>

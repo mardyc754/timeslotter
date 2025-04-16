@@ -1,15 +1,16 @@
 import clsx from 'clsx';
-import { type ButtonHTMLAttributes } from 'react';
 
-import { Button as ShadcnButton } from '@/components/ui/button';
+import {
+  Button as ShadcnButton,
+  ButtonProps as ShadcnButtonProps
+} from '@/components/ui/button';
 
 import { OptionalLink } from '../links';
 
 export type ButtonProps = {
   color?: 'default' | 'danger';
   href?: string;
-  ref?: React.Ref<HTMLButtonElement>;
-} & ButtonHTMLAttributes<HTMLButtonElement>;
+} & ShadcnButtonProps;
 
 const Button = ({
   color = 'default',

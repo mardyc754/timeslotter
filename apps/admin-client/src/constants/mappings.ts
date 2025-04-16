@@ -83,3 +83,19 @@ export const notificationEventType = {
   VISIT_CANCELLED: 'Visit cancelled',
   VISIT_PART_CANCELLED: 'Visit part cancelled'
 };
+
+export const smsParameters = {
+  reservationCode: 'Reservation Code',
+  reservationStatus: 'Reservation Status',
+  reservationStartDate: 'Reservation Start Date',
+  reservationEndDate: 'Reservation End Date',
+  visitStartDate: 'Visit Start Date',
+  visitEndDate: 'Visit End Date',
+  oldVisitStartDate: 'Old Visit Start Date',
+  oldVisitEndDate: 'Old Visit End Date',
+  visitStatus: 'Visit Status',
+  visitOldStatus: 'Visit Old Status',
+  visitNewStatus: 'Visit New Status',
+  visitPartStartDate: 'Visit Part Start Date',
+  visitPartEndDate: 'Visit Part End Date'
+};
