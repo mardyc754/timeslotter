@@ -11,6 +11,8 @@ import { VisitCancelledEvent } from './events/visit-cancelled.event';
 import { VisitDataChangedEvent } from './events/visit-data-changed.event';
 import { VisitPartCancelledEvent } from './events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from './events/visit-status-changed.event';
+import { ClientSmsNotifier } from './sms/notifiers/client-sms.notifier';
+import { EmployeeSmsNotifier } from './sms/notifiers/employee-sms.notifier';
 
 @Injectable()
 export class NotificationListener {
@@ -18,11 +20,15 @@ export class NotificationListener {
 
   constructor(
     private clientEmailNotifier: ClientEmailNotifier,
-    private employeeEmailNotifier: EmployeeEmailNotifier
+    private employeeEmailNotifier: EmployeeEmailNotifier,
+    private clientSmsNotifier: ClientSmsNotifier, // TODO: implement this notifier
+    private employeeSmsNotifier: EmployeeSmsNotifier // TODO: implement this notifier
   ) {
     this.notificationChannels = [
       this.clientEmailNotifier,
-      this.employeeEmailNotifier
+      this.employeeEmailNotifier,
+      this.clientSmsNotifier,
+      this.employeeSmsNotifier
     ];
   }
 

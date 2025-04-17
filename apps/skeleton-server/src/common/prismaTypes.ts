@@ -12,6 +12,7 @@ export type VisitWithDetailedVisitParts = Visit &
               id: true;
               companyId: true;
               email: true;
+              phone: true;
             };
           };
           service: {
@@ -71,6 +72,7 @@ export type ReservationWithDetailedVisitParts = Reservation &
                   lastName: true;
                   email: true;
                   companyId: true;
+                  phone: true;
                 };
               };
             };
@@ -107,6 +109,7 @@ export type VisitWithVisitPartsWithServices = Visit &
               firstName: true;
               lastName: true;
               companyId: true;
+              phone: true;
             };
           };
         };
@@ -148,6 +151,7 @@ export type VisitPartWithService = Prisma.VisitPartGetPayload<{
         firstName: true;
         lastName: true;
         companyId: true;
+        phone: true;
       };
     };
   };

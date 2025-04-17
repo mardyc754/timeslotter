@@ -8,7 +8,6 @@ import { NotificationEvent } from './notification.event';
 export class ReservationCreatedEvent extends NotificationEvent {
   reservationName: Reservation['name'];
   visits: VisitWithDetailedVisitParts[];
-  clientData: ClientData;
   frequency: Reservation['frequency'];
 
   constructor(
@@ -18,10 +17,9 @@ export class ReservationCreatedEvent extends NotificationEvent {
     clientData: ClientData,
     companyData: Company
   ) {
-    super(NotificationType.RESERVATION_CREATED, companyData, clientData.email);
+    super(NotificationType.RESERVATION_CREATED, companyData, clientData);
     this.reservationName = reservationName;
     this.visits = visits;
-    this.clientData = clientData;
     this.frequency = frequency;
   }
 }

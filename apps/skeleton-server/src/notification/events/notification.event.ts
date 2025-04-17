@@ -1,20 +1,22 @@
-import { Client, Company } from '@prisma/client';
+import { Company } from '@prisma/client';
 import { ValueOf } from 'type-fest';
+
+import { ClientData } from '@/common/prismaTypes';
 
 import { NotificationType } from '../common/constants';
 
 export abstract class NotificationEvent {
   readonly name: string;
   readonly companyData: Company;
-  clientEmail: Client['email'];
+  clientData: ClientData;
 
   constructor(
     name: ValueOf<typeof NotificationType>,
     companyData: Company,
-    clientEmail: Client['email']
+    clientData: ClientData
   ) {
     this.name = name;
     this.companyData = companyData;
-    this.clientEmail = clientEmail;
+    this.clientData = clientData;
   }
 }

@@ -183,3 +183,14 @@ export const includeFullReservationDetails =
       services: serviceInclude
     }
   });
+
+export const includeFullCompanyDetails =
+  Prisma.validator<Prisma.CompanyDefaultArgs>()({
+    include: {
+      emailServerConfig: true,
+      emailNotifications: true,
+      smsGatewayConfig: true,
+      smsNotifications: true,
+      bookingRules: true
+    }
+  });

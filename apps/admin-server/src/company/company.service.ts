@@ -3,6 +3,8 @@ import { BookingRules, Company, Manager } from '@prisma/client';
 
 import { PrismaService } from '@/common/prisma.service';
 
+import { includeFullCompanyDetails } from '@/queries/serviceQuery';
+
 @Injectable()
 export class CompanyService {
   constructor(private prisma: PrismaService) {}
@@ -10,18 +12,14 @@ export class CompanyService {
   public async getCompanyById(id: Company['id']) {
     return await this.prisma.company.findUnique({
       where: { id },
-      include: {
-        bookingRules: true,
-        emailServerConfig: true,
-        emailNotifications: true
-      }
+      ...includeFullCompanyDetails
     });
   }
 
   public async getCompanyByUserId(userId: Manager['id']) {
     return await this.prisma.company.findFirst({
       where: { managers: { some: { id: userId } } },
-      include: { bookingRules: true }
+      ...includeFullCompanyDetails
     });
   }
 
@@ -29,7 +27,7 @@ export class CompanyService {
     return await this.prisma.company.update({
       where: { id: data.id },
       data,
-      include: { bookingRules: true }
+      ...includeFullCompanyDetails
     });
   }
 
@@ -46,7 +44,7 @@ export class CompanyService {
           }
         }
       },
-      include: { bookingRules: true }
+      ...includeFullCompanyDetails
     });
   }
 }

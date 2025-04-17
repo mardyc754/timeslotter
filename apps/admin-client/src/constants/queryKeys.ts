@@ -111,6 +111,15 @@ export const emailNotificationEvent = {
     [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
 };
 
+export const smsNotificationEvent = {
+  all: ['smsNotificationEvents'] as const,
+  find: (
+    companyId: Company['id'],
+    notificationEventId: NotificationEvent['id']
+  ) =>
+    [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
+};
+
 export const notificationEvent = {
   all: ['notificationEvents'] as const
 };

@@ -20,6 +20,7 @@ export const SMSNotificationEventsCard = () => {
               <SMSNotificationEventForm
                 companyData={companyData}
                 notificationEventId={id}
+                notificationEventName={name}
               />
             )}
           </Accordion>

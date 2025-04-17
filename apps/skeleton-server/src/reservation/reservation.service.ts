@@ -425,7 +425,7 @@ export class ReservationService {
     this.eventEmitter.emit(
       'reservation.cancelled',
       new ReservationCancelledEvent(
-        canceledReservation.client.email,
+        canceledReservation.client,
         { client: clientData, ...canceledReservationData },
         companyData
       )
@@ -464,7 +464,7 @@ export class ReservationService {
     this.eventEmitter.emit(
       'reservation.confirmed',
       new ReservationConfirmedEvent(
-        reservation.client.email,
+        reservation.client,
         { client: clientData, ...reservationData },
         companyData
       )

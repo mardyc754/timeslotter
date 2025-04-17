@@ -55,3 +55,23 @@ export const emailNotificationUpsertSchema = z.object({
 export type EmailNotificationUpsertData = z.infer<
   typeof emailNotificationUpsertSchema
 >;
+
+export const smsNotificationUpsertSchema = z.object({
+  enabledForClient: z.boolean(),
+  enabledForEmployee: z.boolean(),
+  body: z.string().min(1, { message: 'Body is required' })
+});
+
+export type SmsNotificationUpsertData = z.infer<
+  typeof smsNotificationUpsertSchema
+>;
+
+export const smsGatewayConfigUpsertSchema = z.object({
+  accountSid: z.string(),
+  authToken: z.string(),
+  from: z.string().min(1, { message: 'From is required' })
+});
+
+export type SmsGatewayConfigUpsert = z.infer<
+  typeof smsGatewayConfigUpsertSchema
+>;

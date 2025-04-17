@@ -42,3 +42,19 @@ export type TimeRange = {
   from: string;
   to: string;
 };
+
+export type SmsParameters = {
+  reservationCode?: string;
+  reservationStatus?: string;
+  reservationStartDate?: string;
+  reservationEndDate?: string;
+  visitStartDate?: string;
+  visitEndDate?: string;
+  oldVisitStartDate?: string;
+  oldVisitEndDate?: string;
+  visitStatus?: string;
+  visitOldStatus?: string;
+  visitNewStatus?: string;
+  visitPartStartDate?: string;
+  visitPartEndDate?: string;
+};

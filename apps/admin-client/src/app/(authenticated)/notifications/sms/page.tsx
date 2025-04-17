@@ -2,11 +2,10 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
 import { fetchCompanyData } from '@/server/prefetchCompanyData';
-import { fetchUserData } from '@/server/prefetchUserData';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
+import { SMSGatewayForm } from '@/components/organisms/forms/SMSGatewayForm';
 import { SMSNotificationEventsCard } from '@/components/organisms/forms/SMSNotificationEventsCard';
-import { SMSServerForm } from '@/components/organisms/forms/SMSServerForm';
 
 export const metadata: Metadata = {
   title: 'Create Employee | Clean and Tidy',
@@ -23,7 +22,7 @@ const SmSSettingsForm = async () => {
   return (
     <HydrationBoundary state={dehydratedState}>
       <WrapperWithHeading title="SMS notification settings">
-        <SMSServerForm companyData={companyData} />
+        <SMSGatewayForm companyData={companyData} />
         <SMSNotificationEventsCard />
       </WrapperWithHeading>
     </HydrationBoundary>

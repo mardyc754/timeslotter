@@ -4,46 +4,57 @@ import { useForm } from 'react-hook-form';
 
 import { Company } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
-import { EmailNotificationEventData } from '@/schemas/forms/email';
+import {
+  SmsNotificationData,
+  smsNotificationEventResolver
+} from '@/schemas/forms/sms';
+
+import { useChangeSmsNotificationMutation } from '@/hooks/sms-notification/smsNotificationMutations';
 
 import { Button } from '@/components/atoms/buttons';
 import { FormCheckbox } from '@/components/atoms/forms';
-import { TextArea } from '@/components/molecules/form-fields';
+import { SMSBodyTextArea } from '@/components/molecules/form-fields/SMSBodyTextArea';
+
+import { filterSmsParametersByNotificationEventType } from '@/utils/smsUtils';
 
 import { FormWrapper } from '../wrappers/FormWrapper';
 
-type EmailNotificationEventProps = {
+type SMSNotificationEventProps = {
   companyData: Company;
   notificationEventId: NotificationEvent['id'];
+  notificationEventName: NotificationEvent['name'];
 };
 
 export const SMSNotificationEventForm = ({
   companyData,
-  notificationEventId
-}: EmailNotificationEventProps) => {
-  const methods = useForm<EmailNotificationEventData>({
-    // resolver: emailNotificationEventResolver,
-    // defaultValues: companyData.emailNotifications.find(
-    //   (event) => event.id === notificationEventId
-    // )
+  notificationEventId,
+  notificationEventName
+}: SMSNotificationEventProps) => {
+  const methods = useForm<SmsNotificationData>({
+    resolver: smsNotificationEventResolver,
+    defaultValues: companyData.smsNotifications.find(
+      (event) => event.id === notificationEventId
+    )
   });
 
   const {
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
+    getValues,
+    setValue
   } = methods;
 
-  // const mutation = useChangeEmailNotificationMutation({
-  //   companyId: companyData.id,
-  //   notificationEventId
-  // });
+  const mutation = useChangeSmsNotificationMutation({
+    companyId: companyData.id,
+    notificationEventId
+  });
 
   return (
     <FormWrapper
       methods={methods}
       onSubmit={handleSubmit((data, e) => {
-        // e?.preventDefault();
-        // mutation.mutate(data);
+        e?.preventDefault();
+        mutation.mutate(data);
       })}
     >
       <div className="grid grid-cols-2 items-center gap-4">
@@ -57,20 +68,23 @@ export const SMSNotificationEventForm = ({
           className="col-span-2 md:col-span-1"
           name="enabledForEmployee"
         />
-        {/* <Textfield
-          wrapperProps="col-span-2"
-          label="SMS subject"
-          name="subject"
-          placeholder="Email subject"
-          errorLabel={errors.subject?.message}
-        /> */}
-        <TextArea
+        <SMSBodyTextArea
           wrapperProps="col-span-2"
           label="SMS body"
           className="h-48"
-          name="smsBody"
+          name="body"
           placeholder="SMS body"
-          errorLabel={errors.emailBody?.message}
+          errorLabel={errors.body?.message}
+          buttonData={Object.entries(
+            filterSmsParametersByNotificationEventType(notificationEventName)
+          ).map(([key, value]) => ({
+            label: value,
+            onClick: () => {
+              const currentValue = getValues('body');
+              const newValue = `${currentValue} {{${key}}}`;
+              setValue('body', newValue);
+            }
+          }))}
         />
         <div className="col-span-2 flex justify-end">
           <Button type="submit">Save</Button>

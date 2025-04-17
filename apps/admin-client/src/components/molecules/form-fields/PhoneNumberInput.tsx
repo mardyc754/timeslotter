@@ -56,7 +56,10 @@ const PhoneNumberInput = ({
           onChange?.(newValue);
         }}
         inputProps={{
-          className: cn('rounded-r-lg p-2 focus:outline-none', className),
+          className: cn(
+            'rounded-r-lg p-2 focus:outline-none w-full',
+            className
+          ),
           ...props
         }}
         className={cn(
