@@ -1,6 +1,4 @@
-import { CodeIcon, StarIcon } from 'lucide-react';
-
-import { cn } from '@/lib/shadcn';
+import { CodeIcon } from 'lucide-react';
 
 import { Button } from '@/components/atoms/buttons';
 import TextArea, {
@@ -31,7 +29,7 @@ export const SMSBodyTextArea = ({
       middleContent={
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button>
+            <Button variant="secondary">
               <CodeIcon /> Select variable
             </Button>
           </DropdownMenuTrigger>

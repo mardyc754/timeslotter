@@ -45,9 +45,13 @@ const TextArea = ({
         wrapperProps
       )}
     >
-      <Label htmlFor={name}>{label}</Label>
-      {sublabel && <p className="pb-2 text-xs">{sublabel}</p>}
-      <div className="flex">{middleContent}</div>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between">
+          <Label htmlFor={name}>{label}</Label>
+          {sublabel && <p className="pb-2 text-xs">{sublabel}</p>}
+        </div>
+        {middleContent && <div className="flex">{middleContent}</div>}
+      </div>
       <Textarea
         placeholder={placeholder ?? label}
         className={cn(

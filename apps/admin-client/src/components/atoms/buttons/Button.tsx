@@ -1,5 +1,3 @@
-import clsx from 'clsx';
-
 import {
   Button as ShadcnButton,
   ButtonProps as ShadcnButtonProps
@@ -8,37 +6,13 @@ import {
 import { OptionalLink } from '../links';
 
 export type ButtonProps = {
-  color?: 'default' | 'danger';
   href?: string;
 } & ShadcnButtonProps;
 
-const Button = ({
-  color = 'default',
-  children,
-  onClick,
-  className,
-  href,
-  ref,
-  ...props
-}: ButtonProps) => {
-  const colorMap = new Map([
-    ['default', 'bg-cyan-500'],
-    ['danger', 'bg-red-400']
-  ]);
-
+const Button = ({ children, href, ref, ...props }: ButtonProps) => {
   return (
     <OptionalLink href={href} passHref>
-      <ShadcnButton
-        ref={ref}
-        className={clsx(
-          // 'rounded-full',
-          colorMap.get(color),
-          // 'px-10 py-2 font-emphasize text-base text-white shadow-md',
-          className
-        )}
-        onClick={onClick}
-        {...props}
-      >
+      <ShadcnButton ref={ref} {...props}>
         {children}
       </ShadcnButton>
     </OptionalLink>
