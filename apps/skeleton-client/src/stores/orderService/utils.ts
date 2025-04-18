@@ -7,6 +7,8 @@ import type {
 } from '@/schemas/api/services';
 import type { EmployeeAvailabilityData } from '@/schemas/forms/orderService';
 
+import { timeslotsIntersection } from '@/utils/serviceUtils';
+
 import {
   type ValidDayjsDate,
   advanceByMinutes,
@@ -15,8 +17,7 @@ import {
   isBefore,
   minutesBetween,
   startOfDay
-} from '@/utils/dateUtils';
-import { timeslotsIntersection } from '@/utils/serviceUtils';
+} from '@timeslotter/date-utils';
 
 /**
  * Creates or updates ordered service data from ordereed services list

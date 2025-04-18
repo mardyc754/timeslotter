@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Client, Employee } from '@prisma/client';
+import { advanceDateByHours } from '@timeslotter/date-utils';
 import * as bcrypt from 'bcrypt';
 import { CookieOptions, Request, Response } from 'express';
 import { JwtPayload } from 'jsonwebtoken';
@@ -15,8 +16,6 @@ import { UserRole } from '@/common/constants';
 
 import { GoogleUser, LoginData, RegisterData } from '@/schemas/auth';
 import { UserUpdateData } from '@/schemas/common';
-
-import { advanceDateByHours } from '@/utils/dateUtils';
 
 import { ClientService } from '../client/client.service';
 import { EmployeeService } from '../employee/employee.service';

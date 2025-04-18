@@ -14,6 +14,11 @@ import {
   type Reservation,
   Status
 } from '@prisma/client';
+import {
+  advanceDateByOneYear,
+  isAfter,
+  isAtLeastOneDayBetween
+} from '@timeslotter/date-utils';
 import type { RequireAtLeastOne } from 'type-fest';
 
 import { prismaExclude } from '@/lib/prismaExclude';
@@ -31,11 +36,6 @@ import {
   visitPartstWithGivenStatuses
 } from '@/queries/serviceQuery';
 
-import {
-  advanceDateByOneYear,
-  isAfter,
-  isAtLeastOneDayBetween
-} from '@/utils/dateUtils';
 import {
   checkReservationConflict,
   createVisits,

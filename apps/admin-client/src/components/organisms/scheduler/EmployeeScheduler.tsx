@@ -1,5 +1,6 @@
 'use client';
 
+import { daysBetween } from '@timeslotter/date-utils';
 import { useMemo } from 'react';
 
 import type { Employee } from '@/schemas/api/employee';
@@ -9,7 +10,6 @@ import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
 
 import { Spinner } from '@/components/molecules/status-indicators';
 
-import { daysBetween } from '@/utils/dateUtils';
 import {
   generateIscFileForEmployee,
   getMaxEndDateFromReservationVisits

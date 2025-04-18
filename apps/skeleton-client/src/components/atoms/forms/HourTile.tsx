@@ -1,4 +1,4 @@
-import { extractHourStringFromDate } from '@/utils/dateUtils';
+import { extractHourStringFromDate } from '@timeslotter/date-utils';
 
 import { MediumTypography } from '../typography/regular-text';
 

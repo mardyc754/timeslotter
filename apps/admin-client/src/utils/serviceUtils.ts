@@ -1,12 +1,4 @@
-import { difference } from 'lodash';
-
-import type { OrderedService, Service } from '@/schemas/api/services';
-import type { Timeslot } from '@/schemas/forms/orderService';
-
-import { calculateServiceCostAndDuration } from '@/stores/orderService/utils';
-
 import {
-  type ValidDayjsDate,
   advanceByMinutes,
   dateWithHour,
   isAfter,
@@ -14,7 +6,14 @@ import {
   isBeforeOrSame,
   minutesBetween,
   nextDay
-} from './dateUtils';
+} from '@timeslotter/date-utils';
+import { ConfigType } from 'dayjs';
+import { difference } from 'lodash';
+
+import type { OrderedService, Service } from '@/schemas/api/services';
+import type { Timeslot } from '@/schemas/forms/orderService';
+
+import { calculateServiceCostAndDuration } from '@/stores/orderService/utils';
 
 /**
  * Calculates the busy hours by using intersection on the sets of working hours
@@ -62,7 +61,7 @@ export const timeslotsIntersection = (
 };
 
 export function getDisplayedHours(
-  currentDate: ValidDayjsDate,
+  currentDate: ConfigType,
   start: number,
   end: number,
   step: number
@@ -85,7 +84,7 @@ export function getDisplayedHours(
 }
 
 export function getHourAvailabilityData(
-  currentDate: ValidDayjsDate,
+  currentDate: ConfigType,
   busyHours: Timeslot[]
 ) {
   return getDisplayedHours(currentDate, 7, 19, 30).map((hour) => ({
@@ -106,7 +105,7 @@ export function findMainService(services: Array<OrderedService | undefined>) {
 export function getStartDateForService(
   orderedServices: Array<OrderedService | undefined>,
   positionOnList: number,
-  baseStartDate: ValidDayjsDate
+  baseStartDate: ConfigType
 ) {
   const mainService = findMainService(orderedServices);
 
@@ -118,7 +117,7 @@ export function getStartDateForService(
   return services.reduce((acc, service) => {
     const duration = calculateServiceCostAndDuration(service).durationInMinutes;
 
-    return advanceByMinutes(acc, duration);
+    return advanceByMinutes(acc, duration) as NonNullable<ConfigType>;
   }, baseStartDate);
 }
 

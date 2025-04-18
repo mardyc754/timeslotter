@@ -4,10 +4,10 @@ import {
   Status,
   type Visit
 } from '@prisma/client';
+import { advanceDateByDays, isTheSameDay } from '@timeslotter/date-utils';
 
 import { ReservationCreationData } from '@/schemas/reservation';
 
-import { advanceDateByDays, isTheSameDay } from './dateUtils';
 import { getHolidayBusyHours } from './holidays';
 import { getFrequencyHelpers, timeslotsIntersection } from './timeslotUtils';
 import { flattenNestedVisits } from './visits';

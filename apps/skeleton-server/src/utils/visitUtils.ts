@@ -14,13 +14,12 @@ import {
   type Visit,
   type VisitPart
 } from '@prisma/client';
+import { minutesBetween } from '@timeslotter/date-utils';
 
 import {
   VisitPartWithService,
   VisitWithVisitPartsWithServices
 } from '@/common/prismaTypes';
-
-import { minutesBetween } from './dateUtils';
 
 // export function getVisitEmployees(visitParts: ) {
 //   const uniqueEmployeeIds = new Set(

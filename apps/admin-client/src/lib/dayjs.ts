@@ -1,4 +1,4 @@
-import dayjs from 'dayjs';
+import { dayjs } from '@timeslotter/date-utils';
 // useful to convert units from minutes to hours, days to years, etc.
 import duration from 'dayjs/plugin/duration';
 // humanizes input given by duration - can be useful in generating

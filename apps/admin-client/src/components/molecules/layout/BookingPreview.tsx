@@ -1,9 +1,11 @@
+import {
+  extractHourStringFromDate,
+  getDateAfter
+} from '@timeslotter/date-utils';
 import { useState } from 'react';
 
 import { Button } from '@/components/atoms/buttons';
 import { ReservationManagementDialog } from '@/components/organisms/dialogs';
-
-import { extractHourStringFromDate, getDateAfter } from '@/utils/dateUtils';
 
 import type { SingleVisitData } from '@/types/user';
 

@@ -11,14 +11,15 @@ import type {
 import { Disclosure } from '@/components/organisms/disclosures';
 
 import {
-  displayDatesAsTimeslot,
-  extractDateStringFromDate
-} from '@/utils/dateUtils';
-import {
   getVisitEmployees,
   getVisitStartEndDates,
   getVisitStatusDescription
 } from '@/utils/visitUtils';
+
+import {
+  displayDatesAsTimeslot,
+  extractDateStringFromDate
+} from '@timeslotter/date-utils';
 
 import { VisitActions } from '../button-fields';
 import { EmployeeSecondaryList, VisitDetailsList } from '../lists';

@@ -15,7 +15,7 @@ import {
   isBeforeOrSame,
   minutesBetween,
   nextDay
-} from './dateUtils';
+} from '@timeslotter/date-utils';
 
 /**
  * Calculates the busy hours by using intersection on the sets of working hours

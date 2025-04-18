@@ -1,3 +1,5 @@
+import { minutesBetween } from '@timeslotter/date-utils';
+
 import { reservationStatusMap } from '@/constants/mappings';
 
 import type { Employee } from '@/schemas/api/employee';
@@ -7,11 +9,8 @@ import type {
   VisitPart,
   VisitWithEmployees
 } from '@/schemas/api/reservation';
-import { ServiceWithUnit } from '@/schemas/api/services';
 
 import { Status } from '@/types/enums';
-
-import { minutesBetween } from './dateUtils';
 
 export function getVisitEmployees(visit: VisitWithEmployees) {
   const { visitParts } = visit;

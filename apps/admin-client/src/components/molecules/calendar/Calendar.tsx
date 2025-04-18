@@ -1,5 +1,6 @@
 'use client';
 
+import { nextDay } from '@timeslotter/date-utils';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
@@ -14,8 +15,6 @@ import {
   Calendar as ShadcnCalendar,
   type CalendarProps as ShadcnCalendarProps
 } from '@/components/ui/calendar';
-
-import { nextDay } from '@/utils/dateUtils';
 
 import type { ValidDate } from '@/types/forms';
 

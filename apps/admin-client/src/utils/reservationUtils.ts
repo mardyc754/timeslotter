@@ -1,5 +1,6 @@
+import { displayDateWithHours } from '@timeslotter/date-utils';
+
 import { frequencyToDescriptionMap } from '@/constants/mappings';
-import { reservation } from '@/constants/queryKeys';
 
 import type {
   EmployeeWithVisits,
@@ -13,7 +14,6 @@ import type {
 } from '@/schemas/api/reservation';
 import type { BasicServiceData } from '@/schemas/api/services';
 
-import { displayDateWithHours } from './dateUtils';
 import { getCumulatedStatus, getVisitStartEndDates } from './visitUtils';
 
 export const getMainServiceForReservation = (

@@ -1,5 +1,6 @@
 'use client';
 
+import { daysBetween } from '@timeslotter/date-utils';
 import { useMemo, useState } from 'react';
 
 import { AuthenticatedUser, User } from '@/schemas/api/auth';
@@ -15,7 +16,6 @@ import {
   Spinner
 } from '@/components/molecules/status-indicators';
 
-import { daysBetween } from '@/utils/dateUtils';
 import {
   generateIcsFileForAdmin,
   getEventsForAdmin,

@@ -1,9 +1,8 @@
 import { Injectable } from '@nestjs/common';
+import { displayDateWithHours } from '@timeslotter/date-utils';
 import { ValueOf } from 'type-fest';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import { displayDateWithHours } from '@/utils/dateUtils';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from '../events/notification.event';

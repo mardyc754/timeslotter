@@ -7,19 +7,18 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Status, type Visit, VisitPart } from '@prisma/client';
+import {
+  advanceDateByMinutes,
+  isAtLeastOneDayBetween,
+  isNewStartDateValid,
+  minutesBetween
+} from '@timeslotter/date-utils';
 
 import { PrismaService } from '@/common/prisma.service';
 
 import { ChangeVisitData } from '@/schemas/visit';
 
 import { visitPartWithEmployee } from '@/queries/serviceQuery';
-
-import {
-  advanceDateByMinutes,
-  isAtLeastOneDayBetween,
-  isNewStartDateValid,
-  minutesBetween
-} from '@/utils/dateUtils';
 
 @Injectable()
 export class VisitService {

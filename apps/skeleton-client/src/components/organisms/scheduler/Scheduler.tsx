@@ -15,7 +15,7 @@ import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { Button } from '@/components/atoms/buttons';
 
-import { dateWithHour } from '@/utils/dateUtils';
+import { dateWithHour } from '@timeslotter/date-utils';
 
 import { VisitDetailsDialog, VisitPartDetailsDialog } from '../dialogs';
 

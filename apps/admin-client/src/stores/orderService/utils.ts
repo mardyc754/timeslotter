@@ -1,3 +1,13 @@
+import {
+  type ValidDayjsDate,
+  advanceByMinutes,
+  endOfDay,
+  isAfter,
+  isBefore,
+  minutesBetween,
+  startOfDay
+} from '@timeslotter/date-utils';
+
 import type { VisitPart, VisitWithEmployees } from '@/schemas/api/reservation';
 import type {
   BasicServiceData,
@@ -7,15 +17,6 @@ import type {
 } from '@/schemas/api/services';
 import type { EmployeeAvailabilityData } from '@/schemas/forms/orderService';
 
-import {
-  type ValidDayjsDate,
-  advanceByMinutes,
-  endOfDay,
-  isAfter,
-  isBefore,
-  minutesBetween,
-  startOfDay
-} from '@/utils/dateUtils';
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 
 /**

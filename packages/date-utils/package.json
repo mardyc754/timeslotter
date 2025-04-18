@@ -1,0 +1,26 @@
+{
+  "name": "@timeslotter/date-utils",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "./dist/**"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b -v"
+  },
+  "devDependencies": {
+    "@timeslotter/eslint-config": "workspace:*",
+    "@timeslotter/typescript-config": "workspace:*"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.12"
+  }
+}

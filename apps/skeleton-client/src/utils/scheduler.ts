@@ -12,7 +12,8 @@ import type { VisitEvent } from '@/components/organisms/scheduler/Scheduler';
 
 import { Status } from '@/types/enums';
 
-import { convertISOStringToDate } from './dateUtils';
+import { convertISOStringToDate } from '@timeslotter/date-utils';
+
 import {
   createReservationTitle,
   createReservationTitleForEmployee

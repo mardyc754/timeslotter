@@ -1,6 +1,10 @@
 'use client';
 
 import { VisitDataContext } from '@/providers/VisitDataProvider';
+import {
+  displayDatesAsTimeslot,
+  extractDateStringFromDate
+} from '@timeslotter/date-utils';
 import { useMemo } from 'react';
 
 import type {
@@ -10,10 +14,6 @@ import type {
 
 import { Disclosure } from '@/components/organisms/disclosures';
 
-import {
-  displayDatesAsTimeslot,
-  extractDateStringFromDate
-} from '@/utils/dateUtils';
 import {
   getVisitEmployees,
   getVisitStartEndDates,

@@ -1,8 +1,11 @@
 import { Button } from '@/components/atoms/buttons';
 
-import { extractHourStringFromDate, getDateAfter } from '@/utils/dateUtils';
-
 import type { SingleVisitData } from '@/types/user';
+
+import {
+  extractHourStringFromDate,
+  getDateAfter
+} from '@timeslotter/date-utils';
 
 type ReservationManagementPreviewProps = {
   data: SingleVisitData;

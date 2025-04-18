@@ -13,12 +13,13 @@ import {
   Spinner
 } from '@/components/molecules/status-indicators';
 
-import { daysBetween } from '@/utils/dateUtils';
 import {
   generateIcsForClient,
   getEventsForClient,
   getMaxEndDateFromReservationVisits
 } from '@/utils/scheduler';
+
+import { daysBetween } from '@timeslotter/date-utils';
 
 import Scheduler, { type SchedulerProps, type VisitEvent } from './Scheduler';
 

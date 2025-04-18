@@ -10,7 +10,7 @@ import type {
 
 import { Status } from '@/types/enums';
 
-import { minutesBetween } from './dateUtils';
+import { minutesBetween } from '@timeslotter/date-utils';
 
 export function getVisitEmployees(visit: VisitWithEmployees) {
   const { visitParts } = visit;

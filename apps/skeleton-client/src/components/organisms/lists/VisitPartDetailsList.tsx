@@ -4,12 +4,13 @@ import type { VisitPartWithEmployees } from '@/schemas/api/reservation';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
 
+import { convertToCamelCase } from '@/utils/stringUtils';
+import { getVisitPartStatusDescription } from '@/utils/visitUtils';
+
 import {
   displayDatesAsTimeslot,
   extractDateStringFromDate
-} from '@/utils/dateUtils';
-import { convertToCamelCase } from '@/utils/stringUtils';
-import { getVisitPartStatusDescription } from '@/utils/visitUtils';
+} from '@timeslotter/date-utils';
 
 interface VisitPartDetailsListProps {
   data: VisitPartWithEmployees;

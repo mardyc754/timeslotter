@@ -1,8 +1,9 @@
+import { convertISOStringToDate } from '@timeslotter/date-utils';
 import { type EventAttributes, type EventStatus, createEvents } from 'ics';
 import { omit } from 'lodash';
 
 import type { AuthenticatedUser } from '@/schemas/api/auth';
-import type { Admin, Employee } from '@/schemas/api/employee';
+import type { Employee } from '@/schemas/api/employee';
 import type {
   EmployeeWithVisits,
   ReservationWithExtendedVisits,
@@ -14,7 +15,6 @@ import type { VisitEvent } from '@/components/organisms/scheduler/Scheduler';
 
 import { Status } from '@/types/enums';
 
-import { convertISOStringToDate } from './dateUtils';
 import {
   createReservationTitle,
   createReservationTitleForEmployee,

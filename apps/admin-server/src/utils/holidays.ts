@@ -1,6 +1,6 @@
+import { endOfDay, startOfDay } from '@timeslotter/date-utils';
 import Holidays from 'date-holidays';
 
-import { endOfDay, startOfDay } from './dateUtils';
 import { Timeslot } from './timeslotUtils';
 
 export function getHolidaysForYear(year: number) {

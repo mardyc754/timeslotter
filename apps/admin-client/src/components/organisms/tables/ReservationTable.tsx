@@ -1,3 +1,8 @@
+import {
+  displayDateWithHours,
+  getClosestDateFromNow,
+  isAfter
+} from '@timeslotter/date-utils';
 import * as React from 'react';
 
 import { frequencyToDescriptionMap } from '@/constants/mappings';
@@ -7,11 +12,6 @@ import type { ReservationWithVisits } from '@/schemas/api/reservation';
 import { Button } from '@/components/atoms/buttons';
 import { StatusIndicator } from '@/components/atoms/typography';
 
-import {
-  displayDateWithHours,
-  getClosestDateFromNow,
-  isAfter
-} from '@/utils/dateUtils';
 import {
   getMainServiceForReservation,
   getReservationEndDate,

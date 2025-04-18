@@ -5,8 +5,6 @@ import {
   Status,
   type VisitPart
 } from '@prisma/client';
-import { ConfigType } from 'dayjs';
-
 import {
   advanceDateByDays,
   advanceDateByMinutes,
@@ -28,7 +26,8 @@ import {
   startOfDay,
   startOfMonth,
   startOfWeek
-} from '@/utils/dateUtils';
+} from '@timeslotter/date-utils';
+import { ConfigType } from 'dayjs';
 
 import { getHolidayBusyHours } from './holidays';
 

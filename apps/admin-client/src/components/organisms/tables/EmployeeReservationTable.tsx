@@ -1,5 +1,9 @@
 'use client';
 
+import {
+  displayDateWithHours,
+  getClosestDateFromNow
+} from '@timeslotter/date-utils';
 import * as React from 'react';
 
 import { frequencyToDescriptionMap } from '@/constants/mappings';
@@ -11,7 +15,6 @@ import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
 
 import { StatusIndicator } from '@/components/atoms/typography';
 
-import { displayDateWithHours, getClosestDateFromNow } from '@/utils/dateUtils';
 import {
   getMainServiceForReservation,
   getReservationStatus

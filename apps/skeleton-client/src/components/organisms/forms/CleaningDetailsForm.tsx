@@ -14,7 +14,7 @@ import { useServicesBusyHours } from '@/hooks/orderServiceForm/useServicesBusyHo
 
 import { FormCheckbox, NumericInput } from '@/components/atoms/forms';
 
-import { extractYearAndMonthFromDateToString } from '@/utils/dateUtils';
+import { extractYearAndMonthFromDateToString } from '@timeslotter/date-utils';
 
 import {
   CalendarWithHours,

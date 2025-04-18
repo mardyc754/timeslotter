@@ -1,13 +1,13 @@
+import {
+  displayDatesAsTimeslot,
+  extractDateStringFromDate
+} from '@timeslotter/date-utils';
 import clsx from 'clsx';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
 
-import {
-  displayDatesAsTimeslot,
-  extractDateStringFromDate
-} from '@/utils/dateUtils';
 import { convertToCamelCase } from '@/utils/stringUtils';
 import {
   getVisitStartEndDates,

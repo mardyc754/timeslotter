@@ -2,6 +2,10 @@
 
 import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  displayDateWithHours,
+  isAtLeastOneDayBetween
+} from '@timeslotter/date-utils';
 import { useContext } from 'react';
 import toast from 'react-hot-toast';
 
@@ -13,11 +17,6 @@ import { useAuth } from '@/hooks/auth/useAuth';
 
 import { Button } from '@/components/atoms/buttons';
 import { DialogFooter } from '@/components/ui/dialog';
-
-import {
-  displayDateWithHours,
-  isAtLeastOneDayBetween
-} from '@/utils/dateUtils';
 
 import DialogTriggerButton, {
   type DialogTriggerButtonProps
