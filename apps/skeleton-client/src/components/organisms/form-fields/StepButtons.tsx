@@ -27,7 +27,6 @@ const StepButtons = ({
             e.preventDefault();
             onDecreaseStep();
           }}
-          // className="w-72 py-4"
           className="w-4/5"
         >
           Return
@@ -39,12 +38,7 @@ const StepButtons = ({
           !submitErrorLabel && 'pb-4'
         )}
       >
-        <Button
-          type="submit"
-          className="w-4/5"
-          disabled={submitButtonDisabled}
-          // className="w-72 py-4"
-        >
+        <Button type="submit" className="w-4/5" disabled={submitButtonDisabled}>
           Continue
         </Button>
         {submitErrorLabel && <ErrorLabel>{submitErrorLabel}</ErrorLabel>}

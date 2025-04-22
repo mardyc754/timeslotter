@@ -5,14 +5,15 @@ export const configureDetailsIndicatorData = [
   },
   {
     name: 'Contact details',
-    rectangleColorClass: 'bg-slate-200',
-    innerTriangleColorClass: 'border-l-cyan-500'
+    rectangleColorClass: 'bg-slate-200'
+  },
+  {
+    name: 'Payment',
+    rectangleColorClass: 'bg-slate-200'
   },
   {
     name: 'Summary',
-    rectangleColorClass: 'bg-slate-50',
-    innerTriangleColorClass: 'border-l-slate-200',
-    outerTriangleColorClass: 'border-l-slate-50'
+    rectangleColorClass: 'bg-slate-200'
   }
 ];
 
@@ -23,14 +24,34 @@ export const contactDetailsIndicatorData = [
   },
   {
     name: 'Contact details',
-    rectangleColorClass: 'bg-cyan-500',
-    innerTriangleColorClass: 'border-l-cyan-200'
+    rectangleColorClass: 'bg-cyan-500'
+  },
+  {
+    name: 'Payment',
+    rectangleColorClass: 'bg-slate-200'
   },
   {
     name: 'Summary',
-    rectangleColorClass: 'bg-slate-200',
-    innerTriangleColorClass: 'border-l-cyan-500',
-    outerTriangleColorClass: 'border-l-slate-200'
+    rectangleColorClass: 'bg-slate-200'
+  }
+];
+
+export const paymentIndicatorData = [
+  {
+    name: 'Select service',
+    rectangleColorClass: 'bg-cyan-200'
+  },
+  {
+    name: 'Contact details',
+    rectangleColorClass: 'bg-cyan-200'
+  },
+  {
+    name: 'Payment',
+    rectangleColorClass: 'bg-cyan-500'
+  },
+  {
+    name: 'Summary',
+    rectangleColorClass: 'bg-slate-200'
   }
 ];
 
@@ -41,14 +62,15 @@ export const summaryIndicatorData = [
   },
   {
     name: 'Contact details',
-    rectangleColorClass: 'bg-cyan-200',
-    innerTriangleColorClass: 'border-l-cyan-200'
+    rectangleColorClass: 'bg-cyan-200'
+  },
+  {
+    name: 'Payment',
+    rectangleColorClass: 'bg-cyan-200'
   },
   {
     name: 'Summary',
-    rectangleColorClass: 'bg-cyan-500',
-    innerTriangleColorClass: 'border-l-cyan-200',
-    outerTriangleColorClass: 'border-l-cyan-500'
+    rectangleColorClass: 'bg-cyan-500'
   }
 ];
 

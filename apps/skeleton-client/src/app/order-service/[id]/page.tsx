@@ -29,11 +29,7 @@ const OrderServicePage = async ({
   return (
     <HydrationBoundary state={dehydratedState}>
       {/* {companyData && ( */}
-      <OrderServiceFormPage
-        data={data}
-        currentStep={currentStep}
-        // bookingRules={companyData?.bookingRules}
-      />
+      <OrderServiceFormPage data={data} currentStep={currentStep} />
       {/* )} */}
     </HydrationBoundary>
   );

@@ -5,11 +5,11 @@ import { useMemo } from 'react';
 import {
   configureDetailsIndicatorData,
   contactDetailsIndicatorData,
+  paymentIndicatorData,
   summaryIndicatorData
 } from '@/constants/orderServiceForm';
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
-import type { Company } from '@/schemas/api/company';
 import type { Service } from '@/schemas/api/services';
 
 import { useOrderServicePageLoading } from '@/hooks/orderServiceForm/useOrderServicePageLoading';
@@ -22,6 +22,7 @@ import { SummarySection } from '@/components/organisms/layout';
 import {
   CleaningDetailsForm,
   ContactDetailsForm,
+  PaymentForm,
   SummaryForm
 } from '../organisms/forms';
 
@@ -43,6 +44,13 @@ function getCurrentStepComponent(index: number, data: Service) {
       };
       break;
     case 3:
+      componentData = {
+        heading: 'Payment',
+        stepIndicatorData: paymentIndicatorData,
+        stepComponent: () => <PaymentForm serviceName={data?.name ?? ''} />
+      };
+      break;
+    case 4:
       componentData = {
         heading: 'Summary',
         stepIndicatorData: summaryIndicatorData,
@@ -66,7 +74,10 @@ export const OrderServiceFormPage = ({
   currentStep,
   data
 }: OrderCleaningFormPageProps) => {
-  const { serviceIdChecked } = useOrderServicePageLoading({ data });
+  const { serviceIdChecked } = useOrderServicePageLoading({
+    data,
+    currentStep
+  });
 
   const {
     heading,
@@ -89,7 +100,7 @@ export const OrderServiceFormPage = ({
           <Heading1>{heading}</Heading1>
           {serviceIdChecked && <StepComponent />}
         </div>
-        {currentStep < 3 && (
+        {currentStep < 4 && (
           <div className="py-16 md:min-w-[24rem]">
             <SummarySection data={summaryData} totalCost={totalCost} />
           </div>
