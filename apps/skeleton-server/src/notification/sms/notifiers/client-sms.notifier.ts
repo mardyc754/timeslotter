@@ -46,7 +46,7 @@ export class ClientSmsNotifier extends SmsNotifier {
       return;
     }
 
-    this.logger.verbose(`Sending SMS from ${from} to ${to} with body: ${body}`);
+    this.logger.verbose(`Sending SMS from ${from} to ${to}`);
     this.logger.log(body);
 
     return await this.smsConfigService.sendSms(to, body, companyId);

@@ -1,5 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Company } from '@prisma/client';
+// import crypto from 'crypto'; // TODO implement encryption for API keys
+import twilio from 'twilio';
 
 // import type { Company } from '@prisma/client';
 import { PrismaService } from '@/common/prisma.service';
@@ -20,18 +22,35 @@ export class SmsConfigService {
       );
     }
 
-    // example:
-    // const accountSid = 'ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX';
-    // const authToken = 'your_auth_token';
+    const accountSid = process.env.TWILIO_ACCOUNT_SID!;
+    const authToken = process.env.TWILIO_AUTH_TOKEN!;
 
-    // const client = require('twilio')(accountSid, authToken);
+    const client = twilio(accountSid, authToken);
 
-    // client.messages
-    //   .create({
-    //     body: 'Hello from twilio-node',
-    //     to: '+12345678901', // Text your number
-    //     from: '+12345678901' // From a valid Twilio number
-    //   })
-    //   .then((message) => console.log(message.sid));
+    // const hash = crypto.createHash('sha256');
+    // hash.update(companyData.smsGatewayConfig.accountSid);
+
+    // const hashedAccountSid = hash.digest('hex');
+
+    // const decryptedAuthToken = crypto
+    //   .createDecipheriv(
+    //     'aes-256-cbc',
+    //     Buffer.from(process.env.ENCRYPTION_KEY!, 'hex'),
+    //     Buffer.from(hashedAccountSid, 'hex')
+    //   )
+    //   .update(companyData.smsGatewayConfig.authToken, 'hex', 'utf8');
+
+    client.messages
+      .create({
+        body,
+        to: process.env.TO_PHONE_NUMBER!, // Text this number
+        from: process.env.FROM_PHONE_NUMBER! // From a valid Twilio number
+      })
+      .then((message) => {
+        console.log('Message sent successfully:', message.body);
+      })
+      .catch((error) => {
+        console.error('Error sending message:', error);
+      });
   }
 }

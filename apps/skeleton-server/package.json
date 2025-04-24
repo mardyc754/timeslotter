@@ -21,8 +21,6 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@timeslotter/date-utils": "workspace:*",
-    "@timeslotter/email-templates": "workspace:*",
     "@nestjs/common": "^10.0.0",
     "@nestjs/config": "^3.2.3",
     "@nestjs/core": "^10.0.0",
@@ -33,6 +31,8 @@
     "@nestjs/swagger": "^8.1.0",
     "@prisma/client": "^5.19.1",
     "@react-email/components": "0.0.34",
+    "@timeslotter/date-utils": "workspace:*",
+    "@timeslotter/email-templates": "workspace:*",
     "@types/bcrypt": "^5.0.2",
     "@types/cookie-parser": "^1.4.7",
     "@types/google.accounts": "^0.0.15",
@@ -54,6 +54,7 @@
     "passport-local": "^1.0.0",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.1",
+    "twilio": "^5.5.2",
     "type-fest": "^4.26.0",
     "zod": "^3.23.8"
   },
