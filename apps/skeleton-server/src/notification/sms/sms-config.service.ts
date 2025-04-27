@@ -1,14 +1,15 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Company } from '@prisma/client';
+import { decrypt } from '@timeslotter/cryptography';
+import twilio from 'twilio';
 
-// import type { Company } from '@prisma/client';
 import { PrismaService } from '@/common/prisma.service';
 
 @Injectable()
 export class SmsConfigService {
   constructor(private prismaService: PrismaService) {}
 
-  async sendSms(to: string, body: string, companyId: Company['id']) {
+  async sendSms(sendTo: string, body: string, companyId: Company['id']) {
     const companyData = await this.prismaService.company.findUnique({
       where: { id: companyId },
       include: { smsGatewayConfig: true }
@@ -20,18 +21,36 @@ export class SmsConfigService {
       );
     }
 
-    // example:
-    // const accountSid = 'ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX';
-    // const authToken = 'your_auth_token';
+    const { smsGatewayConfig } = companyData;
 
-    // const client = require('twilio')(accountSid, authToken);
+    const { accountSid, authToken, from, to } =
+      process.env.NODE_ENV === 'production'
+        ? {
+            from: smsGatewayConfig.from,
+            accountSid: decrypt(smsGatewayConfig.accountSid),
+            authToken: decrypt(smsGatewayConfig.authToken),
+            to: sendTo
+          }
+        : {
+            accountSid: process.env.TWILIO_ACCOUNT_SID!,
+            authToken: process.env.TWILIO_AUTH_TOKEN!,
+            from: process.env.FROM_PHONE_NUMBER!,
+            to: process.env.TO_PHONE_NUMBER!
+          };
 
-    // client.messages
-    //   .create({
-    //     body: 'Hello from twilio-node',
-    //     to: '+12345678901', // Text your number
-    //     from: '+12345678901' // From a valid Twilio number
-    //   })
-    //   .then((message) => console.log(message.sid));
+    const client = twilio(accountSid, authToken);
+
+    client.messages
+      .create({
+        body,
+        to, // Text this number
+        from // From a valid Twilio number
+      })
+      .then((message) => {
+        console.log('Message sent successfully:', message.body);
+      })
+      .catch((error) => {
+        console.error('Error sending message:', error);
+      });
   }
 }

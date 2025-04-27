@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Company, NotificationEvent } from '@prisma/client';
+import { encrypt } from '@timeslotter/cryptography';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -18,8 +19,12 @@ export class EmailNotificationService {
   ) {
     return await this.prisma.emailServerConfig.upsert({
       where: { companyId: id },
-      create: { companyId: id, ...data },
-      update: { ...data }
+      create: {
+        companyId: id,
+        ...data,
+        authPassword: encrypt(data.authPassword)
+      },
+      update: { ...data, authPassword: encrypt(data.authPassword) }
     });
   }
 
