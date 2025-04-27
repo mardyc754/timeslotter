@@ -264,6 +264,9 @@ importers:
       '@prisma/client':
         specifier: ^5.19.1
         version: 5.22.0(prisma@5.22.0)
+      '@timeslotter/cryptography':
+        specifier: workspace:*
+        version: link:../../packages/cryptography
       '@timeslotter/date-utils':
         specifier: workspace:*
         version: link:../../packages/date-utils
@@ -684,6 +687,9 @@ importers:
       '@react-email/components':
         specifier: 0.0.34
         version: 0.0.34(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      '@timeslotter/cryptography':
+        specifier: workspace:*
+        version: link:../../packages/cryptography
       '@timeslotter/date-utils':
         specifier: workspace:*
         version: link:../../packages/date-utils
@@ -856,6 +862,15 @@ importers:
       typescript:
         specifier: ^5.8.2
         version: 5.8.2
+
+  packages/cryptography:
+    devDependencies:
+      '@timeslotter/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@timeslotter/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
 
   packages/date-utils:
     dependencies:
@@ -11829,7 +11844,7 @@ snapshots:
       is-glob: 4.0.3
       stable-hash: 0.0.4
     optionalDependencies:
-      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@7.18.0(eslint@8.57.1)(typescript@5.8.2))(eslint@8.57.1)
+      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.0.1(eslint@8.57.1)(typescript@5.8.2))(eslint@8.57.1)
     transitivePeerDependencies:
       - supports-color
 
