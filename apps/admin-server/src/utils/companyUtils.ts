@@ -7,6 +7,12 @@ export function parseCompanyData(company: FullCompanyData | null) {
 
   return {
     ...company,
+    emailServerConfig: company.emailServerConfig
+      ? {
+          ...company.emailServerConfig,
+          authPassword: decrypt(company.emailServerConfig.authPassword)
+        }
+      : null,
     smsGatewayConfig: company.smsGatewayConfig
       ? {
           ...company.smsGatewayConfig,
