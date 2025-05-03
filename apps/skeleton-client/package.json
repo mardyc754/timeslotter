@@ -10,7 +10,6 @@
     "prettier": "prettier --write ."
   },
   "dependencies": {
-    "@timeslotter/date-utils": "workspace:*",
     "@floating-ui/react": "^0.26.20",
     "@floating-ui/react-dom": "^2.1.1",
     "@fortawesome/fontawesome-svg-core": "^6.6.0",
@@ -29,8 +28,11 @@
     "@radix-ui/react-select": "^2.1.1",
     "@radix-ui/react-slot": "^1.1.0",
     "@radix-ui/react-tabs": "^1.1.0",
+    "@stripe/react-stripe-js": "^3.6.0",
+    "@stripe/stripe-js": "^7.2.0",
     "@tanstack/react-query": "^5.51.21",
     "@tanstack/react-query-devtools": "^5.51.21",
+    "@timeslotter/date-utils": "workspace:*",
     "@types/lodash": "^4.17.7",
     "@types/react-big-calendar": "^1.8.9",
     "axios": "^1.7.3",

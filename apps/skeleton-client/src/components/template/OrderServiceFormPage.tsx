@@ -20,9 +20,9 @@ import { MultiStepFormIndicator } from '@/components/molecules';
 import { SummarySection } from '@/components/organisms/layout';
 
 import {
+  CheckoutForm,
   CleaningDetailsForm,
   ContactDetailsForm,
-  PaymentForm,
   SummaryForm
 } from '../organisms/forms';
 
@@ -47,7 +47,7 @@ function getCurrentStepComponent(index: number, data: Service) {
       componentData = {
         heading: 'Payment',
         stepIndicatorData: paymentIndicatorData,
-        stepComponent: () => <PaymentForm serviceName={data?.name ?? ''} />
+        stepComponent: () => <CheckoutForm serviceName={data?.name ?? ''} />
       };
       break;
     case 4:
