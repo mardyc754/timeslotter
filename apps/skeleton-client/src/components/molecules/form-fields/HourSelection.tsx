@@ -64,7 +64,7 @@ const HourSelection = ({
             disabled={disableSelection}
             selected={isSame(currentValue, hour)}
             included={
-              minutesBetween(hour, currentValue) < selectedDuration &&
+              minutesBetween(currentValue, hour) < selectedDuration &&
               isAfter(hour, currentValue)
             }
             onSelect={(stringifiedHourDate) => {

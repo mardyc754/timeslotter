@@ -1,3 +1,4 @@
+import type { BaseSyntheticEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -12,10 +13,10 @@ import {
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
 type UseContactDetailsFormProps = {
-  submitHandler: VoidFunction;
+  onSuccess: (ev?: BaseSyntheticEvent) => void;
 };
 export function useContactDetailsForm({
-  submitHandler
+  onSuccess
 }: UseContactDetailsFormProps) {
   const { contactDetailsFormData } = useOrderServiceFormStore(
     useShallow((state) => ({
@@ -34,13 +35,17 @@ export function useContactDetailsForm({
     setError
   } = methods;
 
-  const onSubmit = handleSubmit(async (data) => {
+  const onSubmit = handleSubmit(async (data, e) => {
+    e?.preventDefault();
+
     await getAddress({
       street: data.street,
       postCode: data.postCode,
       houseNumber: data.houseNumber
     })
-      .then(submitHandler)
+      .then(() => {
+        onSuccess(e);
+      })
       .catch((err) => {
         if (err instanceof ResponseError) {
           setError('postCode', { message: err.message });

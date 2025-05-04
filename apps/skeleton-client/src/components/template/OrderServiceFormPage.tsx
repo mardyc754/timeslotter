@@ -29,7 +29,6 @@ import {
 type OrderCleaningFormPageProps = {
   currentStep: number;
   data: Service;
-  // bookingRules: Company['bookingRules'];
 };
 
 function getCurrentStepComponent(index: number, data: Service) {
@@ -49,13 +48,11 @@ function getCurrentStepComponent(index: number, data: Service) {
         stepIndicatorData: paymentIndicatorData,
         stepComponent: () => <CheckoutForm serviceName={data?.name ?? ''} />
       };
-      break;
-    case 4:
-      componentData = {
-        heading: 'Summary',
-        stepIndicatorData: summaryIndicatorData,
-        stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
-      };
+      // componentData = {
+      //   heading: 'Summary',
+      //   stepIndicatorData: summaryIndicatorData,
+      //   stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
+      // };
       break;
     case 1:
     default:

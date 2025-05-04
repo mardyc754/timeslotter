@@ -16,6 +16,7 @@ export class PaymentService {
         }
       ],
       mode: 'payment',
+      redirect_on_completion: 'if_required', // the frontend will handle the redirect
       // return_url: `${process.env.FRONTEND_BASE_URL}/order-service/success?session_id={CHECKOUT_SESSION_ID}`
       return_url: `http://localhost:3000/order-service/success?session_id={CHECKOUT_SESSION_ID}`
     });

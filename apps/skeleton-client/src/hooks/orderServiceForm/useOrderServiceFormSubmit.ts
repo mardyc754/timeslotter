@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { type BaseSyntheticEvent, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -13,7 +13,11 @@ import { createReservation } from '@/api/reservation';
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 import { prepareVisitParts } from '@/stores/orderService/utils';
 
-export function useOrderServiceFormSubmit() {
+type OrderServiceFormSubmitProps = {
+  onSuccess?: () => void;
+  resetFormOnSubmit?: boolean;
+};
+export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
   const queryClient = useQueryClient();
 
   const {
@@ -51,8 +55,12 @@ export function useOrderServiceFormSubmit() {
       router.push(
         `/order-service/success?reservationName=${data.name}&email=${clientData.email}`
       );
+      if (props?.resetFormOnSubmit) {
+        resetOrderServiceForm();
+      }
 
-      resetOrderServiceForm();
+      props?.onSuccess?.();
+
       useOrderServiceFormStore.persist.clearStorage();
 
       toast.dismiss();
@@ -69,8 +77,8 @@ export function useOrderServiceFormSubmit() {
     }
   }, [mutation.status]);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const onSubmit = (e?: BaseSyntheticEvent) => {
+    e?.preventDefault();
 
     if (!frequency || !fullStartDate() || !endDate()) {
       return;

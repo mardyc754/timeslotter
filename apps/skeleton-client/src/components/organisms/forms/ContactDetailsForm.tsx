@@ -17,9 +17,16 @@ import { StepButtons } from '../form-fields';
 
 const ContactDetailsForm = () => {
   const { currentUser } = useAuth();
+
   const { onChangeStep } = useOrderServiceFormNavigation();
-  const { methods, errors, onSubmit } = useContactDetailsForm({
-    submitHandler: () => onChangeStep(3)
+  const {
+    methods,
+    errors,
+    onSubmit: validateContactDetailsData
+  } = useContactDetailsForm({
+    onSuccess: () => {
+      onChangeStep(3);
+    }
   });
 
   const { onChangeClientData, onChangeAddressData, onChangeExtraInfo } =
@@ -33,7 +40,7 @@ const ContactDetailsForm = () => {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={onSubmit}>
+      <form onSubmit={validateContactDetailsData}>
         <div className="grid grid-cols-3 grid-rows-1 gap-10 py-16 md:grid-cols-8 md:grid-rows-6">
           <Textfield
             wrapperProps="md:col-span-4 row-span-1 col-span-3"

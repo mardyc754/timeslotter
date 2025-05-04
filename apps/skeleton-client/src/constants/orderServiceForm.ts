@@ -10,10 +10,6 @@ export const configureDetailsIndicatorData = [
   {
     name: 'Payment',
     rectangleColorClass: 'bg-slate-200'
-  },
-  {
-    name: 'Summary',
-    rectangleColorClass: 'bg-slate-200'
   }
 ];
 
@@ -28,10 +24,6 @@ export const contactDetailsIndicatorData = [
   },
   {
     name: 'Payment',
-    rectangleColorClass: 'bg-slate-200'
-  },
-  {
-    name: 'Summary',
     rectangleColorClass: 'bg-slate-200'
   }
 ];
@@ -48,10 +40,6 @@ export const paymentIndicatorData = [
   {
     name: 'Payment',
     rectangleColorClass: 'bg-cyan-500'
-  },
-  {
-    name: 'Summary',
-    rectangleColorClass: 'bg-slate-200'
   }
 ];
 
@@ -62,10 +50,6 @@ export const summaryIndicatorData = [
   },
   {
     name: 'Contact details',
-    rectangleColorClass: 'bg-cyan-200'
-  },
-  {
-    name: 'Payment',
     rectangleColorClass: 'bg-cyan-200'
   },
   {

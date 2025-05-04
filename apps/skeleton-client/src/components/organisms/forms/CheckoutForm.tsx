@@ -1,9 +1,10 @@
 'use client';
 
 import PaymentProvider from '@/providers/PaymentProvider';
-import { EmbeddedCheckout, PaymentElement } from '@stripe/react-stripe-js';
+import { EmbeddedCheckout } from '@stripe/react-stripe-js';
 
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
+import { useOrderServiceFormSubmit } from '@/hooks/orderServiceForm/useOrderServiceFormSubmit';
 
 import { StepButtons } from '../form-fields';
 
@@ -14,13 +15,23 @@ interface CheckoutFormProps {
 const CheckoutForm = ({ serviceName }: CheckoutFormProps) => {
   const { onChangeStep } = useOrderServiceFormNavigation();
 
+  const { onSubmit: createReservation } = useOrderServiceFormSubmit({
+    resetFormOnSubmit: true
+  });
+
   return (
-    <PaymentProvider>
+    <PaymentProvider onPaymentProcessComplete={createReservation}>
       <div className="py-16">
         <EmbeddedCheckout />
         {/* <PaymentElement id="payment-element" /> */}
       </div>
-      <StepButtons currentStep={3} onDecreaseStep={() => onChangeStep(2)} />
+      <form onSubmit={createReservation}>
+        <StepButtons
+          currentStep={3}
+          onDecreaseStep={() => onChangeStep(2)}
+          submitButtonLabel="Pay later"
+        />
+      </form>
     </PaymentProvider>
   );
 };
