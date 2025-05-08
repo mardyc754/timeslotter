@@ -6,7 +6,10 @@ import { useMemo } from 'react';
 
 import { createCheckoutSession } from '@/api/payment';
 
+import type { OrderedService } from '@/schemas/api/services';
+
 type PaymentProviderProps = {
+  orderedServices: OrderedService[];
   children: React.ReactNode;
   onPaymentProcessComplete?: () => void;
 };
@@ -16,11 +19,12 @@ const stripePromise = loadStripe(
 );
 
 const PaymentProvider = ({
+  orderedServices,
   children,
   onPaymentProcessComplete
 }: PaymentProviderProps) => {
   const promise = useMemo(() => {
-    return createCheckoutSession().then((json) => {
+    return createCheckoutSession(orderedServices).then((json) => {
       return json.clientSecret;
     });
   }, []);

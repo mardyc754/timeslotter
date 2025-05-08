@@ -46,7 +46,7 @@ function getCurrentStepComponent(index: number, data: Service) {
       componentData = {
         heading: 'Payment',
         stepIndicatorData: paymentIndicatorData,
-        stepComponent: () => <CheckoutForm serviceName={data?.name ?? ''} />
+        stepComponent: () => <CheckoutForm />
       };
       // componentData = {
       //   heading: 'Summary',

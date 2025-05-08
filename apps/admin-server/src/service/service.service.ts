@@ -1,5 +1,7 @@
+import { PaymentService } from '@/payment/payment.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Service } from '@prisma/client';
+import Stripe from 'stripe';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -30,7 +32,31 @@ export type AllServicesQueryOptions = {
 
 @Injectable()
 export class ServiceService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly paymentService: PaymentService
+  ) {}
+
+  private async updateStripeProductId(
+    createdService: Service,
+    createdServicePaymentInfo: Stripe.Product
+  ) {
+    return await this.prisma.service.update({
+      where: { id: createdService.id },
+      data: {
+        stripeProductId: createdServicePaymentInfo.id,
+        unit: {
+          update: {
+            stripePriceId:
+              createdServicePaymentInfo.default_price?.toString() ?? null
+          }
+        }
+      },
+      include: {
+        ...serviceUnit
+      }
+    });
+  }
 
   public async getServiceById(id: Service['id']) {
     const service = await this.prisma.service.findUnique(
@@ -74,7 +100,7 @@ export class ServiceService {
         }
       : undefined;
 
-    return await this.prisma.$transaction(async (tx) => {
+    let createdService = await this.prisma.$transaction(async (tx) => {
       const selectedFrequencies = await this.prisma.frequency.findMany({
         where: { value: { in: frequencies } }
       });
@@ -94,9 +120,24 @@ export class ServiceService {
               id: frequency.id
             }))
           }
+        },
+        include: {
+          ...serviceUnit
         }
       });
     });
+
+    const createdServicePaymentInfo =
+      await this.paymentService.createService(createdService);
+
+    if (createdServicePaymentInfo) {
+      createdService = await this.updateStripeProductId(
+        createdService,
+        createdServicePaymentInfo
+      );
+    }
+
+    return createdService;
   }
 
   // admin only
@@ -133,7 +174,7 @@ export class ServiceService {
         ({ id }) => !data.secondaryServices?.includes(id)
       );
 
-    const service = await this.prisma.service.update({
+    let service = await this.prisma.service.update({
       where: { id },
       data: {
         name: data.name,
@@ -157,6 +198,12 @@ export class ServiceService {
         ...serviceUnit
       }
     });
+
+    const servicePaymentInfo = await this.paymentService.updateService(service);
+
+    if (servicePaymentInfo) {
+      service = await this.updateStripeProductId(service, servicePaymentInfo);
+    }
 
     return getResponseServiceData(service);
   }

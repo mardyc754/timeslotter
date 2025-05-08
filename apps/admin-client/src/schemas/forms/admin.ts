@@ -192,7 +192,7 @@ export const changeServiceDataSchema = z
         shortName: z
           .string()
           .min(1, { message: 'Short name is required' })
-          .max(10, { message: 'Short name is too long' }),
+          .max(12, { message: 'Short name is too long' }),
         duration: z
           .number()
           .int()

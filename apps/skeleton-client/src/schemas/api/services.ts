@@ -13,12 +13,14 @@ export const basicService = z.object({
       shortName: z.string().max(40),
       fullName: z.string().max(60),
       price: z.string().transform((val) => parseFloat(val.replace(',', '.'))),
-      duration: z.number().max(480)
+      duration: z.number().max(480),
+      stripePriceId: z.string().nullish()
     })
     .nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: decimalToFloat.nullish(),
-  detergentsCost: decimalToFloat.nullish()
+  detergentsCost: decimalToFloat.nullish(),
+  stripeProductId: z.string().nullish()
 });
 
 export const service = basicService.merge(

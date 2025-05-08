@@ -9,6 +9,7 @@ import { CompanyModule } from './company/company.module';
 import { EmailNotificationModule } from './email-notification/email-notification.module';
 import { ManagerModule } from './manager/manager.module';
 import { NotificationEventModule } from './notification-event/notification-event.module';
+import { PaymentModule } from './payment/payment.module';
 import { ServiceModule } from './service/service.module';
 import { SmsNotificationModule } from './sms-notification/sms-notification.module';
 import { UserModule } from './user/user.module';
@@ -25,7 +26,8 @@ import { VisitPartModule } from './visit-part/visit-part.module';
     VisitPartModule,
     EmailNotificationModule,
     NotificationEventModule,
-    SmsNotificationModule
+    SmsNotificationModule,
+    PaymentModule
   ],
   controllers: [AppController],
   providers: [AppService]

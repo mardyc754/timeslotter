@@ -113,6 +113,7 @@ model Service {
   primaryServices               Service[]                     @relation("PrimarySecondaryService")
   secondaryServices             Service[]                     @relation("PrimarySecondaryService")
   companyId                     Int                           
+  stripeProductId               String?                       @db.VarChar(100) @unique
   company                       Company                       @relation(fields: [companyId], references: [id])
 }
 
@@ -123,6 +124,7 @@ model Unit {
   price                         Decimal                       @db.Money
   duration                      Int                           // duration of the service unit in minutes
   service                       Service?                     
+  stripePriceId                 String?                       @db.VarChar(100) @unique
 }
 
 

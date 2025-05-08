@@ -1,4 +1,11 @@
-import { Controller, Get, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
+
+import {
+  CreateCheckoutSessionData,
+  createCheckoutSessionSchema
+} from '@/schemas/payment';
 
 import { PaymentService } from './payment.service';
 
@@ -7,8 +14,13 @@ export class PaymentController {
   constructor(private paymentService: PaymentService) {}
 
   @Post('create-checkout-session')
-  async createCheckoutSession() {
-    return await this.paymentService.createCheckoutSession();
+  async createCheckoutSession(
+    @Body(new ZodValidationPipe(createCheckoutSessionSchema))
+    createCheckoutSessionData: CreateCheckoutSessionData
+  ) {
+    return await this.paymentService.createCheckoutSession(
+      createCheckoutSessionData
+    );
   }
 
   @Get('session-status')

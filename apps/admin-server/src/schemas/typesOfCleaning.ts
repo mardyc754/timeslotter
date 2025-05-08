@@ -7,7 +7,7 @@ export const changeServiceDataSchema = z
     isPrimary: z.boolean().optional(),
     unit: z
       .object({
-        shortName: z.string().max(40),
+        shortName: z.string().max(12),
         fullName: z.string().max(40),
         price: z
           .number()
