@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { emailServerDataSchema } from '../forms/email';
+import { paymentGatewayConfigSchema } from '../forms/payment';
 import { smsGatewaySchema } from '../forms/sms';
 import { emailNotificationConfigSchema } from './emailNotification';
 import { smsNotificationConfigSchema } from './smsNotification';
@@ -24,7 +25,8 @@ export const companySchema = z.object({
   emailServerConfig: emailServerDataSchema.nullable(),
   smsGatewayConfig: smsGatewaySchema.nullable(),
   emailNotifications: emailNotificationConfigSchema.array(),
-  smsNotifications: smsNotificationConfigSchema.array()
+  smsNotifications: smsNotificationConfigSchema.array(),
+  stripeGatewayConfig: paymentGatewayConfigSchema.nullable()
 });
 
 export type Company = z.infer<typeof companySchema>;

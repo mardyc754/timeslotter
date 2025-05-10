@@ -2,7 +2,6 @@ import crypto from "crypto";
 
 export function encrypt(text: string) {
   const iv = Buffer.alloc(16, 0);
-  console.log(Buffer.from(process.env.ENCRYPTION_KEY!, "hex").length);
 
   const cipher = crypto.createCipheriv(
     process.env.ENCRYPTION_ALGORITHM!,

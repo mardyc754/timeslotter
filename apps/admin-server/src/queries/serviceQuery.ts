@@ -191,6 +191,7 @@ export const includeFullCompanyDetails =
       emailNotifications: true,
       smsGatewayConfig: true,
       smsNotifications: true,
-      bookingRules: true
+      bookingRules: true,
+      stripeGatewayConfig: true
     }
   });

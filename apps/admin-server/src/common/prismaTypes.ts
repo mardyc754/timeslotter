@@ -221,6 +221,7 @@ export type FullCompanyData = Prisma.CompanyGetPayload<{
     emailServerConfig: true;
     smsGatewayConfig: true;
     bookingRules: true;
+    stripeGatewayConfig: true;
   };
 }>;
 

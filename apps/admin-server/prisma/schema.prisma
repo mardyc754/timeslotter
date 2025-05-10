@@ -189,6 +189,7 @@ model Company {
   emailNotifications            EmailNotification[]
   smsGatewayConfig              SmsGatewayConfig?
   smsNotifications              SmsNotification[]
+  stripeGatewayConfig           StripeGatewayConfig?
 }
 
 
@@ -226,7 +227,6 @@ model SmsGatewayConfig {
 }
 
 
-
 model EmailNotification {
   id                              Int                           @id @default(autoincrement())
   subject                         String                        @db.VarChar(100)
@@ -260,4 +260,12 @@ model NotificationEvent {
   name                            String                        @unique
   emailNotifications              EmailNotification[]
   smsNotifications                SmsNotification[]
+}
+
+model StripeGatewayConfig {
+  id                              Int                           @id @default(autoincrement())
+  stripeSecretKey                 String                        @db.VarChar
+  stripePublishableKey            String                        @db.VarChar
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id])  
 }
