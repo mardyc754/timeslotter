@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+  Query
+} from '@nestjs/common';
+import { Company } from '@prisma/client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
@@ -13,18 +22,30 @@ import { PaymentService } from './payment.service';
 export class PaymentController {
   constructor(private paymentService: PaymentService) {}
 
-  @Post('create-checkout-session')
+  @Post('create-checkout-session/:companyId')
   async createCheckoutSession(
+    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Body(new ZodValidationPipe(createCheckoutSessionSchema))
     createCheckoutSessionData: CreateCheckoutSessionData
   ) {
     return await this.paymentService.createCheckoutSession(
+      companyId,
       createCheckoutSessionData
     );
   }
 
-  @Get('session-status')
-  async getSessionStatus(@Query('sessionId') sessionId: string) {
-    return await this.paymentService.getSessionStatus(sessionId);
+  @Get('session-status/:companyId')
+  async getSessionStatus(
+    @Param('companyId', ParseIntPipe) companyId: Company['id'],
+    @Query('sessionId') sessionId: string
+  ) {
+    return await this.paymentService.getSessionStatus(companyId, sessionId);
+  }
+
+  @Get('publishable-key/:companyId')
+  async getPublishableKey(
+    @Param('companyId', ParseIntPipe) companyId: Company['id']
+  ) {
+    return await this.paymentService.getPublishableKey(companyId);
   }
 }

@@ -6,7 +6,7 @@ export const orderedVisitPart = z.object({
   numberOfUnits: z.number().int(),
   startDate: z.string().datetime().optional(),
   endDate: z.string().datetime().optional(),
-  cost: z.number().int().optional()
+  cost: z.number().min(0).optional()
 });
 
 export const basicService = z.object({
@@ -16,7 +16,7 @@ export const basicService = z.object({
     .object({
       shortName: z.string().max(40),
       fullName: z.string().max(60),
-      price: z.number().int().min(0),
+      price: z.number().min(0),
       duration: z.number().max(480),
       stripePriceId: z.string().nullish()
     })

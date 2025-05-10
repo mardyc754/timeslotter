@@ -14,3 +14,7 @@ export const sessionStatusSchema = z.object({
 });
 
 export type SessionStatusResponse = z.infer<typeof sessionStatusSchema>;
+
+export const publishableKeySchema = z.object({
+  publishableKey: z.string()
+});
