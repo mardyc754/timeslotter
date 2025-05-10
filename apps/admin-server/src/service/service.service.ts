@@ -127,8 +127,10 @@ export class ServiceService {
       });
     });
 
-    const createdServicePaymentInfo =
-      await this.paymentService.createService(createdService);
+    const createdServicePaymentInfo = await this.paymentService.createService(
+      createdService,
+      1
+    );
 
     if (createdServicePaymentInfo) {
       createdService = await this.updateStripeProductId(
@@ -147,7 +149,12 @@ export class ServiceService {
       include: {
         ...serviceUnit,
         frequencies: true,
-        secondaryServices: true
+        secondaryServices: true,
+        company: {
+          select: {
+            id: true
+          }
+        }
       }
     });
 
@@ -199,7 +206,10 @@ export class ServiceService {
       }
     });
 
-    const servicePaymentInfo = await this.paymentService.updateService(service);
+    const servicePaymentInfo = await this.paymentService.updateService(
+      service,
+      existingService.company.id
+    );
 
     if (servicePaymentInfo) {
       service = await this.updateStripeProductId(service, servicePaymentInfo);
