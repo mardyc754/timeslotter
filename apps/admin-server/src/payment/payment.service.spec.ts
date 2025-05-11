@@ -1,15 +1,16 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { PaymentService } from './payment.service';
+
+import { StripeProductService } from './stripe-product.service';
 
 describe('PaymentService', () => {
-  let service: PaymentService;
+  let service: StripeProductService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [PaymentService],
+      providers: [StripeProductService]
     }).compile();
 
-    service = module.get<PaymentService>(PaymentService);
+    service = module.get<StripeProductService>(StripeProductService);
   });
 
   it('should be defined', () => {

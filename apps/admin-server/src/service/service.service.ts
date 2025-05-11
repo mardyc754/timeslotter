@@ -1,4 +1,4 @@
-import { PaymentService } from '@/payment/payment.service';
+import { StripeProductService } from '@/payment/stripe-product.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Service } from '@prisma/client';
 import Stripe from 'stripe';
@@ -34,7 +34,7 @@ export type AllServicesQueryOptions = {
 export class ServiceService {
   constructor(
     private prisma: PrismaService,
-    private readonly paymentService: PaymentService
+    private readonly stripeProductService: StripeProductService
   ) {}
 
   private async updateStripeProductId(
@@ -127,10 +127,8 @@ export class ServiceService {
       });
     });
 
-    const createdServicePaymentInfo = await this.paymentService.createService(
-      createdService,
-      1
-    );
+    const createdServicePaymentInfo =
+      await this.stripeProductService.createService(createdService, 1);
 
     if (createdServicePaymentInfo) {
       createdService = await this.updateStripeProductId(
@@ -206,7 +204,7 @@ export class ServiceService {
       }
     });
 
-    const servicePaymentInfo = await this.paymentService.updateService(
+    const servicePaymentInfo = await this.stripeProductService.updateService(
       service,
       existingService.company.id
     );

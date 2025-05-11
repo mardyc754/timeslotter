@@ -6,13 +6,13 @@ import { PrismaModule } from '@/common/prisma.module';
 import { STRIPE } from './constants';
 import { PaymentGatewayService } from './payment-gateway.service';
 import { PaymentController } from './payment.controller';
-import { PaymentService } from './payment.service';
+import { StripeProductService } from './stripe-product.service';
 
 @Module({
   imports: [PrismaModule],
   providers: [
     PaymentGatewayService,
-    PaymentService,
+    StripeProductService,
     {
       provide: STRIPE,
       useFactory: () => {
@@ -20,7 +20,7 @@ import { PaymentService } from './payment.service';
       }
     }
   ],
-  exports: [PaymentService],
+  exports: [StripeProductService],
   controllers: [PaymentController]
 })
 export class PaymentModule {}

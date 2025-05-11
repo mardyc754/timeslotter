@@ -1,35 +1,64 @@
 import { Injectable } from '@nestjs/common';
 import { Company } from '@prisma/client';
-import { encrypt } from '@timeslotter/cryptography';
+import { decrypt, encrypt } from '@timeslotter/cryptography';
 
 import { PrismaService } from '@/common/prisma.service';
 
 import { PaymentGatewayConfigData } from '@/schemas/company';
 
+import { StripeProductService } from './stripe-product.service';
+
 @Injectable()
 export class PaymentGatewayService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private paymentService: StripeProductService
+  ) {}
+
+  public async createStripeGatewayConfig(
+    id: Company['id'],
+    data: PaymentGatewayConfigData
+  ) {
+    const createdConfig = await this.prisma.stripeGatewayConfig.create({
+      data: {
+        ...data,
+        companyId: id,
+        stripePublishableKey: encrypt(data.stripePublishableKey),
+        stripeSecretKey: encrypt(data.stripeSecretKey)
+      }
+    });
+
+    // connect all company services to the stripe gateway config
+    await this.paymentService.connectAllServicesToGatewayConfig(id);
+
+    return createdConfig;
+  }
 
   public async changeStripeGatewayConfig(
     id: Company['id'],
     data: PaymentGatewayConfigData
   ) {
     {
-      return await this.prisma.stripeGatewayConfig.upsert({
-        where: { companyId: id },
-        create: {
-          ...data,
-          companyId: id,
-          stripePublishableKey: encrypt(data.stripePublishableKey),
-          stripeSecretKey: encrypt(data.stripeSecretKey)
-        },
-        update: {
-          ...data,
-          companyId: id,
-          stripePublishableKey: encrypt(data.stripePublishableKey),
-          stripeSecretKey: encrypt(data.stripeSecretKey)
+      const gatewayConfig = await this.prisma.stripeGatewayConfig.findFirst({
+        where: {
+          companyId: id
         }
       });
+      if (!gatewayConfig) {
+        return await this.createStripeGatewayConfig(id, data);
+      }
+
+      // do nothing if the keys stayed the same
+      if (
+        decrypt(gatewayConfig.stripeSecretKey) === data.stripeSecretKey &&
+        decrypt(gatewayConfig.stripePublishableKey) ===
+          data.stripePublishableKey
+      ) {
+        return gatewayConfig;
+      }
+
+      // disconnect all company services from the old stripe gateway config
+      return await this.paymentService.updateServicesToGatewayConfig(id, data);
     }
   }
 }
