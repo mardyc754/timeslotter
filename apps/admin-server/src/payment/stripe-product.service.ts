@@ -111,7 +111,8 @@ export class StripeProductService {
               unit: {
                 select: {
                   id: true,
-                  shortName: true
+                  shortName: true,
+                  price: true
                 }
               }
             }
@@ -126,7 +127,7 @@ export class StripeProductService {
             unit_label: service.unit?.shortName,
             default_price_data: {
               currency: 'pln',
-              unit_amount: 0
+              unit_amount: (service.unit?.price?.toNumber() ?? 0) * 100
             }
           });
 
@@ -134,11 +135,14 @@ export class StripeProductService {
             where: { id: service.id },
             data: {
               stripeProductId: stripeProduct.id,
-              unit: {
-                update: {
-                  stripePriceId: stripeProduct.default_price?.toString() ?? null
-                }
-              }
+              unit: service.unit
+                ? {
+                    update: {
+                      stripePriceId:
+                        stripeProduct.default_price?.toString() ?? null
+                    }
+                  }
+                : undefined
             }
           });
         });
@@ -169,29 +173,40 @@ export class StripeProductService {
       });
 
       for (const service of companyServices?.services ?? []) {
-        try {
-          this.prisma.$transaction(async (prisma) => {
-            if (!service.stripeProductId) {
-              return;
-            }
-            await stripe.products.del(service.stripeProductId);
-            await prisma.service.update({
-              where: { id: service.id },
-              data: {
-                stripeProductId: null,
-                unit: {
-                  update: {
-                    stripePriceId: null
-                  }
-                }
-              }
+        this.prisma.$transaction(async (prisma) => {
+          if (!service.stripeProductId) {
+            return;
+          }
+
+          try {
+            await stripe.products.update(service.stripeProductId, {
+              active: false
             });
+
+            if (service.unit?.stripePriceId) {
+              await stripe.prices.update(service.unit.stripePriceId, {
+                active: false
+              });
+            }
+          } catch (error) {
+            this.logger.warn(
+              `Error deactivating service ${service.id} in Stripe: ${error}`
+            );
+          }
+          await prisma.service.update({
+            where: { id: service.id },
+            data: {
+              stripeProductId: null,
+              unit: service.unit
+                ? {
+                    update: {
+                      stripePriceId: null
+                    }
+                  }
+                : undefined
+            }
           });
-        } catch (error) {
-          throw new InternalServerErrorException(
-            `Error deleting Stripe product: ${error}`
-          );
-        }
+        });
       }
     });
   }
@@ -240,7 +255,15 @@ export class StripeProductService {
         if (!service.stripeProductId) {
           continue;
         }
-        await oldStripe.products.del(service.stripeProductId);
+        await oldStripe.products.update(service.stripeProductId, {
+          active: false
+        });
+
+        if (service.unit?.stripePriceId) {
+          await oldStripe.prices.update(service.unit.stripePriceId, {
+            active: false
+          });
+        }
 
         const stripeProduct = await newStripe.products.create({
           name: service.name,
@@ -255,11 +278,14 @@ export class StripeProductService {
           where: { id: service.id },
           data: {
             stripeProductId: stripeProduct.id,
-            unit: {
-              update: {
-                stripePriceId: stripeProduct.default_price?.toString() ?? null
-              }
-            }
+            unit: service.unit
+              ? {
+                  update: {
+                    stripePriceId:
+                      stripeProduct.default_price?.toString() ?? null
+                  }
+                }
+              : undefined
           }
         });
       }

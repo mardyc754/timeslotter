@@ -17,3 +17,9 @@ export type PaymentGatewayConfigData = z.infer<
 export const paymentGatewayConfigResolver = zodResolver(
   paymentGatewayConfigSchema
 );
+
+export const deletePaymentGatewayConfigSchema = z.literal('');
+
+export type DeletePaymentGatewayConfigData = z.infer<
+  typeof deletePaymentGatewayConfigSchema
+>;

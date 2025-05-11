@@ -57,8 +57,35 @@ export class PaymentGatewayService {
         return gatewayConfig;
       }
 
-      // disconnect all company services from the old stripe gateway config
       return await this.paymentService.updateServicesToGatewayConfig(id, data);
     }
+  }
+
+  public async deleteStripeGatewayConfig(id: Company['id']) {
+    const gatewayConfig = await this.prisma.stripeGatewayConfig.findFirst({
+      where: {
+        companyId: id
+      }
+    });
+    if (!gatewayConfig) {
+      return {
+        stripePublishableKey: null,
+        stripeSecretKey: null
+      };
+    }
+
+    // disconnect all company services from the stripe gateway config
+    await this.paymentService.disconnectAllServicesFromGatewayConfig(id);
+
+    await this.prisma.stripeGatewayConfig.delete({
+      where: {
+        id: gatewayConfig.id
+      }
+    });
+
+    return {
+      stripePublishableKey: null,
+      stripeSecretKey: null
+    };
   }
 }

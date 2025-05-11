@@ -10,6 +10,8 @@ type FormCardProps<T extends FieldValues> = {
   onSubmit: FormEventHandler<HTMLFormElement>;
   methods: UseFormReturn<T>;
   submitButtonLabel?: string;
+  additionalFooterContent?: React.ReactNode;
+  formId?: string;
 } & Omit<CardWrapperProps, 'footerContent'>;
 
 export const FormCard = <T extends FieldValues>({
@@ -19,20 +21,32 @@ export const FormCard = <T extends FieldValues>({
   footerClassName,
   methods,
   onSubmit,
+  formId,
   submitButtonLabel = 'Save',
+  additionalFooterContent,
   children
 }: FormCardProps<T>) => {
   return (
-    <FormWrapper methods={methods} onSubmit={onSubmit}>
-      <CardWrapper
-        cardTitle={cardTitle}
-        cardWrapperClassName={cardWrapperClassName}
-        cardContentClassName={cardContentClassName}
-        footerClassName={footerClassName}
-        footerContent={<Button type="submit">{submitButtonLabel}</Button>}
-      >
-        {children}
-      </CardWrapper>
-    </FormWrapper>
+    <CardWrapper
+      cardTitle={cardTitle}
+      contentWrapper={({ children }) => (
+        <FormWrapper methods={methods} onSubmit={onSubmit} formId={formId}>
+          {children}
+        </FormWrapper>
+      )}
+      cardWrapperClassName={cardWrapperClassName}
+      cardContentClassName={cardContentClassName}
+      footerClassName={footerClassName}
+      footerContent={
+        <>
+          <Button type="submit" form={formId}>
+            {submitButtonLabel}
+          </Button>
+          {additionalFooterContent}
+        </>
+      }
+    >
+      {children}
+    </CardWrapper>
   );
 };

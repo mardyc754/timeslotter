@@ -1,4 +1,12 @@
-import { Body, Controller, Param, ParseIntPipe, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  HttpCode,
+  Param,
+  ParseIntPipe,
+  Put
+} from '@nestjs/common';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
@@ -21,5 +29,13 @@ export class PaymentController {
     data: PaymentGatewayConfigData
   ) {
     return await this.paymentGatewayService.changeStripeGatewayConfig(id, data);
+  }
+
+  @Delete('stripe-gateway-config/:id')
+  @HttpCode(204)
+  async deleteStripeGatewayConfig(
+    @Param('id', ParseIntPipe) id: Company['id']
+  ) {
+    return await this.paymentGatewayService.deleteStripeGatewayConfig(id);
   }
 }
