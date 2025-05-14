@@ -59,6 +59,7 @@ model Visit {
   reservationId                 Int                          
   visitParts                    VisitPart[]  
   canDateBeChanged              Boolean                       @default(true)
+  paymentStatus                 PaymentStatus              @default(NOT_PAID)
 }
 
 model Reservation {
@@ -163,7 +164,6 @@ model VisitPart {
   startDate                        DateTime
   endDate                          DateTime
   status                           Status                        @default(TO_BE_CONFIRMED)
-  paymentStatus                    PaymentStatus                 @default(NOT_PAID)
   cost                             Decimal                       @db.Money
   numberOfUnits                    Int
 }

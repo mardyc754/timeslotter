@@ -12,7 +12,6 @@ export const visitPartSchema = z.object({
   employeeId: z.number().int(),
   serviceId: z.number().int(),
   numberOfUnits: z.number().int(),
-  paymentStatus: z.nativeEnum(PaymentStatus),
   startDate: z.string().datetime(),
   endDate: z.string().datetime(),
   cost: decimalToFloat,
@@ -40,7 +39,8 @@ export const visitSchema = z.object({
   detergentsCost: decimalToFloat,
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
-  visitParts: z.array(visitPartSchema)
+  visitParts: z.array(visitPartSchema),
+  paymentStatus: z.nativeEnum(PaymentStatus)
 });
 
 export const visitSchemaWithEmployees = visitSchema.extend({
