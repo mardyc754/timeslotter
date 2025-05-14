@@ -17,7 +17,7 @@ import {
   getStatusFromVisitParts
 } from '@/utils/visitUtils';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 import { ServiceCard } from '../cards';
 import { ReservationGeneralDetailsCard } from '../cards/ReservationGeneralDetailsCard';
@@ -77,7 +77,8 @@ const ReservationDetails = ({
     if (!showCancelled) {
       return sortedVisits.filter(
         (visit) =>
-          getStatusFromVisitParts(visit.visitParts) !== Status.CANCELLED
+          getStatusFromVisitParts(visit.visitParts) !==
+          ReservationStatus.CANCELLED
       );
     }
 

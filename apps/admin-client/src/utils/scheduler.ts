@@ -13,7 +13,7 @@ import type {
 
 import type { VisitEvent } from '@/components/organisms/scheduler/Scheduler';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 import {
   createReservationTitle,
@@ -24,12 +24,12 @@ import { generateAddressAsString, getUserFullName } from './userUtils';
 import { getStatusFromVisitParts, getVisitStartEndDates } from './visitUtils';
 
 const reservationStatusesToEventOnes = new Map([
-  [Status.TO_BE_CONFIRMED, 'TENTATIVE'],
-  [Status.ACTIVE, 'CONFIRMED'],
-  [Status.CLOSED, 'CANCELLED'],
-  [Status.TO_BE_CANCELLED, 'TENTATIVE'],
-  [Status.CANCELLED, 'CANCELLED'],
-  [Status.UNKNOWN, 'TENTATIVE']
+  [ReservationStatus.TO_BE_CONFIRMED, 'TENTATIVE'],
+  [ReservationStatus.ACTIVE, 'CONFIRMED'],
+  [ReservationStatus.CLOSED, 'CANCELLED'],
+  [ReservationStatus.TO_BE_CANCELLED, 'TENTATIVE'],
+  [ReservationStatus.CANCELLED, 'CANCELLED'],
+  [ReservationStatus.UNKNOWN, 'TENTATIVE']
 ]);
 
 // client events
@@ -37,7 +37,10 @@ export const getEventsForClient = (reservation: ReservationWithVisits) => {
   const visits =
     reservation.visits.filter((visit) => {
       const visitStatus = getStatusFromVisitParts(visit.visitParts);
-      return visitStatus !== Status.CLOSED && visitStatus !== Status.CANCELLED;
+      return (
+        visitStatus !== ReservationStatus.CLOSED &&
+        visitStatus !== ReservationStatus.CANCELLED
+      );
     }) ?? [];
 
   const title = createReservationTitle(reservation);
@@ -66,7 +69,7 @@ export const getEventsForEmployee = (
   visits: VisitPartWithServiceAndReservation[]
 ) => {
   return visits
-    .filter((visit) => visit.status !== Status.CANCELLED)
+    .filter((visit) => visit.status !== ReservationStatus.CANCELLED)
     .map((visit) => {
       return {
         title: createReservationTitleForEmployee(
@@ -89,7 +92,7 @@ export const getEventsForAdmin = (employees: EmployeeWithVisits[]) => {
   return employees.map((employee) => ({
     ...omit(employee, 'visitParts'),
     visits: employee.visitParts
-      .filter((visit) => visit.status !== Status.CANCELLED)
+      .filter((visit) => visit.status !== ReservationStatus.CANCELLED)
       .map((visit) => ({
         title: createVisitPartTitleForAdmin(employee, visit),
         start: convertISOStringToDate(visit.startDate),
@@ -235,7 +238,8 @@ export const generateIscFileForEmployee = async (
   const events = visitEvents
     .filter(
       (visit) =>
-        visit.status !== Status.CLOSED && visit.status !== Status.CANCELLED
+        visit.status !== ReservationStatus.CLOSED &&
+        visit.status !== ReservationStatus.CANCELLED
     )
     .map((visitEvent) => {
       const { reservation, service, startDate, endDate } = visitEvent;

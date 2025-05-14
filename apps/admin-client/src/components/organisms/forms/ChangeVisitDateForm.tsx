@@ -29,7 +29,7 @@ import { DialogFooter } from '@/components/ui/dialog';
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 import { getVisitDuration } from '@/utils/visitUtils';
 
-import { CleaningFrequency } from '@/types/enums';
+import { Frequency } from '@/types/enums';
 import type { NullableDate } from '@/types/forms';
 
 import { CalendarWithHours } from '../form-fields';
@@ -116,7 +116,7 @@ const ChangeVisitDateForm = () => {
     excludeFrom: visitStartDate,
     excludeTo: visitEndDate,
     period,
-    frequency: CleaningFrequency.ONCE
+    frequency: Frequency.ONCE
   });
 
   const isNewDateAvailable = () => {

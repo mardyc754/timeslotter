@@ -53,12 +53,14 @@ export const PaymentGatewayConfigForm = ({
       <Textfield
         label="Stripe Publishable Key"
         name="stripePublishableKey"
+        autoComplete="off"
         placeholder="Enter Stripe Publishable Key"
         errorLabel={errors.stripePublishableKey?.message}
       />
       <Textfield
         label="Stripe Secret Key"
         name="stripeSecretKey"
+        autoComplete="off"
         placeholder="Enter Stripe Secret Key"
         errorLabel={errors.stripeSecretKey?.message}
       />

@@ -1,7 +1,7 @@
 import { type SetNonNullable } from 'type-fest';
 import { z } from 'zod';
 
-import { CleaningFrequency } from '@/types/enums';
+import { Frequency } from '@/types/enums';
 
 import { decimalToFloat } from '../common';
 
@@ -26,9 +26,7 @@ export const basicService = z.object({
 export const service = basicService.merge(
   z.object({
     frequencies: z
-      .array(
-        z.object({ value: z.nativeEnum(CleaningFrequency), name: z.string() })
-      )
+      .array(z.object({ value: z.nativeEnum(Frequency), name: z.string() }))
       .optional(),
     isPrimary: z.boolean(),
     secondaryServices: z.array(basicService).optional(),

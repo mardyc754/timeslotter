@@ -1,11 +1,11 @@
 'use client';
 
-import { useContext } from 'react';
 import { VisitDataContext } from '@/providers/VisitDataProvider';
+import { useContext } from 'react';
 
 import { getStatusFromVisitParts } from '@/utils/visitUtils';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 import { CancelVisitButton, ChangeVisitDateButton } from '../dialogs';
 
@@ -20,9 +20,11 @@ const VisitActions = () => {
       <CancelVisitButton
         disabled={
           !visitData ||
-          [Status.CANCELLED, Status.CLOSED, Status.UNKNOWN].includes(
-            visitStatus
-          )
+          [
+            ReservationStatus.CANCELLED,
+            ReservationStatus.CLOSED,
+            ReservationStatus.UNKNOWN
+          ].includes(visitStatus)
         }
       />
     </>

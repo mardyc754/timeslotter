@@ -1,4 +1,4 @@
-import type { CleaningFrequency } from './enums';
+import type { Frequency } from './enums';
 
 export type RadioFieldOption = {
   value: string;
@@ -31,7 +31,7 @@ export type ChangeDataMode = 'once' | 'permanently';
 
 export type CleaningFrequencyData = {
   name: string;
-  value: CleaningFrequency;
+  value: Frequency;
 };
 
 export type NullableDate = Date | null;

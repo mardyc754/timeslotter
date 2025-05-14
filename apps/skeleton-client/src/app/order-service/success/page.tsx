@@ -6,6 +6,7 @@ import { getServerSideUserData } from '@/server/app-router/prefetchUserData';
 import { Button } from '@/components/atoms/buttons';
 import { ResultPageWrapper } from '@/components/template/ResultPageWrapper';
 
+import type { PaymentStatus } from '@/types/enums';
 import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 type SuccessPageProps = PageProps<
   unknown,
-  { reservationName: string; email: string }
+  { reservationName: string; email: string; paymentStatus: PaymentStatus }
 >;
 
 const Success = async ({ searchParams }: SuccessPageProps) => {
@@ -49,6 +50,7 @@ const Success = async ({ searchParams }: SuccessPageProps) => {
             <Button className="self-center" href="/check-reservation">
               Check reservation status
             </Button>
+            <p>Payment status: {searchParams.paymentStatus ?? 'Not paid'}</p>
           </div>
           {/* The lines below may be hidden for logged in user 
       and the link to the profile page can be seen instead */}

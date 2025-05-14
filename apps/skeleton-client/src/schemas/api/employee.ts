@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 import { service } from './services';
 
@@ -15,7 +15,7 @@ export const employeeSchema = z.object({
 
 export const employeeWithStatusSchema = z.object({
   employee: employeeSchema,
-  status: z.nativeEnum(Status)
+  status: z.nativeEnum(ReservationStatus)
 });
 
 export const employeeWithServicesSchema = employeeSchema.extend({

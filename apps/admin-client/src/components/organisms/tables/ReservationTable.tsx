@@ -19,16 +19,16 @@ import {
 } from '@/utils/reservationUtils';
 import { getVisitStartEndDates } from '@/utils/visitUtils';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 import DataTable from './DataTable';
 
 function createReservationRows(data: ReservationWithVisits[]) {
   const statusWeightMap = new Map([
-    [Status.ACTIVE, 0],
-    [Status.TO_BE_CONFIRMED, 0],
-    [Status.CANCELLED, 2],
-    [Status.CLOSED, 3]
+    [ReservationStatus.ACTIVE, 0],
+    [ReservationStatus.TO_BE_CONFIRMED, 0],
+    [ReservationStatus.CANCELLED, 2],
+    [ReservationStatus.CLOSED, 3]
   ]);
 
   const rows = data.map((reservation) => {

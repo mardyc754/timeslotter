@@ -12,7 +12,7 @@ import { Company } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import type { Reservation, Visit } from '@/schemas/api/reservation';
 
-import type { Status } from '@/types/enums';
+import type { ReservationStatus } from '@/types/enums';
 
 export const user = ['user'];
 
@@ -43,7 +43,7 @@ export const reservation = {
     [...reservation.find(), 'client', { email }] as const,
   employee: (id: number) =>
     [...reservation.find(), 'employee', { id }] as const,
-  employeeWithStatus: (id: number, status: Status) =>
+  employeeWithStatus: (id: number, status: ReservationStatus) =>
     [...reservation.employee(id), { status }] as const,
   lists: () => [...reservation.all, 'list'] as const,
   list: (filters: string) => [...reservation.lists(), { filters }] as const,

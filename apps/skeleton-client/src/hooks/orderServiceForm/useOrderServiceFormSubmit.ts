@@ -52,9 +52,8 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     mutationFn: createReservation,
     onSuccess: async (data) => {
       await queryClient.invalidateQueries({ queryKey: reservation.all });
-      router.push(
-        `/order-service/success?reservationName=${data.name}&email=${clientData.email}`
-      );
+      router.push(`/order-service/success?reservationName=${data.name}`);
+
       if (props?.resetFormOnSubmit) {
         resetOrderServiceForm();
       }

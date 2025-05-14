@@ -16,7 +16,7 @@ import type {
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 
-import type { CleaningFrequency } from '@/types/enums';
+import type { Frequency } from '@/types/enums';
 import type { CleaningFrequencyData, ValidDate } from '@/types/forms';
 
 import {
@@ -65,7 +65,7 @@ export interface CleaningDetailsSlice extends CleaningDetailsSliceData {
   getServiceById: (id: BasicServiceData['id']) => OrderedService | undefined;
   removeService: (id: BasicServiceData['id']) => void;
   onChangeCleaningFrequency: (
-    cleaningFrequency: CleaningFrequency,
+    cleaningFrequency: Frequency,
     availableFrequencies: CleaningFrequencyData[]
   ) => void;
   endDate: () => ValidDate;
