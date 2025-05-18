@@ -1,10 +1,9 @@
+import { FrequencyValue, Status, type Visit } from '@prisma/client';
 import {
-  FrequencyValue,
-  type Reservation,
-  Status,
-  type Visit
-} from '@prisma/client';
-import { advanceDateByDays, isTheSameDay } from '@timeslotter/date-utils';
+  advanceDateByDays,
+  advanceDateByOneYear,
+  isTheSameDay
+} from '@timeslotter/date-utils';
 
 import { ReservationCreationData } from '@/schemas/reservation';
 
@@ -12,15 +11,33 @@ import { getHolidayBusyHours } from './holidays';
 import { getFrequencyHelpers, timeslotsIntersection } from './timeslotUtils';
 import { flattenNestedVisits } from './visits';
 
-export function createVisits(
+/**
+ * Prepare visit data to be inserted into the database.
+ * @param visitData - The frontend visit data based on which the backend visits will be created.
+ * @returns An array of visit objects to be inserted into the database.
+ */
+export function prepareVisits(
   visitData: Pick<
     ReservationCreationData,
     'visitParts' | 'detergentsCost' | 'frequency'
-  >,
-  frequency: Reservation['frequency'],
-  endDate: string
+  >
 ) {
-  const { visitParts, detergentsCost } = visitData;
+  const { visitParts, detergentsCost, frequency } = visitData;
+
+  const visitPartTimeslots = visitParts.map(
+    ({ startDate, endDate, ...other }) => ({
+      startDate: new Date(startDate),
+      endDate: new Date(endDate),
+      ...other
+    })
+  );
+
+  const lastEndDate = visitPartTimeslots.at(-1)!.endDate;
+
+  const endDate =
+    frequency !== FrequencyValue.ONCE
+      ? new Date(advanceDateByOneYear(lastEndDate))
+      : lastEndDate;
 
   const startDate = visitParts[0]?.startDate;
   const lastVisitPartEndDate = visitParts.at(-1)?.endDate;
@@ -106,7 +123,7 @@ export function changeMultipleVisitsStatus(visits: Visit[], newStatus: Status) {
 }
 
 export const checkReservationConflict = (
-  createdVisits: ReturnType<typeof createVisits>,
+  createdVisits: ReturnType<typeof prepareVisits>,
   allPendingVisits: ReturnType<typeof flattenNestedVisits>,
   visitPartEmployees: number[]
 ) => {

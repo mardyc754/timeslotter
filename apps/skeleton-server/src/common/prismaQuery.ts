@@ -208,3 +208,37 @@ export const includeFullReservationDetails =
       }
     }
   });
+
+export const selectClientWithCompany =
+  Prisma.validator<Prisma.ClientDefaultArgs>()({
+    select: {
+      id: true,
+      email: true,
+      firstName: true,
+      lastName: true,
+      companyId: true,
+      phone: true,
+      company: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true
+        }
+      }
+    }
+  });
+
+export const visitWithVisitPartWithEmployeeAndService =
+  Prisma.validator<Prisma.VisitDefaultArgs>()({
+    include: {
+      visitParts: {
+        include: {
+          employee: {
+            select: prismaExclude('Employee', ['password'])
+          },
+          service: serviceWithUnit
+        }
+      }
+    }
+  });

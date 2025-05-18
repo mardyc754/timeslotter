@@ -5,8 +5,7 @@ import { Reservation, Status, type Visit, VisitPart } from '@prisma/client';
 import { omit } from 'lodash';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import { selectEmployee, serviceWithUnit } from '@/queries/serviceQuery';
+import { selectEmployee, serviceWithUnit } from '@/common/prismaQuery';
 
 @Injectable()
 export class VisitPartService {

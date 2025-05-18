@@ -10,7 +10,6 @@ import { CreateCheckoutSessionData } from '@/schemas/payment';
 @Injectable()
 export class PaymentService {
   private logger = new Logger(PaymentService.name);
-  // private stripe = new stripeModule(process.env.STRIPE_SECRET_KEY as string);
   constructor(private prisma: PrismaService) {}
 
   private async getStripe(companyId: Company['id']) {

@@ -215,3 +215,21 @@ export type ClientData = Prisma.ClientGetPayload<{
     companyId: true;
   };
 }>;
+
+export type ClientWithCompany = Prisma.ClientGetPayload<{
+  select: {
+    id: true;
+    email: true;
+    companyId: true;
+    firstName: true;
+    lastName: true;
+    company: {
+      select: {
+        id: true;
+        name: true;
+        email: true;
+        phone: true;
+      };
+    };
+  };
+}>;

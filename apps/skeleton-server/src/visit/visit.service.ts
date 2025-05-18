@@ -15,10 +15,9 @@ import {
 } from '@timeslotter/date-utils';
 
 import { PrismaService } from '@/common/prisma.service';
+import { visitPartWithEmployee } from '@/common/prismaQuery';
 
 import { ChangeVisitData } from '@/schemas/visit';
-
-import { visitPartWithEmployee } from '@/queries/serviceQuery';
 
 @Injectable()
 export class VisitService {
