@@ -48,4 +48,17 @@ export class PaymentController {
   ) {
     return await this.paymentService.getPublishableKey(companyId);
   }
+
+  @Post('webhook/:companyId')
+  async handleWebhook(
+    @Param('companyId', ParseIntPipe) companyId: Company['id'],
+    @Body() body: any
+  ) {
+    return await this.paymentService.handleWebhook(
+      companyId,
+      'test',
+      'test',
+      'body'
+    );
+  }
 }

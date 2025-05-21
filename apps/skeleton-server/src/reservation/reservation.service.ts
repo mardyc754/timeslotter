@@ -202,7 +202,7 @@ export class ReservationService {
     const { firstName: bookerFirstName, lastName: bookerLastName } =
       contactDetails;
 
-    const newVisits = prepareVisits(data);
+    const newVisits = prepareVisits(data, services);
 
     const conflicts = checkReservationConflict(
       newVisits,
@@ -241,6 +241,9 @@ export class ReservationService {
                 ...visitPart,
                 status: Status.TO_BE_CONFIRMED
               }))
+            },
+            payment: {
+              create: visit.payment
             }
           }))
         },
@@ -263,7 +266,10 @@ export class ReservationService {
         },
         services: {
           createMany: {
-            data: services
+            data: services.map((service) => ({
+              serviceId: service.serviceId,
+              isMainServiceForReservation: service.isMainServiceForReservation
+            }))
           }
         }
       },

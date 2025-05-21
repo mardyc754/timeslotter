@@ -220,7 +220,6 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
   },
   onChangeCleaningFrequency: (cleaningFrequency, availableFrequencies) => {
     set((state) => {
-      console.log('changing cleaning frequency');
       return {
         cleaningFrequencyDisplayData:
           availableFrequencies.find(

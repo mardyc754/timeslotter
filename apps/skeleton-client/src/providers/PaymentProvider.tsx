@@ -6,12 +6,16 @@ import { useMemo } from 'react';
 
 import { createCheckoutSession, getPublishableKey } from '@/api/payment';
 
+import type { Reservation } from '@/schemas/api/reservation';
 import type { OrderedService } from '@/schemas/api/services';
+
+import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
 type PaymentProviderProps = {
   orderedServices: OrderedService[];
+  reservationId?: Reservation['id'];
   children: React.ReactNode;
-  onPaymentProcessComplete?: () => void;
+  onPaymentProcessComplete?: VoidFunction;
 };
 
 const stripePromise = (async function handleStripeLoading() {
@@ -31,19 +35,25 @@ const stripePromise = (async function handleStripeLoading() {
 const PaymentProvider = ({
   orderedServices,
   children,
+  reservationId,
   onPaymentProcessComplete
 }: PaymentProviderProps) => {
-  const promise = useMemo(() => {
-    return createCheckoutSession(orderedServices, 1).then((json) => {
-      return json.clientSecret;
-    });
-  }, []);
+  const promise = useMemo(async () => {
+    if (!reservationId) {
+      return Promise.resolve('');
+    }
+    return createCheckoutSession(orderedServices, reservationId, 1).then(
+      (json) => {
+        return json.clientSecret;
+      }
+    );
+  }, [reservationId]);
 
   return (
     <EmbeddedCheckoutProvider
       stripe={stripePromise}
       options={{
-        fetchClientSecret: () => promise,
+        fetchClientSecret: reservationId ? () => promise : null,
         onComplete: onPaymentProcessComplete
       }}
     >

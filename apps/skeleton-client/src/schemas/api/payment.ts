@@ -10,6 +10,7 @@ export type CreateCheckoutSessionResponse = z.infer<
 
 export const sessionStatusSchema = z.object({
   status: z.enum(['complete', 'processing', 'requires_payment_method']),
+  paymentStatus: z.enum(['no_payment_required', 'paid', 'unpaid']),
   customer_email: z.string().email()
 });
 

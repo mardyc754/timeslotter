@@ -1,12 +1,21 @@
-import { FrequencyValue, Status, type Visit } from '@prisma/client';
+import {
+  FrequencyValue,
+  PaymentStatus,
+  Status,
+  type Visit
+} from '@prisma/client';
 import {
   advanceDateByDays,
   advanceDateByOneYear,
   isTheSameDay
 } from '@timeslotter/date-utils';
 
-import { ReservationCreationData } from '@/schemas/reservation';
+import {
+  ReservationCreationData,
+  ReservationService
+} from '@/schemas/reservation';
 
+import { calculateVisitCostAndDuration } from './costCalculation';
 import { getHolidayBusyHours } from './holidays';
 import { getFrequencyHelpers, timeslotsIntersection } from './timeslotUtils';
 import { flattenNestedVisits } from './visits';
@@ -20,7 +29,8 @@ export function prepareVisits(
   visitData: Pick<
     ReservationCreationData,
     'visitParts' | 'detergentsCost' | 'frequency'
-  >
+  >,
+  services: ReservationService[]
 ) {
   const { visitParts, detergentsCost, frequency } = visitData;
 
@@ -68,9 +78,8 @@ export function prepareVisits(
     ...Array<unknown>(Math.ceil(numberOfVisits / (step || 1)))
   ].map((_, i) => i * step);
 
-  return unitSteps.map((unit) => ({
-    detergentsCost,
-    visitParts: visitParts.map((visitPart) => {
+  return unitSteps.map((unit) => {
+    const createdVisitParts = visitParts.map((visitPart) => {
       let visitPartStartDate = advanceDateCallback
         ? new Date(advanceDateCallback(visitPart.startDate, unit))
         : new Date(visitPart.startDate);
@@ -94,8 +103,23 @@ export function prepareVisits(
         startDate: visitPartStartDate,
         endDate: visitPartEndDate
       };
-    })
-  }));
+    });
+
+    const payment = {
+      status: PaymentStatus.NOT_PAID,
+      amount: calculateVisitCostAndDuration(
+        visitParts,
+        detergentsCost,
+        services
+      ).totalCost
+    };
+
+    return {
+      detergentsCost,
+      visitParts: createdVisitParts,
+      payment
+    };
+  });
 }
 
 export function shouldChangeVisitFrequency(

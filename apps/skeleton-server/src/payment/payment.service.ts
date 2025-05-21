@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Company } from '@prisma/client';
+import { Company, PaymentStatus } from '@prisma/client';
 import { decrypt } from '@timeslotter/cryptography';
 import stripeModule from 'stripe';
 
@@ -47,10 +47,12 @@ export class PaymentService {
     companyId: Company['id'],
     checkoutSessionData: CreateCheckoutSessionData
   ) {
+    const { reservationId, orderedServices } = checkoutSessionData;
     return await this.handleStripeTransaction(companyId, async (stripe) => {
       const session = await stripe.checkout.sessions.create({
         ui_mode: 'embedded',
-        line_items: checkoutSessionData
+        // ui_mode: 'custom',
+        line_items: orderedServices
           .filter((item) => !!item.unit?.stripePriceId)
           .map((item) => {
             return {
@@ -61,9 +63,10 @@ export class PaymentService {
             };
           }),
         mode: 'payment', // TODO: handle recurring payments
-        redirect_on_completion: 'if_required', // the frontend will handle the redirect
+        redirect_on_completion: 'never', // the frontend will handle the redirect
         // return_url: `${process.env.FRONTEND_BASE_URL}/order-service/success?session_id={CHECKOUT_SESSION_ID}`
-        return_url: `http://localhost:3000/order-service/success?session_id={CHECKOUT_SESSION_ID}`
+        // return_url: 'http://localhost:3000/order-service/success'
+        metadata: { reservationId: reservationId.toString() } // store reservationId to update payment status later
       });
 
       return { clientSecret: session.client_secret };
@@ -75,6 +78,7 @@ export class PaymentService {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       return {
         status: session.status,
+        paymentStatus: session.payment_status,
         customer_email: session.customer_email
       };
     });
@@ -94,5 +98,70 @@ export class PaymentService {
         ? decrypt(stripeGatewayConfig.stripePublishableKey)
         : null
     };
+  }
+
+  async handleWebhook(
+    companyId: Company['id'],
+    stripeWebhookSecret: string,
+    stripeSignature: string,
+    body: string
+  ) {
+    const stripe = await this.getStripe(companyId);
+    if (!stripe || !stripeWebhookSecret || !stripeSignature || !body) {
+      this.logger.error(`Stripe webhook not found for company ${companyId}`);
+      return null;
+    }
+    const event = stripe.webhooks.constructEvent(
+      body,
+      stripeSignature,
+      stripeWebhookSecret
+    );
+    // Handle the event
+    switch (event.type) {
+      case 'checkout.session.completed':
+        const session = event.data.object;
+        const reservationId = session.metadata?.reservationId;
+        if (!reservationId) {
+          this.logger.error(
+            `Reservation ID not found in session metadata for company ${companyId}`
+          );
+          return null;
+        }
+
+        await this.prisma.payment.updateMany({
+          where: {
+            visit: {
+              reservationId: parseInt(reservationId)
+            },
+            status: PaymentStatus.NOT_PAID
+          },
+          data: {
+            status: PaymentStatus.PAID
+          }
+        });
+
+        // Fulfill the purchase...
+        this.logger.log('Payment was successful');
+        break;
+      case 'checkout.session.async_payment_succeeded':
+        // Payment succeeded but requires action
+        this.logger.log('Payment succeeded but requires action');
+        break;
+      case 'checkout.session.async_payment_failed':
+        // Payment failed
+        this.logger.log('Payment failed');
+        break;
+      case 'payment_intent.succeeded':
+        // Payment succeeded
+        this.logger.log('Payment succeeded');
+        break;
+      case 'payment_intent.payment_failed':
+        // Payment failed
+        this.logger.log('Payment failed');
+        break;
+      default:
+        this.logger.warn(`Unhandled event type ${event.type}`);
+        break;
+    }
   }
 }

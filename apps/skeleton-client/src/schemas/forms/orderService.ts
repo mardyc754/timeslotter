@@ -184,11 +184,13 @@ export const reservationCreationSchema = z
         orderedServiceSchema
           .pick({
             id: true,
-            isMainServiceForReservation: true
+            isMainServiceForReservation: true,
+            unit: true
           })
           .transform((val) => ({
             serviceId: val.id,
-            isMainServiceForReservation: val.isMainServiceForReservation
+            isMainServiceForReservation: val.isMainServiceForReservation,
+            unit: val.unit
           }))
       )
       .refine(

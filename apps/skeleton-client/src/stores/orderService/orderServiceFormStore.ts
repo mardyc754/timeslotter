@@ -12,13 +12,18 @@ import {
   initialContactDetailsState
 } from './contactDetailsSlice';
 import {
+  type ReservationSlice,
+  createReservationSlice
+} from './reservationSlice';
+import {
   type ServiceNavigationSlice,
   createServiceNavigationSlice
 } from './serviceNavigationSlice';
 
 type OrderServiceFormStoreState = CleaningDetailsSlice &
   ContactDetailsSlice &
-  ServiceNavigationSlice & {
+  ServiceNavigationSlice &
+  ReservationSlice & {
     resetOrderServiceForm: () => void;
   };
 
@@ -29,10 +34,12 @@ export const useOrderServiceFormStore = create<OrderServiceFormStoreState>()(
         ...createCleaningDetailsSlice(set, ...actions),
         ...createContactDetailsSlice(set, ...actions),
         ...createServiceNavigationSlice(set, ...actions),
+        ...createReservationSlice(set, ...actions),
         resetOrderServiceForm: () => {
           set({
             ...initialCleaningDetailsState,
-            ...initialContactDetailsState
+            ...initialContactDetailsState,
+            createdReservation: null
           });
         }
       }),

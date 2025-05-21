@@ -1,5 +1,6 @@
 'use client';
 
+import { on } from 'events';
 import { FormProvider } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -8,6 +9,7 @@ import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceForm
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useContactDetailsForm } from '@/hooks/orderServiceForm/useContactDetailsForm';
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
+import { useOrderServiceFormSubmit } from '@/hooks/orderServiceForm/useOrderServiceFormSubmit';
 
 import { Heading3 } from '@/components/atoms/typography/headings';
 import { TextArea, Textfield } from '@/components/molecules/form-fields';
@@ -17,6 +19,11 @@ import { StepButtons } from '../form-fields';
 
 const ContactDetailsForm = () => {
   const { currentUser } = useAuth();
+  const { onSubmit: createReservation } = useOrderServiceFormSubmit({
+    onSuccess: () => {
+      onChangeStep(3);
+    }
+  });
 
   const { onChangeStep } = useOrderServiceFormNavigation();
   const {
@@ -25,7 +32,7 @@ const ContactDetailsForm = () => {
     onSubmit: validateContactDetailsData
   } = useContactDetailsForm({
     onSuccess: () => {
-      onChangeStep(3);
+      createReservation();
     }
   });
 

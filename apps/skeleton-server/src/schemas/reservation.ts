@@ -1,6 +1,7 @@
 import { FrequencyValue, Status } from '@prisma/client';
 import { z } from 'zod';
 
+import { unitSchema } from './payment';
 import { visitPartCreationData } from './visit';
 
 const FrequencySchema = z.nativeEnum(FrequencyValue);
@@ -26,7 +27,8 @@ export const contactDetails = z
 export const reservationServiceSchema = z
   .object({
     serviceId: z.number().int(),
-    isMainServiceForReservation: z.boolean()
+    isMainServiceForReservation: z.boolean(),
+    unit: unitSchema.nullish()
   })
   .strict();
 

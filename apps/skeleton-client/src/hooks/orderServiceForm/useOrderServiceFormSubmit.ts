@@ -14,7 +14,7 @@ import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceForm
 import { prepareVisitParts } from '@/stores/orderService/utils';
 
 type OrderServiceFormSubmitProps = {
-  onSuccess?: () => void;
+  onSuccess?: VoidFunction | undefined;
   resetFormOnSubmit?: boolean;
 };
 export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
@@ -30,7 +30,8 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     clientData,
     services,
     resetOrderServiceForm,
-    extraInfo
+    extraInfo,
+    setReservation
   } = useOrderServiceFormStore(
     useShallow((state) => ({
       frequency: state.cleaningFrequencyDisplayData?.value,
@@ -42,7 +43,8 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
       extraInfo: state.extraInfo,
       fullStartDate: state.fullStartDate,
       endDate: state.endDate,
-      resetOrderServiceForm: state.resetOrderServiceForm
+      resetOrderServiceForm: state.resetOrderServiceForm,
+      setReservation: state.setReservation
     }))
   );
 
@@ -51,22 +53,25 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
   const mutation = useMutation({
     mutationFn: createReservation,
     onSuccess: async (data) => {
+      setReservation(data);
+
       await queryClient.invalidateQueries({ queryKey: reservation.all });
-      router.push(`/order-service/success?reservationName=${data.name}`);
+      // router.push(`/order-service/success?reservationName=${data.name}`);
 
       if (props?.resetFormOnSubmit) {
         resetOrderServiceForm();
       }
 
-      props?.onSuccess?.();
-
-      useOrderServiceFormStore.persist.clearStorage();
+      // useOrderServiceFormStore.persist.clearStorage();
 
       toast.dismiss();
+
+      props?.onSuccess?.();
     },
     onError: (error) => {
-      router.push(`/order-service/error?message=${error.message}`);
+      // router.push(`/order-service/error?message=${error.message}`);
       toast.dismiss();
+      toast.error('Error creating reservation');
     }
   });
 
@@ -94,11 +99,12 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
         .filter((service) => !!service)
         .map((service) => ({
           serviceId: service.id,
-          isMainServiceForReservation: service.isMainServiceForReservation
+          isMainServiceForReservation: service.isMainServiceForReservation,
+          unit: service.unit
         })),
       extraInfo
     });
   };
 
-  return { onSubmit };
+  return { onSubmit, clientData };
 }
