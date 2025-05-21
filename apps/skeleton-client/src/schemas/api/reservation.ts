@@ -42,8 +42,15 @@ export const visitSchema = z.object({
   visitParts: z.array(visitPartSchema)
 });
 
+export const paymentSchema = z.object({
+  id: z.number().int(),
+  amount: decimalToFloat,
+  status: z.nativeEnum(ReservationStatus)
+});
+
 export const visitSchemaWithEmployees = visitSchema.extend({
-  visitParts: z.array(visitPartWithEmployeeSchema)
+  visitParts: z.array(visitPartWithEmployeeSchema),
+  payments: z.array(paymentSchema)
 });
 
 export const reservationSchema = z.object({
