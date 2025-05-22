@@ -1,4 +1,4 @@
-import { Frequency, ReservationStatus } from '@/types/enums';
+import { Frequency, PaymentStatus, ReservationStatus } from '@/types/enums';
 
 export const changeDataModeData = [
   {
@@ -78,4 +78,10 @@ export const employeeReservationStatusMap = new Map([
     { label: 'Cancelled', style: 'text-stone-500' }
   ],
   [ReservationStatus.UNKNOWN, { label: 'Unknown', style: '' }]
+]);
+
+export const paymentStatusMap = new Map([
+  [PaymentStatus.PAID, { label: 'Paid', style: 'text-green-500' }],
+  [PaymentStatus.NOT_PAID, { label: 'Unpaid', style: 'text-red-500' }],
+  [PaymentStatus.UNKNOWN, { label: 'Unknown', style: '' }]
 ]);

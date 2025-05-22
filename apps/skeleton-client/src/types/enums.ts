@@ -7,7 +7,8 @@ export enum Frequency {
 
 export enum PaymentStatus {
   PAID = 'PAID',
-  NOT_PAID = 'NOT_PAID'
+  NOT_PAID = 'NOT_PAID',
+  UNKNOWN = 'UNKNOWN' // extra status used exclusively by client for handling undefined status
 }
 
 export enum ReservationStatus {

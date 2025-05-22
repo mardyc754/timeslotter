@@ -126,7 +126,7 @@ export const ReservationDetails = ({
         {visits.map((visit, i) => {
           return (
             <VisitDisclosure
-              reservationData={omit(data, 'visits', 'services')}
+              reservationData={omit(data, 'visits')}
               defaultOpen={expandVisitDetails}
               data={visit}
               key={`ReservationDisclosure-${i}`}

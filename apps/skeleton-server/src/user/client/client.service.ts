@@ -83,6 +83,7 @@ export class ClientService {
           include: {
             visits: {
               include: {
+                payment: true,
                 visitParts: visitPartWithEmployee
               }
             },

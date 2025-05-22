@@ -9,8 +9,6 @@ import { createCheckoutSession, getPublishableKey } from '@/api/payment';
 import type { Reservation } from '@/schemas/api/reservation';
 import type { OrderedService } from '@/schemas/api/services';
 
-import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
-
 type PaymentProviderProps = {
   orderedServices: OrderedService[];
   reservationId?: Reservation['id'];

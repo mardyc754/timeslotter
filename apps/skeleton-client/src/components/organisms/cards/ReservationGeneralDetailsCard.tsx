@@ -31,18 +31,11 @@ export const ReservationGeneralDetailsCard = ({
   className,
   manageable = false
 }: ReservationDetailsCardProps) => {
-  const {
-    name,
-    frequency,
-    bookerFirstName,
-    bookerLastName,
-    bookerEmail,
-    address
-  } = data;
+  const { name, frequency, bookerFirstName, bookerLastName, address } = data;
 
   const reservationDetailsData = new Map([
+    // TODO: add email info and phone number
     ['Booker', `${bookerFirstName} ${bookerLastName}`],
-    ['Email', `${bookerEmail ?? 'N/A'}`],
     ['Address', `${address ? generateAddressAsString(address) : '---'}`],
     ['Frequency', `${frequencyToDescriptionMap.get(frequency)}`],
     ['End date', displayDateWithHours(getReservationEndDate(data))]

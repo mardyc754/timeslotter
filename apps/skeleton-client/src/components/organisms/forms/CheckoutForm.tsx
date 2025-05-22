@@ -2,63 +2,29 @@
 
 import PaymentProvider from '@/providers/PaymentProvider';
 import { EmbeddedCheckout } from '@stripe/react-stripe-js';
-import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
-import { useShallow } from 'zustand/react/shallow';
 
-import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
+import type { Reservation } from '@/schemas/api/reservation';
+import type { OrderedService } from '@/schemas/api/services';
 
-import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
+type CheckoutFormProps = {
+  // TODO: change for visit id or use multiple visit ids
+  reservationId: Reservation['id'];
+  services: OrderedService[];
+  onPaymentProcessComplete?: VoidFunction;
+};
 
-import { StepButtons } from '../form-fields';
-
-const CheckoutForm = () => {
-  const { onChangeStep } = useOrderServiceFormNavigation();
-  const router = useRouter();
-
-  const { orderedServices, createdReservation } = useOrderServiceFormStore(
-    useShallow((state) => ({
-      orderedServices: state.orderedServices,
-      createdReservation: state.createdReservation
-    }))
-  );
-
-  const handleSubmit = useCallback(() => {
-    useOrderServiceFormStore.persist.clearStorage();
-
-    if (!createdReservation) {
-      return;
-    }
-
-    router.push(
-      `/order-service/success?reservationName=${createdReservation.name}`
-    );
-  }, [createdReservation, router]);
-
+const CheckoutForm = ({
+  reservationId,
+  services,
+  onPaymentProcessComplete
+}: CheckoutFormProps) => {
   return (
     <PaymentProvider
-      reservationId={createdReservation?.id}
-      orderedServices={orderedServices.filter(
-        (orderedService) => !!orderedService
-      )}
-      onPaymentProcessComplete={handleSubmit}
+      reservationId={reservationId}
+      orderedServices={services}
+      onPaymentProcessComplete={onPaymentProcessComplete}
     >
-      <div className="py-16">
-        <EmbeddedCheckout />
-        {/* <PaymentElement id="payment-element" /> */}
-      </div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleSubmit();
-        }}
-      >
-        <StepButtons
-          currentStep={3}
-          onDecreaseStep={() => onChangeStep(2)}
-          submitButtonLabel="Pay later"
-        />
-      </form>
+      <EmbeddedCheckout />
     </PaymentProvider>
   );
 };

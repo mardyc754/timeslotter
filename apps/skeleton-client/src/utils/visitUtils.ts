@@ -1,4 +1,4 @@
-import { reservationStatusMap } from '@/constants/mappings';
+import { paymentStatusMap, reservationStatusMap } from '@/constants/mappings';
 
 import type { Employee } from '@/schemas/api/employee';
 import type {
@@ -8,7 +8,7 @@ import type {
   VisitWithEmployees
 } from '@/schemas/api/reservation';
 
-import { ReservationStatus } from '@/types/enums';
+import { PaymentStatus, ReservationStatus } from '@/types/enums';
 
 import { minutesBetween } from '@timeslotter/date-utils';
 
@@ -84,6 +84,16 @@ export const getStatusFromVisitParts = (visitParts: VisitPart[]) => {
 
 export function getVisitStatusDescription(visit: VisitWithEmployees) {
   return reservationStatusMap.get(getStatusFromVisitParts(visit.visitParts));
+}
+
+export function getPaymentStatusDescription(visit: VisitWithEmployees) {
+  return visit.payment
+    ? paymentStatusMap.get(visit.payment.status)
+    : paymentStatusMap.get(PaymentStatus.UNKNOWN);
+}
+
+export function getPaymentStatus(visit: VisitWithEmployees) {
+  return visit.payment ? visit.payment.status : PaymentStatus.UNKNOWN;
 }
 
 export function getVisitPartStatusDescription(visitPart: VisitPart) {

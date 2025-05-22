@@ -51,7 +51,7 @@ export const reservationSchema = z.object({
   id: z.number().int(),
   name: z.string().max(100),
   frequency: z.nativeEnum(Frequency),
-  bookerEmail: z.string().email().optional(),
+  bookerId: z.number().int(),
   addressId: z.number().int(),
   bookerFirstName: z.string().max(50),
   bookerLastName: z.string().max(50),

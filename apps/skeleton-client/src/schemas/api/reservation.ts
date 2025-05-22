@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { Frequency, ReservationStatus } from '@/types/enums';
+import { Frequency, PaymentStatus, ReservationStatus } from '@/types/enums';
 
 import { decimalToFloat } from '../common';
 import { address } from '../forms/orderService';
@@ -39,25 +39,26 @@ export const visitSchema = z.object({
   detergentsCost: decimalToFloat,
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
-  visitParts: z.array(visitPartSchema)
+  visitParts: z.array(visitPartSchema),
+  paymentId: z.number().int().nullable()
 });
 
 export const paymentSchema = z.object({
   id: z.number().int(),
   amount: decimalToFloat,
-  status: z.nativeEnum(ReservationStatus)
+  status: z.nativeEnum(PaymentStatus)
 });
 
 export const visitSchemaWithEmployees = visitSchema.extend({
   visitParts: z.array(visitPartWithEmployeeSchema),
-  payments: z.array(paymentSchema)
+  payment: paymentSchema.nullable()
 });
 
 export const reservationSchema = z.object({
   id: z.number().int(),
   name: z.string().max(100),
   frequency: z.nativeEnum(Frequency),
-  bookerEmail: z.string().email().optional(),
+  bookerId: z.number().int(),
   addressId: z.number().int(),
   bookerFirstName: z.string().max(50),
   bookerLastName: z.string().max(50),

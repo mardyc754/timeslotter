@@ -8,7 +8,9 @@ import type {
 export const VisitDataContext = createContext<{
   visitData: VisitWithEmployees | null;
   reservationName: ReservationWithExtendedVisits['name'] | null;
+  services: ReservationWithExtendedVisits['services'];
 }>({
   visitData: null,
-  reservationName: null
+  reservationName: null,
+  services: []
 });

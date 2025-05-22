@@ -20,10 +20,9 @@ import { MultiStepFormIndicator } from '@/components/molecules';
 import { SummarySection } from '@/components/organisms/layout';
 
 import {
-  CheckoutForm,
   CleaningDetailsForm,
   ContactDetailsForm,
-  SummaryForm
+  OrderServiceCheckoutForm
 } from '../organisms/forms';
 
 type OrderCleaningFormPageProps = {
@@ -46,7 +45,7 @@ function getCurrentStepComponent(index: number, data: Service) {
       componentData = {
         heading: 'Payment',
         stepIndicatorData: paymentIndicatorData,
-        stepComponent: () => <CheckoutForm />
+        stepComponent: () => <OrderServiceCheckoutForm />
       };
       // componentData = {
       //   heading: 'Summary',

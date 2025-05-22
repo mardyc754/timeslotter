@@ -25,7 +25,7 @@ import { EmployeeSecondaryList, VisitDetailsList } from '../lists';
 import { SecondaryListWrapper } from '../wrappers';
 
 interface VisitDisclosureProps {
-  reservationData: Omit<ReservationWithExtendedVisits, 'visits' | 'services'>;
+  reservationData: Omit<ReservationWithExtendedVisits, 'visits'>;
   data: VisitWithEmployees;
   manageable?: boolean;
   defaultOpen?: boolean;
@@ -44,7 +44,11 @@ const VisitDisclosure = ({
 
   return (
     <VisitDataContext.Provider
-      value={{ visitData: data, reservationName: reservationData.name }}
+      value={{
+        visitData: data,
+        reservationName: reservationData.name,
+        services: reservationData.services
+      }}
     >
       <Disclosure
         defaultOpen={defaultOpen}
