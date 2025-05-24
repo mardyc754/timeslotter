@@ -33,6 +33,12 @@ export type VisitPartWithVisitData = z.infer<typeof visitPartWithVisitData>;
 export type VisitPartWithEmployees = z.infer<
   typeof visitPartWithEmployeeSchema
 >;
+export const paymentSchema = z.object({
+  id: z.number().int(),
+  visitId: z.number().int(),
+  amount: decimalToFloat,
+  status: z.nativeEnum(PaymentStatus)
+});
 
 export const visitSchema = z.object({
   id: z.number().int(),
@@ -40,18 +46,13 @@ export const visitSchema = z.object({
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
   visitParts: z.array(visitPartSchema),
-  paymentId: z.number().int().nullable()
-});
-
-export const paymentSchema = z.object({
-  id: z.number().int(),
-  amount: decimalToFloat,
-  status: z.nativeEnum(PaymentStatus)
+  paymentId: z.number().int().nullable(),
+  payment: paymentSchema
 });
 
 export const visitSchemaWithEmployees = visitSchema.extend({
   visitParts: z.array(visitPartWithEmployeeSchema),
-  payment: paymentSchema.nullable()
+  payment: paymentSchema
 });
 
 export const reservationSchema = z.object({
@@ -132,3 +133,26 @@ export type VisitWithStatusAndReservation = z.infer<
 >;
 
 export type EmployeeWithVisits = z.infer<typeof employeeWithVisitsSchema>;
+
+export type Payment = z.infer<typeof paymentSchema>;
+
+// created reservation schemas
+export const createdVisitPartSchema = visitPartSchema.extend({
+  service: basicService
+});
+
+export const createdVisitSchema = visitSchema.extend({
+  visitParts: z.array(createdVisitPartSchema),
+  payment: paymentSchema,
+  address: address.optional()
+});
+
+export const createdReservationSchema = reservationSchema.extend({
+  visits: z.array(createdVisitSchema),
+  services: z.array(serviceForVisitPart),
+  address: address.optional()
+});
+
+export type CreatedVisitPart = z.infer<typeof createdVisitPartSchema>;
+export type CreatedVisit = z.infer<typeof createdVisitSchema>;
+export type CreatedReservation = z.infer<typeof createdReservationSchema>;

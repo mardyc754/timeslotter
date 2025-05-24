@@ -1,10 +1,10 @@
 import type { StateCreator } from 'zustand';
 
-import type { Reservation } from '@/schemas/api/reservation';
+import type { CreatedReservation } from '@/schemas/api/reservation';
 
 export interface ReservationSlice {
-  createdReservation: Reservation | null;
-  setReservation: (reservation: Reservation | null) => void;
+  createdReservation: CreatedReservation | null;
+  setReservation: (reservation: CreatedReservation | null) => void;
   resetReservation: () => void;
 }
 

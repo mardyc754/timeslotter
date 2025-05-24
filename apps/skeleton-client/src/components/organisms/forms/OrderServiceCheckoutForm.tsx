@@ -1,7 +1,6 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
@@ -15,14 +14,16 @@ const OrderServiceCheckoutForm = () => {
   const { onChangeStep } = useOrderServiceFormNavigation();
   const router = useRouter();
 
-  const { orderedServices, createdReservation } = useOrderServiceFormStore(
-    useShallow((state) => ({
-      orderedServices: state.orderedServices,
-      createdReservation: state.createdReservation
-    }))
-  );
+  const { createdReservation, resetOrderServiceForm } =
+    useOrderServiceFormStore(
+      useShallow((state) => ({
+        createdReservation: state.createdReservation,
+        resetOrderServiceForm: state.resetOrderServiceForm
+      }))
+    );
 
-  const handleSubmit = useCallback(() => {
+  const handleSubmit = () => {
+    resetOrderServiceForm();
     useOrderServiceFormStore.persist.clearStorage();
 
     if (!createdReservation) {
@@ -32,17 +33,14 @@ const OrderServiceCheckoutForm = () => {
     router.push(
       `/order-service/success?reservationName=${createdReservation.name}`
     );
-  }, [createdReservation, router]);
+  };
 
   return (
     <>
       <div className="py-16">
         {createdReservation && (
           <CheckoutForm
-            reservationId={createdReservation.id}
-            services={orderedServices.filter(
-              (orderedService) => !!orderedService
-            )}
+            visits={createdReservation.visits}
             onPaymentProcessComplete={handleSubmit}
           />
         )}

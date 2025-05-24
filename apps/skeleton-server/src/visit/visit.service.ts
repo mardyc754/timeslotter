@@ -15,7 +15,10 @@ import {
 } from '@timeslotter/date-utils';
 
 import { PrismaService } from '@/common/prisma.service';
-import { visitPartWithEmployee } from '@/common/prismaQuery';
+import {
+  visitPartWithEmployee,
+  visitPartWithEmployeeAndService
+} from '@/common/prismaQuery';
 
 import { ChangeVisitData } from '@/schemas/visit';
 
@@ -55,7 +58,7 @@ export class VisitService {
         const oldVisit = await tx.visit.findUnique({
           where: { id },
           include: {
-            visitParts: visitPartWithEmployee
+            visitParts: visitPartWithEmployeeAndService
           }
         });
 
@@ -117,7 +120,7 @@ export class VisitService {
             }
           },
           include: {
-            visitParts: visitPartWithEmployee,
+            visitParts: visitPartWithEmployeeAndService,
             reservation: {
               include: {
                 client: {
@@ -197,7 +200,7 @@ export class VisitService {
         }
       },
       include: {
-        visitParts: visitPartWithEmployee,
+        visitParts: visitPartWithEmployeeAndService,
         reservation: {
           include: {
             client: {

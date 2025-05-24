@@ -1,31 +1,58 @@
 'use client';
 
-import PaymentProvider from '@/providers/PaymentProvider';
-import { EmbeddedCheckout } from '@stripe/react-stripe-js';
+import {
+  EmbeddedCheckout,
+  EmbeddedCheckoutProvider
+} from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
+import { useMemo } from 'react';
 
-import type { Reservation } from '@/schemas/api/reservation';
-import type { OrderedService } from '@/schemas/api/services';
+import { createCheckoutSession, getPublishableKey } from '@/api/payment';
+
+import type { CreatedVisit } from '@/schemas/api/reservation';
 
 type CheckoutFormProps = {
-  // TODO: change for visit id or use multiple visit ids
-  reservationId: Reservation['id'];
-  services: OrderedService[];
+  visits: CreatedVisit[];
   onPaymentProcessComplete?: VoidFunction;
 };
 
+const stripePromise = (async function handleStripeLoading() {
+  return getPublishableKey(1)
+    .then(async (data) => {
+      if (data.publishableKey) {
+        return await loadStripe(data.publishableKey);
+      }
+      return null;
+    })
+    .catch((error) => {
+      console.error('Error loading Stripe:', error);
+      return null;
+    });
+})();
+
 const CheckoutForm = ({
-  reservationId,
-  services,
+  visits,
   onPaymentProcessComplete
 }: CheckoutFormProps) => {
+  const promise = useMemo(async () => {
+    if (!visits) {
+      return Promise.resolve('');
+    }
+    return createCheckoutSession(visits, 1).then((json) => {
+      return json.clientSecret;
+    });
+  }, [visits]);
+
   return (
-    <PaymentProvider
-      reservationId={reservationId}
-      orderedServices={services}
-      onPaymentProcessComplete={onPaymentProcessComplete}
+    <EmbeddedCheckoutProvider
+      stripe={stripePromise}
+      options={{
+        fetchClientSecret: (visits?.length ?? 0) > 0 ? () => promise : null,
+        onComplete: onPaymentProcessComplete
+      }}
     >
       <EmbeddedCheckout />
-    </PaymentProvider>
+    </EmbeddedCheckoutProvider>
   );
 };
 

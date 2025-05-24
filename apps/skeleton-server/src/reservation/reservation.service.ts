@@ -19,6 +19,7 @@ import {
   selectClientWithCompany,
   serviceInclude,
   visitPartWithEmployee,
+  visitPartWithEmployeeAndService,
   visitPartstWithGivenStatuses,
   visitWithVisitPartWithEmployeeAndService
 } from '@/common/prismaQuery';
@@ -55,7 +56,8 @@ export class ReservationService {
         include: {
           visits: {
             include: {
-              visitParts: visitPartWithEmployee
+              visitParts: visitPartWithEmployee,
+              payment: true
             }
           },
           services: serviceInclude,
@@ -275,7 +277,8 @@ export class ReservationService {
       },
       include: {
         visits: visitWithVisitPartWithEmployeeAndService,
-        client: selectClientWithCompany
+        client: selectClientWithCompany,
+        services: serviceInclude
       }
     });
 
@@ -299,7 +302,13 @@ export class ReservationService {
       )
     );
 
-    return createdReservationData;
+    return {
+      ...createdReservationData,
+      visits,
+      services: flattenNestedReservationServices(
+        createdReservationData.services
+      )
+    };
   }
 
   public async cancelReservation(name: Reservation['name']) {
@@ -314,7 +323,7 @@ export class ReservationService {
     const reservationVisits = await this.prisma.visit.findMany({
       where: { reservationId: oldReservation.id },
       include: {
-        visitParts: visitPartWithEmployee
+        visitParts: visitPartWithEmployeeAndService
       }
     });
 

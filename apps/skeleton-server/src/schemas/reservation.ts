@@ -1,18 +1,11 @@
 import { FrequencyValue, Status } from '@prisma/client';
 import { z } from 'zod';
 
+import { address } from './address';
 import { unitSchema } from './payment';
 import { visitPartCreationData } from './visit';
 
 const FrequencySchema = z.nativeEnum(FrequencyValue);
-
-export const address = z
-  .object({
-    street: z.string().max(100),
-    houseNumber: z.string().max(6),
-    postCode: z.string().length(6)
-  })
-  .strict();
 
 // schemas
 export const contactDetails = z
@@ -75,8 +68,6 @@ export const StatusChangeSchema = z.object({
 });
 
 // types
-export type Address = z.infer<typeof address>;
-
 export type ReservationService = z.infer<typeof reservationServiceSchema>;
 
 export type ReservationCreationData = z.infer<typeof reservationCreationSchema>;

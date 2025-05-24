@@ -1,6 +1,8 @@
 import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { use } from 'react';
 
+import type { BasicServiceData } from '@/schemas/api/services';
+
 import { DialogTriggerButton } from '.';
 import { CheckoutForm } from '../forms';
 import type { DialogTriggerButtonProps } from './DialogTriggerButton';
@@ -28,13 +30,17 @@ const PayForVisitDialog = (props: PayForVisitDialogProps) => {
     >
       {visitData?.reservationId && (
         <CheckoutForm
-          reservationId={visitData?.reservationId}
-          services={services.map((service) => ({
-            ...service,
-            visitParts: visitData.visitParts.filter(
-              (part) => part.serviceId === service.id
-            )
-          }))}
+          visits={[
+            {
+              ...visitData,
+              visitParts: visitData.visitParts.map((part) => ({
+                ...part,
+                service: services.find(
+                  (service) => service.id === part.serviceId
+                ) as BasicServiceData
+              }))
+            }
+          ]}
         />
       )}
     </DialogTriggerButton>

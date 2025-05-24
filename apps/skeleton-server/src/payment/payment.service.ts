@@ -47,26 +47,31 @@ export class PaymentService {
     companyId: Company['id'],
     checkoutSessionData: CreateCheckoutSessionData
   ) {
-    const { reservationId, orderedServices } = checkoutSessionData;
+    const { visits } = checkoutSessionData;
+
+    if (!visits || visits.length === 0) {
+      this.logger.error(
+        `No visits provided for checkout session creation for company ${companyId}`
+      );
+      return null;
+    }
+
     return await this.handleStripeTransaction(companyId, async (stripe) => {
       const session = await stripe.checkout.sessions.create({
         ui_mode: 'embedded',
-        // ui_mode: 'custom',
-        line_items: orderedServices
-          .filter((item) => !!item.unit?.stripePriceId)
-          .map((item) => {
-            return {
-              price: item.unit?.stripePriceId as string,
-              quantity: item.visitParts.reduce((acc, part) => {
-                return acc + part.numberOfUnits;
-              }, 0)
-            };
-          }),
+        line_items: visits[0].visitParts.map((visitPart) => {
+          return {
+            price: visitPart.service.unit?.stripePriceId as string,
+            quantity: visitPart.numberOfUnits
+          };
+        }),
         mode: 'payment', // TODO: handle recurring payments
         redirect_on_completion: 'never', // the frontend will handle the redirect
         // return_url: `${process.env.FRONTEND_BASE_URL}/order-service/success?session_id={CHECKOUT_SESSION_ID}`
         // return_url: 'http://localhost:3000/order-service/success'
-        metadata: { reservationId: reservationId.toString() } // store reservationId to update payment status later
+        metadata: {
+          visitIds: visits.map((visit) => visit.id).join(',')
+        } // store visitIds to update payment status later
       });
 
       return { clientSecret: session.client_secret };
@@ -120,18 +125,20 @@ export class PaymentService {
     switch (event.type) {
       case 'checkout.session.completed':
         const session = event.data.object;
-        const reservationId = session.metadata?.reservationId;
-        if (!reservationId) {
+        const visitIdsString = session.metadata?.visitIds;
+        if (!visitIdsString) {
           this.logger.error(
-            `Reservation ID not found in session metadata for company ${companyId}`
+            `Visit ids not found in session metadata for company ${companyId}`
           );
           return null;
         }
 
+        const visitIds = visitIdsString.split(',').map(Number);
+
         await this.prisma.payment.updateMany({
           where: {
             visit: {
-              reservationId: parseInt(reservationId)
+              id: { in: visitIds }
             },
             status: PaymentStatus.NOT_PAID
           },

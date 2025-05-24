@@ -71,6 +71,17 @@ export const visitPartWithEmployee = Prisma.validator<
   Prisma.VisitPartAggregateArgs & Prisma.VisitPartDefaultArgs
 >()({
   include: {
+    employee: selectEmployee
+  },
+  orderBy: {
+    startDate: 'asc'
+  }
+});
+
+export const visitPartWithEmployeeAndService = Prisma.validator<
+  Prisma.VisitPartAggregateArgs & Prisma.VisitPartDefaultArgs
+>()({
+  include: {
     employee: selectEmployee,
     service: serviceWithUnit
   },
@@ -102,7 +113,7 @@ export const fullReservationDataInclude =
 export const includeAllVisitData = Prisma.validator<Prisma.VisitDefaultArgs>()({
   include: {
     payment: true,
-    visitParts: visitPartWithEmployee
+    visitParts: visitPartWithEmployeeAndService
     // include services only if the option is true
   }
 });
@@ -240,6 +251,7 @@ export const visitWithVisitPartWithEmployeeAndService =
           },
           service: serviceWithUnit
         }
-      }
+      },
+      payment: true
     }
   });

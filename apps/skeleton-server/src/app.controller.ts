@@ -11,8 +11,8 @@ import {
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
+import { Address, address } from '@/schemas/address';
 import { GetHolidaysQueryType, getHolidaysQuerySchema } from '@/schemas/dates';
-import { Address, address } from '@/schemas/reservation';
 
 import { getHolidaysForYear } from '@/utils/holidays';
 

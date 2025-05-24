@@ -4,15 +4,13 @@ import {
   publishableKeySchema,
   sessionStatusSchema
 } from '@/schemas/api/payment';
-import type { Reservation } from '@/schemas/api/reservation';
-import type { OrderedService } from '@/schemas/api/services';
+import type { CreatedVisit } from '@/schemas/api/reservation';
 import { basicError } from '@/schemas/common';
 
 import { handleFetchingData } from './handleFetchingData';
 
 export const createCheckoutSession = async (
-  orderedServices: OrderedService[],
-  reservationId: Reservation['id'],
+  visits: CreatedVisit[],
   companyId: Company['id']
 ) => {
   return await handleFetchingData({
@@ -20,7 +18,7 @@ export const createCheckoutSession = async (
     method: 'post',
     successSchema: createCheckoutSessionSchema,
     errorSchema: basicError,
-    data: { orderedServices, reservationId }
+    data: { visits }
   });
 };
 
