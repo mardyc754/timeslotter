@@ -7,8 +7,9 @@ import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainH
 import { PaymentGatewayConfigForm } from '@/components/organisms/forms/PaymentGatewayConfigForm';
 
 export const metadata: Metadata = {
-  title: 'Create Employee | Clean and Tidy',
-  description: 'Professional cleaning services'
+  title: 'Payment Gateway Settings | Timeslotter',
+  description:
+    'Configure payment gateway settings for your company in Timeslotter.'
 };
 
 const PaymentSettingsPage = async () => {

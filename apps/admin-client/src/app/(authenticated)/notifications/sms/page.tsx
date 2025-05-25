@@ -8,8 +8,8 @@ import { SMSGatewayForm } from '@/components/organisms/forms/SMSGatewayForm';
 import { SMSNotificationEventsCard } from '@/components/organisms/forms/SMSNotificationEventsCard';
 
 export const metadata: Metadata = {
-  title: 'Create Employee | Clean and Tidy',
-  description: 'Professional cleaning services'
+  title: 'Configure SMS notifications | Timeslotter',
+  description: 'Configure SMS notifications for your company in Timeslotter.'
 };
 
 const SmSSettingsForm = async () => {

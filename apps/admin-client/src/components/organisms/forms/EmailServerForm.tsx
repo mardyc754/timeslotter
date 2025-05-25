@@ -70,11 +70,11 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
 
   return (
     <FormCard
+      formId="emailServerForm"
       cardTitle="Configure Email Server"
       methods={methods}
       onSubmit={handleSubmit((data, e) => {
         e?.preventDefault();
-
         mutation.mutate(data);
       })}
     >

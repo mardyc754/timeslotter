@@ -22,7 +22,10 @@ import { useServices } from '@/hooks/adminForms/useServices';
 import { Button } from '@/components/atoms/buttons';
 import { ErrorLabel } from '@/components/atoms/forms';
 import { Heading2 } from '@/components/atoms/typography/headings';
-import { Textfield } from '@/components/molecules/form-fields';
+import {
+  PhoneNumberInput,
+  Textfield
+} from '@/components/molecules/form-fields';
 import {
   Card,
   CardContent,
@@ -66,7 +69,7 @@ export const CreateEmployeeForm = () => {
           await queryClient.invalidateQueries({
             queryKey: employee.filters({ includeVisits: true })
           });
-          router.push('/admin/profile?defaultTab=2');
+          router.push('/employees');
         })(),
         {
           loading: 'Creating employee',
@@ -118,7 +121,11 @@ export const CreateEmployeeForm = () => {
                 placeholder="Email"
                 errorLabel={errors.email?.message}
               />
-              <Textfield label="Phone" name="phone" placeholder="Phone" />
+              <PhoneNumberInput
+                label="Phone"
+                name="phone"
+                placeholder="Phone"
+              />
               <Textfield
                 type="password"
                 label="Password"

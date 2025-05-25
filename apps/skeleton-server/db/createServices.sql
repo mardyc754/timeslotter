@@ -1,3 +1,22 @@
+
+INSERT INTO "public"."Company" ("name", "email", "phone") VALUES
+  ('Company Name', 'test@company.com', '+1234567890');
+
+INSERT INTO "public"."Frequency" ("name", "value") VALUES
+  ('Once', 'ONCE'),
+  ('Once a week', 'ONCE_A_WEEK'),
+  ('Every two weeks', 'EVERY_TWO_WEEKS'),
+  ('Once a month', 'ONCE_A_MONTH');
+
+INSERT INTO "public"."NotificationEvent" ("name") VALUES
+  ('Reservation created'),
+  ('Reservation confirmed'),
+  ('Reservation cancelled'),
+  ('Visit status changed'),
+  ('Visit data changed'),
+  ('Visit cancelled'),
+  ('Visit part cancelled');
+
 INSERT INTO "public"."Unit" ("shortName", "fullName", "price", "duration") VALUES
   ('m2', 'Area size (in m2)', 5.00, 6),
   ('m2', 'Area size (in m2)', 6.15,6),
@@ -8,7 +27,7 @@ INSERT INTO "public"."Unit" ("shortName", "fullName", "price", "duration") VALUE
   ('oven', 'Number of ovens', 40.00, 60),
   ('1 kg', 'Total weight of dishes', 20.00, 30),
   ('fridge', 'Number of fridges', 40.00, 60),
-  ('microwave oven', 'Number of ovens', 20.00, 20),
+  ('oven', 'Number of ovens', 20.00, 20),
   ('1 kg', 'Weight', 40.00, 60),
   ('balcony', 'Number of balconies', 40.00, 30),
   ('pieces', 'Number of blinds', 25.00, 30),
@@ -21,29 +40,29 @@ INSERT INTO "public"."Unit" ("shortName", "fullName", "price", "duration") VALUE
   ('chair', 'Number of chairs', 20.00, 20),
   ('hour', 'Number of hours', 40.00, 60);
 
-INSERT INTO "public"."Service" ("name", "isPrimary", "unitId", "minNumberOfUnitsIfPrimary", "minCostIfPrimary", "detergentsCost") VALUES
-  ('Home Cleaning', true, 1, 30, NULL, 15),
-  ('Office Cleaning', true, 2, 30, NULL, 15),
-  ('Cleaning after renovation', true, 3, 30, NULL, 15),
-  ('Cleaning after moving', true, 4, 30, NULL, 15),
-  ('Furniture cleaning', true, NULL, NULL, 120, 15),
-  ('Window cleaning', true, 5, 5, NULL, 15),
-  ('Ironing', true, 6, 1, NULL, 15),
-  ('Oven cleaning', false, 7, 1, NULL, 15),
-  ('Dishwashing', false, 8, 1, NULL, 15),
-  ('Fridge cleaning', false, 9, 1, NULL, 15),
-  ('Microwave oven cleaning', false, 10, 1, NULL, 15),
-  ('Clothes/bedding/towels washing', false, 11, 1, NULL, 15),
-  ('Balcony cleaning', false, 12, 1, NULL, 15),
-  ('Window blinds cleaning', false, 13, 1, NULL, 15),
-  ('Interior of the wardrobe cleaning', false, 14, 1, NULL, 15),
-  ('Interior of the kitchen cabinets cleaning', false, 15, 1, NULL, 15),
-  ('Couch washing', false, 16, 1, NULL, 15),
-  ('Corner sofa washing', false, 17, 1, NULL, 15),
-  ('Carpet washing', false, 18, 1, NULL, 15),
-  ('Armchair washing', false, 19, 1, NULL, 15),
-  ('Chair/office chair/stool washing', false, 20, 1, NULL, 15),
-  ('Paint/glue from floor cleaning', false, 21, 1, NULL, 15);
+INSERT INTO "public"."Service" ("name", "isPrimary", "unitId", "minNumberOfUnitsIfPrimary", "minCostIfPrimary", "detergentsCost", "companyId") VALUES
+  ('Home Cleaning', true, 1, 30, NULL, 15, 1),
+  ('Office Cleaning', true, 2, 30, NULL, 15, 1),
+  ('Cleaning after renovation', true, 3, 30, NULL, 15, 1),
+  ('Cleaning after moving', true, 4, 30, NULL, 15, 1),
+  ('Furniture cleaning', true, NULL, NULL, 120, 15, 1),
+  ('Window cleaning', true, 5, 5, NULL, 15, 1),
+  ('Ironing', true, 6, 1, NULL, 15, 1),
+  ('Oven cleaning', false, 7, 1, NULL, 15, 1),
+  ('Dishwashing', false, 8, 1, NULL, 15, 1),
+  ('Fridge cleaning', false, 9, 1, NULL, 15, 1),
+  ('Microwave oven cleaning', false, 10, 1, NULL, 15, 1),
+  ('Clothes/bedding/towels washing', false, 11, 1, NULL, 15, 1),
+  ('Balcony cleaning', false, 12, 1, NULL, 15, 1),
+  ('Window blinds cleaning', false, 13, 1, NULL, 15, 1),
+  ('Interior of the wardrobe cleaning', false, 14, 1, NULL, 15, 1),
+  ('Interior of the kitchen cabinets cleaning', false, 15, 1, NULL, 15, 1),
+  ('Couch washing', false, 16, 1, NULL, 15, 1),
+  ('Corner sofa washing', false, 17, 1, NULL, 15, 1),
+  ('Carpet washing', false, 18, 1, NULL, 15, 1),
+  ('Armchair washing', false, 19, 1, NULL, 15, 1),
+  ('Chair/office chair/stool washing', false, 20, 1, NULL, 15, 1),
+  ('Paint/glue from floor cleaning', false, 21, 1, NULL, 15, 1);
 
 INSERT INTO "public"."_PrimarySecondaryService" VALUES
   -- home cleaning
@@ -102,7 +121,7 @@ INSERT INTO "public"."_PrimarySecondaryService" VALUES
 --   -- moving
 --   (4, 6),
 --   (4, 13),
---   (4, 15),
+--   (4, 15, 1),
 --   (4, 16),
 --   -- furniture
 --   (5, 16),
@@ -115,14 +134,10 @@ INSERT INTO "public"."_PrimarySecondaryService" VALUES
 --   (6, 13);
 
 
-INSERT INTO "public"."CleaningFrequency" ("name", "value") VALUES
-  ('Once', 'ONCE'),
-  ('Once a week', 'ONCE_A_WEEK'),
-  ('Every two weeks', 'EVERY_TWO_WEEKS'),
-  ('Once a month', 'ONCE_A_MONTH');
 
 
-INSERT INTO "public"."_CleaningFrequencyToService" VALUES
+
+INSERT INTO "public"."_FrequencyToService" VALUES
 -- home cleaning
   (1, 1),
   (2, 1),
@@ -149,15 +164,3 @@ INSERT INTO "public"."_CleaningFrequencyToService" VALUES
 
 -- delete all subservices
 -- DELETE FROM "public"."_PrimarySecondaryService"
-
-INSERT INTO "public"."NotificationEvent" ("name") VALUES
-  ('Reservation created'),
-  ('Reservation confirmed'),
-  ('Reservation cancelled'),
-  ('Visit status changed'),
-  ('Visit data changed'),
-  ('Visit cancelled'),
-  ('Visit part cancelled');
-
-
-Update 
