@@ -24,7 +24,8 @@ export class PaymentGatewayService {
         ...data,
         companyId: id,
         stripePublishableKey: encrypt(data.stripePublishableKey),
-        stripeSecretKey: encrypt(data.stripeSecretKey)
+        stripeSecretKey: encrypt(data.stripeSecretKey),
+        stripeWebhookSecret: encrypt(data.stripeWebhookSecret)
       }
     });
 
@@ -52,7 +53,8 @@ export class PaymentGatewayService {
       if (
         decrypt(gatewayConfig.stripeSecretKey) === data.stripeSecretKey &&
         decrypt(gatewayConfig.stripePublishableKey) ===
-          data.stripePublishableKey
+          data.stripePublishableKey &&
+        decrypt(gatewayConfig.stripeWebhookSecret) === data.stripeWebhookSecret
       ) {
         return gatewayConfig;
       }
@@ -70,7 +72,8 @@ export class PaymentGatewayService {
     if (!gatewayConfig) {
       return {
         stripePublishableKey: null,
-        stripeSecretKey: null
+        stripeSecretKey: null,
+        stripeWebhookSecret: null
       };
     }
 
@@ -85,7 +88,8 @@ export class PaymentGatewayService {
 
     return {
       stripePublishableKey: null,
-      stripeSecretKey: null
+      stripeSecretKey: null,
+      stripeWebhookSecret: null
     };
   }
 }

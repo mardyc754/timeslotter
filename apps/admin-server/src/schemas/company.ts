@@ -78,7 +78,8 @@ export type SmsGatewayConfigUpsert = z.infer<
 
 export const paymentGatewayConfigUpsertSchema = z.object({
   stripePublishableKey: z.string().min(1),
-  stripeSecretKey: z.string().min(1)
+  stripeSecretKey: z.string().min(1),
+  stripeWebhookSecret: z.string().min(1)
 });
 
 export type PaymentGatewayConfigData = z.infer<

@@ -1,6 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Company } from '@prisma/client';
-// import type { Company } from '@prisma/client';
 import { createTransport } from 'nodemailer';
 
 import { PrismaService } from '@/common/prisma.service';

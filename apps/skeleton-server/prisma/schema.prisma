@@ -273,9 +273,11 @@ model StripeGatewayConfig {
   id                              Int                           @id @default(autoincrement())
   stripeSecretKey                 String                        @db.VarChar
   stripePublishableKey            String                        @db.VarChar
+  stripeWebhookSecret             String                        @db.VarChar
   companyId                       Int                           @unique
   company                         Company?                      @relation(fields: [companyId], references: [id])  
 }
+
 
 model Payment {
   id                              Int                           @id @default(autoincrement())

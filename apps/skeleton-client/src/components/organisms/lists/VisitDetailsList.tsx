@@ -17,10 +17,11 @@ interface VisitDetailsListProps {
 
 const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
   const status = getVisitStatusDescription(data);
+  const paymentStatus = getPaymentStatusDescription(data);
 
   const visitData = new Map([
     ['Status', status?.label ?? ''],
-    ['Payment status', getPaymentStatusDescription(data)?.label ?? ''],
+    ['Payment status', paymentStatus?.label ?? ''],
     [
       'Detergents included',
       data.detergentsCost && data.detergentsCost > 0 ? 'Yes' : 'No'
@@ -36,7 +37,12 @@ const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
           value={value}
           contentDistribution="stretch"
           labelClasses="text-xl"
-          valueClasses={clsx('text-2xl', key === 'Status' ? status?.style : '')}
+          // valueClasses={clsx('text-2xl', key === 'Status' ? status?.style : '')}
+          valueClasses={clsx(
+            'text-2xl',
+            key === 'Status' ? status?.style : '',
+            key === 'Payment status' ? paymentStatus?.style : ''
+          )}
           key={`SingleReservationData-${convertToCamelCase(key)}-${index}`}
         />
       ))}

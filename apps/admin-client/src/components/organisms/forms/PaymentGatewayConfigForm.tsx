@@ -64,6 +64,13 @@ export const PaymentGatewayConfigForm = ({
         placeholder="Enter Stripe Secret Key"
         errorLabel={errors.stripeSecretKey?.message}
       />
+      <Textfield
+        label="Stripe Webhook Secret"
+        name="stripeWebhookSecret"
+        autoComplete="off"
+        placeholder="Enter Stripe Webhook Secret"
+        errorLabel={errors.stripeWebhookSecret?.message}
+      />
     </FormCard>
   );
 };

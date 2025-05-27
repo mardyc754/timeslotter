@@ -82,6 +82,6 @@ export const employeeReservationStatusMap = new Map([
 
 export const paymentStatusMap = new Map([
   [PaymentStatus.PAID, { label: 'Paid', style: 'text-green-500' }],
-  [PaymentStatus.NOT_PAID, { label: 'Unpaid', style: 'text-red-500' }],
+  [PaymentStatus.NOT_PAID, { label: 'Unpaid', style: 'text-orange-500' }],
   [PaymentStatus.UNKNOWN, { label: 'Unknown', style: '' }]
 ]);

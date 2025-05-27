@@ -26,7 +26,10 @@ export function parseCompanyData(company: FullCompanyData | null) {
           stripePublishableKey: decrypt(
             company.stripeGatewayConfig.stripePublishableKey
           ),
-          stripeSecretKey: decrypt(company.stripeGatewayConfig.stripeSecretKey)
+          stripeSecretKey: decrypt(company.stripeGatewayConfig.stripeSecretKey),
+          stripeWebhookSecret: decrypt(
+            company.stripeGatewayConfig.stripeWebhookSecret
+          )
         }
       : null
   };

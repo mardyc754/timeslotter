@@ -1,9 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  InternalServerErrorException,
-  Logger
-} from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { Company } from '@prisma/client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
 import stripeModule from 'stripe';
@@ -87,6 +82,7 @@ export class StripeProductService {
           name: name,
           unit_label: payload.unit?.shortName,
           default_price: unit?.stripePriceId ?? undefined
+
           // default_price_data: {
           //   currency: 'pln',
           //   unit_amount: (payload.serviceUnit?.price?.toNumber() ?? 0) * 100
@@ -242,7 +238,8 @@ export class StripeProductService {
               select: {
                 id: true,
                 shortName: true,
-                stripePriceId: true
+                stripePriceId: true,
+                price: true
               }
             }
           }
@@ -250,56 +247,60 @@ export class StripeProductService {
       }
     });
 
-    const updatedConfig = this.prisma.$transaction(async (prisma) => {
-      for (const service of companyServices?.services ?? []) {
-        if (!service.stripeProductId) {
-          continue;
-        }
-        await oldStripe.products.update(service.stripeProductId, {
-          active: false
-        });
-
-        if (service.unit?.stripePriceId) {
-          await oldStripe.prices.update(service.unit.stripePriceId, {
+    const updatedConfig = await this.prisma.$transaction(
+      async (prisma) => {
+        for (const service of companyServices?.services ?? []) {
+          if (!service.stripeProductId) {
+            continue;
+          }
+          await oldStripe.products.update(service.stripeProductId, {
             active: false
+          });
+
+          if (service.unit?.stripePriceId) {
+            await oldStripe.prices.update(service.unit.stripePriceId, {
+              active: false
+            });
+          }
+
+          const stripeProduct = await newStripe.products.create({
+            name: service.name,
+            unit_label: service.unit?.shortName,
+            default_price_data: {
+              currency: 'pln',
+              unit_amount: (service.unit?.price?.toNumber() ?? 0) * 100
+            }
+          });
+
+          await prisma.service.update({
+            where: { id: service.id },
+            data: {
+              stripeProductId: stripeProduct.id,
+              unit: service.unit
+                ? {
+                    update: {
+                      stripePriceId:
+                        stripeProduct.default_price?.toString() ?? null
+                    }
+                  }
+                : undefined
+            }
           });
         }
 
-        const stripeProduct = await newStripe.products.create({
-          name: service.name,
-          unit_label: service.unit?.shortName,
-          default_price_data: {
-            currency: 'pln',
-            unit_amount: 0
-          }
-        });
-
-        await prisma.service.update({
-          where: { id: service.id },
+        return await prisma.stripeGatewayConfig.update({
+          where: { companyId },
           data: {
-            stripeProductId: stripeProduct.id,
-            unit: service.unit
-              ? {
-                  update: {
-                    stripePriceId:
-                      stripeProduct.default_price?.toString() ?? null
-                  }
-                }
-              : undefined
+            ...data,
+            companyId,
+            stripePublishableKey: encrypt(data.stripePublishableKey),
+            stripeSecretKey: encrypt(data.stripeSecretKey),
+            stripeWebhookSecret: encrypt(data.stripeWebhookSecret)
           }
         });
-      }
-
-      return await prisma.stripeGatewayConfig.update({
-        where: { companyId },
-        data: {
-          ...data,
-          companyId,
-          stripePublishableKey: encrypt(data.stripePublishableKey),
-          stripeSecretKey: encrypt(data.stripeSecretKey)
-        }
-      });
-    });
+      },
+      { timeout: 100000 }
+    );
 
     return updatedConfig;
   }

@@ -2,10 +2,12 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   Param,
   ParseIntPipe,
   Post,
-  Query
+  Query,
+  RawBody
 } from '@nestjs/common';
 import { Company } from '@prisma/client';
 
@@ -52,13 +54,13 @@ export class PaymentController {
   @Post('webhook/:companyId')
   async handleWebhook(
     @Param('companyId', ParseIntPipe) companyId: Company['id'],
-    @Body() body: any
+    @RawBody() body: string | Buffer,
+    @Headers('stripe-signature') stripeSignature: string
   ) {
     return await this.paymentService.handleWebhook(
       companyId,
-      'test',
-      'test',
-      'body'
+      stripeSignature,
+      body
     );
   }
 }

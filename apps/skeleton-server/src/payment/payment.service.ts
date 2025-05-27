@@ -1,7 +1,7 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { Company, PaymentStatus } from '@prisma/client';
 import { decrypt } from '@timeslotter/cryptography';
-import stripeModule from 'stripe';
+import stripeModule, { Stripe } from 'stripe';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -107,25 +107,60 @@ export class PaymentService {
 
   async handleWebhook(
     companyId: Company['id'],
-    stripeWebhookSecret: string,
     stripeSignature: string,
-    body: string
+    body: string | Buffer
   ) {
+    const stripeGatewayConfig = await this.prisma.stripeGatewayConfig.findFirst(
+      {
+        where: {
+          companyId
+        }
+      }
+    );
+
+    if (!stripeGatewayConfig) {
+      this.logger.error(
+        `Stripe gateway config not found for company ${companyId}`
+      );
+      return null;
+    }
+
     const stripe = await this.getStripe(companyId);
-    if (!stripe || !stripeWebhookSecret || !stripeSignature || !body) {
+
+    if (!stripe || !stripeSignature || !body) {
       this.logger.error(`Stripe webhook not found for company ${companyId}`);
       return null;
     }
-    const event = stripe.webhooks.constructEvent(
-      body,
-      stripeSignature,
-      stripeWebhookSecret
-    );
+
+    let event: Stripe.Event;
+
+    try {
+      event = stripe.webhooks.constructEvent(
+        body,
+        stripeSignature,
+        decrypt(stripeGatewayConfig.stripeWebhookSecret)
+      );
+    } catch (err) {
+      if (err instanceof Error) {
+        this.logger.error(
+          `Error constructing Stripe webhook event for company ${companyId}: ${err.message}`
+        );
+        throw new BadRequestException(
+          `Error constructing Stripe webhook event for company ${companyId}: ${err.message}`
+        );
+      }
+
+      throw new BadRequestException(
+        `Error constructing Stripe webhook event for company ${companyId}`
+      );
+    }
+
     // Handle the event
     switch (event.type) {
       case 'checkout.session.completed':
         const session = event.data.object;
         const visitIdsString = session.metadata?.visitIds;
+
         if (!visitIdsString) {
           this.logger.error(
             `Visit ids not found in session metadata for company ${companyId}`
