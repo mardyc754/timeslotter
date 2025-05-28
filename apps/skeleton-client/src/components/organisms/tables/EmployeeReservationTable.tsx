@@ -2,7 +2,10 @@
 
 import * as React from 'react';
 
-import { frequencyToDescriptionMap } from '@/constants/mappings';
+import {
+  employeeReservationStatusMap,
+  frequencyToDescriptionMap
+} from '@/constants/mappings';
 
 import type { Employee } from '@/schemas/api/employee';
 import type { EmployeeReservation } from '@/schemas/api/reservation';
@@ -55,10 +58,10 @@ function createReservationRows(data: EmployeeReservation[]) {
 
   rows.sort((a, b) => {
     const firstUpcomingVisitDate = a.upcomingVisitDate
-      ? new Date(a.upcomingVisitDate).getTime()
+      ? new Date(a.upcomingVisitDate.toString()).getTime()
       : Infinity;
     const secondUpcomingVisitDate = b.upcomingVisitDate
-      ? new Date(b.upcomingVisitDate).getTime()
+      ? new Date(b.upcomingVisitDate.toString()).getTime()
       : Infinity;
 
     return (
@@ -72,7 +75,12 @@ function createReservationRows(data: EmployeeReservation[]) {
     upcomingVisitDate: row.upcomingVisitDate
       ? displayDateWithHours(row.upcomingVisitDate)
       : 'No upcoming visit',
-    status: <StatusIndicator perspective="employee" status={row.status} />
+    status: (
+      <StatusIndicator
+        statusSource={employeeReservationStatusMap}
+        status={row.status}
+      />
+    )
   }));
 }
 

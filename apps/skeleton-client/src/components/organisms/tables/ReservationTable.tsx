@@ -1,6 +1,9 @@
 import * as React from 'react';
 
-import { frequencyToDescriptionMap } from '@/constants/mappings';
+import {
+  frequencyToDescriptionMap,
+  reservationStatusMap
+} from '@/constants/mappings';
 
 import type { ReservationWithVisits } from '@/schemas/api/reservation';
 
@@ -57,10 +60,10 @@ function createReservationRows(data: ReservationWithVisits[]) {
 
   rows.sort((a, b) => {
     const firstUpcomingVisitDate = a.upcomingVisitDate
-      ? new Date(a.upcomingVisitDate).getTime()
+      ? new Date(a.upcomingVisitDate.toString()).getTime()
       : Infinity;
     const secondUpcomingVisitDate = b.upcomingVisitDate
-      ? new Date(b.upcomingVisitDate).getTime()
+      ? new Date(b.upcomingVisitDate.toString()).getTime()
       : Infinity;
 
     return (
@@ -75,7 +78,12 @@ function createReservationRows(data: ReservationWithVisits[]) {
     upcomingVisitDate: row.upcomingVisitDate
       ? displayDateWithHours(row.upcomingVisitDate)
       : 'No upcoming visit',
-    status: <StatusIndicator perspective="client" status={row.status} />
+    status: (
+      <StatusIndicator
+        statusSource={reservationStatusMap}
+        status={row.status}
+      />
+    )
   }));
 }
 

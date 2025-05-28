@@ -10,7 +10,6 @@ import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 import { Checkbox } from '@/components/atoms/forms';
 import { Heading3 } from '@/components/atoms/typography/headings';
 import { Dropdown } from '@/components/molecules/form-fields';
-import { VisitDisclosure } from '@/components/organisms/disclosures';
 
 import {
   getServicesWithNumberOfUnitsFromReservation,
@@ -122,19 +121,7 @@ export const ReservationDetails = ({
           />
         </div>
       </div>
-      <div className="flex flex-col gap-8 py-8">
-        {visits.map((visit, i) => {
-          return (
-            <VisitDisclosure
-              reservationData={omit(data, 'visits')}
-              defaultOpen={expandVisitDetails}
-              data={visit}
-              key={`ReservationDisclosure-${i}`}
-              manageable={manageable}
-            />
-          );
-        })}
-      </div>
+      <div className="flex flex-col gap-8 py-8"></div>
     </>
   );
 };

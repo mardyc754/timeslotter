@@ -1,3 +1,4 @@
+import type { DialogProps } from '@radix-ui/react-dialog';
 import clsx from 'clsx';
 
 import Button, { type ButtonProps } from '@/components/atoms/buttons/Button';
@@ -6,7 +7,6 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger as DialogTriggerBase
@@ -18,7 +18,11 @@ export interface DialogTriggerButtonProps extends ButtonProps {
   dialogTitle?: string;
   dialogDescription?: string;
   children: React.ReactNode;
+  buttonClassName?: string;
   actions?: ButtonProps[];
+  dialogProps?: DialogProps;
+  ref?: React.Ref<HTMLButtonElement>;
+  component?: React.ElementType;
 }
 
 const DialogTriggerButton = ({
@@ -27,13 +31,17 @@ const DialogTriggerButton = ({
   dialogDescription,
   className,
   children,
+  buttonClassName,
+  dialogProps,
+  component: Component = Button,
   ...props
-}: // actions
-DialogTriggerButtonProps) => {
+}: DialogTriggerButtonProps) => {
   return (
-    <Dialog>
+    <Dialog {...dialogProps}>
       <DialogTriggerBase asChild>
-        <Button {...props}>{buttonLabel}</Button>
+        <Component {...props} className={buttonClassName}>
+          {buttonLabel}
+        </Component>
       </DialogTriggerBase>
       <DialogContent className={clsx(className)}>
         <DialogHeader>

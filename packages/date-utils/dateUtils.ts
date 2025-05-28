@@ -92,6 +92,15 @@ export function extractDateStringFromDate(date: ConfigType) {
   return date ? dayjs(date).format("DD.MM.YYYY") : "--.--.----";
 }
 
+export function displayDatesAsTimeslotWithDate(
+  startDate: ConfigType,
+  endDate: ConfigType
+) {
+  return `${extractDateStringFromDate(startDate)} ${extractHourStringFromDate(
+    startDate
+  )} - ${extractHourStringFromDate(endDate)}`;
+}
+
 export function extractHourStringFromDate(date: ConfigType) {
   return date ? dayjs(date).format("HH:mm") : "--:--";
 }

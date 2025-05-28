@@ -115,7 +115,7 @@ export const getVisitEmployeesWithStatuses = (visit: VisitWithEmployees) => {
   const employees = getVisitEmployees(visit);
 
   return employees.map((employee) => ({
-    employee: employee,
+    ...employee,
     status: getEmployeeStatusFromVisit(visit, employee.id)
   }));
 };
