@@ -125,6 +125,7 @@ const ReservationDetails = ({
             ...data,
             visits: visits
           }}
+          manageable={manageable}
         />
       </div>
     </>

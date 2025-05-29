@@ -24,7 +24,10 @@ import { VisitActionsDropdown } from '../dropdowns/VisitActionsDropdown';
 import { AssignedEmployeesList } from '../mixed/AssignedEmployeesList';
 import DataTable from './DataTable';
 
-function createVisitRows(data: ReservationWithExtendedVisits) {
+function createVisitRows(
+  data: ReservationWithExtendedVisits,
+  manageable = false
+) {
   const rows = data.visits.map((visit) => {
     const { startDate, endDate } = getVisitStartEndDates(visit);
     const visitStatus = getStatusFromVisitParts(visit.visitParts);
@@ -39,9 +42,14 @@ function createVisitRows(data: ReservationWithExtendedVisits) {
         ? `${visit.payment.amount.toFixed(2)} PLN`
         : 'N/A',
       assignedEmployees: <AssignedEmployeesList data={visit} />,
-      status: visitStatus,
+      status: (
+        <StatusIndicator
+          statusSource={reservationStatusMap}
+          status={visitStatus}
+        />
+      ),
       paymentStatus:
-        visit.payment.status === PaymentStatus.NOT_PAID ? (
+        visit.payment.status === PaymentStatus.NOT_PAID && manageable ? (
           <VisitDataContext.Provider
             value={{
               visitData: visit,
@@ -57,17 +65,19 @@ function createVisitRows(data: ReservationWithExtendedVisits) {
             status={visit.payment.status}
           />
         ),
-      action: (
-        <VisitDataContext.Provider
-          value={{
-            visitData: visit,
-            reservationName: data.name,
-            services: data.services
-          }}
-        >
-          <VisitActionsDropdown />
-        </VisitDataContext.Provider>
-      )
+      ...(manageable && {
+        action: (
+          <VisitDataContext.Provider
+            value={{
+              visitData: visit,
+              reservationName: data.name,
+              services: data.services
+            }}
+          >
+            <VisitActionsDropdown />
+          </VisitDataContext.Provider>
+        )
+      })
     };
   });
 
@@ -77,22 +87,15 @@ function createVisitRows(data: ReservationWithExtendedVisits) {
     return firstDate - secondDate;
   });
 
-  return rows.map((row) => ({
-    ...row,
-    status: (
-      <StatusIndicator
-        statusSource={reservationStatusMap}
-        status={row.status}
-      />
-    )
-  }));
+  return rows;
 }
 
 interface VisitTableProps {
   data: ReservationWithExtendedVisits;
+  manageable?: boolean;
 }
 
-const VisitTable = ({ data }: VisitTableProps) => {
+const VisitTable = ({ data, manageable = false }: VisitTableProps) => {
   const columns = [
     'Id',
     'Date',
@@ -101,16 +104,19 @@ const VisitTable = ({ data }: VisitTableProps) => {
     'Cost',
     'Assigned employees',
     'Status',
-    'Payment status',
-    'Actions'
+    'Payment status'
   ];
+
+  if (manageable) {
+    columns.push('Action');
+  }
 
   return (
     <DataTable
       rowsPerPage={data.visits.length}
       name="visitTable"
       columns={columns}
-      rows={createVisitRows(data)}
+      rows={createVisitRows(data, manageable)}
     />
   );
 };
