@@ -24,6 +24,7 @@ import VisitTable from './VisitTable';
 interface ReservationDetailsProps {
   data: ReservationWithExtendedVisits;
   manageable?: boolean;
+  withPayments?: boolean;
 }
 
 type VisitFilterOption = 'all' | 'upcoming' | 'past';
@@ -56,7 +57,8 @@ function filterVisits(
 
 const ReservationDetails = ({
   data,
-  manageable = false
+  manageable = false,
+  withPayments = false
 }: ReservationDetailsProps) => {
   const [filterOption, setFilterOption] = useState(visitFilterOptions[0]!);
   const [showCancelled, setShowCancelled] = useState(false);
@@ -126,6 +128,7 @@ const ReservationDetails = ({
             visits: visits
           }}
           manageable={manageable}
+          withPayments={withPayments}
         />
       </div>
     </>

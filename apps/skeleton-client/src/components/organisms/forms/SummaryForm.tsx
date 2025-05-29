@@ -19,7 +19,10 @@ interface SummaryFormProps {
 
 const SummaryForm = ({ serviceName }: SummaryFormProps) => {
   const { onChangeStep } = useOrderServiceFormNavigation();
-  const { onSubmit } = useOrderServiceFormSubmit();
+  const { onSubmit } = useOrderServiceFormSubmit({
+    redirectOnSubmit: true,
+    resetFormOnSubmit: true
+  });
 
   const { summaryData, totalCost, contactDetails, extraInfo } =
     useSummaryData(serviceName);
@@ -54,7 +57,7 @@ const SummaryForm = ({ serviceName }: SummaryFormProps) => {
           </div>
         </div>
       )}
-      <StepButtons currentStep={4} onDecreaseStep={() => onChangeStep(3)} />
+      <StepButtons currentStep={3} onDecreaseStep={() => onChangeStep(2)} />
     </form>
   );
 };

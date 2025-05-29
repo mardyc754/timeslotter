@@ -26,7 +26,8 @@ import DataTable from './DataTable';
 
 function createVisitRows(
   data: ReservationWithExtendedVisits,
-  manageable = false
+  manageable = false,
+  withPayments = false
 ) {
   const rows = data.visits.map((visit) => {
     const { startDate, endDate } = getVisitStartEndDates(visit);
@@ -48,23 +49,25 @@ function createVisitRows(
           status={visitStatus}
         />
       ),
-      paymentStatus:
-        visit.payment.status === PaymentStatus.NOT_PAID && manageable ? (
-          <VisitDataContext.Provider
-            value={{
-              visitData: visit,
-              reservationName: data.name,
-              services: data.services
-            }}
-          >
-            <PayForVisitDialog />
-          </VisitDataContext.Provider>
-        ) : (
-          <StatusIndicator
-            statusSource={paymentStatusMap}
-            status={visit.payment.status}
-          />
-        ),
+      ...(withPayments && {
+        paymentStatus:
+          visit.payment.status === PaymentStatus.NOT_PAID && manageable ? (
+            <VisitDataContext.Provider
+              value={{
+                visitData: visit,
+                reservationName: data.name,
+                services: data.services
+              }}
+            >
+              <PayForVisitDialog />
+            </VisitDataContext.Provider>
+          ) : (
+            <StatusIndicator
+              statusSource={paymentStatusMap}
+              status={visit.payment.status}
+            />
+          )
+      }),
       ...(manageable && {
         action: (
           <VisitDataContext.Provider
@@ -93,9 +96,14 @@ function createVisitRows(
 interface VisitTableProps {
   data: ReservationWithExtendedVisits;
   manageable?: boolean;
+  withPayments?: boolean;
 }
 
-const VisitTable = ({ data, manageable = false }: VisitTableProps) => {
+const VisitTable = ({
+  data,
+  manageable = false,
+  withPayments = false
+}: VisitTableProps) => {
   const columns = [
     'Id',
     'Date',
@@ -103,9 +111,12 @@ const VisitTable = ({ data, manageable = false }: VisitTableProps) => {
     'Detergents included',
     'Cost',
     'Assigned employees',
-    'Status',
-    'Payment status'
+    'Status'
   ];
+
+  if (withPayments) {
+    columns.push('Payment status');
+  }
 
   if (manageable) {
     columns.push('Action');
@@ -116,7 +127,7 @@ const VisitTable = ({ data, manageable = false }: VisitTableProps) => {
       rowsPerPage={data.visits.length}
       name="visitTable"
       columns={columns}
-      rows={createVisitRows(data, manageable)}
+      rows={createVisitRows(data, manageable, withPayments)}
     />
   );
 };

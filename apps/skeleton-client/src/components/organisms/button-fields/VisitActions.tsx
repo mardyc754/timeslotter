@@ -1,0 +1,43 @@
+'use client';
+
+import { VisitDataContext } from '@/providers/VisitDataProvider';
+import { useContext } from 'react';
+
+import { getPaymentStatus, getStatusFromVisitParts } from '@/utils/visitUtils';
+
+import { PaymentStatus, ReservationStatus } from '@/types/enums';
+
+import {
+  CancelVisitButton,
+  ChangeVisitDateButton,
+  PayForVisitDialog
+} from '../dialogs';
+
+const VisitActions = () => {
+  const { visitData } = useContext(VisitDataContext);
+
+  const visitStatus = getStatusFromVisitParts(visitData?.visitParts ?? []);
+  const paymentStatus = visitData
+    ? getPaymentStatus(visitData)
+    : PaymentStatus.UNKNOWN;
+
+  const canChangeVisitData =
+    !!visitData &&
+    ![
+      ReservationStatus.CANCELLED,
+      ReservationStatus.CLOSED,
+      ReservationStatus.UNKNOWN
+    ].includes(visitStatus);
+
+  return (
+    <>
+      <ChangeVisitDateButton disabled={!visitData?.canDateBeChanged} />
+      <CancelVisitButton disabled={canChangeVisitData} />
+      {paymentStatus !== PaymentStatus.PAID && canChangeVisitData && (
+        <PayForVisitDialog />
+      )}
+    </>
+  );
+};
+
+export default VisitActions;

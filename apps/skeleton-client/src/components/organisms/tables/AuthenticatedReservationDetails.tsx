@@ -9,10 +9,12 @@ import ReservationDetails from './ReservationDetails';
 
 type AuthenticatedReservationDetailsProps = {
   reservationData: ReservationWithExtendedVisits;
+  withPayments?: boolean;
 };
 
 export const AuthenticatedReservationDetails = ({
-  reservationData
+  reservationData,
+  withPayments = false
 }: AuthenticatedReservationDetailsProps) => {
   const { hasAccess } = useAuth((user) => {
     return !!reservationData.bookerId && user.id === reservationData.bookerId;
@@ -21,6 +23,10 @@ export const AuthenticatedReservationDetails = ({
   const { data } = useReservation(reservationData?.name);
 
   return (
-    <ReservationDetails data={data ?? reservationData} manageable={hasAccess} />
+    <ReservationDetails
+      data={data ?? reservationData}
+      manageable={hasAccess}
+      withPayments={withPayments}
+    />
   );
 };

@@ -16,6 +16,7 @@ import { prepareVisitParts } from '@/stores/orderService/utils';
 type OrderServiceFormSubmitProps = {
   onSuccess?: VoidFunction | undefined;
   resetFormOnSubmit?: boolean;
+  redirectOnSubmit?: boolean;
 };
 export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
   const queryClient = useQueryClient();
@@ -56,20 +57,24 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
       setReservation(data);
 
       await queryClient.invalidateQueries({ queryKey: reservation.all });
-      // router.push(`/order-service/success?reservationName=${data.name}`);
 
       if (props?.resetFormOnSubmit) {
         resetOrderServiceForm();
       }
 
-      // useOrderServiceFormStore.persist.clearStorage();
+      if (props?.redirectOnSubmit) {
+        router.push(`/order-service/success?reservationName=${data.name}`);
+        useOrderServiceFormStore.persist.clearStorage();
+      }
 
       toast.dismiss();
 
       props?.onSuccess?.();
     },
     onError: (error) => {
-      // router.push(`/order-service/error?message=${error.message}`);
+      if (props?.redirectOnSubmit) {
+        router.push(`/order-service/error?message=${error.message}`);
+      }
       toast.dismiss();
       toast.error('Error creating reservation');
     }

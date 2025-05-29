@@ -2,6 +2,7 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { fetchCompanyData } from '@/server/companyData';
 import { fetchReservationDetails } from '@/server/prefetchReservationData';
 
 import { getAllReservations } from '@/api/reservation';
@@ -29,6 +30,8 @@ export default async function ReservationPage({
     awaitedParams.name
   );
 
+  const { companyData } = await fetchCompanyData(1); // TODO: get company id from user data
+
   if (!reservationData || Object.keys(reservationData).length === 0) {
     return notFound();
   }
@@ -37,7 +40,10 @@ export default async function ReservationPage({
     <HydrationBoundary state={dehydratedState}>
       <div className="p-16">
         <Heading1>Reservation details</Heading1>
-        <AuthenticatedReservationDetails reservationData={reservationData} />
+        <AuthenticatedReservationDetails
+          reservationData={reservationData}
+          withPayments={!!companyData?.hasPaymentGateway}
+        />
       </div>
     </HydrationBoundary>
   );

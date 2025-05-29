@@ -1,8 +1,6 @@
 import { omit } from 'lodash';
 import { type StateCreator } from 'zustand';
 
-import { initialCleaningDetailsFormData } from '@/constants/orderServiceForm';
-
 import {
   type BasicServiceData,
   type OrderedService,
@@ -49,6 +47,16 @@ interface CleaningDetailsSliceData {
   orderedServices: (OrderedService | undefined)[];
   cleaningFrequencyDisplayData: CleaningFrequencyData | null;
 }
+
+const initialCleaningDetailsFormData = {
+  numberOfUnits: 0,
+  includeDetergents: false,
+  cleaningFrequency: null,
+  startDate: null,
+  hourDate: null,
+  extraServices: [] as (number | undefined)[]
+} as const;
+
 export interface CleaningDetailsSlice extends CleaningDetailsSliceData {
   availableEmployees: EmployeeAvailabilityData[];
   isReservationAvailable: boolean;

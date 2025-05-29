@@ -6,9 +6,8 @@ import { useShallow } from 'zustand/react/shallow';
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
 import { useAuth } from '@/hooks/auth/useAuth';
-import { useContactDetailsForm } from '@/hooks/orderServiceForm/useContactDetailsForm';
+import { useContactDetailsFormSubmit } from '@/hooks/orderServiceForm/useContactDetailsFormSubmit';
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
-import { useOrderServiceFormSubmit } from '@/hooks/orderServiceForm/useOrderServiceFormSubmit';
 
 import { Heading3 } from '@/components/atoms/typography/headings';
 import { TextArea, Textfield } from '@/components/molecules/form-fields';
@@ -16,24 +15,20 @@ import PhoneNumberInput from '@/components/molecules/form-fields/PhoneNumberInpu
 
 import { StepButtons } from '../form-fields';
 
-const ContactDetailsForm = () => {
-  const { currentUser } = useAuth();
-  const { onSubmit: createReservation } = useOrderServiceFormSubmit({
-    onSuccess: () => {
-      onChangeStep(3);
-    }
-  });
+type ContactDetailsFormProps = {
+  createReservationOnSubmit?: boolean;
+};
 
+const ContactDetailsForm = ({
+  createReservationOnSubmit = false
+}: ContactDetailsFormProps) => {
+  const { currentUser } = useAuth();
   const { onChangeStep } = useOrderServiceFormNavigation();
-  const {
-    methods,
-    errors,
-    onSubmit: validateContactDetailsData
-  } = useContactDetailsForm({
-    onSuccess: () => {
-      createReservation();
-    }
-  });
+
+  const { validateContactDetailsData, methods, errors } =
+    useContactDetailsFormSubmit({
+      createReservationOnSubmit
+    });
 
   const { onChangeClientData, onChangeAddressData, onChangeExtraInfo } =
     useOrderServiceFormStore(

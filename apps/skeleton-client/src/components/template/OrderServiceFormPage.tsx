@@ -2,12 +2,6 @@
 
 import { useMemo } from 'react';
 
-import {
-  configureDetailsIndicatorData,
-  contactDetailsIndicatorData,
-  paymentIndicatorData,
-  summaryIndicatorData
-} from '@/constants/orderServiceForm';
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
 import type { Service } from '@/schemas/api/services';
@@ -22,53 +16,74 @@ import { SummarySection } from '@/components/organisms/layout';
 import {
   CleaningDetailsForm,
   ContactDetailsForm,
-  OrderServiceCheckoutForm
+  OrderServiceCheckoutForm,
+  SummaryForm
 } from '../organisms/forms';
 
 type OrderCleaningFormPageProps = {
   currentStep: number;
   data: Service;
+  withPaymentForm?: boolean;
 };
 
-function getCurrentStepComponent(index: number, data: Service) {
+function getCurrentStepComponent(
+  index: number,
+  data: Service,
+  withPaymentForm: boolean
+) {
   let componentData;
 
   switch (index) {
     case 2:
       componentData = {
         heading: 'Contact details',
-        stepIndicatorData: contactDetailsIndicatorData,
-        stepComponent: () => <ContactDetailsForm />
+        stepColorClasses: ['bg-cyan-200', 'bg-cyan-500', 'bg-slate-200'],
+        stepComponent: () => (
+          <ContactDetailsForm createReservationOnSubmit={withPaymentForm} />
+        )
       };
       break;
     case 3:
-      componentData = {
-        heading: 'Payment',
-        stepIndicatorData: paymentIndicatorData,
-        stepComponent: () => <OrderServiceCheckoutForm />
-      };
-      // componentData = {
-      //   heading: 'Summary',
-      //   stepIndicatorData: summaryIndicatorData,
-      //   stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
-      // };
+      componentData = withPaymentForm
+        ? {
+            heading: 'Payment',
+            stepColorClasses: ['bg-cyan-200', 'bg-slate-200', 'bg-cyan-500'],
+            stepComponent: () => <OrderServiceCheckoutForm />
+          }
+        : {
+            heading: 'Summary',
+            stepColorClasses: ['bg-cyan-200', 'bg-slate-200', 'bg-cyan-500'],
+            stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
+          };
       break;
     case 1:
     default:
       componentData = {
         heading: 'Configure details',
-        stepIndicatorData: configureDetailsIndicatorData,
+        stepColorClasses: ['bg-cyan-500', 'bg-cyan-200', 'bg-slate-200'],
         stepComponent: () =>
           data ? <CleaningDetailsForm data={data} /> : <></>
       };
   }
 
-  return componentData;
+  const stepNames = withPaymentForm
+    ? ['Select service', 'Contact details', 'Payment']
+    : ['Select service', 'Contact details', 'Summary'];
+
+  return {
+    heading: componentData.heading,
+    stepComponent: componentData.stepComponent,
+    stepIndicatorData: stepNames.map((name, i) => ({
+      name,
+      rectangleColorClass: componentData.stepColorClasses[i]!
+    }))
+  };
 }
 
 export const OrderServiceFormPage = ({
   currentStep,
-  data
+  data,
+  withPaymentForm = false
 }: OrderCleaningFormPageProps) => {
   const { serviceIdChecked } = useOrderServicePageLoading({
     data,
@@ -80,7 +95,7 @@ export const OrderServiceFormPage = ({
     stepIndicatorData,
     stepComponent: StepComponent
   } = useMemo(
-    () => getCurrentStepComponent(currentStep, data),
+    () => getCurrentStepComponent(currentStep, data, withPaymentForm),
     [currentStep, data]
   );
 
@@ -96,7 +111,7 @@ export const OrderServiceFormPage = ({
           <Heading1>{heading}</Heading1>
           {serviceIdChecked && <StepComponent />}
         </div>
-        {currentStep < 4 && (
+        {(currentStep < 3 || (currentStep === 3 && withPaymentForm)) && (
           <div className="py-16 md:min-w-[24rem]">
             <SummarySection data={summaryData} totalCost={totalCost} />
           </div>
