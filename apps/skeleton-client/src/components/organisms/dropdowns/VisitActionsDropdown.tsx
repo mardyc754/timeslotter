@@ -11,15 +11,11 @@ import {
   DropdownMenuTrigger
 } from '@/components/shadcn/ui/dropdown-menu';
 
-import { getPaymentStatus, getStatusFromVisitParts } from '@/utils/visitUtils';
+import { getStatusFromVisitParts } from '@/utils/visitUtils';
 
-import { PaymentStatus, ReservationStatus } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
-import {
-  CancelVisitButton,
-  ChangeVisitDateButton,
-  PayForVisitDialog
-} from '../dialogs';
+import { CancelVisitButton, ChangeVisitDateButton } from '../dialogs';
 
 export const VisitActionsDropdown = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -42,9 +38,6 @@ export const VisitActionsDropdown = () => {
   const { visitData } = use(VisitDataContext);
 
   const visitStatus = getStatusFromVisitParts(visitData?.visitParts ?? []);
-  const paymentStatus = visitData
-    ? getPaymentStatus(visitData)
-    : PaymentStatus.UNKNOWN;
 
   const canChangeVisitData =
     !!visitData &&
@@ -86,14 +79,6 @@ export const VisitActionsDropdown = () => {
           onSelect={handleDialogItemSelect}
           dialogProps={{ onOpenChange: handleDialogItemOpenChange }}
         />
-        {paymentStatus !== PaymentStatus.PAID && canChangeVisitData && (
-          <PayForVisitDialog
-            variant="ghost"
-            component={DropdownMenuItem}
-            onSelect={handleDialogItemSelect}
-            dialogProps={{ onOpenChange: handleDialogItemOpenChange }}
-          />
-        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

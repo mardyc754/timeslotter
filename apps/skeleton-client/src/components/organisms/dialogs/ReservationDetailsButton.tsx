@@ -58,7 +58,7 @@ const ReservationDetailsButton = ({
         <Spinner caption="Loading reservation data..." />
       ) : (
         <div className="space-y-4 overflow-auto p-4 md:max-h-[60vh]">
-          <ReservationDetails data={data} expandVisitDetails />
+          <ReservationDetails data={data} />
         </div>
       )}
       <DialogFooter>

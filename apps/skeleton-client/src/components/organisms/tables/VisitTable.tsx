@@ -12,11 +12,14 @@ import {
   getVisitStartEndDates
 } from '@/utils/visitUtils';
 
+import { PaymentStatus } from '@/types/enums';
+
 import {
   displayDatesAsTimeslot,
   extractDateStringFromDate
 } from '@timeslotter/date-utils';
 
+import { PayForVisitDialog } from '../dialogs';
 import { VisitActionsDropdown } from '../dropdowns/VisitActionsDropdown';
 import { AssignedEmployeesList } from '../mixed/AssignedEmployeesList';
 import DataTable from './DataTable';
@@ -35,10 +38,25 @@ function createVisitRows(data: ReservationWithExtendedVisits) {
       cost: visit.payment.amount
         ? `${visit.payment.amount.toFixed(2)} PLN`
         : 'N/A',
-      // assignedEmployees: visit.employees,
-      status: visitStatus,
-      paymentStatus: visit.payment.status,
       assignedEmployees: <AssignedEmployeesList data={visit} />,
+      status: visitStatus,
+      paymentStatus:
+        visit.payment.status === PaymentStatus.NOT_PAID ? (
+          <VisitDataContext.Provider
+            value={{
+              visitData: visit,
+              reservationName: data.name,
+              services: data.services
+            }}
+          >
+            <PayForVisitDialog />
+          </VisitDataContext.Provider>
+        ) : (
+          <StatusIndicator
+            statusSource={paymentStatusMap}
+            status={visit.payment.status}
+          />
+        ),
       action: (
         <VisitDataContext.Provider
           value={{
@@ -66,12 +84,6 @@ function createVisitRows(data: ReservationWithExtendedVisits) {
         statusSource={reservationStatusMap}
         status={row.status}
       />
-    ),
-    paymentStatus: (
-      <StatusIndicator
-        statusSource={paymentStatusMap}
-        status={row.paymentStatus}
-      />
     )
   }));
 }
@@ -87,9 +99,9 @@ const VisitTable = ({ data }: VisitTableProps) => {
     'Hour',
     'Detergents included',
     'Cost',
+    'Assigned employees',
     'Status',
     'Payment status',
-    'Assigned employees',
     'Actions'
   ];
 

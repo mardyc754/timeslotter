@@ -89,20 +89,22 @@ const DataTable = ({
       </div>
       <div className="flex justify-between space-x-2 py-4">
         <div className="flex items-center space-x-2">{leftButtonSlot}</div>
-        <div className="flex space-x-2">
-          <Button
-            onClick={() => setCurrentPageIndex((prev) => prev - 1)}
-            disabled={currentPageIndex === 0}
-          >
-            Previous
-          </Button>
-          <Button
-            onClick={() => setCurrentPageIndex((prev) => prev + 1)}
-            disabled={currentPageIndex === totalPages - 1}
-          >
-            Next
-          </Button>
-        </div>
+        {totalPages > 1 && (
+          <div className="flex space-x-2">
+            <Button
+              onClick={() => setCurrentPageIndex((prev) => prev - 1)}
+              disabled={currentPageIndex === 0}
+            >
+              Previous
+            </Button>
+            <Button
+              onClick={() => setCurrentPageIndex((prev) => prev + 1)}
+              disabled={currentPageIndex === totalPages - 1}
+            >
+              Next
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );
