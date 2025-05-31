@@ -2,7 +2,8 @@ import { Company } from '@/schemas/api/company';
 import {
   NotificationEvent,
   emailNotificationConfigSchema,
-  emailServerConfigSchema
+  emailServerConfigSchema,
+  nullableEmailNotificationConfigSchema
 } from '@/schemas/api/emailNotification';
 import { basicError } from '@/schemas/common';
 import {
@@ -46,7 +47,7 @@ export const getEmailNotificationConfigByCompanyAndEventId = async (
   return await handleFetchingData({
     path: `email-notifications/config/${companyId}/${notificationEventId}`,
     method: 'get',
-    successSchema: emailNotificationConfigSchema,
+    successSchema: nullableEmailNotificationConfigSchema,
     errorSchema: basicError
   });
 };

@@ -32,9 +32,11 @@ export class EmailNotificationService {
     companyId: Company['id'],
     notificationEventId: NotificationEvent['id']
   ) {
-    return await this.prisma.emailNotification.findFirst({
-      where: { companyId, notificationEventId }
-    });
+    return (
+      (await this.prisma.emailNotification.findFirst({
+        where: { companyId, notificationEventId }
+      })) ?? null
+    );
   }
 
   public async createOrUpdateEmailNotificationConfig(

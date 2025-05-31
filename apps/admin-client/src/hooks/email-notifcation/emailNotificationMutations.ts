@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
-import { emailNotificationEvent } from '@/constants/queryKeys';
+import { company, emailNotificationEvent } from '@/constants/queryKeys';
 
 import { changeEmailNotificationConfig } from '@/api/emailNotification';
 import { ResponseError } from '@/api/errors/ResponseError';

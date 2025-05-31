@@ -23,18 +23,21 @@ type SMSNotificationEventProps = {
   companyData: Company;
   notificationEventId: NotificationEvent['id'];
   notificationEventName: NotificationEvent['name'];
+  smsNotificationData?: SmsNotificationData;
 };
 
 export const SMSNotificationEventForm = ({
   companyData,
   notificationEventId,
+  smsNotificationData,
   notificationEventName
 }: SMSNotificationEventProps) => {
   const methods = useForm<SmsNotificationData>({
     resolver: smsNotificationEventResolver,
-    defaultValues: companyData.smsNotifications.find(
-      (event) => event.id === notificationEventId
-    )
+    defaultValues: {
+      notificationEventId,
+      ...smsNotificationData
+    }
   });
 
   const {
