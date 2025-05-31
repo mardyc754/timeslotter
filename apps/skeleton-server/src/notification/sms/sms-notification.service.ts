@@ -9,8 +9,10 @@ import { NotificationEvent } from '../events/notification.event';
 import { ReservationCancelledEvent } from '../events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from '../events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from '../events/reservation-created.event';
+import { ReservationPaidEvent } from '../events/reservation-paid.event';
 import { VisitCancelledEvent } from '../events/visit-cancelled.event';
 import { VisitDataChangedEvent } from '../events/visit-data-changed.event';
+import { VisitPaidEvent } from '../events/visit-paid.event';
 import { VisitPartCancelledEvent } from '../events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
 import { SmsParameters } from './notifiers/types';
@@ -69,6 +71,18 @@ export class SmsNotificationService {
     );
   };
 
+  reservationPaid = async (payload: ReservationPaidEvent) => {
+    return await this.getSmsData(payload, NotificationType.RESERVATION_PAID, {
+      reservationCode: payload.reservationName,
+      reservationStartDate: displayDateWithHours(
+        payload.visits[0].visitParts[0].startDate
+      ),
+      reservationEndDate: displayDateWithHours(
+        payload.visits[0].visitParts[0].endDate
+      )
+    });
+  };
+
   reservationConfirmed = async (payload: ReservationConfirmedEvent) => {
     return await this.getSmsData(
       payload,
@@ -114,6 +128,16 @@ export class SmsNotificationService {
         visitStatus: payload.newStatus
       }
     );
+  };
+
+  visitPaid = async (payload: VisitPaidEvent) => {
+    return await this.getSmsData(payload, NotificationType.VISIT_PAID, {
+      reservationCode: payload.reservationName,
+      visitStartDate: displayDateWithHours(
+        payload.visit.visitParts[0].startDate
+      ),
+      visitEndDate: displayDateWithHours(payload.visit.visitParts[0].endDate)
+    });
   };
 
   visitDataChanged = async (payload: VisitDataChangedEvent) => {

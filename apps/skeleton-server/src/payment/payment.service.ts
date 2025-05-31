@@ -1,16 +1,31 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { visitEvent } from '@/notification/base/constants';
+import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  NotFoundException
+} from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Company, PaymentStatus } from '@prisma/client';
 import { decrypt } from '@timeslotter/cryptography';
 import stripeModule, { Stripe } from 'stripe';
 
 import { PrismaService } from '@/common/prisma.service';
+import {
+  selectClientWithCompany,
+  visitPartWithEmployeeAndService
+} from '@/common/prismaQuery';
 
 import { CreateCheckoutSessionData } from '@/schemas/payment';
 
 @Injectable()
 export class PaymentService {
   private logger = new Logger(PaymentService.name);
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private eventEmitter: EventEmitter2
+  ) {}
 
   private async getStripe(companyId: Company['id']) {
     const stripeGatewayConfig = await this.prisma.stripeGatewayConfig.findFirst(
@@ -56,15 +71,41 @@ export class PaymentService {
       return null;
     }
 
+    const serviceSummaryMap = new Map<
+      number,
+      { serviceId: number; price: number; quantity: number; priceId?: string }
+    >();
+
+    for (const visit of visits) {
+      for (const part of visit.visitParts) {
+        const serviceId = part.service.id;
+
+        if (!serviceSummaryMap.has(serviceId)) {
+          serviceSummaryMap.set(serviceId, {
+            serviceId,
+            price: 0,
+            priceId: part.service.unit?.stripePriceId ?? undefined,
+            quantity: 0
+          });
+        }
+
+        const current = serviceSummaryMap.get(serviceId)!;
+        current.price += part.cost;
+        current.quantity += part.numberOfUnits;
+      }
+    }
+
+    const serviceSummary = Array.from(serviceSummaryMap.values()).filter(
+      (item) => !!item.priceId
+    );
+
     return await this.handleStripeTransaction(companyId, async (stripe) => {
       const session = await stripe.checkout.sessions.create({
         ui_mode: 'embedded',
-        line_items: visits[0].visitParts.map((visitPart) => {
-          return {
-            price: visitPart.service.unit?.stripePriceId as string,
-            quantity: visitPart.numberOfUnits
-          };
-        }),
+        line_items: serviceSummary.map(({ priceId, quantity }) => ({
+          price: priceId,
+          quantity
+        })),
         mode: 'payment', // TODO: handle recurring payments
         redirect_on_completion: 'never', // the frontend will handle the redirect
         // return_url: `${process.env.FRONTEND_BASE_URL}/order-service/success?session_id={CHECKOUT_SESSION_ID}`
@@ -110,6 +151,15 @@ export class PaymentService {
     stripeSignature: string,
     body: string | Buffer
   ) {
+    if (!stripeSignature || !body) {
+      this.logger.error(
+        `Stripe webhook signature or body is missing for company ${companyId}`
+      );
+      throw new BadRequestException(
+        `Stripe webhook signature or body is missing for company ${companyId}`
+      );
+    }
+
     const stripeGatewayConfig = await this.prisma.stripeGatewayConfig.findFirst(
       {
         where: {
@@ -127,9 +177,10 @@ export class PaymentService {
 
     const stripe = await this.getStripe(companyId);
 
-    if (!stripe || !stripeSignature || !body) {
-      this.logger.error(`Stripe webhook not found for company ${companyId}`);
-      return null;
+    if (!stripe) {
+      throw new NotFoundException(
+        `Stripe webhook not found for company ${companyId}`
+      );
     }
 
     let event: Stripe.Event;
@@ -182,6 +233,43 @@ export class PaymentService {
           }
         });
 
+        const paidVisits = await this.prisma.visit.findMany({
+          where: {
+            id: { in: visitIds },
+            reservation: {
+              client: {
+                companyId
+              }
+            }
+          },
+          include: {
+            payment: {
+              select: {
+                status: true
+              }
+            },
+            visitParts: visitPartWithEmployeeAndService,
+            reservation: {
+              include: {
+                client: selectClientWithCompany
+              }
+            }
+          }
+        });
+
+        // TODO: differentiate between created visit and reservation
+        // just in case not to create 52 notifications for each visit :)
+        paidVisits.slice(0, 1).forEach((visit) => {
+          this.eventEmitter.emit(
+            visitEvent.paid,
+            new VisitPaidEvent(
+              visit.reservation.client,
+              visit,
+              visit.reservation.client.company,
+              visit.reservation.name
+            )
+          );
+        });
         // Fulfill the purchase...
         this.logger.log('Payment was successful');
         break;

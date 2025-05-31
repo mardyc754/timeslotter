@@ -10,9 +10,11 @@ INSERT INTO "public"."Frequency" ("name", "value") VALUES
 
 INSERT INTO "public"."NotificationEvent" ("name") VALUES
   ('Reservation created'),
+  ('Reservation paid'),
   ('Reservation confirmed'),
   ('Reservation cancelled'),
   ('Visit status changed'),
+  ('Visit paid'),
   ('Visit data changed'),
   ('Visit cancelled'),
   ('Visit part cancelled');

@@ -5,7 +5,11 @@ import { Reservation, Status, type Visit, VisitPart } from '@prisma/client';
 import { omit } from 'lodash';
 
 import { PrismaService } from '@/common/prisma.service';
-import { selectEmployee, serviceWithUnit } from '@/common/prismaQuery';
+import {
+  selectClientWithCompany,
+  selectEmployee,
+  serviceWithUnit
+} from '@/common/prismaQuery';
 
 @Injectable()
 export class VisitPartService {
@@ -54,17 +58,7 @@ export class VisitPartService {
             reservation: {
               select: {
                 name: true,
-                client: {
-                  select: {
-                    id: true,
-                    email: true,
-                    companyId: true,
-                    company: true,
-                    firstName: true,
-                    lastName: true,
-                    phone: true
-                  }
-                }
+                client: selectClientWithCompany
               }
             }
           }

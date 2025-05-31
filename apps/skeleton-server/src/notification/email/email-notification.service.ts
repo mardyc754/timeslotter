@@ -4,8 +4,10 @@ import {
   ReservationCancelled,
   ReservationConfirmed,
   ReservationCreated,
+  ReservationPaid,
   VisitCancelled,
   VisitDataChanged,
+  VisitPaid,
   VisitPartCancelled,
   VisitStatusChanged
 } from '@timeslotter/email-templates';
@@ -24,8 +26,10 @@ import { NotificationEvent } from '../events/notification.event';
 import { ReservationCancelledEvent } from '../events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from '../events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from '../events/reservation-created.event';
+import { ReservationPaidEvent } from '../events/reservation-paid.event';
 import { VisitCancelledEvent } from '../events/visit-cancelled.event';
 import { VisitDataChangedEvent } from '../events/visit-data-changed.event';
+import { VisitPaidEvent } from '../events/visit-paid.event';
 import { VisitPartCancelledEvent } from '../events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
 
@@ -83,6 +87,20 @@ export class EmailNotificationService {
     );
   };
 
+  reservationPaid = async (payload: ReservationPaidEvent) => {
+    return await this.getEmailData(
+      payload,
+      NotificationType.RESERVATION_PAID,
+      ReservationPaid({
+        reservationName: payload.reservationName,
+        clientData: payload.clientData,
+        visits: payload.visits.map(convertPriceToNumberFromVisit),
+        frequency: payload.frequency,
+        companyData: payload.companyData
+      })
+    );
+  };
+
   reservationConfirmed = async (payload: ReservationConfirmedEvent) => {
     return await this.getEmailData(
       payload,
@@ -120,6 +138,19 @@ export class EmailNotificationService {
         visitData: convertPriceToNumberFromVisit(payload.visit),
         companyData: payload.companyData,
         newStatus: payload.newStatus
+      })
+    );
+  };
+
+  visitPaid = async (payload: VisitPaidEvent) => {
+    return await this.getEmailData(
+      payload,
+      NotificationType.VISIT_PAID,
+      // TODO: change template
+      VisitPaid({
+        reservationName: payload.reservationName,
+        visitData: convertPriceToNumberFromVisit(payload.visit),
+        companyData: payload.companyData
       })
     );
   };

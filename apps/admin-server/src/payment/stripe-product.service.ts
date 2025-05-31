@@ -1,12 +1,14 @@
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
-import { Company } from '@prisma/client';
+import { Company, Service } from '@prisma/client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
-import stripeModule from 'stripe';
+import stripeModule, { Stripe } from 'stripe';
 
 import { PrismaService } from '@/common/prisma.service';
 import { ServiceWithUnit } from '@/common/prismaTypes';
 
 import { PaymentGatewayConfigData } from '@/schemas/company';
+
+import { serviceUnit } from '@/queries/serviceQuery';
 
 @Injectable()
 export class StripeProductService {
@@ -61,6 +63,27 @@ export class StripeProductService {
       } catch (error) {
         this.logger.error(`Error creating service: ${error}`);
         throw error;
+      }
+    });
+  }
+
+  async updateStripeProductId(
+    createdService: Service,
+    createdServicePaymentInfo: Stripe.Product
+  ) {
+    return await this.prisma.service.update({
+      where: { id: createdService.id },
+      data: {
+        stripeProductId: createdServicePaymentInfo.id,
+        unit: {
+          update: {
+            stripePriceId:
+              createdServicePaymentInfo.default_price?.toString() ?? null
+          }
+        }
+      },
+      include: {
+        ...serviceUnit
       }
     });
   }

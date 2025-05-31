@@ -1,3 +1,12 @@
+export type Status =
+  | "TO_BE_CONFIRMED"
+  | "ACTIVE"
+  | "CLOSED"
+  | "TO_BE_CANCELLED"
+  | "CANCELLED";
+
+export type PaymentStatus = "NOT_PAID" | "PAID";
+
 export type Employee = {
   id: number;
   firstName: string;
@@ -40,6 +49,8 @@ export type VisitPart = {
 
 export type Visit = {
   id: number;
+  status: Status;
+  paymentStatus?: PaymentStatus;
   visitParts: VisitPart[];
 };
 

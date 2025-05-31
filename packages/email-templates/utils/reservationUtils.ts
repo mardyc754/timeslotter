@@ -1,4 +1,4 @@
-import { FrequencyValue, Visit } from "./types";
+import { FrequencyValue, PaymentStatus, Status, Visit } from "./types";
 
 function formatDate(date: Date | undefined) {
   return date ? date.toLocaleString() : "--.--.----, --:--";
@@ -45,4 +45,23 @@ export function getFrequencyDescription(frequency: FrequencyValue) {
     ONCE_A_MONTH: "Once a month",
   };
   return reservationFrequencyMap[frequency];
+}
+
+export function getStatusDescription(status: Status) {
+  const statusMap = {
+    TO_BE_CONFIRMED: "To be confirmed",
+    ACTIVE: "Active",
+    CLOSED: "Closed",
+    TO_BE_CANCELLED: "To be cancelled",
+    CANCELLED: "Cancelled",
+  };
+  return statusMap[status];
+}
+
+export function getPaymentStatusDescription(paymentStatus: PaymentStatus) {
+  const statusMap = {
+    NOT_PAID: "Unpaid",
+    PAID: "Paid",
+  };
+  return statusMap[paymentStatus];
 }

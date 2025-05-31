@@ -1,22 +1,19 @@
 import { Company, Reservation } from '@prisma/client';
 
-import {
-  ClientData,
-  VisitWithVisitPartsWithServices
-} from '@/common/prismaTypes';
+import { ClientData, NotificationVisit } from '@/common/prismaTypes';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from './notification.event';
 
 export class VisitStatusChangedEvent extends NotificationEvent {
-  visit: VisitWithVisitPartsWithServices;
+  visit: NotificationVisit;
   reservationName: Reservation['name'];
   clientData: ClientData;
   newStatus: string;
 
   constructor(
     clientData: ClientData,
-    visit: VisitWithVisitPartsWithServices,
+    visit: NotificationVisit,
     companyData: Company,
     reservationName: Reservation['name'],
     newStatus: string

@@ -1,4 +1,6 @@
 import { NotificationEvent } from '@/notification/events/notification.event';
+import { ReservationPaidEvent } from '@/notification/events/reservation-paid.event';
+import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
 import { Injectable, Logger } from '@nestjs/common';
 
 import { ReservationCancelledEvent } from '../../events/reservation-cancelled.event';
@@ -35,7 +37,6 @@ export class ClientSmsNotifier extends SmsNotifier {
       return;
     }
 
-    const from = '+48123456789'; // TODO: get from config
     const { body } = result;
     const { to, companyId } = payloadSendData;
 
@@ -46,15 +47,20 @@ export class ClientSmsNotifier extends SmsNotifier {
       return;
     }
 
-    this.logger.verbose(`Sending SMS from ${from} to ${to}`);
-    this.logger.log(body);
-
     return await this.smsConfigService.sendSms(to, body, companyId);
   }
 
   async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.reservationCreated,
+      payload,
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
+    );
+  }
+
+  async informAboutPaidReservation(payload: ReservationPaidEvent) {
+    await this.sendSmsIfEnabled(
+      this.smsNotificationService.reservationPaid,
       payload,
       { to: payload.clientData.phone, companyId: payload.companyData.id }
     );
@@ -79,6 +85,14 @@ export class ClientSmsNotifier extends SmsNotifier {
   async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitStatusChanged,
+      payload,
+      { to: payload.clientData.phone, companyId: payload.companyData.id }
+    );
+  }
+
+  async informAboutPaidVisit(payload: VisitPaidEvent) {
+    await this.sendSmsIfEnabled(
+      this.smsNotificationService.visitPaid,
       payload,
       { to: payload.clientData.phone, companyId: payload.companyData.id }
     );

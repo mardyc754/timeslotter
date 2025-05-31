@@ -64,6 +64,8 @@ ReservationCreated.PreviewProps = {
   visits: [
     {
       id: 1,
+      status: "ACTIVE",
+      paymentStatus: "NOT_PAID",
       visitParts: visitPartFixtures,
     },
   ],

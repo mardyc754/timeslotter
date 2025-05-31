@@ -1,7 +1,6 @@
 import { StripeProductService } from '@/payment/stripe-product.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Service } from '@prisma/client';
-import Stripe from 'stripe';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -36,27 +35,6 @@ export class ServiceService {
     private prisma: PrismaService,
     private readonly stripeProductService: StripeProductService
   ) {}
-
-  private async updateStripeProductId(
-    createdService: Service,
-    createdServicePaymentInfo: Stripe.Product
-  ) {
-    return await this.prisma.service.update({
-      where: { id: createdService.id },
-      data: {
-        stripeProductId: createdServicePaymentInfo.id,
-        unit: {
-          update: {
-            stripePriceId:
-              createdServicePaymentInfo.default_price?.toString() ?? null
-          }
-        }
-      },
-      include: {
-        ...serviceUnit
-      }
-    });
-  }
 
   public async getServiceById(id: Service['id']) {
     const service = await this.prisma.service.findUnique(
@@ -127,11 +105,12 @@ export class ServiceService {
       });
     });
 
+    // update payment info for the created service if the payment gateway is configured
     const createdServicePaymentInfo =
       await this.stripeProductService.createService(createdService, 1);
 
     if (createdServicePaymentInfo) {
-      createdService = await this.updateStripeProductId(
+      createdService = await this.stripeProductService.updateStripeProductId(
         createdService,
         createdServicePaymentInfo
       );
@@ -204,13 +183,17 @@ export class ServiceService {
       }
     });
 
+    // update payment info for the created service if the payment gateway is configured
     const servicePaymentInfo = await this.stripeProductService.updateService(
       service,
       existingService.company.id
     );
 
     if (servicePaymentInfo) {
-      service = await this.updateStripeProductId(service, servicePaymentInfo);
+      service = await this.stripeProductService.updateStripeProductId(
+        service,
+        servicePaymentInfo
+      );
     }
 
     return getResponseServiceData(service);

@@ -2,11 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 
 import { Notifier } from './base/Notifier';
+import { reservationEvent, visitEvent, visitPartEvent } from './base/constants';
 import { ClientEmailNotifier } from './email/notifiers/client-email.notifier';
 import { EmployeeEmailNotifier } from './email/notifiers/employee-email.notifier';
 import { ReservationCancelledEvent } from './events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from './events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from './events/reservation-created.event';
+import { ReservationPaidEvent } from './events/reservation-paid.event';
 import { VisitCancelledEvent } from './events/visit-cancelled.event';
 import { VisitDataChangedEvent } from './events/visit-data-changed.event';
 import { VisitPartCancelledEvent } from './events/visit-part-cancelled.event';
@@ -48,7 +50,7 @@ export class NotificationListener {
     }
   }
 
-  @OnEvent('reservation.created')
+  @OnEvent(reservationEvent.created)
   async handleReservationCreatedEvent(payload: ReservationCreatedEvent) {
     await this.invokeMethodOnNotifiers(
       'informAboutCreatedReservation',
@@ -56,7 +58,12 @@ export class NotificationListener {
     );
   }
 
-  @OnEvent('reservation.confirmed')
+  @OnEvent(reservationEvent.paid)
+  async handleReservationPaidEvent(payload: ReservationPaidEvent) {
+    await this.invokeMethodOnNotifiers('informAboutPaidReservation', payload);
+  }
+
+  @OnEvent(reservationEvent.confirmed)
   async handleReservationConfirmedEvent(payload: ReservationConfirmedEvent) {
     await this.invokeMethodOnNotifiers(
       'informAboutConfirmedReservation',
@@ -64,7 +71,7 @@ export class NotificationListener {
     );
   }
 
-  @OnEvent('reservation.cancelled')
+  @OnEvent(reservationEvent.cancelled)
   async handleReservationCancelledEvent(payload: ReservationCancelledEvent) {
     await this.invokeMethodOnNotifiers(
       'informAboutCancelledReservation',
@@ -73,7 +80,7 @@ export class NotificationListener {
   }
 
   // TODO: we don't have a handler for this event yet or maybe we don't need it
-  @OnEvent('visit.status.changed')
+  @OnEvent(visitEvent.statusChanged)
   async handleVisitStatusChangedEvent(payload: VisitStatusChangedEvent) {
     await this.invokeMethodOnNotifiers(
       'informAboutChangedVisitStatus',
@@ -81,17 +88,22 @@ export class NotificationListener {
     );
   }
 
-  @OnEvent('visit.data.changed')
+  @OnEvent(visitEvent.paid)
+  async handleVisitPaidEvent(payload: ReservationCreatedEvent) {
+    await this.invokeMethodOnNotifiers('informAboutPaidVisit', payload);
+  }
+
+  @OnEvent(visitEvent.dataChanged)
   async handleVisitDataChangedEvent(payload: VisitDataChangedEvent) {
     await this.invokeMethodOnNotifiers('informAboutChangedVisitData', payload);
   }
 
-  @OnEvent('visit.cancelled')
+  @OnEvent(visitEvent.cancelled)
   async handleVisitCancelledEvent(payload: VisitCancelledEvent) {
     await this.invokeMethodOnNotifiers('informAboutCancelledVisit', payload);
   }
 
-  @OnEvent('visitPart.cancelled')
+  @OnEvent(visitPartEvent.cancelled)
   async handleVisitPartCancelledEvent(payload: VisitPartCancelledEvent) {
     await this.invokeMethodOnNotifiers(
       'informAboutCancelledVisitPart',

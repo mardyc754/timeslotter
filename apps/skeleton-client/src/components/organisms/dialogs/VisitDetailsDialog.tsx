@@ -1,9 +1,9 @@
 'use client';
 
+import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { DialogPortal, DialogTrigger } from '@radix-ui/react-dialog';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { VisitDataContext } from '@/providers/VisitDataProvider';
 
 import { visit } from '@/constants/queryKeys';
 
@@ -54,7 +54,11 @@ const VisitDetailsDialog = ({
 
   return (
     <VisitDataContext.Provider
-      value={{ visitData: data ?? null, reservationName }}
+      value={{
+        visitData: data ?? null,
+        reservationName,
+        services: [] // services here are probably not needed, that's why the array is empty
+      }}
     >
       <Dialog>
         <DialogTrigger

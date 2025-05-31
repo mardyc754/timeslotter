@@ -64,6 +64,8 @@ ReservationCancelled.PreviewProps = {
   visits: [
     {
       id: 1,
+      status: "CANCELLED",
+      paymentStatus: "PAID",
       visitParts: visitPartFixtures,
     },
   ],

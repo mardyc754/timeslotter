@@ -3,6 +3,8 @@ import { Visit } from "../utils/types";
 import {
   extractDateFromDate,
   extractHoursFromDate,
+  getPaymentStatusDescription,
+  getStatusDescription,
 } from "../utils/reservationUtils";
 
 type VisitDataSectionProps = {
@@ -14,7 +16,7 @@ export const VisitDataSection = ({
   title,
   visitData,
 }: VisitDataSectionProps) => {
-  const { visitParts } = visitData;
+  const { visitParts, status, paymentStatus } = visitData;
   const visitDate = extractDateFromDate(visitParts[0]?.startDate);
   const startHour = extractHoursFromDate(visitParts[0]?.startDate);
   const endHour = extractHoursFromDate(visitParts[0]?.endDate);
@@ -35,6 +37,18 @@ export const VisitDataSection = ({
         <Column className="w-1/2">End hour</Column>
         <Column className="w-1/2">{endHour}</Column>
       </Row>
+      <Row>
+        <Column className="w-1/2">Status</Column>
+        <Column className="w-1/2">{getStatusDescription(status)}</Column>
+      </Row>
+      {paymentStatus && (
+        <Row>
+          <Column className="w-1/2">Payment status</Column>
+          <Column className="w-1/2">
+            {getPaymentStatusDescription(paymentStatus)}
+          </Column>
+        </Row>
+      )}
     </Section>
   );
 };

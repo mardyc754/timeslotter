@@ -60,7 +60,7 @@ function getCurrentStepComponent(
     default:
       componentData = {
         heading: 'Configure details',
-        stepColorClasses: ['bg-cyan-500', 'bg-cyan-200', 'bg-slate-200'],
+        stepColorClasses: ['bg-cyan-500', 'bg-slate-200', 'bg-slate-200'],
         stepComponent: () =>
           data ? <CleaningDetailsForm data={data} /> : <></>
       };

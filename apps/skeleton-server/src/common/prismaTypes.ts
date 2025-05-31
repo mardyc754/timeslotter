@@ -58,6 +58,7 @@ export type ReservationWithDetailedVisitParts = Reservation &
     include: {
       visits: {
         include: {
+          payment: true;
           visitParts: {
             include: {
               service: {
@@ -95,6 +96,36 @@ export type ReservationWithDetailedVisitParts = Reservation &
 export type VisitWithVisitPartsWithServices = Visit &
   Prisma.VisitGetPayload<{
     include: {
+      visitParts: {
+        include: {
+          service: {
+            include: {
+              unit: true;
+            };
+          };
+          employee: {
+            select: {
+              id: true;
+              email: true;
+              firstName: true;
+              lastName: true;
+              companyId: true;
+              phone: true;
+            };
+          };
+        };
+      };
+    };
+  }>;
+
+export type NotificationVisit = Visit &
+  Prisma.VisitGetPayload<{
+    include: {
+      payment: {
+        select: {
+          status: true;
+        };
+      };
       visitParts: {
         include: {
           service: {

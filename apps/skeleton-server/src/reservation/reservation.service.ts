@@ -1,3 +1,4 @@
+import { reservationEvent } from '@/notification/base/constants';
 import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from '@/notification/events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from '@/notification/events/reservation-created.event';
@@ -289,7 +290,7 @@ export class ReservationService {
     } = createdReservation;
 
     this.eventEmitter.emit(
-      'reservation.created',
+      reservationEvent.created,
       new ReservationCreatedEvent(
         createdReservation.name,
         createdReservation.frequency,
@@ -379,7 +380,7 @@ export class ReservationService {
     } = canceledReservation;
 
     this.eventEmitter.emit(
-      'reservation.cancelled',
+      reservationEvent.cancelled,
       new ReservationCancelledEvent(
         canceledReservation.client,
         { client: clientData, ...canceledReservationData },
@@ -418,7 +419,7 @@ export class ReservationService {
     } = reservation;
 
     this.eventEmitter.emit(
-      'reservation.confirmed',
+      reservationEvent.confirmed,
       new ReservationConfirmedEvent(
         reservation.client,
         { client: clientData, ...reservationData },

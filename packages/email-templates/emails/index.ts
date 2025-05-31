@@ -5,3 +5,5 @@ export * from "./VisitCancelled";
 export * from "./VisitPartCancelled";
 export * from "./VisitDataChanged";
 export * from "./VisitStatusChanged";
+export * from "./ReservationPaid";
+export * from "./VisitPaid";

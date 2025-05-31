@@ -1,4 +1,6 @@
 import { NotificationEvent } from '@/notification/events/notification.event';
+import { ReservationPaidEvent } from '@/notification/events/reservation-paid.event';
+import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
 import { Injectable, Logger } from '@nestjs/common';
 
 import {
@@ -67,6 +69,23 @@ export class EmployeeEmailNotifier extends EmailNotifier {
     );
   }
 
+  async informAboutPaidReservation(payload: ReservationPaidEvent) {
+    const { visits, companyData } = payload;
+    const employees = visits.flatMap((visit) =>
+      visit.visitParts.map((visitPart) => visitPart.employee)
+    );
+
+    await Promise.all(
+      employees.map(async (employee) => {
+        await this.sendEmailIfEnabled(
+          this.emailNotificationService.reservationCreated,
+          payload,
+          { email: employee.email, companyId: companyData.id }
+        );
+      })
+    );
+  }
+
   async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
     const { reservation, companyData } = payload;
 
@@ -108,6 +127,22 @@ export class EmployeeEmailNotifier extends EmailNotifier {
       uniqueEmployees.map(async (employee) => {
         await this.sendEmailIfEnabled(
           this.emailNotificationService.visitStatusChanged,
+          payload,
+          { email: employee.email, companyId: companyData.id }
+        );
+      })
+    );
+  }
+
+  async informAboutPaidVisit(payload: VisitPaidEvent) {
+    const { visit, companyData } = payload;
+
+    const uniqueEmployees = getUniqueEmployeesFromVisit(visit);
+
+    await Promise.all(
+      uniqueEmployees.map(async (employee) => {
+        await this.sendEmailIfEnabled(
+          this.emailNotificationService.visitPaid,
           payload,
           { email: employee.email, companyId: companyData.id }
         );
