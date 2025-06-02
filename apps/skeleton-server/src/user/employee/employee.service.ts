@@ -3,12 +3,6 @@ import { type Employee, Status, VisitPart } from '@prisma/client';
 import { omit, without } from 'lodash';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import {
-  EmployeeChangeData,
-  EmployeeWorkingHoursOptions
-} from '@/schemas/employee';
-
 import {
   employeeData,
   includeServiceVisitPartsAndReservation,
@@ -16,7 +10,12 @@ import {
   selectEmployee,
   serviceWithUnit,
   visitPartTimeframe
-} from '@/queries/serviceQuery';
+} from '@/common/prismaQuery';
+
+import {
+  EmployeeChangeData,
+  EmployeeWorkingHoursOptions
+} from '@/schemas/employee';
 
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
 import {

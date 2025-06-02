@@ -19,6 +19,18 @@ export function parseCompanyData(company: FullCompanyData | null) {
           accountSid: decrypt(company.smsGatewayConfig.accountSid),
           authToken: decrypt(company.smsGatewayConfig.authToken)
         }
+      : null,
+    stripeGatewayConfig: company.stripeGatewayConfig
+      ? {
+          ...company.stripeGatewayConfig,
+          stripePublishableKey: decrypt(
+            company.stripeGatewayConfig.stripePublishableKey
+          ),
+          stripeSecretKey: decrypt(company.stripeGatewayConfig.stripeSecretKey),
+          stripeWebhookSecret: decrypt(
+            company.stripeGatewayConfig.stripeWebhookSecret
+          )
+        }
       : null
   };
 }

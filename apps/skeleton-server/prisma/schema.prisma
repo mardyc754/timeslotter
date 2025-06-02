@@ -31,6 +31,11 @@ enum AuthType {
   GOOGLE
 }
 
+enum PaymentStatus {
+  NOT_PAID
+  PAID
+}
+
 model Client {
   id                            Int                           @id @default(autoincrement())
   firstName                     String?                       @db.VarChar(50)
@@ -54,6 +59,8 @@ model Visit {
   reservationId                 Int                          
   visitParts                    VisitPart[]  
   canDateBeChanged              Boolean                       @default(true)
+  payment                       Payment?                      
+  paymentId                     Int?
 }
 
 model Reservation {
@@ -112,7 +119,8 @@ model Service {
   reservations                  ReservationService[]
   primaryServices               Service[]                     @relation("PrimarySecondaryService")
   secondaryServices             Service[]                     @relation("PrimarySecondaryService")
-  companyId                     Int                           
+  companyId                     Int            
+  stripeProductId               String?                       @db.VarChar(100) @unique
   company                       Company                       @relation(fields: [companyId], references: [id])
 }
 
@@ -121,7 +129,8 @@ model Unit {
   shortName                     String                        @db.VarChar(40)
   fullName                      String                        @db.VarChar(60)
   price                         Decimal                       @db.Money
-  duration                      Int                           // duration of the service unit in minutes
+  duration                      Int    
+  stripePriceId                 String?                       @db.VarChar(100) @unique                       // duration of the service unit in minutes
   service                       Service?                     
 }
 
@@ -187,6 +196,7 @@ model Company {
   emailNotifications            EmailNotification[]
   smsGatewayConfig              SmsGatewayConfig?
   smsNotifications              SmsNotification[]
+  stripeGatewayConfig           StripeGatewayConfig?
 }
 
 
@@ -257,4 +267,22 @@ model NotificationEvent {
   name                            String                        @unique
   emailNotifications              EmailNotification[]
   smsNotifications                SmsNotification[]
+}
+
+model StripeGatewayConfig {
+  id                              Int                           @id @default(autoincrement())
+  stripeSecretKey                 String                        @db.VarChar
+  stripePublishableKey            String                        @db.VarChar
+  stripeWebhookSecret             String                        @db.VarChar
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id])  
+}
+
+
+model Payment {
+  id                              Int                           @id @default(autoincrement())
+  amount                          Decimal                       @db.Money
+  status                          PaymentStatus                 @default(NOT_PAID)
+  visit                           Visit                         @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  visitId                         Int                           @unique
 }

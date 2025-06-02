@@ -1,6 +1,5 @@
 'use client';
 
-import { omit } from 'lodash';
 import { useMemo, useState } from 'react';
 
 import { cn } from '@/lib/shadcn';
@@ -10,22 +9,22 @@ import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 import { Checkbox } from '@/components/atoms/forms';
 import { Heading3 } from '@/components/atoms/typography/headings';
 import { Dropdown } from '@/components/molecules/form-fields';
-import { VisitDisclosure } from '@/components/organisms/disclosures';
 
 import {
   getServicesWithNumberOfUnitsFromReservation,
   getStatusFromVisitParts
 } from '@/utils/visitUtils';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 import { ServiceCard } from '../cards';
 import { ReservationGeneralDetailsCard } from '../cards/ReservationGeneralDetailsCard';
+import VisitTable from './VisitTable';
 
 interface ReservationDetailsProps {
   data: ReservationWithExtendedVisits;
   manageable?: boolean;
-  expandVisitDetails?: boolean;
+  withPayments?: boolean;
 }
 
 type VisitFilterOption = 'all' | 'upcoming' | 'past';
@@ -59,7 +58,7 @@ function filterVisits(
 const ReservationDetails = ({
   data,
   manageable = false,
-  expandVisitDetails = false
+  withPayments = false
 }: ReservationDetailsProps) => {
   const [filterOption, setFilterOption] = useState(visitFilterOptions[0]!);
   const [showCancelled, setShowCancelled] = useState(false);
@@ -77,7 +76,8 @@ const ReservationDetails = ({
     if (!showCancelled) {
       return sortedVisits.filter(
         (visit) =>
-          getStatusFromVisitParts(visit.visitParts) !== Status.CANCELLED
+          getStatusFromVisitParts(visit.visitParts) !==
+          ReservationStatus.CANCELLED
       );
     }
 
@@ -104,35 +104,32 @@ const ReservationDetails = ({
         />
       </div>
 
-      <div className="flex items-center justify-between">
-        <Heading3>Visits</Heading3>
-        <div className="flex space-x-4">
-          <Checkbox
-            name="showCancelled"
-            caption={`Show cancelled visits`}
-            onClick={() => {
-              setShowCancelled((prev) => !prev);
-            }}
-          />
-          <Dropdown
-            onChange={setFilterOption}
-            value={filterOption}
-            options={visitFilterOptions}
-          />
-        </div>
-      </div>
-      <div className="flex flex-col gap-8 py-8">
-        {visits.map((visit, i) => {
-          return (
-            <VisitDisclosure
-              reservationData={omit(data, 'visits', 'services')}
-              defaultOpen={expandVisitDetails}
-              data={visit}
-              key={`ReservationDisclosure-${i}`}
-              manageable={manageable}
+      <div className="flex flex-col space-y-8">
+        <div className="flex items-center justify-between">
+          <Heading3>Visits</Heading3>
+          <div className="flex space-x-4">
+            <Checkbox
+              name="showCancelled"
+              caption={`Show cancelled visits`}
+              onClick={() => {
+                setShowCancelled((prev) => !prev);
+              }}
             />
-          );
-        })}
+            <Dropdown
+              onChange={setFilterOption}
+              value={filterOption}
+              options={visitFilterOptions}
+            />
+          </div>
+        </div>
+        <VisitTable
+          data={{
+            ...data,
+            visits: visits
+          }}
+          manageable={manageable}
+          withPayments={withPayments}
+        />
       </div>
     </>
   );

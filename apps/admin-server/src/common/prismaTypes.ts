@@ -1,4 +1,4 @@
-import { Company, Prisma, Reservation, Visit } from '@prisma/client';
+import { Company, Prisma, Reservation, Service, Visit } from '@prisma/client';
 
 export type VisitWithDetailedVisitParts = Visit &
   Prisma.VisitGetPayload<{
@@ -221,5 +221,13 @@ export type FullCompanyData = Prisma.CompanyGetPayload<{
     emailServerConfig: true;
     smsGatewayConfig: true;
     bookingRules: true;
+    stripeGatewayConfig: true;
   };
 }>;
+
+export type ServiceWithUnit = Service &
+  Prisma.ServiceGetPayload<{
+    include: {
+      unit: true;
+    };
+  }>;

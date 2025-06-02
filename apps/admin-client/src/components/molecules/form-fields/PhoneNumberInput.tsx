@@ -8,7 +8,8 @@ import type { SetRequired } from 'type-fest';
 
 import { cn } from '@/lib/shadcn';
 
-import { ErrorLabel, Label } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms';
+import { Label } from '@/components/ui/label';
 
 type TextfieldProps = {
   label: string;
@@ -44,7 +45,13 @@ const PhoneNumberInput = ({
   }, [defaultValue, name, setValue]);
 
   return (
-    <div className={cn('flex flex-col', !errorLabel && 'pb-4', wrapperProps)}>
+    <div
+      className={cn(
+        'flex flex-col gap-1.5',
+        !errorLabel && 'pb-4',
+        wrapperProps
+      )}
+    >
       <Label htmlFor={name}>{label}</Label>
 
       <PhoneInput

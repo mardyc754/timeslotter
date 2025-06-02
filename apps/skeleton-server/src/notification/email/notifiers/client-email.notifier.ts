@@ -1,4 +1,6 @@
 import { NotificationEvent } from '@/notification/events/notification.event';
+import { ReservationPaidEvent } from '@/notification/events/reservation-paid.event';
+import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
 import { Injectable, Logger } from '@nestjs/common';
 
 import { ReservationCancelledEvent } from '../../events/reservation-cancelled.event';
@@ -54,6 +56,14 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
+  async informAboutPaidReservation(payload: ReservationPaidEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.reservationPaid,
+      payload,
+      { email: payload.clientData.email, companyId: payload.companyData.id }
+    );
+  }
+
   async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.reservationConfirmed,
@@ -73,6 +83,14 @@ export class ClientEmailNotifier extends EmailNotifier {
   async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitStatusChanged,
+      payload,
+      { email: payload.clientData.email, companyId: payload.companyData.id }
+    );
+  }
+
+  async informAboutPaidVisit(payload: VisitPaidEvent) {
+    await this.sendEmailIfEnabled(
+      this.emailNotificationService.visitPaid,
       payload,
       { email: payload.clientData.email, companyId: payload.companyData.id }
     );

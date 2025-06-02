@@ -10,14 +10,13 @@ import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 import { Checkbox } from '@/components/atoms/forms';
 import { Heading3 } from '@/components/atoms/typography/headings';
 import { Dropdown } from '@/components/molecules/form-fields';
-import { VisitDisclosure } from '@/components/organisms/disclosures';
 
 import {
   getServicesWithNumberOfUnitsFromReservation,
   getStatusFromVisitParts
 } from '@/utils/visitUtils';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 import { ServiceCard } from '../cards';
 import { ReservationGeneralDetailsCard } from '../cards/ReservationGeneralDetailsCard';
@@ -77,7 +76,8 @@ export const ReservationDetails = ({
     if (!showCancelled) {
       return sortedVisits.filter(
         (visit) =>
-          getStatusFromVisitParts(visit.visitParts) !== Status.CANCELLED
+          getStatusFromVisitParts(visit.visitParts) !==
+          ReservationStatus.CANCELLED
       );
     }
 
@@ -121,19 +121,7 @@ export const ReservationDetails = ({
           />
         </div>
       </div>
-      <div className="flex flex-col gap-8 py-8">
-        {visits.map((visit, i) => {
-          return (
-            <VisitDisclosure
-              reservationData={omit(data, 'visits', 'services')}
-              defaultOpen={expandVisitDetails}
-              data={visit}
-              key={`ReservationDisclosure-${i}`}
-              manageable={manageable}
-            />
-          );
-        })}
-      </div>
+      <div className="flex flex-col gap-8 py-8"></div>
     </>
   );
 };

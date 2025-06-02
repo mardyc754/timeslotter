@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 export const statusChangeSchema = z.object({
-  status: z.nativeEnum(Status),
+  status: z.nativeEnum(ReservationStatus),
   employeeId: z.number().int()
 });
 

@@ -1,10 +1,12 @@
 import { VisitDataSection } from "../components/VisitDataSection";
 import { EmailWrapper } from "../components/EmailWrapper";
-import { ReservationCodeSection } from "../components/ReservationCodeSection";
+
 import { CreateAccountSection } from "../components/CreateAccountSection";
 
 import { Company, Visit } from "../utils/types";
 import { companyDataFixture, visitPartFixtures } from "../utils/fixtures";
+import { extractServiceDataFromVisits } from "../utils/serviceUtils";
+import { ServiceDetailsSection } from "../components/ServiceDetailsSection";
 
 type VisitStatusChangedProps = {
   reservationName: string;
@@ -28,11 +30,10 @@ export const VisitStatusChanged = ({
       emailSubtitle={`Your visit for reservation no. ${reservationName} changed status to: ${newStatus}.`}
       companyData={companyData}
     >
-      <ReservationCodeSection
-        reservationName={reservationName}
-        isPreview={isPreview}
-      />
       <VisitDataSection title="Visit data" visitData={visitData} />
+      <ServiceDetailsSection
+        services={extractServiceDataFromVisits([visitData])}
+      />
       <CreateAccountSection isPreview={isPreview} />
     </EmailWrapper>
   );
@@ -42,6 +43,8 @@ VisitStatusChanged.PreviewProps = {
   reservationName: "123456",
   visitData: {
     id: 1,
+    status: "ACTIVE",
+    paymentStatus: "PAID",
     visitParts: visitPartFixtures,
   },
   companyData: companyDataFixture,

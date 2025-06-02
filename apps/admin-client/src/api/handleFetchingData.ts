@@ -71,7 +71,6 @@ export async function handleFetchingData<
   let responseData = { message: 'Connection error', hasError: true } as
     | SuccessData
     | (ErrorData & { hasError: true });
-  // return Promise.resolve(responseData);
   return await fetcher<
     AxiosRequestConfig<InputData>,
     AxiosResponse<SuccessData>

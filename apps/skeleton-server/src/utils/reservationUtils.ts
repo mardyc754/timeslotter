@@ -1,26 +1,53 @@
 import {
   FrequencyValue,
-  type Reservation,
+  PaymentStatus,
   Status,
   type Visit
 } from '@prisma/client';
-import { advanceDateByDays, isTheSameDay } from '@timeslotter/date-utils';
+import {
+  advanceDateByDays,
+  advanceDateByOneYear,
+  isTheSameDay
+} from '@timeslotter/date-utils';
 
-import { ReservationCreationData } from '@/schemas/reservation';
+import {
+  ReservationCreationData,
+  ReservationService
+} from '@/schemas/reservation';
 
+import { calculateVisitCostAndDuration } from './costCalculation';
 import { getHolidayBusyHours } from './holidays';
 import { getFrequencyHelpers, timeslotsIntersection } from './timeslotUtils';
 import { flattenNestedVisits } from './visits';
 
-export function createVisits(
+/**
+ * Prepare visit data to be inserted into the database.
+ * @param visitData - The frontend visit data based on which the backend visits will be created.
+ * @returns An array of visit objects to be inserted into the database.
+ */
+export function prepareVisits(
   visitData: Pick<
     ReservationCreationData,
     'visitParts' | 'detergentsCost' | 'frequency'
   >,
-  frequency: Reservation['frequency'],
-  endDate: string
+  services: ReservationService[]
 ) {
-  const { visitParts, detergentsCost } = visitData;
+  const { visitParts, detergentsCost, frequency } = visitData;
+
+  const visitPartTimeslots = visitParts.map(
+    ({ startDate, endDate, ...other }) => ({
+      startDate: new Date(startDate),
+      endDate: new Date(endDate),
+      ...other
+    })
+  );
+
+  const lastEndDate = visitPartTimeslots.at(-1)!.endDate;
+
+  const endDate =
+    frequency !== FrequencyValue.ONCE
+      ? new Date(advanceDateByOneYear(lastEndDate))
+      : lastEndDate;
 
   const startDate = visitParts[0]?.startDate;
   const lastVisitPartEndDate = visitParts.at(-1)?.endDate;
@@ -51,9 +78,8 @@ export function createVisits(
     ...Array<unknown>(Math.ceil(numberOfVisits / (step || 1)))
   ].map((_, i) => i * step);
 
-  return unitSteps.map((unit) => ({
-    detergentsCost,
-    visitParts: visitParts.map((visitPart) => {
+  return unitSteps.map((unit) => {
+    const createdVisitParts = visitParts.map((visitPart) => {
       let visitPartStartDate = advanceDateCallback
         ? new Date(advanceDateCallback(visitPart.startDate, unit))
         : new Date(visitPart.startDate);
@@ -77,8 +103,23 @@ export function createVisits(
         startDate: visitPartStartDate,
         endDate: visitPartEndDate
       };
-    })
-  }));
+    });
+
+    const payment = {
+      status: PaymentStatus.NOT_PAID,
+      amount: calculateVisitCostAndDuration(
+        visitParts,
+        detergentsCost,
+        services
+      ).totalCost
+    };
+
+    return {
+      detergentsCost,
+      visitParts: createdVisitParts,
+      payment
+    };
+  });
 }
 
 export function shouldChangeVisitFrequency(
@@ -106,7 +147,7 @@ export function changeMultipleVisitsStatus(visits: Visit[], newStatus: Status) {
 }
 
 export const checkReservationConflict = (
-  createdVisits: ReturnType<typeof createVisits>,
+  createdVisits: ReturnType<typeof prepareVisits>,
   allPendingVisits: ReturnType<typeof flattenNestedVisits>,
   visitPartEmployees: number[]
 ) => {

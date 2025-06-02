@@ -1,34 +1,23 @@
 import clsx from 'clsx';
 
-import {
-  employeeReservationStatusMap,
-  reservationStatusMap
-} from '@/constants/mappings';
-
-import type { Status } from '@/types/enums';
-
-type StatusIndicatorProps = {
-  status: Status;
-  perspective?: 'client' | 'employee';
+type StatusIndicatorProps<T extends string> = {
+  status: T;
+  statusSource: Map<T, { label: string; style: string }>;
   component?: 'div' | 'span' | 'p';
 };
 
-const StatusIndicator = ({
+const StatusIndicator = <T extends string>({
   status,
-  perspective = 'client',
+  statusSource,
   component = 'span'
-}: StatusIndicatorProps) => {
-  const statusSource =
-    perspective === 'client'
-      ? reservationStatusMap
-      : employeeReservationStatusMap;
+}: StatusIndicatorProps<T>) => {
   const statusData = statusSource.get(status);
 
   return (
     <span
       className={clsx(statusData?.style, 'font-emphasize text-lg font-bold')}
     >
-      {statusData?.label}
+      {statusData?.label ?? 'Unknown'}
     </span>
   );
 };

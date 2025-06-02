@@ -11,13 +11,13 @@ import {
 import { basicError } from '@/schemas/common';
 import { busyHoursData } from '@/schemas/forms/orderService';
 
-import type { Status } from '@/types/enums';
+import type { ReservationStatus } from '@/types/enums';
 
 import { handleFetchingData } from './handleFetchingData';
 import type { EmployeeBusyHoursQueryOptions } from './types';
 
 type EmployeeReservationQueryOptions = {
-  status: Status;
+  status: ReservationStatus;
 };
 
 export type AllEmployeesQueryOptions = RequireAtLeastOne<{

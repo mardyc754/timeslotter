@@ -5,7 +5,9 @@ import cookieParser from 'cookie-parser';
 import { SkeletonModule } from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(SkeletonModule);
+  const app = await NestFactory.create(SkeletonModule, {
+    rawBody: true
+  });
 
   app.enableCors({
     origin: 'http://localhost:3000',

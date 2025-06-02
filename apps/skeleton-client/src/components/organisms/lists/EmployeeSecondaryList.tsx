@@ -1,3 +1,5 @@
+import { employeeReservationStatusMap } from '@/constants/mappings';
+
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { StatusIndicator } from '@/components/atoms/typography';
@@ -17,7 +19,7 @@ const EmployeeList = ({ data }: EmployeeListProps) => {
   return (
     <SecondaryListWrapper title="Assigned employees">
       <ul className="list-inside list-disc">
-        {employeesWithStatuses.map(({ employee, status }, index) => (
+        {employeesWithStatuses.map((employee, index) => (
           <div
             className="flex justify-between"
             key={`SingleReservationEmployee-${convertToCamelCase(
@@ -28,7 +30,10 @@ const EmployeeList = ({ data }: EmployeeListProps) => {
               <span className="font-semibold">{`${employee.firstName} ${employee.lastName}`}</span>
               {` (${employee.email})`}
             </li>
-            <StatusIndicator perspective="employee" status={status} />
+            <StatusIndicator
+              statusSource={employeeReservationStatusMap}
+              status={employee.status}
+            />
           </div>
         ))}
       </ul>

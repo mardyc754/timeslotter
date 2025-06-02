@@ -26,3 +26,6 @@ export const notificationEventSchema = z.object({
 });
 
 export type NotificationEvent = z.infer<typeof notificationEventSchema>;
+
+export const nullableEmailNotificationConfigSchema =
+  emailNotificationConfigSchema.or(z.literal('').transform(() => null));

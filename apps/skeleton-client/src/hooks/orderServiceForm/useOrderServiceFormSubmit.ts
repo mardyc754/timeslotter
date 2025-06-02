@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { type BaseSyntheticEvent, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -13,7 +13,12 @@ import { createReservation } from '@/api/reservation';
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 import { prepareVisitParts } from '@/stores/orderService/utils';
 
-export function useOrderServiceFormSubmit() {
+type OrderServiceFormSubmitProps = {
+  onSuccess?: VoidFunction | undefined;
+  resetFormOnSubmit?: boolean;
+  redirectOnSubmit?: boolean;
+};
+export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
   const queryClient = useQueryClient();
 
   const {
@@ -26,7 +31,8 @@ export function useOrderServiceFormSubmit() {
     clientData,
     services,
     resetOrderServiceForm,
-    extraInfo
+    extraInfo,
+    setReservation
   } = useOrderServiceFormStore(
     useShallow((state) => ({
       frequency: state.cleaningFrequencyDisplayData?.value,
@@ -38,7 +44,8 @@ export function useOrderServiceFormSubmit() {
       extraInfo: state.extraInfo,
       fullStartDate: state.fullStartDate,
       endDate: state.endDate,
-      resetOrderServiceForm: state.resetOrderServiceForm
+      resetOrderServiceForm: state.resetOrderServiceForm,
+      setReservation: state.setReservation
     }))
   );
 
@@ -47,19 +54,29 @@ export function useOrderServiceFormSubmit() {
   const mutation = useMutation({
     mutationFn: createReservation,
     onSuccess: async (data) => {
-      await queryClient.invalidateQueries({ queryKey: reservation.all });
-      router.push(
-        `/order-service/success?reservationName=${data.name}&email=${clientData.email}`
-      );
+      setReservation(data);
 
-      resetOrderServiceForm();
-      useOrderServiceFormStore.persist.clearStorage();
+      await queryClient.invalidateQueries({ queryKey: reservation.all });
+
+      if (props?.resetFormOnSubmit) {
+        resetOrderServiceForm();
+      }
+
+      if (props?.redirectOnSubmit) {
+        router.push(`/order-service/success?reservationName=${data.name}`);
+        useOrderServiceFormStore.persist.clearStorage();
+      }
 
       toast.dismiss();
+
+      props?.onSuccess?.();
     },
     onError: (error) => {
-      router.push(`/order-service/error?message=${error.message}`);
+      if (props?.redirectOnSubmit) {
+        router.push(`/order-service/error?message=${error.message}`);
+      }
       toast.dismiss();
+      toast.error('Error creating reservation');
     }
   });
 
@@ -69,8 +86,8 @@ export function useOrderServiceFormSubmit() {
     }
   }, [mutation.status]);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const onSubmit = (e?: BaseSyntheticEvent) => {
+    e?.preventDefault();
 
     if (!frequency || !fullStartDate() || !endDate()) {
       return;
@@ -87,11 +104,12 @@ export function useOrderServiceFormSubmit() {
         .filter((service) => !!service)
         .map((service) => ({
           serviceId: service.id,
-          isMainServiceForReservation: service.isMainServiceForReservation
+          isMainServiceForReservation: service.isMainServiceForReservation,
+          unit: service.unit
         })),
       extraInfo
     });
   };
 
-  return { onSubmit };
+  return { onSubmit, clientData };
 }

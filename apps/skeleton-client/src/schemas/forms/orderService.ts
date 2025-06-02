@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { basicService } from '@/schemas/api/services';
 import { ISOString } from '@/schemas/common';
 
-import { CleaningFrequency } from '@/types/enums';
+import { Frequency } from '@/types/enums';
 
 import { employeeSchema } from '../api/employee';
 
@@ -15,7 +15,7 @@ export const orderServiceSubmitDataSchema = z.object({
     .int()
     .max(500, { message: 'Must be less than 500' })
     .min(1, { message: `Must be atleast 1` }),
-  cleaningFrequency: z.nativeEnum(CleaningFrequency, {
+  cleaningFrequency: z.nativeEnum(Frequency, {
     required_error: 'Cleaning frequency is required',
     invalid_type_error: 'Cleaning frequency is required'
   }),
@@ -63,7 +63,7 @@ export function createOrderServiceSubmitDataSchema(
 }
 
 export const orderServiceInputDataSchema = orderServiceSubmitDataSchema.extend({
-  cleaningFrequency: z.nativeEnum(CleaningFrequency).nullable(),
+  cleaningFrequency: z.nativeEnum(Frequency).nullable(),
   startDate: z.date().nullable(),
   hourDate: z.date().nullable()
 });
@@ -163,7 +163,7 @@ export const orderedServiceSchema = basicService.extend({
 
 export const reservationCreationSchema = z
   .object({
-    frequency: z.nativeEnum(CleaningFrequency),
+    frequency: z.nativeEnum(Frequency),
     bookerEmail: z.string().email(),
     visitParts: z.array(
       z.object({
@@ -184,11 +184,13 @@ export const reservationCreationSchema = z
         orderedServiceSchema
           .pick({
             id: true,
-            isMainServiceForReservation: true
+            isMainServiceForReservation: true,
+            unit: true
           })
           .transform((val) => ({
             serviceId: val.id,
-            isMainServiceForReservation: val.isMainServiceForReservation
+            isMainServiceForReservation: val.isMainServiceForReservation,
+            unit: val.unit
           }))
       )
       .refine(

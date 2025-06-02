@@ -14,6 +14,7 @@ export const smsGatewayDataResolver = zodResolver(smsGatewaySchema);
 export const smsNotificationSchema = z.object({
   enabledForClient: z.boolean(),
   enabledForEmployee: z.boolean(),
+  notificationEventId: z.number().int(),
   body: z.string().min(1, { message: 'Body is required' })
 });
 

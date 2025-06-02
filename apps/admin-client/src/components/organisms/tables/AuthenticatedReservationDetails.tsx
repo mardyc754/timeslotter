@@ -5,7 +5,7 @@ import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useReservation } from '@/hooks/reservation/useReservation';
 
-import ReservationDetails from './ReservationDetails';
+import { ReservationDetails } from './ReservationDetails';
 
 type AuthenticatedReservationDetailsProps = {
   reservationData: ReservationWithExtendedVisits;
@@ -14,11 +14,9 @@ type AuthenticatedReservationDetailsProps = {
 export const AuthenticatedReservationDetails = ({
   reservationData
 }: AuthenticatedReservationDetailsProps) => {
-  const { hasAccess } = useAuth(
-    (user) =>
-      !!reservationData.bookerEmail &&
-      user.email === reservationData.bookerEmail
-  );
+  const { hasAccess } = useAuth((user) => {
+    return !!reservationData.bookerId && user.id === reservationData.bookerId;
+  });
 
   const { data } = useReservation(reservationData?.name);
 

@@ -8,8 +8,7 @@ import { Heading2 } from '@/components/atoms/typography/headings';
 import { SummaryTypography } from '@/components/atoms/typography/labeled-text';
 import {
   AddressDataField,
-  LabeledTypographyList,
-  SummaryView
+  LabeledTypographyList
 } from '@/components/organisms/layout';
 
 import { StepButtons } from '../form-fields';
@@ -20,7 +19,10 @@ interface SummaryFormProps {
 
 const SummaryForm = ({ serviceName }: SummaryFormProps) => {
   const { onChangeStep } = useOrderServiceFormNavigation();
-  const { onSubmit } = useOrderServiceFormSubmit();
+  const { onSubmit } = useOrderServiceFormSubmit({
+    redirectOnSubmit: true,
+    resetFormOnSubmit: true
+  });
 
   const { summaryData, totalCost, contactDetails, extraInfo } =
     useSummaryData(serviceName);
@@ -41,15 +43,6 @@ const SummaryForm = ({ serviceName }: SummaryFormProps) => {
           value={`${totalCost.toFixed(2)} PLN/visit`}
         />
       </div>
-      {/* 
-      <SummaryView
-        data={summaryData}
-        totalCost={totalCost}
-        labelClasses="text-lg"
-        valueClasses="text-2xl"
-        contentDistribution="stretch"
-        summaryTypographySize="large"
-      /> */}
       <div className="py-8">
         <Heading2>Address data</Heading2>
         <div className="pt-8">

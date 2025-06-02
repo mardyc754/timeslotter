@@ -2,7 +2,10 @@
 
 import * as React from 'react';
 
-import { frequencyToDescriptionMap } from '@/constants/mappings';
+import {
+  employeeReservationStatusMap,
+  frequencyToDescriptionMap
+} from '@/constants/mappings';
 
 import type { Employee } from '@/schemas/api/employee';
 import type { EmployeeReservation } from '@/schemas/api/reservation';
@@ -17,7 +20,7 @@ import {
 } from '@/utils/reservationUtils';
 import { getVisitStartEndDates } from '@/utils/visitUtils';
 
-import { Status } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 import {
   displayDateWithHours,
@@ -29,10 +32,10 @@ import DataTable from './DataTable';
 
 function createReservationRows(data: EmployeeReservation[]) {
   const statusWeightMap = new Map([
-    [Status.TO_BE_CONFIRMED, 0],
-    [Status.ACTIVE, 1],
-    [Status.CANCELLED, 2],
-    [Status.CLOSED, 3]
+    [ReservationStatus.TO_BE_CONFIRMED, 0],
+    [ReservationStatus.ACTIVE, 1],
+    [ReservationStatus.CANCELLED, 2],
+    [ReservationStatus.CLOSED, 3]
   ]);
 
   const rows = data.map((reservation) => {
@@ -55,10 +58,10 @@ function createReservationRows(data: EmployeeReservation[]) {
 
   rows.sort((a, b) => {
     const firstUpcomingVisitDate = a.upcomingVisitDate
-      ? new Date(a.upcomingVisitDate).getTime()
+      ? new Date(a.upcomingVisitDate.toString()).getTime()
       : Infinity;
     const secondUpcomingVisitDate = b.upcomingVisitDate
-      ? new Date(b.upcomingVisitDate).getTime()
+      ? new Date(b.upcomingVisitDate.toString()).getTime()
       : Infinity;
 
     return (
@@ -72,7 +75,12 @@ function createReservationRows(data: EmployeeReservation[]) {
     upcomingVisitDate: row.upcomingVisitDate
       ? displayDateWithHours(row.upcomingVisitDate)
       : 'No upcoming visit',
-    status: <StatusIndicator perspective="employee" status={row.status} />
+    status: (
+      <StatusIndicator
+        statusSource={employeeReservationStatusMap}
+        status={row.status}
+      />
+    )
   }));
 }
 

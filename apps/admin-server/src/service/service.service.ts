@@ -1,3 +1,4 @@
+import { StripeProductService } from '@/payment/stripe-product.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Service } from '@prisma/client';
 
@@ -30,7 +31,10 @@ export type AllServicesQueryOptions = {
 
 @Injectable()
 export class ServiceService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly stripeProductService: StripeProductService
+  ) {}
 
   public async getServiceById(id: Service['id']) {
     const service = await this.prisma.service.findUnique(
@@ -74,7 +78,7 @@ export class ServiceService {
         }
       : undefined;
 
-    return await this.prisma.$transaction(async (tx) => {
+    let createdService = await this.prisma.$transaction(async (tx) => {
       const selectedFrequencies = await this.prisma.frequency.findMany({
         where: { value: { in: frequencies } }
       });
@@ -94,9 +98,25 @@ export class ServiceService {
               id: frequency.id
             }))
           }
+        },
+        include: {
+          ...serviceUnit
         }
       });
     });
+
+    // update payment info for the created service if the payment gateway is configured
+    const createdServicePaymentInfo =
+      await this.stripeProductService.createService(createdService, 1);
+
+    if (createdServicePaymentInfo) {
+      createdService = await this.stripeProductService.updateStripeProductId(
+        createdService,
+        createdServicePaymentInfo
+      );
+    }
+
+    return createdService;
   }
 
   // admin only
@@ -106,7 +126,12 @@ export class ServiceService {
       include: {
         ...serviceUnit,
         frequencies: true,
-        secondaryServices: true
+        secondaryServices: true,
+        company: {
+          select: {
+            id: true
+          }
+        }
       }
     });
 
@@ -133,7 +158,7 @@ export class ServiceService {
         ({ id }) => !data.secondaryServices?.includes(id)
       );
 
-    const service = await this.prisma.service.update({
+    let service = await this.prisma.service.update({
       where: { id },
       data: {
         name: data.name,
@@ -157,6 +182,19 @@ export class ServiceService {
         ...serviceUnit
       }
     });
+
+    // update payment info for the created service if the payment gateway is configured
+    const servicePaymentInfo = await this.stripeProductService.updateService(
+      service,
+      existingService.company.id
+    );
+
+    if (servicePaymentInfo) {
+      service = await this.stripeProductService.updateStripeProductId(
+        service,
+        servicePaymentInfo
+      );
+    }
 
     return getResponseServiceData(service);
   }

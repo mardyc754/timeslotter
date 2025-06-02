@@ -16,6 +16,7 @@ export const emailServerDataResolver = zodResolver(emailServerDataSchema);
 export const emailNotificationEventDataSchema = z.object({
   enabledForClient: z.boolean(),
   enabledForEmployee: z.boolean(),
+  notificationEventId: z.number().int(),
   subject: z.string().min(1, { message: 'Subject is required' })
   // emailBody: z.string().min(1, { message: 'Body is required' })
 });

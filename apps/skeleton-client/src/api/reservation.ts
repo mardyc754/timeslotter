@@ -1,8 +1,10 @@
 import type { ZodType } from 'zod';
 
 import {
+  type CreatedReservation,
   type Reservation,
   type ReservationWithExtendedVisits,
+  createdReservationSchema,
   reservationSchema,
   reservationWithExtendedVisitsSchema
 } from '@/schemas/api/reservation';
@@ -15,7 +17,8 @@ export const createReservation = async (data: ReservationCreationData) => {
   return await handleFetchingData({
     path: '/reservations',
     method: 'post',
-    successSchema: reservationSchema as ZodType<Reservation>,
+    successSchema:
+      createdReservationSchema as unknown as ZodType<CreatedReservation>,
     errorSchema: basicError,
     data
   });

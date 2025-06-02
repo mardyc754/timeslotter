@@ -1,6 +1,9 @@
 import { Company } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
-import { smsNotificationConfigSchema } from '@/schemas/api/smsNotification';
+import {
+  nullableSmsNotificationConfigSchema,
+  smsNotificationConfigSchema
+} from '@/schemas/api/smsNotification';
 import { basicError } from '@/schemas/common';
 import {
   SmsGatewayData,
@@ -44,7 +47,7 @@ export const getSmsNotificationConfigByCompanyAndEventId = async (
   return await handleFetchingData({
     path: `sms-notifications/config/${companyId}/${notificationEventId}`,
     method: 'get',
-    successSchema: smsNotificationConfigSchema,
+    successSchema: nullableSmsNotificationConfigSchema,
     errorSchema: basicError
   });
 };

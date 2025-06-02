@@ -1,3 +1,4 @@
+import { visitEvent } from '@/notification/base/constants';
 import { VisitCancelledEvent } from '@/notification/events/visit-cancelled.event';
 import { VisitDataChangedEvent } from '@/notification/events/visit-data-changed.event';
 import {
@@ -15,10 +16,13 @@ import {
 } from '@timeslotter/date-utils';
 
 import { PrismaService } from '@/common/prisma.service';
+import {
+  selectClientWithCompany,
+  visitPartWithEmployee,
+  visitPartWithEmployeeAndService
+} from '@/common/prismaQuery';
 
 import { ChangeVisitData } from '@/schemas/visit';
-
-import { visitPartWithEmployee } from '@/queries/serviceQuery';
 
 @Injectable()
 export class VisitService {
@@ -56,7 +60,8 @@ export class VisitService {
         const oldVisit = await tx.visit.findUnique({
           where: { id },
           include: {
-            visitParts: visitPartWithEmployee
+            visitParts: visitPartWithEmployeeAndService,
+            payment: true
           }
         });
 
@@ -118,20 +123,11 @@ export class VisitService {
             }
           },
           include: {
-            visitParts: visitPartWithEmployee,
+            payment: true,
+            visitParts: visitPartWithEmployeeAndService,
             reservation: {
               include: {
-                client: {
-                  select: {
-                    id: true,
-                    firstName: true,
-                    lastName: true,
-                    email: true,
-                    phone: true,
-                    companyId: true,
-                    company: true
-                  }
-                }
+                client: selectClientWithCompany
               }
             }
           }
@@ -145,7 +141,7 @@ export class VisitService {
       });
 
     this.eventEmitter.emit(
-      'visit.data.changed',
+      visitEvent.dataChanged,
       new VisitDataChangedEvent(
         clientData,
         oldVisit,
@@ -198,22 +194,13 @@ export class VisitService {
         }
       },
       include: {
-        visitParts: visitPartWithEmployee,
+        visitParts: visitPartWithEmployeeAndService,
         reservation: {
           include: {
-            client: {
-              select: {
-                id: true,
-                email: true,
-                firstName: true,
-                lastName: true,
-                phone: true,
-                companyId: true,
-                company: true
-              }
-            }
+            client: selectClientWithCompany
           }
-        }
+        },
+        payment: true
       }
     });
 
@@ -231,7 +218,7 @@ export class VisitService {
     } = cancelledVisit;
 
     this.eventEmitter.emit(
-      'visit.cancelled',
+      visitEvent.cancelled,
       new VisitCancelledEvent(
         cancelledVisit.reservation.client,
         cancelledVisitData,

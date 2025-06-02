@@ -43,7 +43,7 @@ const Textfield = ({
   return (
     <div
       className={cn(
-        'flex flex-col gap-1.5 pt-4',
+        'flex flex-col gap-1.5',
         !errorLabel && 'pb-4',
         wrapperProps
       )}

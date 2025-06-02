@@ -20,20 +20,20 @@ import { FormWrapper } from '../wrappers/FormWrapper';
 
 type EmailNotificationEventProps = {
   companyData: Company;
-  notificationEventId: NotificationEvent['id'];
   notificationEventName: NotificationEvent['name'];
+  emailNotificationData?: EmailNotificationEventData;
+  notificationEventId: NotificationEvent['id'];
 };
 
 export const EmailNotificationEventForm = ({
+  emailNotificationData,
   companyData,
   notificationEventName,
   notificationEventId
 }: EmailNotificationEventProps) => {
   const methods = useForm<EmailNotificationEventData>({
     resolver: emailNotificationEventResolver,
-    defaultValues: companyData.emailNotifications.find(
-      (event) => event.id === notificationEventId
-    )
+    defaultValues: { ...emailNotificationData, notificationEventId }
   });
 
   const {
@@ -43,7 +43,7 @@ export const EmailNotificationEventForm = ({
 
   const mutation = useChangeEmailNotificationMutation({
     companyId: companyData.id,
-    notificationEventId
+    notificationEventId: notificationEventId
   });
 
   return (

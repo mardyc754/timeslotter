@@ -1,3 +1,4 @@
+import { reservationEvent } from '@/notification/base/constants';
 import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from '@/notification/events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from '@/notification/events/reservation-created.event';
@@ -8,38 +9,28 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import {
-  Employee,
-  FrequencyValue,
-  type Reservation,
-  Status
-} from '@prisma/client';
-import {
-  advanceDateByOneYear,
-  isAfter,
-  isAtLeastOneDayBetween
-} from '@timeslotter/date-utils';
+import { Employee, type Reservation, Status } from '@prisma/client';
+import { isAfter, isAtLeastOneDayBetween } from '@timeslotter/date-utils';
 import type { RequireAtLeastOne } from 'type-fest';
 
-import { prismaExclude } from '@/lib/prismaExclude';
-
 import { PrismaService } from '@/common/prisma.service';
+import {
+  includeFullReservationDetails,
+  reservationWithGivenStatuses,
+  selectClientWithCompany,
+  serviceInclude,
+  visitPartWithEmployee,
+  visitPartWithEmployeeAndService,
+  visitPartstWithGivenStatuses,
+  visitWithVisitPartWithEmployeeAndService
+} from '@/common/prismaQuery';
 
 import type { ReservationCreationData } from '@/schemas/reservation';
 
 import {
-  includeFullReservationDetails,
-  reservationWithGivenStatuses,
-  serviceInclude,
-  serviceWithUnit,
-  visitPartWithEmployee,
-  visitPartstWithGivenStatuses
-} from '@/queries/serviceQuery';
-
-import {
   checkReservationConflict,
-  createVisits,
-  formatSixDigitNumber
+  formatSixDigitNumber,
+  prepareVisits
 } from '@/utils/reservationUtils';
 import { flattenNestedReservationServices } from '@/utils/visits';
 
@@ -66,7 +57,8 @@ export class ReservationService {
         include: {
           visits: {
             include: {
-              visitParts: visitPartWithEmployee
+              visitParts: visitPartWithEmployee,
+              payment: true
             }
           },
           services: serviceInclude,
@@ -81,6 +73,29 @@ export class ReservationService {
           services: flattenNestedReservationServices(reservation.services)
         })) ?? null
       );
+    });
+  }
+
+  private async getAllPendingReservations(data: ReservationCreationData) {
+    return await this.prisma.reservation.findMany({
+      where: {
+        visits: {
+          some: {
+            visitParts: {
+              some: {
+                ...visitPartstWithGivenStatuses([
+                  Status.ACTIVE,
+                  Status.TO_BE_CONFIRMED
+                ]),
+                employeeId: {
+                  in: data.visitParts.map(({ employeeId }) => employeeId)
+                }
+              }
+            }
+          }
+        }
+      },
+      ...includeFullReservationDetails
     });
   }
 
@@ -164,26 +179,9 @@ export class ReservationService {
    * @returns
    */
   public async createReservation(data: ReservationCreationData) {
-    const allPendingReservations = await this.prisma.reservation.findMany({
-      where: {
-        visits: {
-          some: {
-            visitParts: {
-              some: {
-                ...visitPartstWithGivenStatuses([
-                  Status.ACTIVE,
-                  Status.TO_BE_CONFIRMED
-                ]),
-                employeeId: {
-                  in: data.visitParts.map(({ employeeId }) => employeeId)
-                }
-              }
-            }
-          }
-        }
-      },
-      ...includeFullReservationDetails
-    });
+    const allPendingVisits = (
+      await this.getAllPendingReservations(data)
+    ).flatMap((reservation) => reservation.visits);
 
     const {
       bookerEmail,
@@ -195,42 +193,24 @@ export class ReservationService {
       extraInfo
     } = data;
 
+    // check reservation end date if present
+    if (!firstVisitParts.at(-1)!.endDate) {
+      throw new BadRequestException('End date is required');
+    }
+
     const booker = await this.prisma.client.findUnique({
       where: { companyId_email: { email: bookerEmail, companyId: 1 } }
     });
 
-    const bookerId = booker?.id;
-
     const { firstName: bookerFirstName, lastName: bookerLastName } =
       contactDetails;
 
-    const visitPartTimeslots = firstVisitParts.map(
-      ({ startDate, endDate, ...other }) => ({
-        startDate: new Date(startDate),
-        endDate: new Date(endDate),
-        ...other
-      })
-    );
-
-    const lastEndDate = visitPartTimeslots.at(-1)!.endDate;
-    const endDate =
-      frequency !== FrequencyValue.ONCE
-        ? new Date(advanceDateByOneYear(lastEndDate))
-        : lastEndDate;
-
-    const visitPartEmployees = visitPartTimeslots.map(
-      ({ employeeId }) => employeeId
-    );
-    const allPendingVisits = allPendingReservations.flatMap(
-      (reservation) => reservation.visits
-    );
-
-    const newVisits = createVisits(data, frequency, endDate.toISOString());
+    const newVisits = prepareVisits(data, services);
 
     const conflicts = checkReservationConflict(
       newVisits,
       allPendingVisits,
-      visitPartEmployees
+      firstVisitParts.map(({ employeeId }) => employeeId)
     );
 
     if (conflicts.length > 0) {
@@ -239,10 +219,7 @@ export class ReservationService {
       );
     }
 
-    if (!lastEndDate) {
-      throw new BadRequestException('End date is required');
-    }
-
+    // get the reservation with the highest id to generate reservation name
     const highestIdReservation = await this.prisma.reservation.findFirst({
       orderBy: {
         id: 'desc'
@@ -267,6 +244,9 @@ export class ReservationService {
                 ...visitPart,
                 status: Status.TO_BE_CONFIRMED
               }))
+            },
+            payment: {
+              create: visit.payment
             }
           }))
         },
@@ -276,7 +256,7 @@ export class ReservationService {
         client: {
           connectOrCreate: {
             where: {
-              id: bookerId,
+              id: booker?.id,
               companyId_email: { companyId: 1, email: bookerEmail }
             },
             create: {
@@ -289,43 +269,17 @@ export class ReservationService {
         },
         services: {
           createMany: {
-            data: services
+            data: services.map((service) => ({
+              serviceId: service.serviceId,
+              isMainServiceForReservation: service.isMainServiceForReservation
+            }))
           }
         }
       },
       include: {
-        visits: {
-          include: {
-            // visitParts: visitPartWithEmployee
-            visitParts: {
-              include: {
-                employee: {
-                  select: prismaExclude('Employee', ['password'])
-                },
-                service: serviceWithUnit
-              }
-            }
-          }
-        },
-        client: {
-          select: {
-            id: true,
-            email: true,
-            companyId: true,
-            firstName: true,
-            lastName: true,
-            company: {
-              select: {
-                id: true,
-                name: true,
-                email: true,
-                phone: true
-              }
-            }
-          }
-        }
-        // services: serviceInclude,
-        // address: true
+        visits: visitWithVisitPartWithEmployeeAndService,
+        client: selectClientWithCompany,
+        services: serviceInclude
       }
     });
 
@@ -336,23 +290,26 @@ export class ReservationService {
     } = createdReservation;
 
     this.eventEmitter.emit(
-      'reservation.created',
+      reservationEvent.created,
       new ReservationCreatedEvent(
         createdReservation.name,
         createdReservation.frequency,
         visits,
         {
           ...clientData,
-          phone: contactDetails.phone,
-          firstName: contactDetails.firstName,
-          lastName: contactDetails.lastName,
-          email: contactDetails.email
+          ...contactDetails
         },
         company
       )
     );
 
-    return createdReservationData;
+    return {
+      ...createdReservationData,
+      visits,
+      services: flattenNestedReservationServices(
+        createdReservationData.services
+      )
+    };
   }
 
   public async cancelReservation(name: Reservation['name']) {
@@ -367,7 +324,7 @@ export class ReservationService {
     const reservationVisits = await this.prisma.visit.findMany({
       where: { reservationId: oldReservation.id },
       include: {
-        visitParts: visitPartWithEmployee
+        visitParts: visitPartWithEmployeeAndService
       }
     });
 
@@ -423,7 +380,7 @@ export class ReservationService {
     } = canceledReservation;
 
     this.eventEmitter.emit(
-      'reservation.cancelled',
+      reservationEvent.cancelled,
       new ReservationCancelledEvent(
         canceledReservation.client,
         { client: clientData, ...canceledReservationData },
@@ -462,7 +419,7 @@ export class ReservationService {
     } = reservation;
 
     this.eventEmitter.emit(
-      'reservation.confirmed',
+      reservationEvent.confirmed,
       new ReservationConfirmedEvent(
         reservation.client,
         { client: clientData, ...reservationData },

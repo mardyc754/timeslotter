@@ -1,0 +1,40 @@
+import { Company } from '@/schemas/api/company';
+
+import { useSmsNotificationEvent } from '@/hooks/sms-notification/smsNotificationQueries';
+
+import { Spinner } from '@/components/molecules/status-indicators';
+
+import { SMSNotificationEventForm } from '../forms/SMSNotificationEventForm';
+import { Accordion } from './Accordion';
+
+type EmailNotificationAccordionProps = {
+  companyData: Company;
+  name: string;
+  notificationEventId: number;
+};
+
+export const SmsNotificationAccordion = ({
+  companyData,
+  name,
+  notificationEventId
+}: EmailNotificationAccordionProps) => {
+  const { data: smsNotificationEventsData, isLoading } =
+    useSmsNotificationEvent(companyData.id, notificationEventId);
+
+  return (
+    <Accordion key={name} title={name}>
+      {isLoading ? (
+        <Spinner />
+      ) : (
+        <SMSNotificationEventForm
+          companyData={companyData}
+          notificationEventName={name}
+          notificationEventId={notificationEventId}
+          smsNotificationData={
+            !!smsNotificationEventsData ? smsNotificationEventsData : undefined
+          }
+        />
+      )}
+    </Accordion>
+  );
+};

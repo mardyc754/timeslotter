@@ -1,0 +1,64 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useShallow } from 'zustand/react/shallow';
+
+import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
+
+import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
+
+import { StepButtons } from '../form-fields';
+import CheckoutForm from './CheckoutForm';
+
+const OrderServiceCheckoutForm = () => {
+  const { onChangeStep } = useOrderServiceFormNavigation();
+  const router = useRouter();
+
+  const { createdReservation, resetOrderServiceForm } =
+    useOrderServiceFormStore(
+      useShallow((state) => ({
+        createdReservation: state.createdReservation,
+        resetOrderServiceForm: state.resetOrderServiceForm
+      }))
+    );
+
+  const handleSubmit = () => {
+    resetOrderServiceForm();
+    useOrderServiceFormStore.persist.clearStorage();
+
+    if (!createdReservation) {
+      return;
+    }
+
+    router.push(
+      `/order-service/success?reservationName=${createdReservation.name}`
+    );
+  };
+
+  return (
+    <>
+      <div className="py-16">
+        {createdReservation && (
+          <CheckoutForm
+            visits={createdReservation.visits}
+            onPaymentProcessComplete={handleSubmit}
+          />
+        )}
+      </div>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit();
+        }}
+      >
+        <StepButtons
+          currentStep={3}
+          onDecreaseStep={() => onChangeStep(2)}
+          submitButtonLabel="Pay later"
+        />
+      </form>
+    </>
+  );
+};
+
+export default OrderServiceCheckoutForm;

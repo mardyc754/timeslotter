@@ -2,16 +2,15 @@ import { Injectable } from '@nestjs/common';
 import { type Service } from '@prisma/client';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-
 import {
   employeeData,
   getSingleServiceData,
   serviceEmployees,
   serviceUnit,
   visitPartTimeframe
-} from '@/queries/serviceQuery';
+} from '@/common/prismaQuery';
+
+import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
 
 import { getResponseServiceData } from '@/utils/services';
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';

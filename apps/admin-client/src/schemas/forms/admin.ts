@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
-import { CleaningFrequency } from '@/types/enums';
+import { Frequency } from '@/types/enums';
 
 import { basicError, price, validPriceString } from '../common';
 import { loginDataValidator } from './auth';
@@ -124,9 +124,7 @@ export const createServiceDataSchema = z
       .transform((val) => parseFloat(val))
       .optional(),
     secondaryServices: z.record(z.string(), z.boolean()),
-    frequencies: z
-      .record(z.nativeEnum(CleaningFrequency), z.boolean())
-      .optional()
+    frequencies: z.record(z.nativeEnum(Frequency), z.boolean()).optional()
   })
   .refine(
     (data) => {
@@ -192,7 +190,7 @@ export const changeServiceDataSchema = z
         shortName: z
           .string()
           .min(1, { message: 'Short name is required' })
-          .max(10, { message: 'Short name is too long' }),
+          .max(12, { message: 'Short name is too long' }),
         duration: z
           .number()
           .int()
@@ -213,9 +211,7 @@ export const changeServiceDataSchema = z
       .transform((val) => parseFloat(val))
       .optional(),
     secondaryServices: z.record(z.string(), z.boolean()),
-    frequencies: z
-      .record(z.nativeEnum(CleaningFrequency), z.boolean())
-      .optional()
+    frequencies: z.record(z.nativeEnum(Frequency), z.boolean()).optional()
   })
   .refine(
     (data) => {

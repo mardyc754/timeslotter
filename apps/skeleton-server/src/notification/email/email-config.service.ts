@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Company } from '@prisma/client';
-// import type { Company } from '@prisma/client';
+import { decrypt } from '@timeslotter/cryptography';
 import { createTransport } from 'nodemailer';
 
 import { PrismaService } from '@/common/prisma.service';
@@ -45,7 +45,7 @@ export class EmailConfigService {
       secure: emailServerConfig.secure,
       auth: {
         user: emailServerConfig.authUser,
-        pass: emailServerConfig.authPassword
+        pass: decrypt(emailServerConfig.authPassword)
       }
     });
 

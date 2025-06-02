@@ -1,32 +1,32 @@
 import { type SetNonNullable } from 'type-fest';
 import { z } from 'zod';
 
-import { CleaningFrequency } from '@/types/enums';
+import { Frequency } from '@/types/enums';
 
 import { decimalToFloat } from '../common';
+
+const unitSchema = z.object({
+  shortName: z.string().max(40),
+  fullName: z.string().max(60),
+  price: z.string().transform((val) => parseFloat(val.replace(',', '.'))),
+  duration: z.number().max(480),
+  stripePriceId: z.string().nullish()
+});
 
 export const basicService = z.object({
   id: z.number().int(),
   name: z.string().max(100),
-  unit: z
-    .object({
-      shortName: z.string().max(40),
-      fullName: z.string().max(60),
-      price: z.string().transform((val) => parseFloat(val.replace(',', '.'))),
-      duration: z.number().max(480)
-    })
-    .nullish(),
+  unit: unitSchema.nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: decimalToFloat.nullish(),
-  detergentsCost: decimalToFloat.nullish()
+  detergentsCost: decimalToFloat.nullish(),
+  stripeProductId: z.string().nullish()
 });
 
 export const service = basicService.merge(
   z.object({
     frequencies: z
-      .array(
-        z.object({ value: z.nativeEnum(CleaningFrequency), name: z.string() })
-      )
+      .array(z.object({ value: z.nativeEnum(Frequency), name: z.string() }))
       .optional(),
     isPrimary: z.boolean(),
     secondaryServices: z.array(basicService).optional(),

@@ -68,6 +68,7 @@ export const SMSGatewayForm = ({ companyData }: SMSGatewayFormProps) => {
 
   return (
     <FormCard
+      formId="smsGatewayForm"
       cardTitle="Configure SMS Gateway"
       methods={methods}
       onSubmit={handleSubmit((data, e) => {

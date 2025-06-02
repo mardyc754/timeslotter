@@ -5,10 +5,10 @@ import {
   reservationStatusMap
 } from '@/constants/mappings';
 
-import type { Status } from '@/types/enums';
+import type { ReservationStatus } from '@/types/enums';
 
 type StatusIndicatorProps = {
-  status: Status;
+  status: ReservationStatus;
   perspective?: 'client' | 'employee';
   component?: 'div' | 'span' | 'p';
 };

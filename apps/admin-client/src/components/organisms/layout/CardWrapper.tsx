@@ -14,6 +14,7 @@ export type CardWrapperProps = {
   cardContentClassName?: string;
   footerClassName?: string;
   footerContent?: React.ReactNode;
+  contentWrapper?: ({ children }: { children: React.ReactNode }) => JSX.Element;
   children?: React.ReactNode;
 };
 
@@ -22,18 +23,29 @@ export const CardWrapper = ({
   cardWrapperClassName,
   cardContentClassName,
   footerClassName,
+  contentWrapper: ContentWrapper,
   footerContent,
   children
 }: CardWrapperProps) => {
+  const Wrapper =
+    ContentWrapper ??
+    (({ children }: { children: React.ReactNode }) => <>{children}</>);
   return (
     <Card className={cn('space-y-1 px-4', cardWrapperClassName)}>
       <CardHeader>
         <Heading2>{cardTitle}</Heading2>
       </CardHeader>
-      <CardContent className={cn('grid', cardContentClassName)}>
-        {children}
-      </CardContent>
-      <CardFooter className={cn('flex justify-end p-4', footerClassName)}>
+      <Wrapper>
+        <CardContent className={cn('grid', cardContentClassName)}>
+          {children}
+        </CardContent>
+      </Wrapper>
+      <CardFooter
+        className={cn(
+          'flex-end flex-row-reverse justify-between p-4',
+          footerClassName
+        )}
+      >
         {footerContent}
       </CardFooter>
     </Card>

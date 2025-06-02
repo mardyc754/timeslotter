@@ -8,6 +8,8 @@ import {
   VisitDataChanged,
   VisitCancelled,
   VisitPartCancelled,
+  ReservationPaid,
+  VisitPaid,
 } from "../emails";
 import { notificationEventType } from "../utils/constants";
 
@@ -17,6 +19,11 @@ export async function getEmailPreview(notificationEvent: string) {
       notificationEventType.RESERVATION_CREATED,
       ReservationCreated(ReservationCreated.PreviewProps),
     ],
+    [
+      notificationEventType.RESERVATION_PAID,
+      ReservationPaid(ReservationPaid.PreviewProps),
+    ],
+    [notificationEventType.VISIT_PAID, VisitPaid(VisitPaid.PreviewProps)],
     [
       notificationEventType.RESERVATION_CONFIRMED,
       ReservationConfirmed(ReservationConfirmed.PreviewProps),

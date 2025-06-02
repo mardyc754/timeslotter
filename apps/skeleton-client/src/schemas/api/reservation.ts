@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { CleaningFrequency, Status } from '@/types/enums';
+import { Frequency, PaymentStatus, ReservationStatus } from '@/types/enums';
 
 import { decimalToFloat } from '../common';
 import { address } from '../forms/orderService';
@@ -15,7 +15,7 @@ export const visitPartSchema = z.object({
   startDate: z.string().datetime(),
   endDate: z.string().datetime(),
   cost: decimalToFloat,
-  status: z.nativeEnum(Status)
+  status: z.nativeEnum(ReservationStatus)
 });
 
 export type VisitPart = z.infer<typeof visitPartSchema>;
@@ -33,24 +33,33 @@ export type VisitPartWithVisitData = z.infer<typeof visitPartWithVisitData>;
 export type VisitPartWithEmployees = z.infer<
   typeof visitPartWithEmployeeSchema
 >;
+export const paymentSchema = z.object({
+  id: z.number().int(),
+  visitId: z.number().int(),
+  amount: decimalToFloat,
+  status: z.nativeEnum(PaymentStatus)
+});
 
 export const visitSchema = z.object({
   id: z.number().int(),
   detergentsCost: decimalToFloat,
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
-  visitParts: z.array(visitPartSchema)
+  visitParts: z.array(visitPartSchema),
+  paymentId: z.number().int().nullable(),
+  payment: paymentSchema
 });
 
 export const visitSchemaWithEmployees = visitSchema.extend({
-  visitParts: z.array(visitPartWithEmployeeSchema)
+  visitParts: z.array(visitPartWithEmployeeSchema),
+  payment: paymentSchema
 });
 
 export const reservationSchema = z.object({
   id: z.number().int(),
   name: z.string().max(100),
-  frequency: z.nativeEnum(CleaningFrequency),
-  bookerEmail: z.string().email().optional(),
+  frequency: z.nativeEnum(Frequency),
+  bookerId: z.number().int(),
   addressId: z.number().int(),
   bookerFirstName: z.string().max(50),
   bookerLastName: z.string().max(50),
@@ -80,7 +89,7 @@ export const visitWithReservationSchema = visitSchemaWithEmployees.extend({
 
 export const visitWithStatusAndReservationSchema = z.object({
   visit: visitWithReservationSchema,
-  status: z.nativeEnum(Status)
+  status: z.nativeEnum(ReservationStatus)
 });
 
 export const visitPartWithService = visitPartSchema.extend({
@@ -124,3 +133,26 @@ export type VisitWithStatusAndReservation = z.infer<
 >;
 
 export type EmployeeWithVisits = z.infer<typeof employeeWithVisitsSchema>;
+
+export type Payment = z.infer<typeof paymentSchema>;
+
+// created reservation schemas
+export const createdVisitPartSchema = visitPartSchema.extend({
+  service: basicService
+});
+
+export const createdVisitSchema = visitSchema.extend({
+  visitParts: z.array(createdVisitPartSchema),
+  payment: paymentSchema,
+  address: address.optional()
+});
+
+export const createdReservationSchema = reservationSchema.extend({
+  visits: z.array(createdVisitSchema),
+  services: z.array(serviceForVisitPart),
+  address: address.optional()
+});
+
+export type CreatedVisitPart = z.infer<typeof createdVisitPartSchema>;
+export type CreatedVisit = z.infer<typeof createdVisitSchema>;
+export type CreatedReservation = z.infer<typeof createdReservationSchema>;

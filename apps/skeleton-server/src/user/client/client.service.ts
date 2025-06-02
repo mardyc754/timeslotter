@@ -5,16 +5,15 @@ import type { SetOptional } from 'type-fest';
 import { prismaExclude } from '@/lib/prismaExclude';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import { RegisterData } from '@/schemas/auth';
-import { GoogleUser } from '@/schemas/auth';
-import { UserUpdateData } from '@/schemas/common';
-
 import {
   reservationWithGivenStatuses,
   serviceInclude,
   visitPartWithEmployee
-} from '@/queries/serviceQuery';
+} from '@/common/prismaQuery';
+
+import { RegisterData } from '@/schemas/auth';
+import { GoogleUser } from '@/schemas/auth';
+import { UserUpdateData } from '@/schemas/common';
 
 import { flattenNestedReservationServices } from '@/utils/visits';
 
@@ -84,6 +83,7 @@ export class ClientService {
           include: {
             visits: {
               include: {
+                payment: true,
                 visitParts: visitPartWithEmployee
               }
             },

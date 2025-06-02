@@ -1,0 +1,50 @@
+import { VisitDataContext } from '@/providers/VisitDataProvider';
+import { use } from 'react';
+
+import type { BasicServiceData } from '@/schemas/api/services';
+
+import { DialogTriggerButton } from '.';
+import { CheckoutForm } from '../forms';
+import type { DialogTriggerButtonProps } from './DialogTriggerButton';
+
+type PayForVisitDialogProps = Omit<
+  DialogTriggerButtonProps,
+  'buttonLabel' | 'children'
+>;
+
+const PayForVisitDialog = (props: PayForVisitDialogProps) => {
+  const { visitData, services } = use(VisitDataContext);
+
+  return (
+    <DialogTriggerButton
+      {...props}
+      className="max-h-[80vh] overflow-y-auto sm:max-w-[60vw]"
+      dialogTitle="Pay for the visit"
+      buttonLabel="Pay for the visit"
+      actions={[
+        {
+          children: 'Save changes',
+          type: 'submit'
+        }
+      ]}
+    >
+      {visitData?.reservationId && (
+        <CheckoutForm
+          visits={[
+            {
+              ...visitData,
+              visitParts: visitData.visitParts.map((part) => ({
+                ...part,
+                service: services.find(
+                  (service) => service.id === part.serviceId
+                ) as BasicServiceData
+              }))
+            }
+          ]}
+        />
+      )}
+    </DialogTriggerButton>
+  );
+};
+
+export default PayForVisitDialog;

@@ -1,4 +1,4 @@
-import { reservationStatusMap } from '@/constants/mappings';
+import { paymentStatusMap, reservationStatusMap } from '@/constants/mappings';
 
 import type { Employee } from '@/schemas/api/employee';
 import type {
@@ -8,7 +8,7 @@ import type {
   VisitWithEmployees
 } from '@/schemas/api/reservation';
 
-import { Status } from '@/types/enums';
+import { PaymentStatus, ReservationStatus } from '@/types/enums';
 
 import { minutesBetween } from '@timeslotter/date-utils';
 
@@ -46,32 +46,34 @@ export function getVisitCost(visit: VisitWithEmployees) {
   );
 }
 
-export const getCumulatedStatus = (statuses: Status[]) => {
-  if (statuses.includes(Status.TO_BE_CONFIRMED)) {
-    return Status.TO_BE_CONFIRMED;
+export const getCumulatedStatus = (statuses: ReservationStatus[]) => {
+  if (statuses.includes(ReservationStatus.TO_BE_CONFIRMED)) {
+    return ReservationStatus.TO_BE_CONFIRMED;
   }
 
   if (
-    statuses.some((status) => status === Status.ACTIVE) &&
-    !statuses.includes(Status.TO_BE_CONFIRMED) &&
-    !statuses.includes(Status.TO_BE_CANCELLED)
+    statuses.some((status) => status === ReservationStatus.ACTIVE) &&
+    !statuses.includes(ReservationStatus.TO_BE_CONFIRMED) &&
+    !statuses.includes(ReservationStatus.TO_BE_CANCELLED)
   ) {
-    return Status.ACTIVE;
+    return ReservationStatus.ACTIVE;
   }
 
-  if (statuses.some((status) => status === Status.TO_BE_CANCELLED)) {
-    return Status.TO_BE_CANCELLED;
+  if (statuses.some((status) => status === ReservationStatus.TO_BE_CANCELLED)) {
+    return ReservationStatus.TO_BE_CANCELLED;
   }
 
   if (
     statuses.every(
-      (status) => status === Status.CLOSED || status === Status.CANCELLED
+      (status) =>
+        status === ReservationStatus.CLOSED ||
+        status === ReservationStatus.CANCELLED
     )
   ) {
     return statuses[0]!;
   }
 
-  return Status.UNKNOWN;
+  return ReservationStatus.UNKNOWN;
 };
 
 export const getStatusFromVisitParts = (visitParts: VisitPart[]) => {
@@ -82,6 +84,16 @@ export const getStatusFromVisitParts = (visitParts: VisitPart[]) => {
 
 export function getVisitStatusDescription(visit: VisitWithEmployees) {
   return reservationStatusMap.get(getStatusFromVisitParts(visit.visitParts));
+}
+
+export function getPaymentStatusDescription(visit: VisitWithEmployees) {
+  return visit.payment
+    ? paymentStatusMap.get(visit.payment.status)
+    : paymentStatusMap.get(PaymentStatus.UNKNOWN);
+}
+
+export function getPaymentStatus(visit: VisitWithEmployees) {
+  return visit.payment ? visit.payment.status : PaymentStatus.UNKNOWN;
 }
 
 export function getVisitPartStatusDescription(visitPart: VisitPart) {
@@ -103,7 +115,7 @@ export const getVisitEmployeesWithStatuses = (visit: VisitWithEmployees) => {
   const employees = getVisitEmployees(visit);
 
   return employees.map((employee) => ({
-    employee: employee,
+    ...employee,
     status: getEmployeeStatusFromVisit(visit, employee.id)
   }));
 };

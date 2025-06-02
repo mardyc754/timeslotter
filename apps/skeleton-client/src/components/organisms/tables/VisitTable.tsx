@@ -1,0 +1,135 @@
+import { VisitDataContext } from '@/providers/VisitDataProvider';
+import * as React from 'react';
+
+import { paymentStatusMap, reservationStatusMap } from '@/constants/mappings';
+
+import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
+
+import { StatusIndicator } from '@/components/atoms/typography';
+
+import {
+  getStatusFromVisitParts,
+  getVisitStartEndDates
+} from '@/utils/visitUtils';
+
+import { PaymentStatus } from '@/types/enums';
+
+import {
+  displayDatesAsTimeslot,
+  extractDateStringFromDate
+} from '@timeslotter/date-utils';
+
+import { PayForVisitDialog } from '../dialogs';
+import { VisitActionsDropdown } from '../dropdowns/VisitActionsDropdown';
+import { AssignedEmployeesList } from '../mixed/AssignedEmployeesList';
+import DataTable from './DataTable';
+
+function createVisitRows(
+  data: ReservationWithExtendedVisits,
+  manageable = false,
+  withPayments = false
+) {
+  const rows = data.visits.map((visit) => {
+    const { startDate, endDate } = getVisitStartEndDates(visit);
+    const visitStatus = getStatusFromVisitParts(visit.visitParts);
+
+    return {
+      id: visit.id,
+      date: extractDateStringFromDate(startDate),
+      hour: displayDatesAsTimeslot(startDate, endDate),
+      detergentsIncluded:
+        visit.detergentsCost && visit.detergentsCost > 0 ? 'Yes' : 'No',
+      cost: visit.payment.amount
+        ? `${visit.payment.amount.toFixed(2)} PLN`
+        : 'N/A',
+      assignedEmployees: <AssignedEmployeesList data={visit} />,
+      status: (
+        <StatusIndicator
+          statusSource={reservationStatusMap}
+          status={visitStatus}
+        />
+      ),
+      ...(withPayments && {
+        paymentStatus:
+          visit.payment.status === PaymentStatus.NOT_PAID && manageable ? (
+            <VisitDataContext.Provider
+              value={{
+                visitData: visit,
+                reservationName: data.name,
+                services: data.services
+              }}
+            >
+              <PayForVisitDialog />
+            </VisitDataContext.Provider>
+          ) : (
+            <StatusIndicator
+              statusSource={paymentStatusMap}
+              status={visit.payment.status}
+            />
+          )
+      }),
+      ...(manageable && {
+        action: (
+          <VisitDataContext.Provider
+            value={{
+              visitData: visit,
+              reservationName: data.name,
+              services: data.services
+            }}
+          >
+            <VisitActionsDropdown />
+          </VisitDataContext.Provider>
+        )
+      })
+    };
+  });
+
+  rows.sort((a, b) => {
+    const firstDate = new Date(a.date).getTime();
+    const secondDate = new Date(b.date).getTime();
+    return firstDate - secondDate;
+  });
+
+  return rows;
+}
+
+interface VisitTableProps {
+  data: ReservationWithExtendedVisits;
+  manageable?: boolean;
+  withPayments?: boolean;
+}
+
+const VisitTable = ({
+  data,
+  manageable = false,
+  withPayments = false
+}: VisitTableProps) => {
+  const columns = [
+    'Id',
+    'Date',
+    'Hour',
+    'Detergents included',
+    'Cost',
+    'Assigned employees',
+    'Status'
+  ];
+
+  if (withPayments) {
+    columns.push('Payment status');
+  }
+
+  if (manageable) {
+    columns.push('Action');
+  }
+
+  return (
+    <DataTable
+      rowsPerPage={data.visits.length}
+      name="visitTable"
+      columns={columns}
+      rows={createVisitRows(data, manageable, withPayments)}
+    />
+  );
+};
+
+export default VisitTable;

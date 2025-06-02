@@ -6,7 +6,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
 import { useAuth } from '@/hooks/auth/useAuth';
-import { useContactDetailsForm } from '@/hooks/orderServiceForm/useContactDetailsForm';
+import { useContactDetailsFormSubmit } from '@/hooks/orderServiceForm/useContactDetailsFormSubmit';
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
 
 import { Heading3 } from '@/components/atoms/typography/headings';
@@ -15,12 +15,20 @@ import PhoneNumberInput from '@/components/molecules/form-fields/PhoneNumberInpu
 
 import { StepButtons } from '../form-fields';
 
-const ContactDetailsForm = () => {
+type ContactDetailsFormProps = {
+  createReservationOnSubmit?: boolean;
+};
+
+const ContactDetailsForm = ({
+  createReservationOnSubmit = false
+}: ContactDetailsFormProps) => {
   const { currentUser } = useAuth();
   const { onChangeStep } = useOrderServiceFormNavigation();
-  const { methods, errors, onSubmit } = useContactDetailsForm({
-    submitHandler: () => onChangeStep(3)
-  });
+
+  const { validateContactDetailsData, methods, errors } =
+    useContactDetailsFormSubmit({
+      createReservationOnSubmit
+    });
 
   const { onChangeClientData, onChangeAddressData, onChangeExtraInfo } =
     useOrderServiceFormStore(
@@ -33,7 +41,7 @@ const ContactDetailsForm = () => {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={onSubmit}>
+      <form onSubmit={validateContactDetailsData}>
         <div className="grid grid-cols-3 grid-rows-1 gap-10 py-16 md:grid-cols-8 md:grid-rows-6">
           <Textfield
             wrapperProps="md:col-span-4 row-span-1 col-span-3"

@@ -15,7 +15,8 @@ export const companySchema = z.object({
   name: z.string(),
   phone: z.string(),
   email: z.string().email(),
-  bookingRules: bookingRulesSchema.nullable()
+  bookingRules: bookingRulesSchema.nullable(),
+  hasPaymentGateway: z.boolean()
 });
 
 export type Company = z.infer<typeof companySchema>;

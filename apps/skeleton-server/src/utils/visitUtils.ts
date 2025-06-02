@@ -16,10 +16,7 @@ import {
 } from '@prisma/client';
 import { minutesBetween } from '@timeslotter/date-utils';
 
-import {
-  VisitPartWithService,
-  VisitWithVisitPartsWithServices
-} from '@/common/prismaTypes';
+import { NotificationVisit, VisitPartWithService } from '@/common/prismaTypes';
 
 // export function getVisitEmployees(visitParts: ) {
 //   const uniqueEmployeeIds = new Set(
@@ -61,7 +58,7 @@ export function getVisitCost(visit: Visit, visitParts: VisitPart[]) {
   );
 }
 
-export const getCumulatedStatus = (statuses: Status[]) => {
+export const getCumulatedStatus = (statuses: Status[]): Status => {
   if (statuses.includes(Status.TO_BE_CONFIRMED)) {
     return Status.TO_BE_CONFIRMED;
   }
@@ -86,10 +83,10 @@ export const getCumulatedStatus = (statuses: Status[]) => {
     return statuses[0]!;
   }
 
-  return 'Unknown';
+  return Status.TO_BE_CONFIRMED;
 };
 
-export const getStatusFromVisitParts = (visitParts: VisitPart[]) => {
+export const getStatusFromVisitParts = (visitParts: VisitPart[]): Status => {
   const statuses = visitParts.map((visitPart) => visitPart.status);
 
   return getCumulatedStatus(statuses);
@@ -154,11 +151,11 @@ export const getServicesWithNumberOfUnitsFromReservation = (
   });
 };
 
-export function convertPriceToNumberFromVisit(
-  visit: VisitWithVisitPartsWithServices
-) {
+export function convertPriceToNumberFromVisit(visit: NotificationVisit) {
   return {
     ...visit,
+    paymentStatus: visit.payment?.status,
+    status: getStatusFromVisitParts(visit.visitParts),
     visitParts: visit.visitParts.map(convertPriceToNumberFromVisitPart)
   };
 }

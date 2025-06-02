@@ -3,7 +3,7 @@
 import { useCompany } from '@/hooks/company/companyQueries';
 import { useNotificationEvents } from '@/hooks/notification-events/notificationEventsQueries';
 
-import { Accordion } from '../accordions/Accordion';
+import { SmsNotificationAccordion } from '../accordions/SmsNotificationEventAccordion';
 import { CardWrapper } from '../layout/CardWrapper';
 import { SMSNotificationEventForm } from './SMSNotificationEventForm';
 
@@ -14,17 +14,17 @@ export const SMSNotificationEventsCard = () => {
   return (
     <CardWrapper cardTitle="Configure SMS Notification Events">
       {emailNotificationEventsData &&
-        Object.values(emailNotificationEventsData).map(({ name, id }) => (
-          <Accordion key={name} title={name}>
-            {companyData && (
-              <SMSNotificationEventForm
+        Object.values(emailNotificationEventsData).map(
+          ({ name, id }) =>
+            companyData && (
+              <SmsNotificationAccordion
+                key={name}
+                name={name}
                 companyData={companyData}
                 notificationEventId={id}
-                notificationEventName={name}
               />
-            )}
-          </Accordion>
-        ))}
+            )
+        )}
     </CardWrapper>
   );
 };

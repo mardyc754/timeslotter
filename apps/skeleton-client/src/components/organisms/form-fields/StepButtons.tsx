@@ -8,6 +8,7 @@ type StepButtonsProps = {
   currentStep: number;
   submitErrorLabel?: string;
   submitButtonDisabled?: boolean;
+  submitButtonLabel?: string;
   onDecreaseStep: VoidFunction;
 };
 
@@ -16,6 +17,7 @@ const StepButtons = ({
   currentStep,
   submitErrorLabel,
   submitButtonDisabled = false,
+  submitButtonLabel = 'Continue',
   onDecreaseStep
 }: StepButtonsProps) => {
   return (
@@ -27,7 +29,6 @@ const StepButtons = ({
             e.preventDefault();
             onDecreaseStep();
           }}
-          // className="w-72 py-4"
           className="w-4/5"
         >
           Return
@@ -39,13 +40,8 @@ const StepButtons = ({
           !submitErrorLabel && 'pb-4'
         )}
       >
-        <Button
-          type="submit"
-          className="w-4/5"
-          disabled={submitButtonDisabled}
-          // className="w-72 py-4"
-        >
-          Continue
+        <Button type="submit" className="w-4/5" disabled={submitButtonDisabled}>
+          {submitButtonLabel}
         </Button>
         {submitErrorLabel && <ErrorLabel>{submitErrorLabel}</ErrorLabel>}
       </div>
