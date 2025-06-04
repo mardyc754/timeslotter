@@ -12,7 +12,7 @@ import {
   Put,
   Query
 } from '@nestjs/common';
-import { Employee, FrequencyValue, Status } from '@prisma/client';
+import { Employee, FrequencyValue, Status } from '@prisma/admin-client';
 import { omit } from 'lodash';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';

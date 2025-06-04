@@ -1,6 +1,6 @@
 // import prisma from '@/lib/prisma';
 // import { AllServicesQueryOptions } from '@/services/TypesOfCleaningService';
-import { Prisma, Service, Status } from '@prisma/client';
+import { Prisma, Service, Status } from '@prisma/admin-client';
 
 import { prismaExclude } from '@/lib/prismaExclude';
 

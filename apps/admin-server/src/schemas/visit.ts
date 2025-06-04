@@ -1,4 +1,4 @@
-import { Status } from '@prisma/client';
+import { Status } from '@prisma/admin-client';
 import { z } from 'zod';
 
 import { ISOString } from './common';

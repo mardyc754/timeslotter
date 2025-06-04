@@ -1,4 +1,4 @@
-import { FrequencyValue } from '@prisma/client';
+import { FrequencyValue } from '@prisma/admin-client';
 import { z } from 'zod';
 
 export const changeServiceDataSchema = z

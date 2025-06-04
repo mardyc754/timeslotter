@@ -7,7 +7,7 @@ import {
   ParseIntPipe,
   Put
 } from '@nestjs/common';
-import { VisitPart } from '@prisma/client';
+import { VisitPart } from '@prisma/admin-client';
 
 import { VisitPartService } from './visit-part.service';
 

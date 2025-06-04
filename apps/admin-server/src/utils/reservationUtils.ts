@@ -3,7 +3,7 @@ import {
   type Reservation,
   Status,
   type Visit
-} from '@prisma/client';
+} from '@prisma/admin-client';
 import { advanceDateByDays, isTheSameDay } from '@timeslotter/date-utils';
 
 import { ReservationCreationData } from '@/schemas/reservation';

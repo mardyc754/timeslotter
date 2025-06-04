@@ -3,7 +3,7 @@ import {
   type Frequency,
   type Service,
   type Unit
-} from '@prisma/client';
+} from '@prisma/admin-client';
 import { omit } from 'lodash';
 
 type ServiceWithUnit = Service & {

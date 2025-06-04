@@ -1,4 +1,10 @@
-import { Company, Prisma, Reservation, Service, Visit } from '@prisma/client';
+import {
+  Company,
+  Prisma,
+  Reservation,
+  Service,
+  Visit
+} from '@prisma/admin-client';
 
 export type VisitWithDetailedVisitParts = Visit &
   Prisma.VisitGetPayload<{

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { BookingRules, Company, Manager } from '@prisma/client';
+import { BookingRules, Company, Manager } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
 

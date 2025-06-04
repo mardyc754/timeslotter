@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
-import { Company, Service } from '@prisma/client';
+import { Company, Service } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
 import stripeModule, { Stripe } from 'stripe';
 

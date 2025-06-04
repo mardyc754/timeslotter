@@ -5,7 +5,7 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { Manager } from '@prisma/client';
+import { Manager } from '@prisma/admin-client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
 import * as bcrypt from 'bcrypt';
 import { CookieOptions, Request, Response } from 'express';

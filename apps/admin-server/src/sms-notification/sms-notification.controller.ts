@@ -6,7 +6,7 @@ import {
   ParseIntPipe,
   Put
 } from '@nestjs/common';
-import { Company } from '@prisma/client';
+import { Company } from '@prisma/admin-client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 

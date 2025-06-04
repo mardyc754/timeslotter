@@ -1,4 +1,4 @@
-import { FrequencyValue, Status } from '@prisma/client';
+import { FrequencyValue, Status } from '@prisma/admin-client';
 import { z } from 'zod';
 
 import { visitPartCreationData } from './visit';

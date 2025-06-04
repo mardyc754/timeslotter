@@ -4,7 +4,7 @@ import type {
   Unit,
   Visit,
   VisitPart
-} from '@prisma/client';
+} from '@prisma/admin-client';
 import { omit } from 'lodash';
 
 import type { EmployeeNested } from './timeslotUtils';

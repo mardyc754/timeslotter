@@ -12,7 +12,7 @@ import {
   UsePipes
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
-import { FrequencyValue, Service } from '@prisma/client';
+import { FrequencyValue, Service } from '@prisma/admin-client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 

@@ -1,6 +1,6 @@
 import { StripeProductService } from '@/payment/stripe-product.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { type Service } from '@prisma/client';
+import { type Service } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
 

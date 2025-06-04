@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { type Employee, Status, VisitPart } from '@prisma/client';
+import { type Employee, Status, VisitPart } from '@prisma/admin-client';
 import * as bcrypt from 'bcrypt';
 import { omit, without } from 'lodash';
 

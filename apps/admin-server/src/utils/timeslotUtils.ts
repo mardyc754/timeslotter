@@ -4,7 +4,7 @@ import {
   Service,
   Status,
   type VisitPart
-} from '@prisma/client';
+} from '@prisma/admin-client';
 import {
   advanceDateByDays,
   advanceDateByMinutes,

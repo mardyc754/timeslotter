@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Status, VisitPart } from '@prisma/client';
+import { Status, VisitPart } from '@prisma/admin-client';
 import { omit } from 'lodash';
 
 import { PrismaService } from '@/common/prisma.service';
