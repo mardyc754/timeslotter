@@ -1,8 +1,7 @@
+import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { StripeProductService } from '@/payment/stripe-product.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Service } from '@prisma/admin-client';
-
-import { PrismaService } from '@/common/prisma.service';
 
 import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
 import {
@@ -32,20 +31,23 @@ export type AllServicesQueryOptions = {
 @Injectable()
 export class ServiceService {
   constructor(
-    private prisma: PrismaService,
+    private skeletonPrisma: DynamicDbService,
     private readonly stripeProductService: StripeProductService
   ) {}
 
   public async getServiceById(id: Service['id']) {
-    const service = await this.prisma.service.findUnique(
-      getSingleServiceData(id)
-    );
+    // TODO: hardcode userId for now, need to get it from the request context
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const service = await prisma.service.findUnique(getSingleServiceData(id));
     return service ? getResponseServiceData(service) : null;
   }
 
   public async getAllServices(options?: Partial<AllServicesQueryOptions>) {
+    const prisma = await this.skeletonPrisma.getClient(1);
+
     const services = options?.includeEmployees
-      ? await this.prisma.service.findMany({
+      ? await prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
@@ -56,7 +58,7 @@ export class ServiceService {
             }
           }
         })
-      : await this.prisma.service.findMany({
+      : await prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit
@@ -78,8 +80,10 @@ export class ServiceService {
         }
       : undefined;
 
-    let createdService = await this.prisma.$transaction(async (tx) => {
-      const selectedFrequencies = await this.prisma.frequency.findMany({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    let createdService = await prisma.$transaction(async (tx) => {
+      const selectedFrequencies = await prisma.frequency.findMany({
         where: { value: { in: frequencies } }
       });
 
@@ -121,7 +125,9 @@ export class ServiceService {
 
   // admin only
   public async changeServiceData(id: Service['id'], data: ChangeServiceData) {
-    const existingService = await this.prisma.service.findUnique({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const existingService = await prisma.service.findUnique({
       where: { id },
       include: {
         ...serviceUnit,
@@ -158,7 +164,7 @@ export class ServiceService {
         ({ id }) => !data.secondaryServices?.includes(id)
       );
 
-    let service = await this.prisma.service.update({
+    let service = await prisma.service.update({
       where: { id },
       data: {
         name: data.name,
@@ -200,6 +206,8 @@ export class ServiceService {
   }
 
   public async getAllServicesBusyHours(options?: ServicesWorkingHoursOptions) {
+    const prisma = await this.skeletonPrisma.getClient(1);
+
     const periodParams = options?.period?.split('-');
 
     const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
@@ -207,7 +215,7 @@ export class ServiceService {
 
     const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
 
-    const employees = await this.prisma.employee.findMany({
+    const employees = await prisma.employee.findMany({
       where: {
         services: { some: { id: { in: options?.serviceIds } } }
       },
@@ -233,7 +241,9 @@ export class ServiceService {
   }
 
   public async deleteService(id: Service['id']) {
-    const service = await this.prisma.service.delete({ where: { id } });
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const service = await prisma.service.delete({ where: { id } });
     return service;
   }
 }

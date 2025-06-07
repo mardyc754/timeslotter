@@ -6,6 +6,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { CompanyModule } from './company/company.module';
+import { DynamicDbModule } from './dynamic-db/dynamic-db.module';
 import { EmailNotificationModule } from './email-notification/email-notification.module';
 import { ManagerModule } from './manager/manager.module';
 import { NotificationEventModule } from './notification-event/notification-event.module';
@@ -27,7 +28,8 @@ import { VisitPartModule } from './visit-part/visit-part.module';
     EmailNotificationModule,
     NotificationEventModule,
     SmsNotificationModule,
-    PaymentModule
+    PaymentModule,
+    DynamicDbModule
   ],
   controllers: [AppController],
   providers: [AppService]
