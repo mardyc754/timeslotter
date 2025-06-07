@@ -4,7 +4,6 @@ import {
   Controller,
   Get,
   HttpCode,
-  NotFoundException,
   Param,
   ParseBoolPipe,
   ParseIntPipe,
@@ -34,15 +33,7 @@ export class EmployeeController {
 
   @Get()
   async getAllEmployees() {
-    const employees = await this.employeeService.getAllEmployees();
-
-    if (employees !== null) {
-      return employees;
-    } else {
-      throw new BadRequestException({
-        message: 'Error when receiving all employees'
-      });
-    }
+    return await this.employeeService.getAllEmployees();
   }
 
   @Post()
@@ -70,24 +61,15 @@ export class EmployeeController {
     @Query(new ZodValidationPipe(employeeBusyHoursQuerySchema))
     query: EmployeeBusyHoursQueryType
   ) {
-    try {
-      const employees =
-        await this.employeeService.getEmployeesBusyHoursForVisit({
-          visitIds: query.visitIds
-            ? query.visitIds.split(',').map((id) => parseInt(id))
-            : undefined,
-          frequency: query.frequency as FrequencyValue | undefined,
-          period: query.period,
-          excludeFrom: query.excludeFrom,
-          excludeTo: query.excludeTo
-        });
-
-      return employees;
-    } catch (error) {
-      throw new BadRequestException({
-        message: 'Error when fetching employees busy hours'
-      });
-    }
+    return await this.employeeService.getEmployeesBusyHoursForVisit({
+      visitIds: query.visitIds
+        ? query.visitIds.split(',').map((id) => parseInt(id))
+        : undefined,
+      frequency: query.frequency as FrequencyValue | undefined,
+      period: query.period,
+      excludeFrom: query.excludeFrom,
+      excludeTo: query.excludeTo
+    });
   }
 
   @Get(':id')
@@ -95,33 +77,11 @@ export class EmployeeController {
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('includeServices', ParseBoolPipe) includeServices: boolean
   ) {
-    try {
-      if (includeServices) {
-        const employee = await this.employeeService.getEmployeeWithServices(id);
-
-        if (employee) {
-          return employee;
-        } else {
-          throw new NotFoundException({
-            message: `Employee with id=${id} not found`
-          });
-        }
-      }
-
-      const employee = await this.employeeService.getEmployeeById(id);
-
-      if (employee) {
-        return employee;
-      } else {
-        throw new NotFoundException({
-          message: `Employee with id=${id} not found`
-        });
-      }
-    } catch (error) {
-      throw new BadRequestException({
-        message: `Error when receiving employee data`
-      });
+    if (includeServices) {
+      return await this.employeeService.getEmployeeWithServices(id);
     }
+
+    return await this.employeeService.getEmployeeById(id);
   }
 
   @Get(':id/reservations')
@@ -129,18 +89,9 @@ export class EmployeeController {
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('status') status: Status
   ) {
-    try {
-      const reservations =
-        await this.employeeService.getReservationsAssignedToEmployee(id, {
-          status
-        });
-
-      return reservations;
-    } catch (error) {
-      throw new BadRequestException({
-        message: `Error when receiving employee reservations`
-      });
-    }
+    return await this.employeeService.getReservationsAssignedToEmployee(id, {
+      status
+    });
   }
 
   @Get(':id/visits')
@@ -148,18 +99,7 @@ export class EmployeeController {
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('status') status: Status
   ) {
-    try {
-      const visits = await this.employeeService.getEmployeeVisitParts(
-        id,
-        status
-      );
-
-      return visits;
-    } catch (error) {
-      throw new BadRequestException({
-        message: `Error when receiving employee visits`
-      });
-    }
+    return await this.employeeService.getEmployeeVisitParts(id, status);
   }
 
   @Put(':id')
@@ -168,17 +108,6 @@ export class EmployeeController {
     @Body(new ZodValidationPipe(changeEmployeeDataSchema))
     data: EmployeeChangeData
   ) {
-    try {
-      const updatedEmployee = await this.employeeService.changeEmployeeData(
-        id,
-        data
-      );
-
-      return updatedEmployee;
-    } catch (error) {
-      throw new BadRequestException({
-        message: `Error when updating employee with id=${id}`
-      });
-    }
+    return await this.employeeService.changeEmployeeData(id, data);
   }
 }

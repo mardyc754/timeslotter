@@ -1,24 +1,22 @@
-import { Injectable } from '@nestjs/common';
+import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@prisma/admin-client';
+import {
+  employeeData,
+  includeServiceVisitPartsAndReservation, // includeServiceVisitPartsAndReservation,
+  includeVisitParts,
+  selectEmployee,
+  serviceWithUnit,
+  visitPartTimeframe
+} from '@timeslotter/skeleton-db';
 import * as bcrypt from 'bcrypt';
 import { omit, without } from 'lodash';
-
-import { PrismaService } from '@/common/prisma.service';
 
 import {
   EmployeeChangeData,
   type EmployeeCreationData,
   EmployeeWorkingHoursOptions
 } from '@/schemas/employee';
-
-import {
-  employeeData,
-  includeServiceVisitPartsAndReservation,
-  includeVisitParts,
-  selectEmployee,
-  serviceWithUnit,
-  visitPartTimeframe
-} from '@/queries/serviceQuery';
 
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
 import {
@@ -33,23 +31,47 @@ type EmployeeReservationQueryOptions = {
 
 @Injectable()
 export class EmployeeService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private skeletonPrisma: DynamicDbService) {}
 
   public async getEmployeeById(id: Employee['id']) {
-    return await this.prisma.employee.findUnique({
+    // TODO: hardcode userId for now, need to get it from the request context
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const employee = await prisma.employee.findUnique({
       where: { id },
       ...selectEmployee
     });
+
+    if (!employee) {
+      throw new NotFoundException({
+        message: `Employee with id=${id} not found`
+      });
+    }
+
+    return employee;
   }
 
   public async getEmployeeByEmail(email: Employee['email']) {
-    return await this.prisma.employee.findUnique({
-      where: { companyId_email: { email, companyId: 1 } }
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const employee = await prisma.employee.findUnique({
+      where: { companyId_email: { email, companyId: 1 } },
+      ...selectEmployee
     });
+
+    if (!employee) {
+      throw new NotFoundException({
+        message: `Employee with email=${email} not found`
+      });
+    }
+
+    return employee;
   }
 
   public async getAllEmployees() {
-    const employees = await this.prisma.employee.findMany({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const employees = await prisma.employee.findMany({
       ...includeServiceVisitPartsAndReservation,
       orderBy: { id: 'asc' }
     });
@@ -68,7 +90,9 @@ export class EmployeeService {
     employeeId: Employee['id'],
     status?: VisitPart['status']
   ) {
-    const visits = await this.prisma.visitPart.findMany({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const visits = await prisma.visitPart.findMany({
       where: {
         employeeId,
         status: status
@@ -87,7 +111,9 @@ export class EmployeeService {
     id: Employee['id'],
     options?: EmployeeReservationQueryOptions
   ) {
-    const reservations = await this.prisma.reservation.findMany({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const reservations = await prisma.reservation.findMany({
       where: {
         visits: {
           some: {
@@ -121,7 +147,9 @@ export class EmployeeService {
   }
 
   public async getEmployeeWithServices(employeeId: Employee['id']) {
-    const employeeWithServices = await this.prisma.employee.findUnique({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const employeeWithServices = await prisma.employee.findUnique({
       where: { id: employeeId },
       select: {
         ...employeeData,
@@ -140,7 +168,9 @@ export class EmployeeService {
     data: Omit<EmployeeCreationData, 'confirmPassword'>
   ) {
     const { password, ...restData } = data;
-    return await this.prisma.employee.create({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    return await prisma.employee.create({
       data: {
         ...restData,
         password: await bcrypt.hash(password, 8),
@@ -157,7 +187,9 @@ export class EmployeeService {
     employeeId: Employee['id'],
     data: Partial<EmployeeChangeData>
   ) {
-    return await this.prisma.$transaction(async (tx) => {
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    return await prisma.$transaction(async (tx) => {
       const employee = await tx.employee.findUnique({
         where: { id: employeeId },
         select: {
@@ -198,6 +230,8 @@ export class EmployeeService {
   public async getEmployeesBusyHoursForVisit(
     options?: EmployeeWorkingHoursOptions
   ) {
+    const prisma = await this.skeletonPrisma.getClient(1);
+
     const periodParams = options?.period?.split('-');
     // not sure if there should be added 1 to the month
     // in order not to count it from 0
@@ -206,7 +240,7 @@ export class EmployeeService {
 
     const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
 
-    const employees = await this.prisma.employee.findMany({
+    const employees = await prisma.employee.findMany({
       where: {
         visitParts: {
           some: { visitId: { in: options?.visitIds } }

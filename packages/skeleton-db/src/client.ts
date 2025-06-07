@@ -12,7 +12,7 @@ export function createPrismaClient(
 ) {
   return new PrismaClient({
     datasources: options.datasources,
-  }).$extends(withAccelerate());
+  }); //.$extends(withAccelerate()); // There are some type issues when using accelerate with the createPrismaClient function
 }
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;

@@ -135,8 +135,6 @@ model Unit {
   stripePriceId                 String?                       @db.VarChar(100) @unique
 }
 
-
-
 model Frequency {
   id                            Int                           @id @default(autoincrement())
   name                          String 
