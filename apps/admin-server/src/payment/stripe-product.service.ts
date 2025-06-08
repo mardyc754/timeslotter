@@ -1,11 +1,12 @@
 import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
-import { Company, Service } from '@prisma/admin-client';
+import { Company } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
+import { Service } from '@timeslotter/skeleton-db';
 import stripeModule, { Stripe } from 'stripe';
 
 import { PrismaService } from '@/common/prisma.service';
-import { ServiceWithUnit } from '@/common/prismaTypes';
+import { ServiceWithUnit } from '@/common/skeletonPrismaTypes';
 
 import { PaymentGatewayConfigData } from '@/schemas/company';
 

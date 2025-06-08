@@ -1,6 +1,6 @@
 import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { type Employee, Status, VisitPart } from '@prisma/admin-client';
+import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
 import {
   employeeData,
   includeServiceVisitPartsAndReservation, // includeServiceVisitPartsAndReservation,
@@ -18,12 +18,12 @@ import {
   EmployeeWorkingHoursOptions
 } from '@/schemas/employee';
 
+import { flattenNestedReservationServices } from '@/utils/services';
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
 import {
   getEmployeesBusyHoursData,
   sumOfTimeslots
 } from '@/utils/timeslotUtils';
-import { flattenNestedReservationServices } from '@/utils/visits';
 
 type EmployeeReservationQueryOptions = {
   status: Status;

@@ -1,13 +1,10 @@
 import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { StripeProductService } from '@/payment/stripe-product.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { type Service } from '@prisma/admin-client';
+import { type Service } from '@timeslotter/skeleton-db';
 
 import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-import {
-  ChangeServiceData,
-  CreateServiceData
-} from '@/schemas/typesOfCleaning';
+import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
 
 import {
   employeeData,

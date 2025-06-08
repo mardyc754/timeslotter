@@ -1,5 +1,5 @@
 import { Controller, Get, Param, ParseIntPipe, Put } from '@nestjs/common';
-import { VisitPart } from '@prisma/admin-client';
+import { VisitPart } from '@timeslotter/skeleton-db';
 
 import { VisitPartService } from './visit-part.service';
 

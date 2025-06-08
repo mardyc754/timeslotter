@@ -1,4 +1,4 @@
-import { FrequencyValue } from '@prisma/admin-client';
+import { FrequencyValue } from '@timeslotter/skeleton-db';
 import { z } from 'zod';
 
 export const changeServiceDataSchema = z

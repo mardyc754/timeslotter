@@ -1,62 +1,36 @@
 // import prisma from '@/lib/prisma';
 // import { AllServicesQueryOptions } from '@/services/TypesOfCleaningService';
-import { Prisma, Service, Status } from '@prisma/admin-client';
-
-import { prismaExclude } from '@/lib/prismaExclude';
+import { Prisma } from '@prisma/admin-client';
+import {
+  Service,
+  Prisma as SkeletonPrisma,
+  prismaExclude
+} from '@timeslotter/skeleton-db';
 
 import { Timeslot } from '@/utils/timeslotUtils';
 
-export const serviceUnit = Prisma.validator<Prisma.ServiceInclude>()({
-  unit: true
-});
+export const serviceUnit =
+  SkeletonPrisma.validator<SkeletonPrisma.ServiceInclude>()({
+    unit: true
+  });
 
-export const serviceWithUnit = Prisma.validator<Prisma.ServiceDefaultArgs>()({
-  include: serviceUnit
-});
+export const serviceWithUnit =
+  SkeletonPrisma.validator<SkeletonPrisma.ServiceDefaultArgs>()({
+    include: serviceUnit
+  });
 
-export const selectEmployee = Prisma.validator<Prisma.EmployeeDefaultArgs>()({
-  select: prismaExclude('Employee', ['password'])
-});
+export const selectEmployee =
+  SkeletonPrisma.validator<SkeletonPrisma.EmployeeDefaultArgs>()({
+    select: prismaExclude('Employee', ['password'])
+  });
 
-export const employeeData = Prisma.validator<Prisma.EmployeeSelect>()(
-  prismaExclude('Employee', ['password'])
-);
-
-export const serviceEmployees = Prisma.validator<
-  Pick<Prisma.ServiceDefaultArgs, 'select'>
->()({
-  select: prismaExclude('Employee', ['password'])
-});
-
-// export const getServiceEmployees = (include: boolean) => {
-//   if (!include) {
-//     return undefined;
-//   }
-
-//   return Prisma.validator(
-//     prisma,
-//     'service',
-//     'findMany',
-//     'select'
-//   )({
-//     employees: {
-//       select: prismaExclude('Employee', ['password'])
-//     }
-//   });
-// };
-
-// export const getAllServicesData = (options?: AllServicesQueryOptions) => {
-//   return Prisma.validator<Prisma.ServiceFindManyArgs>()({
-//     where: options?.primaryOnly ? { isPrimary: true } : undefined,
-//     include: {
-//       ...serviceUnit,
-//       employees: options?.includeEmployees ? serviceEmployees : undefined
-//     }
-//   });
-// };
+export const employeeData =
+  SkeletonPrisma.validator<SkeletonPrisma.EmployeeSelect>()(
+    prismaExclude('Employee', ['password'])
+  );
 
 export const getSingleServiceData = (id: Service['id']) => {
-  return Prisma.validator<Prisma.ServiceFindUniqueArgs>()({
+  return SkeletonPrisma.validator<SkeletonPrisma.ServiceFindUniqueArgs>()({
     where: { id },
     include: {
       ...serviceUnit,
@@ -67,33 +41,8 @@ export const getSingleServiceData = (id: Service['id']) => {
   });
 };
 
-export const visitPartWithEmployee = Prisma.validator<
-  Prisma.VisitPartAggregateArgs & Prisma.VisitPartDefaultArgs
->()({
-  include: {
-    employee: selectEmployee
-  },
-  orderBy: {
-    startDate: 'asc'
-  }
-});
-
-export const serviceInclude =
-  Prisma.validator<Prisma.ReservationServiceDefaultArgs>()({
-    include: {
-      service: serviceWithUnit
-    }
-  });
-
-export const includeAllVisitData = Prisma.validator<Prisma.VisitDefaultArgs>()({
-  include: {
-    visitParts: visitPartWithEmployee
-    // include services only if the option is true
-  }
-});
-
 export const includeVisitParts = Prisma.validator<
-  Prisma.VisitPartAggregateArgs & Prisma.VisitPartDefaultArgs
+  SkeletonPrisma.VisitPartAggregateArgs & SkeletonPrisma.VisitPartDefaultArgs
 >()({
   include: {
     service: serviceWithUnit,
@@ -113,7 +62,7 @@ export const includeVisitParts = Prisma.validator<
 });
 
 export const includeServiceVisitPartsAndReservation =
-  Prisma.validator<Prisma.EmployeeDefaultArgs>()({
+  SkeletonPrisma.validator<SkeletonPrisma.EmployeeDefaultArgs>()({
     include: {
       services: serviceWithUnit,
       visitParts: includeVisitParts
@@ -126,7 +75,7 @@ export const visitPartTimeframe = (
   excludeTo?: string
 ) => {
   return Prisma.validator<
-    Prisma.VisitPartAggregateArgs & Prisma.VisitPartDefaultArgs
+    SkeletonPrisma.VisitPartAggregateArgs & SkeletonPrisma.VisitPartDefaultArgs
   >()({
     where: {
       OR: cyclicRanges?.map(({ startDate, endDate }) => ({
@@ -152,45 +101,11 @@ export const visitPartTimeframe = (
   });
 };
 
-export const reservationWithGivenStatuses = (statuses: Status[]) => {
-  return Prisma.validator<Prisma.ReservationWhereInput>()({
-    visits: {
-      some:
-        statuses.length > 0
-          ? visitWithVisitPartsWithGivenStatuses(statuses)
-          : undefined
-    }
-  });
-};
-
-export const visitWithVisitPartsWithGivenStatuses = (statuses: Status[]) => {
-  return Prisma.validator<Prisma.VisitWhereInput>()({
-    visitParts: { some: visitPartstWithGivenStatuses(statuses) }
-  });
-};
-
-export const visitPartstWithGivenStatuses = (statuses: Status[]) => {
-  return Prisma.validator<Prisma.VisitPartWhereInput>()({
-    status: { in: statuses }
-  });
-};
-
-export const includeFullReservationDetails =
-  Prisma.validator<Prisma.ReservationDefaultArgs>()({
-    include: {
-      visits: includeAllVisitData,
-      address: true,
-      services: serviceInclude
-    }
-  });
-
 export const includeFullCompanyDetails =
   Prisma.validator<Prisma.CompanyDefaultArgs>()({
     include: {
       emailServerConfig: true,
-      emailNotifications: true,
       smsGatewayConfig: true,
-      smsNotifications: true,
       bookingRules: true,
       stripeGatewayConfig: true
     }

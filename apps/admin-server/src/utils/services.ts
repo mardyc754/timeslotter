@@ -1,10 +1,15 @@
-import {
-  type Employee,
-  type Frequency,
-  type Service,
-  type Unit
-} from '@prisma/admin-client';
+import type {
+  Employee,
+  Frequency,
+  ReservationService,
+  Service,
+  Unit
+} from '@timeslotter/skeleton-db';
 import { omit } from 'lodash';
+
+type ReservationServiceNested = ReservationService & {
+  service: Service & { unit: Unit | null };
+};
 
 type ServiceWithUnit = Service & {
   unit: Unit | null;
@@ -39,4 +44,13 @@ export function getResponseServiceData(data: ServiceWithUnit) {
     ),
     employees: employees?.flatMap(({ employee }) => employee)
   };
+}
+
+export function flattenNestedReservationServices(
+  services: ReservationServiceNested[]
+) {
+  return services.map((service) => ({
+    ...omit(service, 'serviceId', 'service'),
+    ...service.service
+  }));
 }

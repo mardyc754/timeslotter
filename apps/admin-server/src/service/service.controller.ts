@@ -12,14 +12,14 @@ import {
   UsePipes
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
-import { FrequencyValue, Service } from '@prisma/admin-client';
+import { FrequencyValue, Service } from '@timeslotter/skeleton-db';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
   ServiceBusyHoursQueryType,
   serviceBusyHoursQuerySchema
-} from '@/schemas/typesOfCleaning';
+} from '@/schemas/service';
 import {
   ChangeServiceData,
   CreateServiceData,
@@ -27,7 +27,7 @@ import {
   changeServiceDataSchema,
   createServiceSchema,
   getAllServicesQuerySchema
-} from '@/schemas/typesOfCleaning';
+} from '@/schemas/service';
 
 import { ServiceService } from './service.service';
 

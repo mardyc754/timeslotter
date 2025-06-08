@@ -1,6 +1,6 @@
 import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Status, VisitPart } from '@prisma/admin-client';
+import { Status, VisitPart } from '@timeslotter/skeleton-db';
 import { omit } from 'lodash';
 
 import { selectEmployee } from '@/queries/serviceQuery';

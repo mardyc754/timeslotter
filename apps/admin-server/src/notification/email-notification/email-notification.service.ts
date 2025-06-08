@@ -1,6 +1,6 @@
 import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { Injectable } from '@nestjs/common';
-import { Company, NotificationEvent } from '@prisma/admin-client';
+import { Company, NotificationEvent } from '@timeslotter/skeleton-db';
 
 import { EmailNotificationUpsertData } from '@/schemas/company';
 
