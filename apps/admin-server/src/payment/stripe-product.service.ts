@@ -1,3 +1,4 @@
+import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { Company, Service } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
@@ -14,7 +15,10 @@ import { serviceUnit } from '@/queries/serviceQuery';
 export class StripeProductService {
   private logger = new Logger(StripeProductService.name);
 
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly skeletonPrisma: DynamicDbService
+  ) {}
 
   private async getStripe(companyId: Company['id']) {
     const stripeGatewayConfig = await this.prisma.stripeGatewayConfig.findFirst(
@@ -71,7 +75,9 @@ export class StripeProductService {
     createdService: Service,
     createdServicePaymentInfo: Stripe.Product
   ) {
-    return await this.prisma.service.update({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    return await prisma.service.update({
       where: { id: createdService.id },
       data: {
         stripeProductId: createdServicePaymentInfo.id,
@@ -119,28 +125,25 @@ export class StripeProductService {
   }
 
   async connectAllServicesToGatewayConfig(companyId: Company['id']) {
+    const prisma = await this.skeletonPrisma.getClient(1);
+
     return await this.handleStripeTransaction(companyId, async (stripe) => {
-      const companyServices = await this.prisma.company.findUnique({
-        where: { id: companyId },
+      const companyServices = await prisma.service.findMany({
         select: {
-          services: {
+          id: true,
+          name: true,
+          unit: {
             select: {
               id: true,
-              name: true,
-              unit: {
-                select: {
-                  id: true,
-                  shortName: true,
-                  price: true
-                }
-              }
+              shortName: true,
+              price: true
             }
           }
         }
       });
 
-      for (const service of companyServices?.services ?? []) {
-        this.prisma.$transaction(async (prisma) => {
+      for (const service of companyServices) {
+        prisma.$transaction(async (tx) => {
           const stripeProduct = await stripe.products.create({
             name: service.name,
             unit_label: service.unit?.shortName,
@@ -150,7 +153,7 @@ export class StripeProductService {
             }
           });
 
-          await prisma.service.update({
+          await tx.service.update({
             where: { id: service.id },
             data: {
               stripeProductId: stripeProduct.id,
@@ -170,29 +173,26 @@ export class StripeProductService {
   }
 
   async disconnectAllServicesFromGatewayConfig(companyId: Company['id']) {
+    const prisma = await this.skeletonPrisma.getClient(1);
+
     return await this.handleStripeTransaction(companyId, async (stripe) => {
-      const companyServices = await this.prisma.company.findUnique({
-        where: { id: companyId },
+      const companyServices = await prisma.service.findMany({
         select: {
-          services: {
+          id: true,
+          name: true,
+          stripeProductId: true,
+          unit: {
             select: {
               id: true,
-              name: true,
-              stripeProductId: true,
-              unit: {
-                select: {
-                  id: true,
-                  shortName: true,
-                  stripePriceId: true
-                }
-              }
+              shortName: true,
+              stripePriceId: true
             }
           }
         }
       });
 
-      for (const service of companyServices?.services ?? []) {
-        this.prisma.$transaction(async (prisma) => {
+      for (const service of companyServices ?? []) {
+        prisma.$transaction(async (tx) => {
           if (!service.stripeProductId) {
             return;
           }
@@ -212,7 +212,7 @@ export class StripeProductService {
               `Error deactivating service ${service.id} in Stripe: ${error}`
             );
           }
-          await prisma.service.update({
+          await tx.service.update({
             where: { id: service.id },
             data: {
               stripeProductId: null,
@@ -249,30 +249,27 @@ export class StripeProductService {
       );
     }
 
-    const companyServices = await this.prisma.company.findUnique({
-      where: { id: companyId },
+    const skeletonPrisma = await this.skeletonPrisma.getClient(1);
+
+    const companyServices = await skeletonPrisma.service.findMany({
       select: {
-        services: {
+        id: true,
+        name: true,
+        stripeProductId: true,
+        unit: {
           select: {
             id: true,
-            name: true,
-            stripeProductId: true,
-            unit: {
-              select: {
-                id: true,
-                shortName: true,
-                stripePriceId: true,
-                price: true
-              }
-            }
+            shortName: true,
+            stripePriceId: true,
+            price: true
           }
         }
       }
     });
 
-    const updatedConfig = await this.prisma.$transaction(
-      async (prisma) => {
-        for (const service of companyServices?.services ?? []) {
+    const updatedConfig = await skeletonPrisma.$transaction(
+      async (tx) => {
+        for (const service of companyServices ?? []) {
           if (!service.stripeProductId) {
             continue;
           }
@@ -295,7 +292,7 @@ export class StripeProductService {
             }
           });
 
-          await prisma.service.update({
+          await tx.service.update({
             where: { id: service.id },
             data: {
               stripeProductId: stripeProduct.id,
@@ -311,7 +308,7 @@ export class StripeProductService {
           });
         }
 
-        return await prisma.stripeGatewayConfig.update({
+        return await this.prisma.stripeGatewayConfig.update({
           where: { companyId },
           data: {
             ...data,

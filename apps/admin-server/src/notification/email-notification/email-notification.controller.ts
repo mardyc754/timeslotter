@@ -13,9 +13,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 import {
   Company,
   EmailNotificationUpsertData,
-  EmailServerConfigUpsert,
-  emailNotificationUpsertSchema,
-  emailServerConfigUpsertSchema
+  emailNotificationUpsertSchema
 } from '@/schemas/company';
 
 import { EmailNotificationService } from './email-notification.service';
@@ -23,18 +21,6 @@ import { EmailNotificationService } from './email-notification.service';
 @Controller('email-notifications')
 export class EmailNotificationController {
   constructor(private emailNotificationService: EmailNotificationService) {}
-
-  @Put('/email-server-config/:id')
-  async createOrUpdateEmailServerConfig(
-    @Param('id', ParseIntPipe) id: Company['id'],
-    @Body(new ZodValidationPipe(emailServerConfigUpsertSchema))
-    body: EmailServerConfigUpsert
-  ) {
-    return await this.emailNotificationService.createOrUpdateEmailServerConfig(
-      id,
-      body
-    );
-  }
 
   @Get('config/:companyId/:notificationEventId')
   async getEmailNotificationConfig(

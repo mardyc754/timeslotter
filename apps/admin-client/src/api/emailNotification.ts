@@ -18,7 +18,7 @@ export const changeEmailServerConfig = async (
   data: EmailServerData
 ) => {
   return await handleFetchingData({
-    path: `/email-notifications/email-server-config/${companyId}`,
+    path: `/email-server-config/${companyId}`,
     method: 'put',
     successSchema: emailServerConfigSchema,
     errorSchema: basicError,

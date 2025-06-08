@@ -1,39 +1,21 @@
+import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { Injectable } from '@nestjs/common';
 import { Company, NotificationEvent } from '@prisma/admin-client';
-import { encrypt } from '@timeslotter/cryptography';
 
-import { PrismaService } from '@/common/prisma.service';
-
-import {
-  EmailNotificationUpsertData,
-  EmailServerConfigUpsert
-} from '@/schemas/company';
+import { EmailNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
 export class EmailNotificationService {
-  constructor(private prisma: PrismaService) {}
-
-  public async createOrUpdateEmailServerConfig(
-    id: Company['id'],
-    data: EmailServerConfigUpsert
-  ) {
-    return await this.prisma.emailServerConfig.upsert({
-      where: { companyId: id },
-      create: {
-        companyId: id,
-        ...data,
-        authPassword: encrypt(data.authPassword)
-      },
-      update: { ...data, authPassword: encrypt(data.authPassword) }
-    });
-  }
+  constructor(private skeletonPrisma: DynamicDbService) {}
 
   public async getEmailNotificationConfig(
     companyId: Company['id'],
     notificationEventId: NotificationEvent['id']
   ) {
+    const prisma = await this.skeletonPrisma.getClient(1);
+
     return (
-      (await this.prisma.emailNotification.findFirst({
+      (await prisma.emailNotification.findFirst({
         where: { companyId, notificationEventId }
       })) ?? null
     );
@@ -44,7 +26,9 @@ export class EmailNotificationService {
     notificationEventId: NotificationEvent['id'],
     data: EmailNotificationUpsertData
   ) {
-    return await this.prisma.emailNotification.upsert({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    return await prisma.emailNotification.upsert({
       where: {
         companyId_notificationEventId: { companyId, notificationEventId }
       },

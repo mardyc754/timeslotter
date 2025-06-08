@@ -1,17 +1,18 @@
-import { Injectable } from '@nestjs/common';
+import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Status, VisitPart } from '@prisma/admin-client';
 import { omit } from 'lodash';
-
-import { PrismaService } from '@/common/prisma.service';
 
 import { selectEmployee } from '@/queries/serviceQuery';
 
 @Injectable()
 export class VisitPartService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private skeletonPrisma: DynamicDbService) {}
 
   public async getVisitPartById(id: VisitPart['id']) {
-    const visitPart = await this.prisma.visitPart.findUnique({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const visitPart = await prisma.visitPart.findUnique({
       where: { id },
       include: {
         visit: {
@@ -23,17 +24,23 @@ export class VisitPartService {
       }
     });
 
-    return visitPart
-      ? {
-          ...omit(visitPart, 'employeeService', 'visit'),
-          includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
-          employee: omit(visitPart.employee, 'password')
-        }
-      : null;
+    if (!visitPart) {
+      throw new NotFoundException({
+        message: `Visit part with id=${id} not found`
+      });
+    }
+
+    return {
+      ...omit(visitPart, 'employeeService', 'visit'),
+      includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
+      employee: omit(visitPart.employee, 'password')
+    };
   }
 
   public async cancelVisitPart(id: VisitPart['id']) {
-    const canceledVisitPart = await this.prisma.visitPart.update({
+    const prisma = await this.skeletonPrisma.getClient(1);
+
+    const canceledVisitPart = await prisma.visitPart.update({
       where: { id },
       data: {
         status: Status.CANCELLED,
@@ -48,6 +55,12 @@ export class VisitPartService {
         employee: selectEmployee
       }
     });
+
+    if (!canceledVisitPart) {
+      throw new NotFoundException({
+        message: `Visit part with id=${id} not found`
+      });
+    }
 
     return {
       ...omit(canceledVisitPart, 'employeeService', 'visit'),
