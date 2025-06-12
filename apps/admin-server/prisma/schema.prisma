@@ -36,6 +36,8 @@ model Company {
   name                          String                        @db.VarChar(100)
   phone                         String                        @db.VarChar(15)
   email                         String                        @db.VarChar(40)
+  homepageMainTitle             String?                       @db.VarChar(100)
+  homepageSubTitle              String?                       @db.VarChar(100)
   managers                      Manager[]
   bookingRules                  BookingRules?
   emailServerConfig             EmailServerConfig?
@@ -51,6 +53,7 @@ model BookingRules {
   hoursWithoutFreeCancellation    Int                           @default(0)
   percentageToPayOnCancellation   Int                           @default(0)
   addressRequired                 Boolean                       @default(false)
+  maximumBookingDaysAhead         Int                           @default(30)
   companyId                       Int                           @unique
   company                         Company?                      @relation(fields: [companyId], references: [id])  
 }

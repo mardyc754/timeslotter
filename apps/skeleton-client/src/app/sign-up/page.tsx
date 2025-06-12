@@ -7,7 +7,7 @@ import { RegistrationForm } from '@/components/organisms/forms/RegistrationForm'
 import { SignInWithGoogleButton } from '@/components/organisms/forms/SignInWithGoogleButton';
 
 export const metadata: Metadata = {
-  title: 'Sign up | Clean and Tidy',
+  title: 'Sign up | Reservation App',
   description: 'Professional cleaning services'
 };
 

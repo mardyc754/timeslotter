@@ -1,8 +1,6 @@
 import Image from 'next/image';
 import React from 'react';
 
-import FormPageImage from '@/assets/couch.jpg';
-
 import { Heading1 } from '@/components/atoms/typography/headings';
 
 type FormPageTemplateProps = {
@@ -19,7 +17,7 @@ export const FormPageTemplate = ({
   return (
     <div className="flex flex-1 flex-col lg:flex-row">
       <div className="relative flex h-56 w-full bg-blue-950 lg:h-auto lg:w-1/2">
-        <Image
+        {/* <Image
           alt="Living room"
           src={FormPageImage}
           // from https://pixabay.com/pl/photos/kanapa-salon-meble-krzes%C5%82o-tabela-1845270/
@@ -30,7 +28,7 @@ export const FormPageTemplate = ({
             position: 'absolute',
             filter: 'brightness(0.7)'
           }}
-        />
+        /> */}
       </div>
       <div className="flex w-full flex-col items-center justify-center py-16 lg:w-1/2 lg:px-16">
         <div className="p-4">

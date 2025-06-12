@@ -11,7 +11,7 @@ import { ProfilePageTemplate } from '@/components/template/ProfilePageTemplate';
 import { isEmployeeUser } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
-  title: 'Your profile | Clean and Tidy',
+  title: 'Your profile | Reservation App',
   description: 'Professional cleaning services'
 };
 

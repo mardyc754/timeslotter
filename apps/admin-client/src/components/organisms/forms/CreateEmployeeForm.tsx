@@ -101,7 +101,7 @@ export const CreateEmployeeForm = () => {
             <CardHeader>
               <Heading2>General data</Heading2>
             </CardHeader>
-            <CardContent className="grid max-w-sm grid-rows-7">
+            <CardContent className="grid max-w-xl grid-rows-7">
               <Textfield
                 label="First Name"
                 name="firstName"

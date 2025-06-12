@@ -21,11 +21,7 @@ import {
 import { useServices } from '@/hooks/adminForms/useServices';
 
 import { Button } from '@/components/atoms/buttons';
-import {
-  ErrorLabel,
-  FormCheckbox,
-  NumericInput
-} from '@/components/atoms/forms';
+import { ErrorLabel, FormCheckbox } from '@/components/atoms/forms';
 import { Heading2 } from '@/components/atoms/typography/headings';
 import { Textfield } from '@/components/molecules/form-fields';
 import {
@@ -101,12 +97,12 @@ export const CreateServiceForm = () => {
           mutation.mutate(data);
         })}
       >
-        <div className="grid grid-cols-1 space-y-4 pt-12">
+        <div className="grid grid-cols-1 space-y-4">
           <Card className="grid-rows-7 items-start space-y-1 px-4">
             <CardHeader>
               <Heading2>General data</Heading2>
             </CardHeader>
-            <CardContent className="max-w-sm">
+            <CardContent className="max-w-xl">
               <Textfield
                 label="Service name"
                 name="name"
@@ -131,20 +127,26 @@ export const CreateServiceForm = () => {
                 placeholder="Price per unit"
                 errorLabel={errors.unit?.price?.message}
               />
-              <NumericInput
+
+              <Textfield
+                type="number"
                 name="unit.duration"
-                min={1}
                 label="Duration per unit (in minutes)"
+                min={1}
                 max={480}
+                step={1}
                 errorLabel={errors.unit?.duration?.message}
               />
+
               <Textfield
                 name="detergentsCost"
                 label="Detergents cost"
                 errorLabel={errors.detergentsCost?.message}
               />
               <FormCheckbox name="isPrimary" caption="Is primary service?" />
-              <NumericInput
+              <Textfield
+                type="number"
+                step={1}
                 name="minNumberOfUnitsIfPrimary"
                 min={1}
                 label="Minimum number of units if primary"

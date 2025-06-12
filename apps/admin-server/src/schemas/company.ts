@@ -17,7 +17,14 @@ export const companyChangeDataSchema = z.object({
     .string()
     .min(9, { message: 'Phone number must have at least 9 digits' })
     .max(15, { message: 'Phone number is too long' }),
-  email: z.string().email()
+  email: z.string().email(),
+  homepageMainTitle: z
+    .string()
+    .min(1, { message: 'Homepage main title is required' })
+    .max(100, { message: 'Homepage main title is too long' }),
+  homepageSubTitle: z
+    .string()
+    .max(100, { message: 'Homepage sub title is too long' })
 });
 
 export type CompanyChangeData = z.infer<typeof companyChangeDataSchema>;
@@ -28,7 +35,12 @@ export const changeBookingRulesSchema = z.object({
   workingTo: timeSchema,
   hoursWithoutFreeCancellation: z.number().int().min(0).max(120),
   percentageToPayOnCancellation: z.number().int().min(1).max(100),
-  addressRequired: z.boolean()
+  addressRequired: z.boolean(),
+  maximumBookingDaysAhead: z
+    .number({ coerce: true })
+    .int()
+    .min(1, { message: 'Maximum booking days ahead must be at least 1' })
+    .max(365, { message: 'Maximum booking days ahead must be at most 365' })
 });
 
 export type ChangeBookingRules = z.infer<typeof changeBookingRulesSchema>;

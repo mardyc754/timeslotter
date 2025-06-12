@@ -18,7 +18,7 @@ config.autoAddCss = false;
 library.add(fas);
 
 export const metadata: Metadata = {
-  title: 'Home | Clean and Tidy',
+  title: 'Home | Reservation App',
   description: 'Professional cleaning services'
 };
 

@@ -11,7 +11,7 @@ import { OrderServiceFormPage } from '@/components/template/OrderServiceFormPage
 import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
-  title: 'Order Service | Clean and Tidy',
+  title: 'Order Service | Reservation App',
   description: 'Professional cleaning services'
 };
 

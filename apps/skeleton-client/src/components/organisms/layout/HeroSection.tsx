@@ -1,10 +1,9 @@
 'use client';
 
-import Image from 'next/image';
+// import Image from 'next/image';
 import { useMemo, useState } from 'react';
 
-import HeroSectionImage from '@/assets/living_room.jpg';
-
+// import HeroSectionImage from '@/assets/living_room.jpg';
 import type { Service } from '@/schemas/api/services';
 
 import { Button } from '@/components/atoms/buttons';
@@ -26,10 +25,9 @@ const HeroSection = ({ services }: HeroSectionProps) => {
 
   return (
     <div className="position-relative bg-hero-pattern flex flex-1 flex-col bg-transparent p-0 shadow-md">
-      <Image
+      {/* <Image
         alt="Living room"
-        src={HeroSectionImage}
-        // from https://pixabay.com/pl/photos/salon-krzes%C5%82o-sofa-kanapa-dom-2155376/
+        // src={HeroSectionImage}
         style={{
           width: '100%',
           height: '100%',
@@ -37,7 +35,7 @@ const HeroSection = ({ services }: HeroSectionProps) => {
           position: 'absolute',
           filter: 'brightness(0.7) contrast(0.8)'
         }}
-      />
+      /> */}
       <div className="z-10 flex w-full flex-1 flex-col justify-center md:p-16">
         <div className="space-y-12 rounded-lg bg-secondary p-20 md:p-28">
           <div className="flex flex-col items-center justify-center">

@@ -10,7 +10,7 @@ import type { PaymentStatus } from '@/types/enums';
 import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
-  title: 'Order Created Successfully | Clean and Tidy',
+  title: 'Order Created Successfully | Reservation App',
   description: 'Professional cleaning services'
 };
 

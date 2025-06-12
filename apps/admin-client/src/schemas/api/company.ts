@@ -3,8 +3,6 @@ import { z } from 'zod';
 import { emailServerDataSchema } from '../forms/email';
 import { paymentGatewayConfigSchema } from '../forms/payment';
 import { smsGatewaySchema } from '../forms/sms';
-import { emailNotificationConfigSchema } from './emailNotification';
-import { smsNotificationConfigSchema } from './smsNotification';
 
 export const bookingRulesSchema = z.object({
   id: z.number().int(),
@@ -13,7 +11,8 @@ export const bookingRulesSchema = z.object({
   workingTo: z.string(),
   hoursWithoutFreeCancellation: z.number().int(),
   percentageToPayOnCancellation: z.number().int(),
-  addressRequired: z.boolean()
+  addressRequired: z.boolean(),
+  maximumBookingDaysAhead: z.number().int()
 });
 
 export const companySchema = z.object({
@@ -22,10 +21,10 @@ export const companySchema = z.object({
   phone: z.string(),
   email: z.string().email(),
   bookingRules: bookingRulesSchema.nullable(),
+  homepageMainTitle: z.string().nullable(),
+  homepageSubTitle: z.string().nullable(),
   emailServerConfig: emailServerDataSchema.nullable(),
   smsGatewayConfig: smsGatewaySchema.nullable(),
-  emailNotifications: emailNotificationConfigSchema.array(),
-  smsNotifications: smsNotificationConfigSchema.array(),
   stripeGatewayConfig: paymentGatewayConfigSchema.nullable()
 });
 
