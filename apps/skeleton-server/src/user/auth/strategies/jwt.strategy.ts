@@ -1,3 +1,4 @@
+import { UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
@@ -15,8 +16,13 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   }
 
   async validate(
-    payload: Pick<GoogleUser, 'email' | 'firstName' | 'lastName'>
+    payload: Pick<GoogleUser, 'email' | 'firstName' | 'lastName'> & {
+      role: string;
+    } // the payload of the JWT token, which should contain the user's email, first name, last name, and role
   ) {
+    if (!payload || !payload.role) {
+      throw new UnauthorizedException('Invalid token payload');
+    }
     return payload; // any other validation on the payload if needed
   }
 }
