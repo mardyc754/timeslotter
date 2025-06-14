@@ -1,19 +1,27 @@
 import {
   BadRequestException,
+  Body,
   Controller,
   Get,
+  HttpCode,
   NotFoundException,
   Param,
   ParseIntPipe,
+  Post,
+  Put,
   UsePipes
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
-import { FrequencyValue } from '@prisma/client';
+import { FrequencyValue, Service } from '@prisma/client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
+  ChangeServiceData,
+  CreateServiceData,
   ServiceBusyHoursQueryType,
+  changeServiceDataSchema,
+  createServiceSchema,
   serviceBusyHoursQuerySchema
 } from '@/schemas/service';
 import {
@@ -84,6 +92,37 @@ export class ServiceController {
       console.error(err);
       throw new BadRequestException({
         message: 'Error when fetching service by id'
+      });
+    }
+  }
+
+  @Post()
+  @HttpCode(201)
+  @UsePipes(new ZodValidationPipe(createServiceSchema))
+  async createService(@Body() body: CreateServiceData) {
+    try {
+      const service = await this.serviceService.createService(body);
+      return service;
+    } catch (err) {
+      throw new BadRequestException({
+        message: 'Error when creating a new service'
+      });
+    }
+  }
+
+  @Put(':id')
+  async changeServiceData(
+    @Param('id', ParseIntPipe) id: Service['id'],
+    @Body(new ZodValidationPipe(changeServiceDataSchema))
+    body: ChangeServiceData
+  ) {
+    try {
+      const service = await this.serviceService.changeServiceData(id, body);
+
+      return service;
+    } catch (err) {
+      throw new BadRequestException({
+        message: "Error when changing service's price"
       });
     }
   }

@@ -1,23 +1,36 @@
-import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
-import { Injectable } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { NotificationEvent, SmsNotification } from '@timeslotter/skeleton-db';
+import { catchError, firstValueFrom } from 'rxjs';
 
 import { SmsNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
 export class SmsNotificationService {
-  constructor(private skeletonPrisma: DynamicDbService) {}
+  constructor(private httpService: HttpService) {}
 
   public async getSmsNotificationConfig(
     companyId: Company['id'],
     notificationEventId: NotificationEvent['id']
   ) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    return await prisma.smsNotification.findFirst({
-      where: { companyId, notificationEventId }
-    });
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(
+          `${process.env.SKELETON_BACKEND_URL}/sms-notifications/config/${companyId}/${notificationEventId}`
+        )
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching SMS notification config: ${error.message}`
+            );
+            throw new BadRequestException(
+              'Failed to fetch SMS notification config'
+            );
+          })
+        )
+    );
+    return data;
   }
 
   public async createOrUpdateSmsNotificationConfig(
@@ -25,26 +38,42 @@ export class SmsNotificationService {
     notificationEventId: NotificationEvent['id'],
     data: SmsNotificationUpsertData
   ) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    return await prisma.smsNotification.upsert({
-      where: {
-        companyId_notificationEventId: { companyId, notificationEventId }
-      },
-      create: {
-        companyId: companyId,
-        notificationEventId: notificationEventId,
-        ...data
-      },
-      update: { ...data }
-    });
+    const { data: newSmsNotificationConfig } = await firstValueFrom(
+      this.httpService
+        .put(
+          `${process.env.SKELETON_BACKEND_URL}/sms-notifications/config/${companyId}/${notificationEventId}`,
+          data
+        )
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error creating or updating SMS notification config: ${error.message}`
+            );
+            throw new BadRequestException(
+              'Failed to create or update SMS notification config'
+            );
+          })
+        )
+    );
+    return newSmsNotificationConfig;
   }
 
   public async getSmsNotificationConfigById(id: SmsNotification['id']) {
-    const prisma = await this.skeletonPrisma.getClient(1);
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(`${process.env.SKELETON_BACKEND_URL}/sms-notifications/${id}`)
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching SMS notification config by ID: ${error.message}`
+            );
+            throw new BadRequestException(
+              'Failed to fetch SMS notification config by ID'
+            );
+          })
+        )
+    );
 
-    return await prisma.smsNotification.findFirst({
-      where: { id }
-    });
+    return data;
   }
 }

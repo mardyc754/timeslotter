@@ -1,71 +1,37 @@
-import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { Status, VisitPart } from '@timeslotter/skeleton-db';
-import { omit } from 'lodash';
-
-import { selectEmployee } from '@/queries/serviceQuery';
+import { HttpService } from '@nestjs/axios';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { VisitPart } from '@timeslotter/skeleton-db';
+import { catchError, firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class VisitPartService {
-  constructor(private skeletonPrisma: DynamicDbService) {}
+  constructor(private readonly httpService: HttpService) {}
 
   public async getVisitPartById(id: VisitPart['id']) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    const visitPart = await prisma.visitPart.findUnique({
-      where: { id },
-      include: {
-        visit: {
-          select: {
-            detergentsCost: true
-          }
-        },
-        employee: selectEmployee
-      }
-    });
-
-    if (!visitPart) {
-      throw new NotFoundException({
-        message: `Visit part with id=${id} not found`
-      });
-    }
-
-    return {
-      ...omit(visitPart, 'employeeService', 'visit'),
-      includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
-      employee: omit(visitPart.employee, 'password')
-    };
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(`${process.env.SKELETON_BACKEND_URL}/visit-parts/${id}`)
+        .pipe(
+          catchError((error) => {
+            console.error(`Error fetching visit part by ID: ${error.message}`);
+            throw new BadRequestException('Failed to fetch visit part by ID');
+          })
+        )
+    );
+    return data;
   }
 
   public async cancelVisitPart(id: VisitPart['id']) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    const canceledVisitPart = await prisma.visitPart.update({
-      where: { id },
-      data: {
-        status: Status.CANCELLED,
-        cost: 0
-      },
-      include: {
-        visit: {
-          select: {
-            detergentsCost: true
-          }
-        },
-        employee: selectEmployee
-      }
-    });
-
-    if (!canceledVisitPart) {
-      throw new NotFoundException({
-        message: `Visit part with id=${id} not found`
-      });
-    }
-
-    return {
-      ...omit(canceledVisitPart, 'employeeService', 'visit'),
-      includeDetergents: canceledVisitPart.visit.detergentsCost.toNumber() > 0,
-      employee: canceledVisitPart.employee
-    };
+    const { data } = await firstValueFrom(
+      this.httpService
+        .put(`${process.env.SKELETON_BACKEND_URL}/visit-parts/${id}/cancel`)
+        .pipe(
+          catchError((error) => {
+            console.error(`Error canceling visit part: ${error.message}`);
+            throw new BadRequestException('Failed to cancel visit part');
+          })
+        )
+    );
+    return data;
   }
 }

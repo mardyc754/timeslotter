@@ -1,24 +1,34 @@
-import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
+import { HttpService } from '@nestjs/axios';
 import { Injectable } from '@nestjs/common';
 import { Company, NotificationEvent } from '@timeslotter/skeleton-db';
+import { catchError, firstValueFrom } from 'rxjs';
 
 import { EmailNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
 export class EmailNotificationService {
-  constructor(private skeletonPrisma: DynamicDbService) {}
+  constructor(private readonly httpService: HttpService) {}
 
   public async getEmailNotificationConfig(
     companyId: Company['id'],
     notificationEventId: NotificationEvent['id']
   ) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    return (
-      (await prisma.emailNotification.findFirst({
-        where: { companyId, notificationEventId }
-      })) ?? null
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(
+          `${process.env.SKELETON_BACKEND_URL}/email-notifications/config/${companyId}/${notificationEventId}`
+        )
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching email notification config: ${error.message}`
+            );
+            throw new Error('Failed to fetch email notification config');
+          })
+        )
     );
+
+    return data;
   }
 
   public async createOrUpdateEmailNotificationConfig(
@@ -26,19 +36,24 @@ export class EmailNotificationService {
     notificationEventId: NotificationEvent['id'],
     data: EmailNotificationUpsertData
   ) {
-    const prisma = await this.skeletonPrisma.getClient(1);
+    const { data: newEmailNotificationConfig } = await firstValueFrom(
+      this.httpService
+        .put(
+          `${process.env.SKELETON_BACKEND_URL}/email-notifications/config/${companyId}/${notificationEventId}`,
+          data
+        )
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error creating or updating email notification config: ${error.message}`
+            );
+            throw new Error(
+              'Failed to create or update email notification config'
+            );
+          })
+        )
+    );
 
-    return await prisma.emailNotification.upsert({
-      where: {
-        companyId_notificationEventId: { companyId, notificationEventId }
-      },
-      create: {
-        companyId: companyId,
-        notificationEventId: notificationEventId,
-        emailBody: '', // TODO: consider removing this field
-        ...data
-      },
-      update: { ...data }
-    });
+    return newEmailNotificationConfig;
   }
 }

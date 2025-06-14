@@ -6,7 +6,6 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { CompanyModule } from './company/company.module';
-import { DynamicDbModule } from './dynamic-db/dynamic-db.module';
 import { ManagerModule } from './manager/manager.module';
 import { NotificationModule } from './notification/notification.module';
 import { PaymentModule } from './payment/payment.module';
@@ -24,7 +23,6 @@ import { VisitPartModule } from './visit-part/visit-part.module';
     ManagerModule,
     VisitPartModule,
     PaymentModule,
-    DynamicDbModule,
     NotificationModule
   ],
   controllers: [AppController],

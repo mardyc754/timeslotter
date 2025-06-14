@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { StripeProductService } from '@/service/stripe-product.service';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Service } from '@prisma/client';
 
 import { PrismaService } from '@/common/prisma.service';
@@ -11,6 +12,7 @@ import {
 } from '@/common/prismaQuery';
 
 import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
+import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
 
 import { getResponseServiceData } from '@/utils/services';
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
@@ -26,7 +28,10 @@ export type AllServicesQueryOptions = {
 
 @Injectable()
 export class ServiceService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly stripeProductService: StripeProductService
+  ) {}
 
   public async getServiceById(id: Service['id']) {
     const service = await this.prisma.service.findUnique(
@@ -52,6 +57,139 @@ export class ServiceService {
         });
 
     return services.map((service) => getResponseServiceData(service));
+  }
+
+  // admin only
+  public async createService(data: CreateServiceData) {
+    const { unit, secondaryServices, frequencies, ...otherData } = data;
+
+    const unitCreationQuery = unit
+      ? {
+          unit: {
+            create: unit
+          }
+        }
+      : undefined;
+
+    let createdService = await this.prisma.$transaction(async (tx) => {
+      const selectedFrequencies = await this.prisma.frequency.findMany({
+        where: { value: { in: frequencies } }
+      });
+
+      return await tx.service.create({
+        data: {
+          ...otherData,
+          ...unitCreationQuery,
+          company: {
+            connect: { id: 1 }
+          },
+          secondaryServices: {
+            connect: secondaryServices?.map((id) => ({ id })) ?? []
+          },
+          frequencies: {
+            connect: selectedFrequencies.map((frequency) => ({
+              id: frequency.id
+            }))
+          }
+        },
+        include: {
+          ...serviceUnit
+        }
+      });
+    });
+
+    // update payment info for the created service if the payment gateway is configured
+    const createdServicePaymentInfo =
+      await this.stripeProductService.createService(createdService, 1);
+
+    if (createdServicePaymentInfo) {
+      createdService = await this.stripeProductService.updateStripeProductId(
+        createdService,
+        createdServicePaymentInfo
+      );
+    }
+
+    return createdService;
+  }
+
+  // admin only
+  public async changeServiceData(id: Service['id'], data: ChangeServiceData) {
+    const existingService = await this.prisma.service.findUnique({
+      where: { id },
+      include: {
+        ...serviceUnit,
+        frequencies: true,
+        secondaryServices: true,
+        company: {
+          select: {
+            id: true
+          }
+        }
+      }
+    });
+
+    if (!existingService) {
+      throw new NotFoundException('Service with given id not found');
+    }
+
+    const frequenciesToConnect = data.frequencies?.filter(
+      (value) =>
+        !existingService.frequencies.map(({ value }) => value).includes(value)
+    );
+
+    const frequenciesToDisconnect = existingService.frequencies.filter(
+      (value) => !data.frequencies?.includes(value.value)
+    );
+
+    const secondaryServicesToConnect = data.secondaryServices?.filter(
+      (id) =>
+        !existingService.secondaryServices.map(({ id }) => id).includes(id)
+    );
+
+    const secondaryServicesToDisconnect =
+      existingService.secondaryServices.filter(
+        ({ id }) => !data.secondaryServices?.includes(id)
+      );
+
+    let service = await this.prisma.service.update({
+      where: { id },
+      data: {
+        name: data.name,
+        isPrimary: data.isPrimary,
+        detergentsCost: data.detergentsCost,
+        minCostIfPrimary: data.minCostIfPrimary,
+        minNumberOfUnitsIfPrimary: data.minNumberOfUnitsIfPrimary,
+        frequencies: {
+          connect: frequenciesToConnect?.map((value) => ({ value })),
+          disconnect: frequenciesToDisconnect.map(({ id }) => ({ id }))
+        },
+        unit: {
+          update: data.unit
+        },
+        secondaryServices: {
+          connect: secondaryServicesToConnect?.map((id) => ({ id })),
+          disconnect: secondaryServicesToDisconnect.map(({ id }) => ({ id }))
+        }
+      },
+      include: {
+        ...serviceUnit
+      }
+    });
+
+    // update payment info for the created service if the payment gateway is configured
+    const servicePaymentInfo = await this.stripeProductService.updateService(
+      service,
+      existingService.company.id
+    );
+
+    if (servicePaymentInfo) {
+      service = await this.stripeProductService.updateStripeProductId(
+        service,
+        servicePaymentInfo
+      );
+    }
+
+    return getResponseServiceData(service);
   }
 
   public async getAllServicesBusyHours(options?: ServicesWorkingHoursOptions) {
@@ -85,5 +223,10 @@ export class ServiceService {
       employees: employeesWithWorkingHours,
       busyHours: timeslotsIntersection(flattenedEmployeeVisitParts)
     };
+  }
+
+  public async deleteService(id: Service['id']) {
+    const service = await this.prisma.service.delete({ where: { id } });
+    return service;
   }
 }

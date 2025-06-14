@@ -15,6 +15,28 @@ export class PaymentGatewayService {
     private paymentService: StripeProductService
   ) {}
 
+  public async getStripeGatewayConfig(id: Company['id']) {
+    const gatewayConfig = await this.prisma.stripeGatewayConfig.findFirst({
+      where: {
+        companyId: id
+      }
+    });
+
+    if (!gatewayConfig) {
+      return {
+        stripePublishableKey: null,
+        stripeSecretKey: null,
+        stripeWebhookSecret: null
+      };
+    }
+
+    return {
+      stripePublishableKey: decrypt(gatewayConfig.stripePublishableKey),
+      stripeSecretKey: decrypt(gatewayConfig.stripeSecretKey),
+      stripeWebhookSecret: decrypt(gatewayConfig.stripeWebhookSecret)
+    };
+  }
+
   public async createStripeGatewayConfig(
     id: Company['id'],
     data: PaymentGatewayConfigData

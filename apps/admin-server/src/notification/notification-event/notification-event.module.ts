@@ -1,11 +1,11 @@
-import { DynamicDbModule } from '@/dynamic-db/dynamic-db.module';
+import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
 
 import { NotificationEventController } from './notification-event.controller';
 import { NotificationEventService } from './notification-event.service';
 
 @Module({
-  imports: [DynamicDbModule],
+  imports: [HttpModule],
   providers: [NotificationEventService],
   exports: [NotificationEventService],
   controllers: [NotificationEventController]

@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Delete,
+  Get,
   HttpCode,
   Param,
   ParseIntPipe,
@@ -21,6 +22,11 @@ import { PaymentGatewayService } from './payment-gateway.service';
 @Controller('payments')
 export class PaymentController {
   constructor(private readonly paymentGatewayService: PaymentGatewayService) {}
+
+  @Get('stripe-gateway-config/:id')
+  async getStripeGatewayConfig(@Param('id', ParseIntPipe) id: Company['id']) {
+    return await this.paymentGatewayService.getStripeGatewayConfig(id);
+  }
 
   @Put('stripe-gateway-config/:id')
   async updateStripeGatewayConfig(

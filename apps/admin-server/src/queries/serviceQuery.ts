@@ -7,8 +7,6 @@ import {
   prismaExclude
 } from '@timeslotter/skeleton-db';
 
-import { Timeslot } from '@/utils/timeslotUtils';
-
 export const serviceUnit =
   SkeletonPrisma.validator<SkeletonPrisma.ServiceInclude>()({
     unit: true
@@ -68,38 +66,6 @@ export const includeServiceVisitPartsAndReservation =
       visitParts: includeVisitParts
     }
   });
-
-export const visitPartTimeframe = (
-  cyclicRanges: Timeslot[] | null,
-  excludeFrom?: string,
-  excludeTo?: string
-) => {
-  return Prisma.validator<
-    SkeletonPrisma.VisitPartAggregateArgs & SkeletonPrisma.VisitPartDefaultArgs
-  >()({
-    where: {
-      OR: cyclicRanges?.map(({ startDate, endDate }) => ({
-        startDate: {
-          gte: startDate
-        },
-        endDate: {
-          lte: endDate
-        }
-      })),
-      NOT: {
-        startDate: {
-          gte: excludeFrom
-        },
-        endDate: {
-          lte: excludeTo
-        }
-      }
-    },
-    orderBy: {
-      startDate: 'asc'
-    }
-  });
-};
 
 export const includeFullCompanyDetails =
   Prisma.validator<Prisma.CompanyDefaultArgs>()({

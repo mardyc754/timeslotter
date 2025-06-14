@@ -1,16 +1,8 @@
-import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
-import {
-  employeeData,
-  includeServiceVisitPartsAndReservation, // includeServiceVisitPartsAndReservation,
-  includeVisitParts,
-  selectEmployee,
-  serviceWithUnit,
-  visitPartTimeframe
-} from '@timeslotter/skeleton-db';
 import * as bcrypt from 'bcrypt';
-import { omit, without } from 'lodash';
+import { catchError, firstValueFrom } from 'rxjs';
 
 import {
   EmployeeChangeData,
@@ -18,256 +10,174 @@ import {
   EmployeeWorkingHoursOptions
 } from '@/schemas/employee';
 
-import { flattenNestedReservationServices } from '@/utils/services';
-import { getCyclicDateRanges } from '@/utils/timeslotUtils';
-import {
-  getEmployeesBusyHoursData,
-  sumOfTimeslots
-} from '@/utils/timeslotUtils';
-
 type EmployeeReservationQueryOptions = {
   status: Status;
 };
 
 @Injectable()
 export class EmployeeService {
-  constructor(private skeletonPrisma: DynamicDbService) {}
+  constructor(private readonly httpService: HttpService) {}
 
   public async getEmployeeById(id: Employee['id']) {
-    // TODO: hardcode userId for now, need to get it from the request context
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    const employee = await prisma.employee.findUnique({
-      where: { id },
-      ...selectEmployee
-    });
-
-    if (!employee) {
-      throw new NotFoundException({
-        message: `Employee with id=${id} not found`
-      });
-    }
-
-    return employee;
-  }
-
-  public async getEmployeeByEmail(email: Employee['email']) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    const employee = await prisma.employee.findUnique({
-      where: { companyId_email: { email, companyId: 1 } },
-      ...selectEmployee
-    });
-
-    if (!employee) {
-      throw new NotFoundException({
-        message: `Employee with email=${email} not found`
-      });
-    }
-
-    return employee;
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(`${process.env.SKELETON_BACKEND_URL}/employees/${id}`)
+        .pipe(
+          catchError((error) => {
+            console.error(`Error fetching employee by ID: ${error.message}`);
+            throw new Error('Failed to fetch employee by ID');
+          })
+        )
+    );
+    return data;
   }
 
   public async getAllEmployees() {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    const employees = await prisma.employee.findMany({
-      ...includeServiceVisitPartsAndReservation,
-      orderBy: { id: 'asc' }
-    });
-
-    return employees.map((employee) => ({
-      ...omit(employee, 'services', 'password'),
-      visitParts: employee.visitParts.map((visitPart) => ({
-        ...omit(visitPart, 'visit'),
-        reservation: visitPart.visit.reservation,
-        service: visitPart.service
-      }))
-    }));
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(`${process.env.SKELETON_BACKEND_URL}/employees`)
+        .pipe(
+          catchError((error) => {
+            console.error(`Error fetching all employees: ${error.message}`);
+            throw new BadRequestException('Failed to fetch all employees');
+          })
+        )
+    );
+    return data;
   }
 
   public async getEmployeeVisitParts(
     employeeId: Employee['id'],
     status?: VisitPart['status']
   ) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    const visits = await prisma.visitPart.findMany({
-      where: {
-        employeeId,
-        status: status
-      },
-      ...includeVisitParts
-    });
-
-    return visits.map((visit) => ({
-      ...omit(visit, 'employeeService', 'visit'),
-      reservation: visit.visit.reservation,
-      service: visit.service
-    }));
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(
+          `${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}/visit-parts`,
+          {
+            params: { status }
+          }
+        )
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching visit parts for employee: ${error.message}`
+            );
+            throw new BadRequestException(
+              'Failed to fetch visit parts for employee'
+            );
+          })
+        )
+    );
+    return data;
   }
 
   public async getReservationsAssignedToEmployee(
     id: Employee['id'],
     options?: EmployeeReservationQueryOptions
   ) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    const reservations = await prisma.reservation.findMany({
-      where: {
-        visits: {
-          some: {
-            visitParts: { some: { employeeId: id, status: options?.status } }
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(
+          `${process.env.SKELETON_BACKEND_URL}/employees/${id}/reservations`,
+          {
+            params: options
           }
-        }
-      },
-      include: {
-        visits: {
-          where: {
-            visitParts: { some: { employeeId: id } }
-          },
-          include: {
-            visitParts: { where: { employeeId: id } }
-          }
-        },
-        services: {
-          include: {
-            service: serviceWithUnit
-          }
-        }
-      }
-    });
-
-    return (
-      reservations?.map((reservation) => ({
-        ...reservation,
-        services: flattenNestedReservationServices(reservation.services)
-      })) ?? null
+        )
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching reservations for employee: ${error.message}`
+            );
+            throw new BadRequestException(
+              'Failed to fetch reservations for employee'
+            );
+          })
+        )
     );
+    return data;
   }
 
   public async getEmployeeWithServices(employeeId: Employee['id']) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    const employeeWithServices = await prisma.employee.findUnique({
-      where: { id: employeeId },
-      select: {
-        ...employeeData,
-        services: serviceWithUnit
-      }
-    });
-
-    return {
-      ...omit(employeeWithServices, 'services'),
-      services: employeeWithServices?.services
-    };
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(
+          `${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}/services`
+        )
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching employee with services: ${error.message}`
+            );
+            throw new BadRequestException(
+              'Failed to fetch employee with services'
+            );
+          })
+        )
+    );
+    return data;
   }
 
   // admin only
   public async createEmployee(
     data: Omit<EmployeeCreationData, 'confirmPassword'>
   ) {
-    const { password, ...restData } = data;
-    const prisma = await this.skeletonPrisma.getClient(1);
+    const { data: createdEmployeeData } = await firstValueFrom(
+      this.httpService
+        .post(`${process.env.SKELETON_BACKEND_URL}/employees`, {
+          ...data,
+          password: await bcrypt.hash(data.password, 10)
+        })
+        .pipe(
+          catchError((error) => {
+            console.error(`Error creating employee: ${error.message}`);
+            throw new BadRequestException('Failed to create employee');
+          })
+        )
+    );
 
-    return await prisma.employee.create({
-      data: {
-        ...restData,
-        password: await bcrypt.hash(password, 8),
-        services: {
-          connect: data.services?.map((id) => ({ id })) ?? []
-        },
-        companyId: 1 // TODO: remove hardcoded companyId
-      },
-      ...selectEmployee
-    });
+    return createdEmployeeData;
   }
 
   public async changeEmployeeData(
     employeeId: Employee['id'],
     data: Partial<EmployeeChangeData>
   ) {
-    const prisma = await this.skeletonPrisma.getClient(1);
-
-    return await prisma.$transaction(async (tx) => {
-      const employee = await tx.employee.findUnique({
-        where: { id: employeeId },
-        select: {
-          ...employeeData,
-          services: serviceWithUnit
-        }
-      });
-
-      if (!employee) return null;
-
-      const employeeServices = employee.services;
-
-      const newServiceIds = data.services ?? [];
-
-      const oldServicesIds = employeeServices.map((service) => service.id);
-
-      const removedServiceIds = without(oldServicesIds, ...newServiceIds);
-      const createdServiceIds = without(newServiceIds, ...oldServicesIds);
-
-      const updatedEmployee = await tx.employee.update({
-        where: { id: employeeId },
-        data: {
-          firstName: data.firstName,
-          lastName: data.lastName,
-          phone: data.phone,
-          services: {
-            connect: createdServiceIds.map((id) => ({ id })),
-            disconnect: removedServiceIds.map((id) => ({ id }))
-          }
-        },
-        ...selectEmployee
-      });
-
-      return updatedEmployee;
-    });
+    const { data: changedEmployeeData } = await firstValueFrom(
+      this.httpService
+        .put(`${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}`, {
+          data
+        })
+        .pipe(
+          catchError((error) => {
+            console.error(`Error changing employee data: ${error.message}`);
+            throw new BadRequestException('Failed to change employee data');
+          })
+        )
+    );
+    return changedEmployeeData;
   }
 
   public async getEmployeesBusyHoursForVisit(
     options?: EmployeeWorkingHoursOptions
   ) {
-    const prisma = await this.skeletonPrisma.getClient(1);
+    const { data } = await firstValueFrom(
+      this.httpService
+        .get(`${process.env.SKELETON_BACKEND_URL}/employees/busy-hours`, {
+          params: options
+        })
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching employees busy hours: ${error.message}`
+            );
+            throw new BadRequestException(
+              'Failed to fetch employees busy hours'
+            );
+          })
+        )
+    );
 
-    const periodParams = options?.period?.split('-');
-    // not sure if there should be added 1 to the month
-    // in order not to count it from 0
-    const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
-    const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
-
-    const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
-
-    const employees = await prisma.employee.findMany({
-      where: {
-        visitParts: {
-          some: { visitId: { in: options?.visitIds } }
-        }
-      },
-      select: {
-        ...employeeData,
-        services: {
-          include: {
-            visitParts: {
-              ...visitPartTimeframe(
-                cyclicRanges,
-                options?.excludeFrom,
-                options?.excludeTo
-              )
-            }
-          }
-        }
-      }
-    });
-
-    const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
-
-    return {
-      employees: employeesWithWorkingHours,
-      busyHours: sumOfTimeslots(flattenedEmployeeVisitParts)
-    };
+    return data;
   }
 }

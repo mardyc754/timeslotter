@@ -99,3 +99,11 @@ export const createCheckoutSessionSchema = z.object({
 export type CreateCheckoutSessionData = z.infer<
   typeof createCheckoutSessionSchema
 >;
+
+export const updateStripeServicesForNewGatewayConfigSchema = z.object({
+  stripeSecretKey: z.string().max(1000)
+});
+
+export type UpdateStripeServicesForNewGatewayConfigData = z.infer<
+  typeof updateStripeServicesForNewGatewayConfigSchema
+>;
