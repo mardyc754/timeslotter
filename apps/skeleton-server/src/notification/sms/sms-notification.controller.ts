@@ -6,10 +6,10 @@ import {
   ParseIntPipe,
   Put
 } from '@nestjs/common';
-import { Company } from '@prisma/client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
+import type { Company } from '@/schemas/company';
 import {
   SmsNotificationUpsertData,
   smsNotificationUpsertSchema

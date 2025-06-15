@@ -39,10 +39,7 @@ export class SmsNotificationContentService {
     const smsNotificationConfig =
       await this.prismaService.smsNotification.findUnique({
         where: {
-          companyId_notificationEventId: {
-            companyId: payload.companyData.id,
-            notificationEventId: notificationEvent.id
-          }
+          notificationEventId: notificationEvent.id
         }
       });
 

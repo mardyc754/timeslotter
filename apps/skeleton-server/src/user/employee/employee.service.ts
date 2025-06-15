@@ -43,7 +43,7 @@ export class EmployeeService {
 
   public async getEmployeeByEmail(email: Employee['email']) {
     return await this.prisma.employee.findUnique({
-      where: { companyId_email: { email, companyId: 1 } }
+      where: { email: email }
     });
   }
 
@@ -229,8 +229,7 @@ export class EmployeeService {
         password: await bcrypt.hash(password, 8),
         services: {
           connect: data.services?.map((id) => ({ id })) ?? []
-        },
-        companyId: 1 // TODO: remove hardcoded companyId
+        }
       },
       ...selectEmployee
     });

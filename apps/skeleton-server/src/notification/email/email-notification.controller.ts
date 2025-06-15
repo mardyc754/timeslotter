@@ -24,12 +24,10 @@ export class EmailNotificationController {
 
   @Get('config/:companyId/:notificationEventId')
   async getEmailNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id']
   ) {
     return await this.emailNotificationService.getEmailNotificationConfig(
-      companyId,
       notificationEventId
     );
   }
@@ -43,7 +41,6 @@ export class EmailNotificationController {
     body: EmailNotificationUpsertData
   ) {
     return await this.emailNotificationService.createOrUpdateEmailNotificationConfig(
-      companyId,
       notificationEventId,
       body
     );

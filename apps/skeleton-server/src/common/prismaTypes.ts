@@ -1,4 +1,4 @@
-import { Company, Prisma, Reservation, Visit } from '@prisma/client';
+import { Prisma, Reservation, Visit } from '@prisma/client';
 
 export type VisitWithDetailedVisitParts = Visit &
   Prisma.VisitGetPayload<{
@@ -10,7 +10,7 @@ export type VisitWithDetailedVisitParts = Visit &
               firstName: true;
               lastName: true;
               id: true;
-              companyId: true;
+
               email: true;
               phone: true;
             };
@@ -72,7 +72,7 @@ export type ReservationWithDetailedVisitParts = Reservation &
                   firstName: true;
                   lastName: true;
                   email: true;
-                  companyId: true;
+
                   phone: true;
                 };
               };
@@ -86,7 +86,7 @@ export type ReservationWithDetailedVisitParts = Reservation &
           email: true;
           firstName: true;
           lastName: true;
-          companyId: true;
+
           phone: true;
         };
       };
@@ -109,7 +109,7 @@ export type VisitWithVisitPartsWithServices = Visit &
               email: true;
               firstName: true;
               lastName: true;
-              companyId: true;
+
               phone: true;
             };
           };
@@ -139,7 +139,7 @@ export type NotificationVisit = Visit &
               email: true;
               firstName: true;
               lastName: true;
-              companyId: true;
+
               phone: true;
             };
           };
@@ -160,7 +160,6 @@ export type VisitWithVisitPartsWithEmployeeEmail = Visit &
               email: true;
               firstName: true;
               lastName: true;
-              companyId: true;
             };
           };
         };
@@ -181,7 +180,6 @@ export type VisitPartWithService = Prisma.VisitPartGetPayload<{
         email: true;
         firstName: true;
         lastName: true;
-        companyId: true;
         phone: true;
       };
     };
@@ -194,7 +192,6 @@ export type EmployeeBasicData = Prisma.EmployeeGetPayload<{
     // firstName: true;
     // lastName: true;
     email: true;
-    companyId: true;
   };
 }>;
 
@@ -202,14 +199,8 @@ export type ClientBasicData = Prisma.ClientGetPayload<{
   select: {
     id: true;
     email: true;
-    companyId: true;
   };
 }>;
-
-export type CompanyWithEmailServerConfig = Company &
-  Prisma.CompanyGetPayload<{
-    include: { emailServerConfig: true };
-  }>;
 
 export type VisitWithReservationAndVisitParts = Visit &
   Prisma.VisitGetPayload<{
@@ -227,7 +218,6 @@ export type VisitWithReservationAndVisitParts = Visit &
               email: true;
               firstName: true;
               lastName: true;
-              companyId: true;
             };
           };
           service: true;
@@ -243,7 +233,6 @@ export type ClientData = Prisma.ClientGetPayload<{
     firstName: true;
     lastName: true;
     phone: true;
-    companyId: true;
   };
 }>;
 
@@ -251,7 +240,7 @@ export type ClientWithCompany = Prisma.ClientGetPayload<{
   select: {
     id: true;
     email: true;
-    companyId: true;
+
     firstName: true;
     lastName: true;
     company: {

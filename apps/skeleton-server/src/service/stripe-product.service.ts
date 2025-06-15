@@ -1,13 +1,12 @@
-import { HttpService } from '@nestjs/axios';
+import { StripeService } from '@/payment/stripe.service';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
-import { Company, Service } from '@prisma/client';
-import { decrypt } from '@timeslotter/cryptography';
-import { catchError, firstValueFrom } from 'rxjs';
+import { Service } from '@prisma/client';
 import stripeModule, { Stripe } from 'stripe';
 
 import { PrismaService } from '@/common/prisma.service';
 import { serviceWithUnit } from '@/common/prismaQuery';
 
+import { Company } from '@/schemas/company';
 import { UpdateStripeServicesForNewGatewayConfigData } from '@/schemas/payment';
 
 import { ServiceWithUnit } from '@/utils/services';
@@ -18,37 +17,15 @@ export class StripeProductService {
 
   constructor(
     private prisma: PrismaService,
-    private readonly httpService: HttpService
+    // private readonly httpService: HttpService
+    private readonly stripeService: StripeService
   ) {}
-
-  // stripe config may come from admin app
-  // or different service
-  private async getStripe(companyId: Company['id']) {
-    const { data: stripeGatewayConfig } = await firstValueFrom(
-      this.httpService
-        .get<{
-          stripeSecretKey: string;
-        }>(
-          `${process.env.ADMIN_BACKEND_BASE_URL}/stripe-gateway-config/${companyId}`
-        )
-        .pipe(
-          catchError((error) => {
-            this.logger.error(`Error fetching Stripe config: ${error.message}`);
-            throw new BadRequestException(
-              `Could not fetch Stripe config for company ${companyId}`
-            );
-          })
-        )
-    );
-
-    return new stripeModule(decrypt(stripeGatewayConfig.stripeSecretKey));
-  }
 
   private async handleStripeTransaction<T>(
     companyId: Company['id'],
     callback: (stripe: stripeModule) => Promise<T>
   ) {
-    const stripe = await this.getStripe(companyId);
+    const stripe = await this.stripeService.getStripe(companyId);
     if (!stripe) {
       return null;
     }
@@ -239,7 +216,7 @@ export class StripeProductService {
       );
     }
 
-    const oldStripe = await this.getStripe(companyId);
+    const oldStripe = await this.stripeService.getStripe(companyId);
     if (!oldStripe) {
       throw new BadRequestException(
         `Old Stripe credentials not found for company ${companyId}`

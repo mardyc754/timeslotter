@@ -1,27 +1,30 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { Company } from '@prisma/client';
+import { HttpService } from '@nestjs/axios';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { catchError, firstValueFrom } from 'rxjs';
 
-import { PrismaService } from '@/common/prisma.service';
+import { Company } from '@/schemas/company';
 
 @Injectable()
 export class CompanyService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly httpService: HttpService) {}
 
-  public async getCompanyById(id: Company['id']) {
-    const data = await this.prisma.company.findUnique({
-      where: { id },
-      include: { bookingRules: true, stripeGatewayConfig: true }
-    });
+  async getCompanyById(id: Company['id']) {
+    const { data: company } = await firstValueFrom(
+      this.httpService
+        .get<Company>(`${process.env.ADMIN_BACKEND_BASE_URL}/companies/${id}`)
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching company with ID ${id}:`,
+              error.message
+            );
+            throw new BadRequestException(
+              `Could not fetch company with ID ${id}`
+            );
+          })
+        )
+    );
 
-    if (!data) {
-      throw new NotFoundException(`Company with id ${id} not found`);
-    }
-
-    const { stripeGatewayConfig, ...rest } = data;
-
-    return {
-      ...rest,
-      hasPaymentGateway: !!stripeGatewayConfig
-    };
+    return company;
   }
 }

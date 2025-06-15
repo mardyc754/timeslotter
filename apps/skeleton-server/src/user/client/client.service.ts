@@ -24,14 +24,13 @@ export class ClientService {
   public async createClient(data: SetOptional<RegisterData, 'password'>) {
     {
       return await this.prisma.client.upsert({
-        where: { companyId_email: { companyId: 1, email: data.email } },
+        where: { email: data.email },
         update: {
           ...data
         },
         create: {
           ...data,
-          authType: AuthType.LOCAL,
-          companyId: 1
+          authType: AuthType.LOCAL
         }
       });
     }
@@ -42,15 +41,14 @@ export class ClientService {
   ) {
     {
       return await this.prisma.client.upsert({
-        where: { companyId_email: { companyId: 1, email: data.email } },
+        where: { email: data.email },
         update: {
           ...data
         },
         create: {
           ...data,
           authType: AuthType.GOOGLE,
-          oauthId: `GOOGLE_${data.email}`,
-          companyId: 1
+          oauthId: `GOOGLE_${data.email}`
         }
       });
     }
@@ -58,7 +56,7 @@ export class ClientService {
 
   public async getClientByEmail(email: Client['email']) {
     return await this.prisma.client.findUnique({
-      where: { companyId_email: { companyId: 1, email } }
+      where: { email }
     });
   }
 

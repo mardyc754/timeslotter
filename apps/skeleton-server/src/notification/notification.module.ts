@@ -1,3 +1,4 @@
+import { CompanyModule } from '@/company/company.module';
 import { Module } from '@nestjs/common';
 
 import { PrismaModule } from '@/common/prisma.module';
@@ -17,7 +18,7 @@ import { SmsConfigService } from './sms/sms-config.service';
 import { SmsNotificationContentService } from './sms/sms-notification-content.service';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, CompanyModule],
   providers: [
     NotificationListener,
     ClientEmailNotifier,

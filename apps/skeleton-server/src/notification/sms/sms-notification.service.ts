@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { Company, NotificationEvent, SmsNotification } from '@prisma/client';
+import { NotificationEvent, SmsNotification } from '@prisma/client';
 
 import { PrismaService } from '@/common/prisma.service';
 
+import { Company } from '@/schemas/company';
 import { SmsNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
@@ -14,7 +15,7 @@ export class SmsNotificationService {
     notificationEventId: NotificationEvent['id']
   ) {
     return await this.prisma.smsNotification.findFirst({
-      where: { companyId, notificationEventId }
+      where: { notificationEventId }
     });
   }
 
@@ -25,10 +26,9 @@ export class SmsNotificationService {
   ) {
     return await this.prisma.smsNotification.upsert({
       where: {
-        companyId_notificationEventId: { companyId, notificationEventId }
+        notificationEventId
       },
       create: {
-        companyId: companyId,
         notificationEventId: notificationEventId,
         ...data
       },

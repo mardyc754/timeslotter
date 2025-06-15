@@ -80,9 +80,6 @@ export class ServiceService {
         data: {
           ...otherData,
           ...unitCreationQuery,
-          company: {
-            connect: { id: 1 }
-          },
           secondaryServices: {
             connect: secondaryServices?.map((id) => ({ id })) ?? []
           },
@@ -119,12 +116,7 @@ export class ServiceService {
       include: {
         ...serviceUnit,
         frequencies: true,
-        secondaryServices: true,
-        company: {
-          select: {
-            id: true
-          }
-        }
+        secondaryServices: true
       }
     });
 
@@ -156,7 +148,6 @@ export class ServiceService {
       data: {
         name: data.name,
         isPrimary: data.isPrimary,
-        detergentsCost: data.detergentsCost,
         minCostIfPrimary: data.minCostIfPrimary,
         minNumberOfUnitsIfPrimary: data.minNumberOfUnitsIfPrimary,
         frequencies: {
@@ -179,7 +170,7 @@ export class ServiceService {
     // update payment info for the created service if the payment gateway is configured
     const servicePaymentInfo = await this.stripeProductService.updateService(
       service,
-      existingService.company.id
+      1
     );
 
     if (servicePaymentInfo) {

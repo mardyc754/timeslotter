@@ -1,3 +1,4 @@
+import { CompanyService } from '@/company/company.service';
 import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancelled.event';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -15,6 +16,7 @@ import {
 export class VisitPartService {
   constructor(
     private prisma: PrismaService,
+    private companyService: CompanyService,
     private eventEmitter: EventEmitter2
   ) {}
 
@@ -22,11 +24,11 @@ export class VisitPartService {
     const visitPart = await this.prisma.visitPart.findUnique({
       where: { id },
       include: {
-        visit: {
-          select: {
-            detergentsCost: true
-          }
-        },
+        // visit: {
+        //   select: {
+        //     detergentsCost: true
+        //   }
+        // },
         employee: selectEmployee
       }
     });
@@ -39,7 +41,7 @@ export class VisitPartService {
 
     return {
       ...omit(visitPart, 'employeeService', 'visit'),
-      includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
+      // includeDetergents: visitPart.visit.detergentsCost.toNumber() > 0,
       employee: omit(visitPart.employee, 'password')
     };
   }
@@ -54,7 +56,7 @@ export class VisitPartService {
       include: {
         visit: {
           select: {
-            detergentsCost: true,
+            // detergentsCost: true,
             reservation: {
               select: {
                 name: true,
@@ -74,10 +76,10 @@ export class VisitPartService {
       });
     }
 
-    const {
-      client: { company: companyData, ...clientData },
-      name: reservationName
-    } = canceledVisitPart.visit.reservation;
+    const companyData = await this.companyService.getCompanyById(1);
+
+    const { client: clientData, name: reservationName } =
+      canceledVisitPart.visit.reservation;
 
     this.eventEmitter.emit(
       'visitPart.cancelled',
@@ -91,7 +93,7 @@ export class VisitPartService {
 
     return {
       ...omit(canceledVisitPart, 'employeeService', 'visit', 'service'),
-      includeDetergents: canceledVisitPart.visit.detergentsCost.toNumber() > 0,
+      // includeDetergents: canceledVisitPart.visit.detergentsCost.toNumber() > 0,
       employee: canceledVisitPart.employee
     };
   }
@@ -104,9 +106,9 @@ export class VisitPartService {
       where: { visit: { reservationId }, status },
       include: {
         visit: {
-          select: {
-            detergentsCost: true
-          }
+          // select: {
+          //   detergentsCost: true
+          // }
         },
         employee: selectEmployee
       },
@@ -122,9 +124,9 @@ export class VisitPartService {
       where: { visitId, status },
       include: {
         visit: {
-          select: {
-            detergentsCost: true
-          }
+          // select: {
+          //   detergentsCost: true
+          // }
         },
 
         employee: selectEmployee
@@ -141,9 +143,9 @@ export class VisitPartService {
       where: { visit: { reservationId: { in: reservationIds } }, status },
       include: {
         visit: {
-          select: {
-            detergentsCost: true
-          }
+          // select: {
+          //   detergentsCost: true
+          // }
         },
         employee: selectEmployee
       },

@@ -53,10 +53,7 @@ export class EmailNotificationContentService {
     const emailNotificationConfig =
       await this.prisma.emailNotification.findUnique({
         where: {
-          companyId_notificationEventId: {
-            companyId: payload.companyData.id,
-            notificationEventId: notificationEvent.id
-          }
+          notificationEventId: notificationEvent.id
         }
       });
 

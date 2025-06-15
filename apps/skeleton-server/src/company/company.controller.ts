@@ -1,15 +1,15 @@
 import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
-import { Company } from '@prisma/client';
+
+import { Company } from '@/schemas/company';
 
 import { CompanyService } from './company.service';
 
 @Controller('companies')
 export class CompanyController {
-  constructor(private companyService: CompanyService) {}
+  constructor(private readonly companyService: CompanyService) {}
 
   @Get(':id')
   async getCompanyById(@Param('id', ParseIntPipe) id: Company['id']) {
-    const company = await this.companyService.getCompanyById(id);
-    return company;
+    return await this.companyService.getCompanyById(id);
   }
 }

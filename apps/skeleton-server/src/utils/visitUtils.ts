@@ -50,10 +50,10 @@ export function getVisitStartEndDates(visitParts: VisitPart[]) {
 }
 
 export function getVisitCost(visit: Visit, visitParts: VisitPart[]) {
-  const detergentsCost = visit.detergentsCost.toNumber() ?? 0;
+  // const detergentsCost = visit.detergentsCost.toNumber() ?? 0;
 
   return (
-    detergentsCost +
+    // detergentsCost +
     visitParts.reduce((acc, visitPart) => acc + visitPart.cost.toNumber(), 0)
   );
 }

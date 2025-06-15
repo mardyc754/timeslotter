@@ -12,7 +12,6 @@ export type Employee = {
   firstName: string;
   lastName: string;
   email: string;
-  companyId: number;
 };
 
 export type Client = {
@@ -21,7 +20,6 @@ export type Client = {
   lastName: string | null;
   email: string;
   phone: string | null;
-  companyId: number;
 };
 
 export type Unit = {

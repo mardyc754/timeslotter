@@ -1,3 +1,4 @@
+import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitCancelledEvent } from '@/notification/events/visit-cancelled.event';
 import { VisitDataChangedEvent } from '@/notification/events/visit-data-changed.event';
@@ -28,6 +29,7 @@ import { ChangeVisitData } from '@/schemas/visit';
 export class VisitService {
   constructor(
     private prisma: PrismaService,
+    private companyService: CompanyService,
     private eventEmitter: EventEmitter2
   ) {}
 
@@ -133,9 +135,8 @@ export class VisitService {
           }
         });
 
-        const {
-          client: { company, ...clientData }
-        } = visit.reservation;
+        const { client: clientData } = visit.reservation;
+        const company = await this.companyService.getCompanyById(1);
 
         return { oldVisit, newVisit: visit, companyData: company, clientData };
       });
@@ -172,12 +173,12 @@ export class VisitService {
     const cancelledVisit = await this.prisma.visit.update({
       where: { id },
       data: {
-        detergentsCost: isAtLeastOneDayBetween(
-          new Date(),
-          oldVisitData.visitParts[0]!.startDate
-        )
-          ? 0
-          : (oldVisitData.detergentsCost?.toNumber() ?? 0) / 2,
+        // detergentsCost: isAtLeastOneDayBetween(
+        //   new Date(),
+        //   oldVisitData.visitParts[0]!.startDate
+        // )
+        //   ? 0
+        //   : (oldVisitData.detergentsCost?.toNumber() ?? 0) / 2,
         canDateBeChanged: false,
         visitParts: {
           update: oldVisitData.visitParts.map((visitPart) => {
@@ -211,11 +212,14 @@ export class VisitService {
     }
 
     const {
-      reservation: {
-        client: { company }
-      },
+      // reservation: {
+      //   client: { company }
+      // },
+      reservation,
       ...cancelledVisitData
     } = cancelledVisit;
+
+    const company = await this.companyService.getCompanyById(1);
 
     this.eventEmitter.emit(
       visitEvent.cancelled,
