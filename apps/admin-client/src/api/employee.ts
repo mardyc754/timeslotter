@@ -90,9 +90,10 @@ export const changeEmployeeData = async (
 ) => {
   const changeData = {
     ...data,
-    services: Object.entries(data.services ?? {})
-      .filter(([, value]) => value)
-      .map(([key]) => parseInt(key))
+    services: [
+      ...(data.services?.primaryServices ?? []),
+      ...(data.services?.secondaryServices ?? [])
+    ]
   };
   return await handleFetchingData({
     path: `/employees/${employeeId}`,
@@ -134,9 +135,13 @@ export const createEmployee = async (data: CreateEmployeeData) => {
     errorSchema: createEmployeeErrorSchema,
     data: {
       ...data,
-      services: Object.entries(data.services)
-        .filter(([, value]) => value)
-        .map(([key]) => parseInt(key))
+      // services: Object.entries(data.services)
+      //   .filter(([, value]) => value)
+      //   .map(([key]) => parseInt(key))
+      services: [
+        ...(data.services?.primaryServices ?? []),
+        ...(data.services?.secondaryServices ?? [])
+      ]
     }
   });
 };

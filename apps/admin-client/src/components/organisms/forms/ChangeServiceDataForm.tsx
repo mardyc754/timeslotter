@@ -1,6 +1,7 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { register } from 'module';
 import { useRouter } from 'next/navigation';
 import { FormProvider, useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -19,12 +20,9 @@ import {
 } from '@/schemas/forms/admin';
 
 import { Button } from '@/components/atoms/buttons';
-import {
-  ErrorLabel,
-  FormCheckbox,
-  NumericInput
-} from '@/components/atoms/forms';
+import { ErrorLabel, FormCheckbox } from '@/components/atoms/forms';
 import { Heading2 } from '@/components/atoms/typography/headings';
+import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 import { Textfield } from '@/components/molecules/form-fields';
 import {
   Card,
@@ -51,25 +49,23 @@ export const ChangeServiceDataForm = ({
     defaultValues: {
       name: data.name,
       isPrimary: data.isPrimary,
-      detergentsCost: `${data.detergentsCost ?? 0}`,
+      // detergentsCost: `${data.detergentsCost ?? 0}`,
       unit: {
         fullName: data.unit?.fullName ?? '',
         shortName: data.unit?.shortName ?? '',
         price: `${data.unit?.price ?? 0}`,
         duration: data.unit?.duration ?? 0
       },
-      secondaryServices: Object.fromEntries(
-        (services ?? []).map((service) => [
-          `${service.id}`,
-          !!data.secondaryServices?.find((s) => s.id === service.id)
-        ])
-      ),
-      frequencies: Object.fromEntries(
-        frequencyValues.map((frequency) => [
-          frequency.value,
-          !!data.frequencies?.find((f) => f.value === frequency.value)
-        ])
-      )
+
+      secondaryServices: {
+        primaryServices: services
+          .filter((service) => service.isPrimary)
+          .map((service) => service.id),
+        secondaryServices: services
+          .filter((service) => !service.isPrimary)
+          .map((service) => service.id)
+      },
+      frequencies: frequencyValues.map((frequency) => frequency.value)
     },
     resolver: changeServiceDataResolver
   });
@@ -150,20 +146,24 @@ export const ChangeServiceDataForm = ({
                 placeholder="Price per unit"
                 errorLabel={errors.unit?.price?.message}
               />
-              <NumericInput
+              <Textfield
+                type="number"
+                step={1}
                 name="unit.duration"
                 min={1}
                 label="Duration per unit (in minutes)"
                 max={480}
                 errorLabel={errors.unit?.duration?.message}
               />
-              <Textfield
+              {/* <Textfield
                 name="detergentsCost"
                 label="Detergents cost"
                 errorLabel={errors.detergentsCost?.message}
-              />
+              /> */}
               <FormCheckbox name="isPrimary" caption="Is primary service?" />
-              <NumericInput
+              <Textfield
+                type="number"
+                step={1}
                 name="minNumberOfUnitsIfPrimary"
                 min={1}
                 label="Minimum number of units if primary"
@@ -189,13 +189,25 @@ export const ChangeServiceDataForm = ({
               />
               <div className="pt-4">
                 <p>Available frequencies:</p>
-                {frequencyValues.map((frequency) => (
-                  <FormCheckbox
-                    key={`frequencyCheckbox-${frequency.value}`}
-                    name={`frequencies.${frequency.value}`}
-                    caption={frequency.name}
-                  />
-                ))}
+
+                {/* // <FormCheckbox
+                  //   key={`frequencyCheckbox-${frequency.value}`}
+                  //   name={`frequencies.${frequency.value}`}
+                  //   caption={frequency.name}
+                  // /> */}
+                <MultiSelect
+                  {...methods.register(`frequencies`)}
+                  options={frequencyValues.map((f) => ({
+                    value: f.value,
+                    label: f.name
+                  }))}
+                  onChange={(value) => {
+                    methods.setValue(
+                      'frequencies',
+                      value.map((v) => v.value)
+                    );
+                  }}
+                />
               </div>
               <CardFooter className="py-4">
                 {errors.secondaryServices?.root?.message && (

@@ -24,7 +24,7 @@ export class EmployeeService {
         .pipe(
           catchError((error) => {
             console.error(`Error fetching employee by ID: ${error.message}`);
-            throw new Error('Failed to fetch employee by ID');
+            throw new BadRequestException('Failed to fetch employee by ID');
           })
         )
     );
@@ -100,9 +100,9 @@ export class EmployeeService {
   public async getEmployeeWithServices(employeeId: Employee['id']) {
     const { data } = await firstValueFrom(
       this.httpService
-        .get(
-          `${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}/services`
-        )
+        .get(`${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}`, {
+          params: { includeServices: true }
+        })
         .pipe(
           catchError((error) => {
             console.error(

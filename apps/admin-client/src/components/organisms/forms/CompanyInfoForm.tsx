@@ -34,7 +34,9 @@ export const CompanyInfoForm = ({
     defaultValues: {
       name: companyData.name,
       phone: companyData.phone,
-      email: companyData.email
+      email: companyData.email,
+      homepageMainTitle: companyData.homepageMainTitle,
+      homepageSubTitle: companyData.homepageSubTitle
     },
     resolver: companyChangeDataResolver
   });

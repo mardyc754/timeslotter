@@ -42,11 +42,6 @@ export class PaymentService {
 
     const stripeGatewayConfig = companyData.stripeGatewayConfig;
 
-    console.log(
-      `Stripe gateway config for company ${companyId}:`,
-      stripeGatewayConfig
-    );
-
     return {
       stripeSecretKey: stripeGatewayConfig.stripeSecretKey,
       stripePublishableKey: stripeGatewayConfig.stripePublishableKey,

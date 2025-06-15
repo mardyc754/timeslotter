@@ -6,6 +6,11 @@ import { Frequency } from '@/types/enums';
 import { basicError, price, validPriceString } from '../common';
 import { loginDataValidator } from './auth';
 
+const primarySecondaryServiceChangeSchema = z.object({
+  primaryServices: z.number().int().array(),
+  secondaryServices: z.number().int().array()
+});
+
 export const createEmployeeSchema = z
   .object({
     firstName: z
@@ -21,11 +26,13 @@ export const createEmployeeSchema = z
       .min(9, { message: 'Phone number must have at least 9 digits' })
       .max(15, { message: 'Phone number is too long' })
       .nullish(),
-    services: z
-      .record(z.string(), z.boolean())
-      .refine((data) => Object.values(data).find((value) => value === true), {
+    services: primarySecondaryServiceChangeSchema.refine(
+      (data) =>
+        data.primaryServices.length > 0 || data.secondaryServices.length > 0,
+      {
         message: 'At least one service must be selected'
-      })
+      }
+    )
   })
   .merge(loginDataValidator)
   .extend({
@@ -65,7 +72,7 @@ export const changeEmployeeDataSchema = z.object({
     .min(9, { message: 'Phone number must have at least 9 digits' })
     .max(15, { message: 'Phone number is too long' })
     .nullish(),
-  services: z.record(z.string(), z.boolean()),
+  services: primarySecondaryServiceChangeSchema,
   isAdmin: z.boolean().optional()
 });
 
@@ -110,10 +117,6 @@ export const createServiceDataSchema = z
       .strict()
       .optional(),
     isPrimary: z.boolean(),
-    detergentsCost: z
-      .string()
-      .transform((val) => parseFloat(val))
-      .optional(),
     minNumberOfUnitsIfPrimary: z
       .number()
       .int()
@@ -123,8 +126,8 @@ export const createServiceDataSchema = z
       .string()
       .transform((val) => parseFloat(val))
       .optional(),
-    secondaryServices: z.record(z.string(), z.boolean()),
-    frequencies: z.record(z.nativeEnum(Frequency), z.boolean()).optional()
+    secondaryServices: primarySecondaryServiceChangeSchema,
+    frequencies: z.array(z.nativeEnum(Frequency)).optional()
   })
   .refine(
     (data) => {
@@ -200,7 +203,7 @@ export const changeServiceDataSchema = z
       .strict()
       .optional(),
     isPrimary: z.boolean(),
-    detergentsCost: validPriceString,
+    // detergentsCost: validPriceString,
     minNumberOfUnitsIfPrimary: z
       .number()
       .int()
@@ -210,8 +213,8 @@ export const changeServiceDataSchema = z
       .string()
       .transform((val) => parseFloat(val))
       .optional(),
-    secondaryServices: z.record(z.string(), z.boolean()),
-    frequencies: z.record(z.nativeEnum(Frequency), z.boolean()).optional()
+    secondaryServices: primarySecondaryServiceChangeSchema,
+    frequencies: z.array(z.nativeEnum(Frequency)).optional()
   })
   .refine(
     (data) => {

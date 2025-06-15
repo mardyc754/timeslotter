@@ -23,6 +23,7 @@ import { useServices } from '@/hooks/adminForms/useServices';
 import { Button } from '@/components/atoms/buttons';
 import { ErrorLabel, FormCheckbox } from '@/components/atoms/forms';
 import { Heading2 } from '@/components/atoms/typography/headings';
+import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 import { Textfield } from '@/components/molecules/form-fields';
 import {
   Card,
@@ -41,12 +42,18 @@ export const CreateServiceForm = () => {
 
   const methods = useForm<CreateServiceData>({
     defaultValues: {
-      secondaryServices: Object.fromEntries(
-        (services ?? []).map((service) => [`${service.id}`, false])
-      ),
-      frequencies: Object.fromEntries(
-        frequencyValues.map((frequency) => [frequency.value, false])
-      )
+      // secondaryServices: Object.fromEntries(
+      //   (services ?? []).map((service) => [`${service.id}`, false])
+      // ),
+      secondaryServices: {
+        primaryServices: (services ?? [])
+          .filter((service) => service.isPrimary)
+          .map((service) => service.id),
+        secondaryServices: (services ?? [])
+          .filter((service) => !service.isPrimary)
+          .map((service) => service.id)
+      },
+      frequencies: frequencyValues.map((frequency) => frequency.value)
     },
 
     resolver: createServiceResolver
@@ -138,11 +145,11 @@ export const CreateServiceForm = () => {
                 errorLabel={errors.unit?.duration?.message}
               />
 
-              <Textfield
+              {/* <Textfield
                 name="detergentsCost"
                 label="Detergents cost"
                 errorLabel={errors.detergentsCost?.message}
-              />
+              /> */}
               <FormCheckbox name="isPrimary" caption="Is primary service?" />
               <Textfield
                 type="number"
@@ -172,13 +179,19 @@ export const CreateServiceForm = () => {
               />
               <div className="pt-4">
                 <p>Available frequencies:</p>
-                {frequencyValues.map((frequency) => (
-                  <FormCheckbox
-                    key={`frequencyCheckbox-${frequency.value}`}
-                    name={`frequencies.${frequency.value}`}
-                    caption={frequency.name}
-                  />
-                ))}
+                <MultiSelect
+                  {...methods.register(`frequencies`)}
+                  options={frequencyValues.map((f) => ({
+                    value: f.value,
+                    label: f.name
+                  }))}
+                  onChange={(value) => {
+                    methods.setValue(
+                      'frequencies',
+                      value.map((v) => v.value)
+                    );
+                  }}
+                />
               </div>
               <CardFooter className="py-4">
                 {errors.secondaryServices?.root?.message && (

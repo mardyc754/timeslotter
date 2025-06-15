@@ -11,10 +11,12 @@ const companyChangeDataSchema = z.object({
   homepageMainTitle: z
     .string()
     .min(1, { message: 'Homepage main title is required' })
-    .max(100, { message: 'Homepage main title is too long' }),
+    .max(100, { message: 'Homepage main title is too long' })
+    .nullable(),
   homepageSubTitle: z
     .string()
     .max(100, { message: 'Homepage sub title is too long' })
+    .nullable()
 });
 
 export type CompanyChangeData = z.infer<typeof companyChangeDataSchema>;

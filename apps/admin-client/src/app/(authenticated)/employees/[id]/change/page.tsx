@@ -27,7 +27,7 @@ export default async function ChangeEmployeeDataPage({
   }
 
   const { employeeData } = await fetchEmployeeData((await params).id);
-  const { userData, dehydratedState } = await fetchUserData();
+  const { dehydratedState } = await fetchUserData();
 
   if (!employeeData) {
     return notFound();
@@ -46,21 +46,14 @@ export default async function ChangeEmployeeDataPage({
   );
 }
 
-export const getStaticPaths = async () => {
+export const generateStaticParams = async () => {
   let data: Employee[] = [];
   try {
     data = await getAllEmployees();
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
-    return { paths: [], fallback: true }; // temporary
+    return { id: [] };
   }
 
-  return {
-    paths: data.map(({ id }) => ({
-      params: {
-        id: `${id}`
-      }
-    })),
-    fallback: true
-  };
+  return data.map(({ id }) => ({ id: `${id}` }));
 };
