@@ -16,6 +16,7 @@ import {
   //  FormCheckbox,
   NumericInput
 } from '@/components/atoms/forms';
+import { Textfield } from '@/components/molecules/form-fields';
 
 import { extractYearAndMonthFromDateToString } from '@timeslotter/date-utils';
 
@@ -106,15 +107,17 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
   }, [busyHoursData, setAvailableEmployees]);
 
   const mainSlot = unit ? (
-    <NumericInput
+    <Textfield
+      type="number"
       min={0}
       max={500}
+      step={1}
       name="numberOfUnits"
       label={unit.fullName}
       errorLabel={errors.numberOfUnits?.message}
-      onChange={(value: number) =>
+      onChange={(value: string) =>
         onChangeServiceNumberOfUnits(
-          value,
+          parseInt(value),
           true,
           { id, name, unit },
           secondaryServicesWithUnit.length

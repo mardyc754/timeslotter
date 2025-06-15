@@ -1,4 +1,8 @@
-import { RadioGroup as HeadlessRadioGroup } from '@headlessui/react';
+import {
+  Description as HeadlessRadioGroupDescription,
+  Label as HeadlessRadioGroupLabel,
+  Radio as HeadlessRadioGroupOption
+} from '@headlessui/react';
 
 import type { RadioFieldOption } from '@/types/forms';
 
@@ -12,29 +16,23 @@ const RadioField = <T extends RadioFieldOption>({
   data
 }: RadioFieldProps<T>) => {
   return (
-    <HeadlessRadioGroup.Option
+    <HeadlessRadioGroupOption
       key={data.name}
       typeof="button"
       value={data.value}
-      className={`relative flex cursor-pointer rounded-lg px-5 py-4 shadow-md focus:outline-none ui-checked:bg-cyan-500 ui-checked:bg-opacity-75 ui-checked:text-white ui-not-checked:bg-secondary`}
+      className={`relative flex cursor-pointer rounded-lg px-5 py-4 shadow-md focus:outline-none ui-checked:bg-primary ui-checked:bg-opacity-75 ui-checked:text-white ui-not-checked:bg-secondary`}
     >
       {({ checked }) => (
         <>
           <div className="flex w-full items-center justify-between">
             <div className="flex items-center">
               <div className="text-sm">
-                <HeadlessRadioGroup.Label
-                  as="p"
-                  className={`font-medium ui-checked:text-white ui-not-checked:text-slate-900`}
-                >
+                <HeadlessRadioGroupLabel as="p">
                   {data.name}
-                </HeadlessRadioGroup.Label>
-                <HeadlessRadioGroup.Description
-                  as="span"
-                  className={`inline ui-checked:text-cyan-100 ui-not-checked:text-slate-500`}
-                >
+                </HeadlessRadioGroupLabel>
+                <HeadlessRadioGroupDescription as="span">
                   {data.details && <span>{data.details}</span>}
-                </HeadlessRadioGroup.Description>
+                </HeadlessRadioGroupDescription>
               </div>
             </div>
             {checked && (
@@ -45,7 +43,7 @@ const RadioField = <T extends RadioFieldOption>({
           </div>
         </>
       )}
-    </HeadlessRadioGroup.Option>
+    </HeadlessRadioGroupOption>
   );
 };
 

@@ -47,7 +47,7 @@ function getRandomBackgroudColor() {
     'bg-pink-500',
     'bg-rose-500',
     'bg-fuchsia-500',
-    'bg-cyan-500',
+    'bg-primary',
     'bg-amber-500',
     'bg-lime-500',
     'bg-teal-500',
@@ -179,7 +179,7 @@ const Scheduler = ({
           // eventPropGetter={(event) => ({
           //   className: colorClassesMap.get(event.resource.groupId)
           // })}
-          eventPropGetter={() => ({ className: 'bg-cyan-500' })}
+          eventPropGetter={() => ({ className: 'bg-primary' })}
           // dayPropGetter={() => ({ className: 'overflow-visible' })}
           localizer={localizer}
           startAccessor="start"

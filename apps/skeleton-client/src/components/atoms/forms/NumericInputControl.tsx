@@ -20,7 +20,7 @@ const NumericInputControl = ({
     <button
       // className={`flex cursor-pointer items-center `}
       className={`flex cursor-pointer items-center${
-        variant === 'outlined' ? ' p-4' : ' rounded-full bg-cyan-500 p-3'
+        variant === 'outlined' ? 'p-4' : 'rounded-full bg-primary p-3'
       }`}
       onClick={(e) => {
         e.preventDefault();

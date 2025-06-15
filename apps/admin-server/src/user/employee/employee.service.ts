@@ -1,7 +1,6 @@
 import { HttpService } from '@nestjs/axios';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
-import * as bcrypt from 'bcrypt';
 import { catchError, firstValueFrom } from 'rxjs';
 
 import {
@@ -124,10 +123,7 @@ export class EmployeeService {
   ) {
     const { data: createdEmployeeData } = await firstValueFrom(
       this.httpService
-        .post(`${process.env.SKELETON_BACKEND_URL}/employees`, {
-          ...data,
-          password: await bcrypt.hash(data.password, 10)
-        })
+        .post(`${process.env.SKELETON_BACKEND_URL}/employees`, data)
         .pipe(
           catchError((error) => {
             console.error(`Error creating employee: ${error.message}`);
@@ -145,9 +141,10 @@ export class EmployeeService {
   ) {
     const { data: changedEmployeeData } = await firstValueFrom(
       this.httpService
-        .put(`${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}`, {
+        .put(
+          `${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}`,
           data
-        })
+        )
         .pipe(
           catchError((error) => {
             console.error(`Error changing employee data: ${error.message}`);

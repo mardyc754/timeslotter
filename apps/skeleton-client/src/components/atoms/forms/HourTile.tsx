@@ -19,19 +19,19 @@ const getHourTileStyle = (
 ) => {
   if (disabled) {
     // disabled hour tile is lighter than enabled
-    return available ? 'bg-cyan-100' : 'bg-slate-200';
+    return available ? 'bg-cyan-100' : 'bg-muted';
   }
 
   if (available) {
     if (selected) {
-      return 'bg-cyan-500';
+      return 'bg-primary';
     }
 
     if (included) {
       return 'bg-cyan-300';
     }
 
-    return 'bg-cyan-200';
+    return 'bg-secondary';
   }
 
   // if the hour is inavailable

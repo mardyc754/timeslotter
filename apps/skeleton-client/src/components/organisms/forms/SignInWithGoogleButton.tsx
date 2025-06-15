@@ -17,6 +17,7 @@ export const SignInWithGoogleButton = ({
   return (
     <Button
       type="submit"
+      variant="outline"
       className={cn('w-40 bg-white text-black hover:bg-slate-100')}
       onClick={onClick}
     >

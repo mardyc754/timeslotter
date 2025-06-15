@@ -14,7 +14,7 @@ const Logo = ({ color = 'ring' }: LogoProps) => {
   const { data } = useCompany(1);
 
   return (
-    <p className={`${robotoBold.className} text-${color}`}>
+    <p className={`${robotoBold.className}`}>
       <Link href="/">{data?.name ?? ''}</Link>
     </p>
     // from https://thenounproject.com/icon/cleaning-111269/

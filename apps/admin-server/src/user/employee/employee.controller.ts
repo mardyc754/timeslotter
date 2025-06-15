@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Get,
@@ -12,7 +11,6 @@ import {
   Query
 } from '@nestjs/common';
 import { Employee, FrequencyValue, Status } from '@timeslotter/skeleton-db';
-import { omit } from 'lodash';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
@@ -42,18 +40,7 @@ export class EmployeeController {
     @Body(new ZodValidationPipe(employeeCreationSchema))
     data: EmployeeCreationData
   ) {
-    try {
-      const newEmployee = await this.employeeService.createEmployee(
-        omit(data, 'confirmPassword')
-      );
-
-      return newEmployee;
-    } catch (error) {
-      console.log('error', error);
-      throw new BadRequestException({
-        message: `Error when creating new employee`
-      });
-    }
+    return await this.employeeService.createEmployee(data);
   }
 
   @Get('busy-hours')

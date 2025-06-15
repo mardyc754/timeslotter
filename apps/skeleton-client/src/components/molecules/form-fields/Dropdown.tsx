@@ -7,8 +7,9 @@ import {
   ListboxOptions,
   Transition
 } from '@headlessui/react';
-import clsx from 'clsx';
 import { Fragment } from 'react';
+
+import { cn } from '@/lib/shadcn';
 
 type DropdownOption<T> = { id: T; name: string };
 
@@ -30,7 +31,7 @@ const Dropdown = <T,>({
       <Listbox value={value} onChange={onChange}>
         <div className="relative mt-1">
           {/* <ListboxButton className="relative w-full cursor-default rounded-lg bg-secondary py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"> */}
-          <ListboxButton className="relative w-full cursor-default rounded-lg border-2 border-muted bg-secondary p-2 py-2 pl-3 pr-10 text-left shadow-md shadow-sm focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+          <ListboxButton className="relative w-full cursor-default rounded-lg border-2 border-muted bg-background p-2 py-2 pl-3 pr-10 text-left shadow-md shadow-sm focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
             <span className="block truncate">{value?.name}</span>
             <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
               <FontAwesomeIcon
@@ -46,14 +47,13 @@ const Dropdown = <T,>({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-secondary py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+            <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-background py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
               {options.map((option, personIdx) => (
                 <ListboxOption
                   key={personIdx}
-                  className={clsx(
+                  className={cn(
                     'relative cursor-default select-none py-2 pl-10 pr-4',
-                    'ui-active:bg-cyan-100 ui-active:text-cyan-900',
-                    'text-gray-900'
+                    'ui-active:bg-muted-background ui-active:cursor-pointer ui-active:text-ring'
                   )}
                   value={option}
                 >
@@ -67,7 +67,7 @@ const Dropdown = <T,>({
                         {option.name}
                       </span>
                       {selected ? (
-                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-cyan-600">
+                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary">
                           <FontAwesomeIcon
                             icon={faCheck}
                             className="h-5 w-5"

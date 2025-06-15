@@ -19,7 +19,7 @@ const SignUpPage = async () => {
       <RegistrationForm redirectOnSuccessTo={'/'} />
       <div className="flex flex-col items-center justify-center space-y-6">
         <p>Or</p>
-        <SignInWithGoogleButton label="'Sign up with Google" />
+        <SignInWithGoogleButton label="Sign up with Google" />
       </div>
     </HydrationBoundary>
   );

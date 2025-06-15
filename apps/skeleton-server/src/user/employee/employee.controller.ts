@@ -1,31 +1,37 @@
 import { Roles } from '@/user/auth/decorators/roles.decorator';
 import {
   BadRequestException,
+  Body,
   Controller,
   Get,
+  HttpCode,
   NotFoundException,
   Param,
   ParseBoolPipe,
   ParseIntPipe,
+  Post,
   Query,
   UseGuards,
   UsePipes
 } from '@nestjs/common';
 import { Employee, FrequencyValue, Status } from '@prisma/client';
+import { omit } from 'lodash';
 
 import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
   EmployeeBusyHoursQueryType,
-  employeeBusyHoursQuerySchema
+  EmployeeCreationData,
+  employeeBusyHoursQuerySchema,
+  employeeCreationSchema
 } from '@/schemas/employee';
 
 import { JwtGuard } from '../auth/guards/jwt.guard';
 import { EmployeeService } from './employee.service';
 
 @Controller('employees')
-@UseGuards(JwtGuard)
+// @UseGuards(JwtGuard)
 export class EmployeeController {
   constructor(private employeeService: EmployeeService) {}
 
@@ -100,7 +106,7 @@ export class EmployeeController {
   }
 
   @Get(':id/reservations')
-  @Roles(UserRole.EMPLOYEE)
+  // @Roles(UserRole.EMPLOYEE)
   async getEmployeeReservations(
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('status') status: Status
@@ -120,7 +126,7 @@ export class EmployeeController {
   }
 
   @Get(':id/visits')
-  @Roles(UserRole.EMPLOYEE)
+  // @Roles(UserRole.EMPLOYEE)
   async getEmployeeVisitParts(
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('status') status: Status
@@ -137,5 +143,16 @@ export class EmployeeController {
         message: `Error when receiving employee visits`
       });
     }
+  }
+
+  @Post()
+  @HttpCode(201)
+  async createEmployee(
+    @Body(new ZodValidationPipe(employeeCreationSchema))
+    data: EmployeeCreationData
+  ) {
+    return await this.employeeService.createEmployee(
+      omit(data, 'confirmPassword')
+    );
   }
 }

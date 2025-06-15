@@ -48,7 +48,9 @@ export const clientUserSchema = clientSchema.extend({
 });
 
 export const employeeUserSchema = employeeSchema.extend({
-  role: z.literal(UserRole.EMPLOYEE)
+  role: z.literal(UserRole.EMPLOYEE),
+  oauthId: z.string().nullable(),
+  authType: authTypeSchema
 });
 
 export const userSchema = z

@@ -26,7 +26,7 @@ const Disclosure = ({
         {titleComponent}
         <FontAwesomeIcon
           icon={faChevronDown}
-          className="h-5 w-5 transform text-cyan-500 hover:cursor-pointer ui-open:rotate-180"
+          className="h-5 w-5 transform text-accent-foreground hover:cursor-pointer ui-open:rotate-180"
         />
       </HDisclosure.Button>
       <Transition

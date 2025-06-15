@@ -6,6 +6,8 @@ import { useMemo, useState } from 'react';
 // import HeroSectionImage from '@/assets/living_room.jpg';
 import type { Service } from '@/schemas/api/services';
 
+import { useCompany } from '@/hooks/company/useCompany';
+
 import { Button } from '@/components/atoms/buttons';
 import { Heading1 } from '@/components/atoms/typography/headings';
 import LargeTypography from '@/components/atoms/typography/regular-text/LargeTypography';
@@ -22,6 +24,7 @@ const HeroSection = ({ services }: HeroSectionProps) => {
   );
 
   const [selectedValue, setSelectedValue] = useState(options[0]);
+  const { data: companyData } = useCompany(1);
 
   return (
     <div className="position-relative bg-hero-pattern flex flex-1 flex-col bg-transparent p-0 shadow-md">
@@ -40,13 +43,12 @@ const HeroSection = ({ services }: HeroSectionProps) => {
         <div className="space-y-12 rounded-lg bg-secondary p-20 md:p-28">
           <div className="flex flex-col items-center justify-center">
             <Heading1 textSize="text-5xl">
-              Professional cleaning services
+              {companyData?.homepageMainTitle ?? ''}
             </Heading1>
           </div>
           <div className="flex flex-col items-center space-y-10">
             <LargeTypography>
-              Order cleaning from us and enjoy cleanliness in your home or
-              office
+              {companyData?.homepageSubTitle ?? ''}
             </LargeTypography>
             <div className="flex w-full flex-col items-center justify-center space-y-8 md:flex-row md:space-x-8 md:space-y-0">
               <Dropdown
