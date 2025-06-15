@@ -24,8 +24,8 @@ export const calculateVisitPartCostAndDuration = (
 
 export const calculateVisitCostAndDuration = (
   visitParts: VisitPartCalculationData[],
-  detergentsCost: number,
   services: ReservationService[]
+  // detergentsCost: number,
 ) => {
   const { totalCost, durationInMinutes } = visitParts.reduce(
     (acc, visitPart) => {
@@ -49,7 +49,7 @@ export const calculateVisitCostAndDuration = (
     { totalCost: 0, durationInMinutes: 0 }
   );
   return {
-    totalCost: totalCost + detergentsCost,
+    totalCost: totalCost, //+ detergentsCost,
     durationInMinutes
   };
 };

@@ -27,4 +27,33 @@ export class CompanyService {
 
     return company;
   }
+
+  async getCompanyByIdForClient(id: Company['id']) {
+    const { data: company } = await firstValueFrom(
+      this.httpService
+        .get<Company>(`${process.env.ADMIN_BACKEND_BASE_URL}/companies/${id}`)
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching company with ID ${id}:`,
+              error.message
+            );
+            throw new BadRequestException(
+              `Could not fetch company with ID ${id}`
+            );
+          })
+        )
+    );
+
+    return {
+      id: company.id,
+      name: company.name,
+      phone: company.phone,
+      email: company.email,
+      bookingRules: company.bookingRules,
+      homepageMainTitle: company.homepageMainTitle,
+      homepageSubTitle: company.homepageSubTitle,
+      hasPaymentGateway: !!company.stripeGatewayConfig
+    };
+  }
 }

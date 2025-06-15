@@ -14,7 +14,7 @@ import {
 export const useSummaryData = (serviceName: string) => {
   const {
     totalCost: visitCost,
-    detergentsCost,
+    // detergentsCost,
     totalDuration,
     cleaningFrequency,
     startDate,
@@ -33,7 +33,7 @@ export const useSummaryData = (serviceName: string) => {
       clientData: state.clientData,
       addressData: state.addressData,
       extraInfo: state.extraInfo,
-      detergentsCost: state.detergentsCost,
+      // detergentsCost: state.detergentsCost,
       getAssignedEmployees: state.getAssignedEmployees
     }))
   );
@@ -59,7 +59,7 @@ export const useSummaryData = (serviceName: string) => {
   ]);
 
   return {
-    totalCost: visitCost + detergentsCost,
+    totalCost: visitCost, //+ detergentsCost,
     extraInfo,
     summaryData,
     contactDetails: { ...clientData, ...addressData, city: 'Kraków' },

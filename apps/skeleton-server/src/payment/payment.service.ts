@@ -30,40 +30,27 @@ export class PaymentService {
     private eventEmitter: EventEmitter2
   ) {}
 
-  private async getStripeGatewayConfig(companyId: Company['id']): Promise<{
-    stripeSecretKey: string;
-    stripePublishableKey: string;
-    stripeWebhookSecret: string;
-  } | null> {
-    const stripeGatewayConfig = await this.companyService
-      .getCompanyById(companyId)
-      .then((company) =>
-        company?.stripeGatewayConfig
-          ? {
-              stripeSecretKey: decrypt(
-                company.stripeGatewayConfig.stripeSecretKey
-              ),
-              stripePublishableKey: decrypt(
-                company.stripeGatewayConfig.stripePublishableKey
-              ),
-              stripeWebhookSecret: decrypt(
-                company.stripeGatewayConfig.stripeWebhookSecret
-              )
-            }
-          : null
-      );
+  private async getStripeGatewayConfig(companyId: Company['id']) {
+    const companyData = await this.companyService.getCompanyById(companyId);
 
-    if (!stripeGatewayConfig) {
+    if (!companyData.stripeGatewayConfig) {
       this.logger.error(
         `Stripe gateway config not found for company ${companyId}`
       );
       return null;
     }
 
+    const stripeGatewayConfig = companyData.stripeGatewayConfig;
+
+    console.log(
+      `Stripe gateway config for company ${companyId}:`,
+      stripeGatewayConfig
+    );
+
     return {
-      stripeSecretKey: decrypt(stripeGatewayConfig.stripeSecretKey),
-      stripePublishableKey: decrypt(stripeGatewayConfig.stripePublishableKey),
-      stripeWebhookSecret: decrypt(stripeGatewayConfig.stripeWebhookSecret)
+      stripeSecretKey: stripeGatewayConfig.stripeSecretKey,
+      stripePublishableKey: stripeGatewayConfig.stripePublishableKey,
+      stripeWebhookSecret: stripeGatewayConfig.stripeWebhookSecret
     };
   }
 
@@ -169,7 +156,7 @@ export class PaymentService {
 
     return {
       publishableKey: stripeGatewayConfig
-        ? decrypt(stripeGatewayConfig.stripePublishableKey)
+        ? stripeGatewayConfig.stripePublishableKey
         : null
     };
   }

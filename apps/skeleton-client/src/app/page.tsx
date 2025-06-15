@@ -12,13 +12,13 @@ import { HeroSection } from '@/components/organisms/layout';
 import { isClientUser, isEmployeeUser } from '@/utils/userUtils';
 
 const Home = async () => {
-  const fetchedUser = await fetchUserData();
+  const fetchedData = await fetchUserData();
 
-  if (isClientUser(fetchedUser.userData)) {
+  if (isClientUser(fetchedData.userData)) {
     return redirect('/client/profile');
   }
 
-  if (isEmployeeUser(fetchedUser.userData)) {
+  if (isEmployeeUser(fetchedData.userData)) {
     return redirect('/employee/profile');
   }
 
@@ -30,7 +30,7 @@ const Home = async () => {
   }
 
   return (
-    <HydrationBoundary state={fetchedUser.dehydratedState}>
+    <HydrationBoundary state={fetchedData.dehydratedState}>
       <HeroSection services={data} />
     </HydrationBoundary>
   );

@@ -9,6 +9,8 @@ import { fetcher } from '@/lib/axios';
 
 import type { User } from '@/schemas/api/auth';
 
+import { fetchCompanyData, fetchCompanyQuery } from '../companyData';
+
 // TODO: remove ctx from parameters when migration to app router will be done
 export const prefetchUserQuery = async (
   queryClient: QueryClient,
@@ -73,9 +75,11 @@ export const fetchUserData = async (context?: GetServerSidePropsContext) => {
   const queryClient = new QueryClient();
 
   const userData = await fetchUserQuery(queryClient, context);
+  const companyData = await fetchCompanyQuery(queryClient, 1);
 
   return {
     dehydratedState: dehydrate(queryClient),
+    companyData,
     userData
   };
 };

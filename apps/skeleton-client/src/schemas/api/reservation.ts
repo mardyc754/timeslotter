@@ -42,7 +42,7 @@ export const paymentSchema = z.object({
 
 export const visitSchema = z.object({
   id: z.number().int(),
-  detergentsCost: decimalToFloat,
+  // detergentsCost: decimalToFloat,
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
   visitParts: z.array(visitPartSchema),

@@ -73,6 +73,7 @@ export const includeFullCompanyDetails =
       emailServerConfig: true,
       smsGatewayConfig: true,
       bookingRules: true,
+
       stripeGatewayConfig: true
     }
   });

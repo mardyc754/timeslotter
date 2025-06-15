@@ -51,7 +51,7 @@ export const changeServiceDataSchema = z
       })
       .optional(),
     secondaryServices: z.number().int().array().optional(),
-    detergentsCost: z.number().optional(),
+    // detergentsCost: z.number().optional(),
     frequencies: z.array(z.nativeEnum(FrequencyValue)).optional(),
     minNumberOfUnitsIfPrimary: z
       .number()
@@ -79,7 +79,7 @@ export const createServiceSchema = z.object({
     })
     .optional(),
   secondaryServices: z.number().int().array().optional(),
-  detergentsCost: z.number().optional(),
+  // detergentsCost: z.number().optional(),
   frequencies: z.array(z.nativeEnum(FrequencyValue)).optional(),
   minNumberOfUnitsIfPrimary: z
     .number()
@@ -108,6 +108,6 @@ export const serviceSchema = z.object({
   unit: unitSchema.nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: z.coerce.number().nullish(),
-  detergentsCost: z.coerce.number().nullish(),
+  // detergentsCost: z.coerce.number().nullish(),
   stripeProductId: z.string().nullish()
 });

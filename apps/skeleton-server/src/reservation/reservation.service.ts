@@ -348,7 +348,7 @@ export class ReservationService {
           update: oldReservation.visits.map((visit) => ({
             where: { id: visit.id },
             data: {
-              detergentsCost: 0,
+              // detergentsCost: 0,
               canDateBeChanged: false,
               visitParts: {
                 updateMany: visit.visitParts.map((visitPart) => ({

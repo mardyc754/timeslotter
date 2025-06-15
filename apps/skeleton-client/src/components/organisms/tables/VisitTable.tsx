@@ -37,8 +37,8 @@ function createVisitRows(
       id: visit.id,
       date: extractDateStringFromDate(startDate),
       hour: displayDatesAsTimeslot(startDate, endDate),
-      detergentsIncluded:
-        visit.detergentsCost && visit.detergentsCost > 0 ? 'Yes' : 'No',
+      // detergentsIncluded:
+      //   visit.detergentsCost && visit.detergentsCost > 0 ? 'Yes' : 'No',
       cost: visit.payment.amount
         ? `${visit.payment.amount.toFixed(2)} PLN`
         : 'N/A',
@@ -108,7 +108,7 @@ const VisitTable = ({
     'Id',
     'Date',
     'Hour',
-    'Detergents included',
+    // 'Detergents included',
     'Cost',
     'Assigned employees',
     'Status'

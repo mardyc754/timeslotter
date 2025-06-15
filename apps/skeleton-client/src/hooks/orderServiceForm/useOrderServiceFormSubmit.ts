@@ -26,7 +26,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     frequency,
     fullStartDate,
     endDate,
-    detergentsCost,
+    // detergentsCost,
     address,
     clientData,
     services,
@@ -36,7 +36,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
   } = useOrderServiceFormStore(
     useShallow((state) => ({
       frequency: state.cleaningFrequencyDisplayData?.value,
-      detergentsCost: state.detergentsCost,
+      // detergentsCost: state.detergentsCost,
       address: state.addressData,
       clientData: state.clientData,
       services: state.orderedServices,
@@ -95,7 +95,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
 
     mutation.mutate({
       frequency: frequency,
-      detergentsCost,
+      // detergentsCost,
       visitParts: prepareVisitParts(services),
       bookerEmail: clientData.email,
       address,

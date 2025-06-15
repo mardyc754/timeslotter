@@ -37,8 +37,8 @@ type StoredDate = ValidDate | string;
 interface CleaningDetailsSliceData {
   totalCost: number;
   durationInMinutes: number;
-  includeDetergents: boolean;
-  detergentsCost: number;
+  // includeDetergents: boolean;
+  // detergentsCost: number;
   // dates coming from the local storage are stored as ISO strings
   // in order not to mix the Date and string types together,
   // we convert the ISO strings to Date objects
@@ -50,7 +50,7 @@ interface CleaningDetailsSliceData {
 
 const initialCleaningDetailsFormData = {
   numberOfUnits: 0,
-  includeDetergents: false,
+  // includeDetergents: false,
   cleaningFrequency: null,
   startDate: null,
   hourDate: null,
@@ -66,7 +66,7 @@ export interface CleaningDetailsSlice extends CleaningDetailsSliceData {
     serviceData: BasicServiceData,
     positionOnList: number
   ) => void;
-  onChangeDetergentsCost: (detergentsCost: number) => void;
+  // onChangeDetergentsCost: (detergentsCost: number) => void;
   onChangeStartDate: (startDate: ValidDate) => void;
   onChangeHourDate: (hourDate: ValidDate) => void;
   fullStartDate: () => StoredDate;
@@ -120,7 +120,7 @@ export const initialCleaningDetailsState = {
   ...omit(initialCleaningDetailsFormData, ['extraServices']),
   totalCost: 0,
   durationInMinutes: 0,
-  detergentsCost: 0,
+  // detergentsCost: 0,
   orderedServices: [],
   cleaningFrequencyDisplayData: null
 };
@@ -131,14 +131,14 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
 ) => ({
   ...initialCleaningDetailsState,
   availableEmployees: [],
-  detergentsCost: 0,
+  // detergentsCost: 0,
   isReservationAvailable: false,
-  onChangeDetergentsCost: (detergentsCost) => {
-    set(() => ({
-      detergentsCost: detergentsCost >= 0 ? detergentsCost : 0,
-      includeDetergents: detergentsCost >= 0
-    }));
-  },
+  // onChangeDetergentsCost: (detergentsCost) => {
+  //   set(() => ({
+  //     detergentsCost: detergentsCost >= 0 ? detergentsCost : 0,
+  //     includeDetergents: detergentsCost >= 0
+  //   }));
+  // },
   onChangeServiceNumberOfUnits: (
     numberOfUnits,
     isMainService,
@@ -293,8 +293,8 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
       cleaningFrequencyDisplayData,
       startDate,
       hourDate,
-      includeDetergents,
-      detergentsCost,
+      // includeDetergents,
+      // detergentsCost,
       totalCost
     } = get();
 
@@ -309,9 +309,9 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
         orderedServices.map((service) =>
           !service ? service : calculateServiceNumberOfUnits(service)
         ) ?? [],
-      totalCost,
-      includeDetergents,
-      detergentsCost: includeDetergents ? detergentsCost : 0
+      totalCost
+      // includeDetergents
+      // detergentsCost: includeDetergents ? detergentsCost : 0
     };
   },
   resetCleaningDetailsData: () => {

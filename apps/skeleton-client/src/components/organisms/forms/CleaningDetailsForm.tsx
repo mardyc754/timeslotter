@@ -12,7 +12,10 @@ import { useCleaningDetailsForm } from '@/hooks/orderServiceForm/useCleaningDeta
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
 import { useServicesBusyHours } from '@/hooks/orderServiceForm/useServicesBusyHours';
 
-import { FormCheckbox, NumericInput } from '@/components/atoms/forms';
+import {
+  //  FormCheckbox,
+  NumericInput
+} from '@/components/atoms/forms';
 
 import { extractYearAndMonthFromDateToString } from '@timeslotter/date-utils';
 
@@ -28,7 +31,12 @@ interface CleaningDetailsFormProps {
 }
 
 const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
-  const { unit, id, name, detergentsCost } = data;
+  const {
+    unit,
+    id,
+    name
+    // detergentsCost
+  } = data;
   const { onChangeStep, returnToHomePage } = useOrderServiceFormNavigation();
 
   const [period, setPeriod] = useState<string | undefined>(undefined);
@@ -46,7 +54,7 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
   });
 
   const {
-    onChangeDetergentsCost,
+    // onChangeDetergentsCost,
     onChangeServiceNumberOfUnits,
     onChangeCleaningFrequency,
     onChangeStartDate,
@@ -59,7 +67,7 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
     startDate
   } = useOrderServiceFormStore(
     useShallow((state) => ({
-      onChangeDetergentsCost: state.onChangeDetergentsCost,
+      // onChangeDetergentsCost: state.onChangeDetergentsCost,
       onChangeServiceNumberOfUnits: state.onChangeServiceNumberOfUnits,
       onChangeCleaningFrequency: state.onChangeCleaningFrequency,
       onChangeStartDate: state.onChangeStartDate,
@@ -138,7 +146,7 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
               errorLabel={errors.cleaningFrequency?.message}
             />
           )}
-          {detergentsCost && detergentsCost > 0 ? (
+          {/* {detergentsCost && detergentsCost > 0 && (
             <FormCheckbox
               name="includeDetergents"
               label="Detergents"
@@ -149,9 +157,7 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
                 )
               }
             />
-          ) : (
-            <></>
-          )}
+          )} */}
           <CalendarWithHours
             calendarInputName="startDate"
             hourInputName="hourDate"

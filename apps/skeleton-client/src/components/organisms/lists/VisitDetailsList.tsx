@@ -22,10 +22,10 @@ const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
   const visitData = new Map([
     ['Status', status?.label ?? ''],
     ['Payment status', paymentStatus?.label ?? ''],
-    [
-      'Detergents included',
-      data.detergentsCost && data.detergentsCost > 0 ? 'Yes' : 'No'
-    ],
+    // [
+    //   'Detergents included',
+    //   data.detergentsCost && data.detergentsCost > 0 ? 'Yes' : 'No'
+    // ],
     ['Cost', `${getVisitCost(data).toFixed(2)} PLN`]
   ]);
 

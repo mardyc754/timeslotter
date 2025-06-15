@@ -42,13 +42,16 @@ export const fetchCompanyQuery = async (
   return companyData;
 };
 
-export const fetchCompanyData = async (companyId: Company['id']) => {
-  const queryClient = new QueryClient();
+export const fetchCompanyData = async (
+  companyId: Company['id'],
+  queryClient?: QueryClient
+) => {
+  const client = queryClient ?? new QueryClient();
 
-  const companyData = await fetchCompanyQuery(queryClient, companyId);
+  const companyData = await fetchCompanyQuery(client, companyId);
 
   return {
-    dehydratedState: dehydrate(queryClient),
+    dehydratedState: dehydrate(client),
     companyData
   };
 };

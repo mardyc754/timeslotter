@@ -19,7 +19,7 @@ export const basicService = z.object({
   unit: unitSchema.nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: decimalToFloat.nullish(),
-  detergentsCost: decimalToFloat.nullish(),
+  // detergentsCost: decimalToFloat.nullish(),
   stripeProductId: z.string().nullish()
 });
 
