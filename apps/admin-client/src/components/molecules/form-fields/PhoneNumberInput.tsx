@@ -57,17 +57,17 @@ const PhoneNumberInput = ({
       <PhoneInput
         defaultCountry="pl"
         placeholder={label}
+        {...register(name)}
+        onChange={(newValue) => {
+          setValue(name, newValue);
+          onChange?.(newValue);
+        }}
         inputProps={{
-          ...register(name),
           className: cn(
             'rounded-r-lg p-2 focus:outline-none w-full',
             className
           ),
           ...props
-        }}
-        onChange={(newValue) => {
-          setValue(name, newValue);
-          onChange?.(newValue);
         }}
         className={cn(
           'rounded-lg border-2 border-muted shadow-sm',

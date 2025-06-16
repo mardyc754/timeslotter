@@ -42,12 +42,10 @@ const ServicesMultiSelect = ({
                 label: service.name
               }))}
               defaultValue={
-                primaryServices.length > 0
-                  ? {
-                      value: primaryServices[0].id,
-                      label: primaryServices[0].name
-                    }
-                  : null
+                serviceData.primaryServices?.map((service) => ({
+                  value: service.id,
+                  label: service.name
+                })) ?? null
               }
             />
           </div>
@@ -68,12 +66,10 @@ const ServicesMultiSelect = ({
                 label: service.name
               }))}
               defaultValue={
-                secondaryServices.length > 0
-                  ? {
-                      value: secondaryServices[0].id,
-                      label: secondaryServices[0].name
-                    }
-                  : null
+                serviceData.secondaryServices?.map((service) => ({
+                  value: service.id,
+                  label: service.name
+                })) ?? null
               }
             />
           </div>

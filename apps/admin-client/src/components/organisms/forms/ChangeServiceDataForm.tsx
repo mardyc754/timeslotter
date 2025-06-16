@@ -58,10 +58,10 @@ export const ChangeServiceDataForm = ({
       },
 
       secondaryServices: {
-        primaryServices: services
+        primaryServices: data.primaryServices
           .filter((service) => service.isPrimary)
           .map((service) => service.id),
-        secondaryServices: services
+        secondaryServices: data.secondaryServices
           .filter((service) => !service.isPrimary)
           .map((service) => service.id)
       },

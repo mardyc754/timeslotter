@@ -25,7 +25,6 @@ import {
 import { ReservationService } from './reservation.service';
 
 @Controller('reservations')
-@UseGuards(JwtGuard)
 export class ReservationController {
   constructor(private reservationService: ReservationService) {}
 
@@ -47,6 +46,7 @@ export class ReservationController {
   }
 
   @Put(':name/confirm')
+  @UseGuards(JwtGuard)
   @Roles(UserRole.EMPLOYEE)
   async confirmReservation(
     @Param('name') name: string,
@@ -60,6 +60,7 @@ export class ReservationController {
   }
 
   @Put(':name/cancel')
+  @UseGuards(JwtGuard)
   @Roles(UserRole.EMPLOYEE, UserRole.CLIENT)
   async cancelReservation(@Param('name') name: string) {
     return await this.reservationService.cancelReservation(name);

@@ -59,7 +59,7 @@ export class PaymentService {
       return null;
     }
 
-    return new stripeModule(decrypt(stripeGatewayConfig.stripeSecretKey));
+    return new stripeModule(stripeGatewayConfig.stripeSecretKey);
   }
 
   private async handleStripeTransaction<T>(

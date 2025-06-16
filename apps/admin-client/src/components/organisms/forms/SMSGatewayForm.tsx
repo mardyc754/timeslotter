@@ -78,12 +78,14 @@ export const SMSGatewayForm = ({ companyData }: SMSGatewayFormProps) => {
       })}
     >
       <Textfield
+        type="password"
         label="Enter Account SID"
         name="accountSid"
         placeholder="Enter Account SID"
         errorLabel={errors.accountSid?.message}
       />
       <Textfield
+        type="password"
         label="Enter Auth Token"
         name="authToken"
         placeholder="Enter Auth Token"

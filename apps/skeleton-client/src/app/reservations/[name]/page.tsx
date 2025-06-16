@@ -23,6 +23,7 @@ export default async function ReservationPage({
   params
 }: PageProps<{ name: string }>) {
   const awaitedParams = await params;
+  // If params are not awaited, it will be an empty object
 
   if (!awaitedParams) return notFound();
 

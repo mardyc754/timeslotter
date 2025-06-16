@@ -20,12 +20,14 @@ export class SmsConfigService {
 
     const { smsGatewayConfig } = companyData;
 
+    console.log('smsGatewayConfig', process.env.TO_PHONE_NUMBER);
+
     const { accountSid, authToken, from, to } =
       process.env.NODE_ENV === 'production'
         ? {
             from: smsGatewayConfig.from,
-            accountSid: decrypt(smsGatewayConfig.accountSid),
-            authToken: decrypt(smsGatewayConfig.authToken),
+            accountSid: smsGatewayConfig.accountSid,
+            authToken: smsGatewayConfig.authToken,
             to: sendTo
           }
         : {

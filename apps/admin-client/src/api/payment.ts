@@ -13,7 +13,7 @@ export const changeStripeGatewayConfig = async (
   data: PaymentGatewayConfigData
 ) => {
   return await handleFetchingData({
-    path: `payments/stripe-gateway-config/${companyId}`,
+    path: `stripe-gateway-config/${companyId}`,
     method: 'put',
     successSchema: paymentGatewayConfigSchema,
     errorSchema: basicError,
@@ -23,7 +23,7 @@ export const changeStripeGatewayConfig = async (
 
 export const deleteStripeGatewayConfig = async (companyId: Company['id']) => {
   return await handleFetchingData({
-    path: `payments/stripe-gateway-config/${companyId}`,
+    path: `stripe-gateway-config/${companyId}`,
     method: 'delete',
     successSchema: deletePaymentGatewayConfigSchema,
     errorSchema: basicError

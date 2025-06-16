@@ -41,7 +41,7 @@ export class EmailConfigService {
       secure: emailServerConfig.secure,
       auth: {
         user: emailServerConfig.authUser,
-        pass: decrypt(emailServerConfig.authPassword)
+        pass: emailServerConfig.authPassword
       }
     });
 

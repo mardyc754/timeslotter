@@ -19,16 +19,16 @@ import {
 
 import { PaymentGatewayService } from './payment-gateway.service';
 
-@Controller('payments')
-export class PaymentController {
+@Controller('stripe-gateway-config')
+export class StripeGatewayConfigController {
   constructor(private readonly paymentGatewayService: PaymentGatewayService) {}
 
-  @Get('stripe-gateway-config/:id')
+  @Get(':id')
   async getStripeGatewayConfig(@Param('id', ParseIntPipe) id: Company['id']) {
     return await this.paymentGatewayService.getStripeGatewayConfig(id);
   }
 
-  @Put('stripe-gateway-config/:id')
+  @Put(':id')
   async updateStripeGatewayConfig(
     @Param('id', ParseIntPipe) id: Company['id'],
     @Body(new ZodValidationPipe(paymentGatewayConfigUpsertSchema))
@@ -37,7 +37,7 @@ export class PaymentController {
     return await this.paymentGatewayService.changeStripeGatewayConfig(id, data);
   }
 
-  @Delete('stripe-gateway-config/:id')
+  @Delete(':id')
   @HttpCode(204)
   async deleteStripeGatewayConfig(
     @Param('id', ParseIntPipe) id: Company['id']

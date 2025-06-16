@@ -38,7 +38,8 @@ export class SkeletonController {
   @Post('addresses/check')
   @UsePipes(new ZodValidationPipe(address))
   async validateAddress(@Body() body: Address) {
-    const address = krakowPostcodes.includes(body.postCode) ? body : null;
+    // const address = krakowPostcodes.includes(body.postCode) ? body : null;
+    const address = body;
 
     if (address) {
       return address;

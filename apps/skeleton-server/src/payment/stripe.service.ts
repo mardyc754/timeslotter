@@ -32,6 +32,6 @@ export class StripeService {
         )
     );
 
-    return new stripeModule(decrypt(stripeGatewayConfig.stripeSecretKey));
+    return new stripeModule(stripeGatewayConfig.stripeSecretKey);
   }
 }

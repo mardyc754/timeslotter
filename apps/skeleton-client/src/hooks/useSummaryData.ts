@@ -40,13 +40,10 @@ export const useSummaryData = (serviceName: string) => {
 
   const summaryData = new Map([
     ['Selected service', `${serviceName}`],
+    ['Visit frequency', `${cleaningFrequency?.name ?? EMPTY_DATA_PLACEHOLDER}`],
+    ['Visit duration', `${displayTimeInHours(totalDuration)}`],
     [
-      'Cleaning frequency',
-      `${cleaningFrequency?.name ?? EMPTY_DATA_PLACEHOLDER}`
-    ],
-    ['Cleaning duration', `${displayTimeInHours(totalDuration)}`],
-    [
-      'First cleaning date',
+      'First visit date',
       `${displayDayDateAndHourDate(
         startDate as NullableDate,
         hourDate as NullableDate

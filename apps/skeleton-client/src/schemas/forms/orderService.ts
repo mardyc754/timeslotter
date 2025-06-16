@@ -39,7 +39,7 @@ export function createOrderServiceSubmitDataSchema(
   const minUnits = minNumberOfUnits ?? 0;
 
   const schema = orderServiceSubmitDataSchema.extend({
-    numberOfUnits: z
+    numberOfUnits: z.coerce
       .number()
       .int()
       .max(500, { message: 'Must be less than 500' })

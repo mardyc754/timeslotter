@@ -6,7 +6,7 @@ import { NotificationEventService } from './notification-event.service';
 export class NotificationEventController {
   constructor(private notificationEventService: NotificationEventService) {}
 
-  @Get()
+  @Get('/')
   async getAllNotificationEvents() {
     return await this.notificationEventService.getAllNotificationEvents();
   }

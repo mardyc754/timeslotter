@@ -6,6 +6,7 @@ import {
   ParseIntPipe,
   Put
 } from '@nestjs/common';
+import { NotificationEvent } from '@prisma/client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
@@ -25,7 +26,7 @@ export class SmsNotificationController {
   async getSmsNotificationConfig(
     @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: Company['id']
+    notificationEventId: NotificationEvent['id']
   ) {
     return await this.smsNotificationService.getSmsNotificationConfig(
       companyId,

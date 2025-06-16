@@ -16,6 +16,8 @@ import { ClientSmsNotifier } from './sms/notifiers/client-sms.notifier';
 import { EmployeeSmsNotifier } from './sms/notifiers/employee-sms.notifier';
 import { SmsConfigService } from './sms/sms-config.service';
 import { SmsNotificationContentService } from './sms/sms-notification-content.service';
+import { SmsNotificationController } from './sms/sms-notification.controller';
+import { SmsNotificationService } from './sms/sms-notification.service';
 
 @Module({
   imports: [PrismaModule, CompanyModule],
@@ -30,8 +32,13 @@ import { SmsNotificationContentService } from './sms/sms-notification-content.se
     EmployeeSmsNotifier,
     SmsConfigService,
     SmsNotificationContentService,
+    SmsNotificationService,
     NotificationEventService
   ],
-  controllers: [EmailNotificationController, NotificationEventController]
+  controllers: [
+    EmailNotificationController,
+    NotificationEventController,
+    SmsNotificationController
+  ]
 })
 export class NotificationModule {}

@@ -142,7 +142,7 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
           {cleaningFrequencyData.length > 1 && (
             <RadioGroup
               name="cleaningFrequency"
-              label="Cleaning frequency"
+              label="Visit frequency"
               defaultValue={methods.watch('cleaningFrequency')}
               optionList={cleaningFrequencyData}
               onChange={onChangeCleaningFrequency}
@@ -164,7 +164,7 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
           <CalendarWithHours
             calendarInputName="startDate"
             hourInputName="hourDate"
-            label="Cleaning start date"
+            label="Visit start date"
             onChangeDate={onChangeStartDate}
             onChangeHour={onChangeHourDate}
             dateErrorLabel={errors.startDate?.message}
