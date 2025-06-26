@@ -34,14 +34,19 @@ export class VisitService {
   ) {}
 
   public async getAllVisits() {
-    return await this.prisma.visit.findMany();
+    return await this.prisma.visit.findMany({
+      include: {
+        payment: true
+      }
+    });
   }
 
   public async getVisitById(id: VisitPart['id']) {
     const visit = await this.prisma.visit.findUnique({
       where: { id },
       include: {
-        visitParts: visitPartWithEmployee
+        visitParts: visitPartWithEmployee,
+        payment: true
       }
     });
 

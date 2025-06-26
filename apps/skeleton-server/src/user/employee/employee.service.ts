@@ -100,7 +100,8 @@ export class EmployeeService {
             visitParts: { some: { employeeId: id } }
           },
           include: {
-            visitParts: { where: { employeeId: id } }
+            visitParts: { where: { employeeId: id } },
+            payment: true
           }
         },
         services: {

@@ -13,7 +13,12 @@ export default async function Home() {
 
   return (
     <HydrationBoundary state={state.dehydratedState}>
-      <WrapperWithHeading title="Home" />
+      <WrapperWithHeading title="Home">
+        <p>
+          Welcome to the admin dashboard! Here you can manage your reservations,
+          services and more.
+        </p>
+      </WrapperWithHeading>
     </HydrationBoundary>
   );
 }

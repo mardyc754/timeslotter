@@ -31,7 +31,6 @@ import { JwtGuard } from '../auth/guards/jwt.guard';
 import { EmployeeService } from './employee.service';
 
 @Controller('employees')
-// @UseGuards(JwtGuard)
 export class EmployeeController {
   constructor(private employeeService: EmployeeService) {}
 
@@ -106,7 +105,8 @@ export class EmployeeController {
   }
 
   @Get(':id/reservations')
-  // @Roles(UserRole.EMPLOYEE)
+  @UseGuards(JwtGuard)
+  @Roles(UserRole.EMPLOYEE)
   async getEmployeeReservations(
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('status') status: Status
@@ -126,7 +126,8 @@ export class EmployeeController {
   }
 
   @Get(':id/visits')
-  // @Roles(UserRole.EMPLOYEE)
+  @UseGuards(JwtGuard)
+  @Roles(UserRole.EMPLOYEE)
   async getEmployeeVisitParts(
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('status') status: Status

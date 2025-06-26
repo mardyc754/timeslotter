@@ -21,14 +21,14 @@ const EmployeeList = ({ data }: EmployeeListProps) => {
       <ul className="list-inside list-disc">
         {employeesWithStatuses.map((employee, index) => (
           <div
-            className="flex justify-between"
+            className="flex items-center justify-between"
             key={`SingleReservationEmployee-${convertToCamelCase(
               employee.firstName
             )}-${index}`}
           >
-            <li className="text-lg">
+            <li className="flex flex-col text-lg">
               <span className="font-semibold">{`${employee.firstName} ${employee.lastName}`}</span>
-              {` (${employee.email})`}
+              <span className="text-sm">{` ${employee.email}`}</span>
             </li>
             <StatusIndicator
               statusSource={employeeReservationStatusMap}

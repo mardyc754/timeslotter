@@ -42,7 +42,6 @@ import { VisitModule } from './visit/visit.module';
   providers: [SkeletonService, PrismaService]
 })
 export class SkeletonModule implements NestModule {
-  // TODO: Legacy implementation - replace auth middlewares with guards
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(CheckIfUserExistsMiddleware)
