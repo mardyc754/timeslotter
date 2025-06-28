@@ -6,8 +6,7 @@ import { EmailNotificationService } from './email-notification.service';
 
 @Module({
   imports: [HttpModule],
-  controllers: [EmailNotificationController],
   providers: [EmailNotificationService],
-  exports: [EmailNotificationService]
+  controllers: [EmailNotificationController]
 })
 export class EmailNotificationModule {}

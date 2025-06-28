@@ -42,7 +42,8 @@ export class AuthService {
       this.jwtService.sign({
         userId: user.id,
         email: user.email,
-        role
+        role,
+        companyId: user.companyId
       }),
       cookieOptions
     );

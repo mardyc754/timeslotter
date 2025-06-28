@@ -9,21 +9,17 @@ import { CompanyModule } from './company/company.module';
 import { ManagerModule } from './manager/manager.module';
 import { NotificationModule } from './notification/notification.module';
 import { PaymentModule } from './payment/payment.module';
-import { ServiceModule } from './service/service.module';
-import { UserModule } from './user/user.module';
-import { VisitPartModule } from './visit-part/visit-part.module';
+import { SkeletonModule } from './skeleton/skeleton.module';
 
 @Module({
   imports: [
     PrismaModule,
-    ServiceModule,
     CompanyModule,
-    UserModule,
     AuthModule,
     ManagerModule,
-    VisitPartModule,
     PaymentModule,
-    NotificationModule
+    NotificationModule,
+    SkeletonModule
   ],
   controllers: [AppController],
   providers: [AppService]
