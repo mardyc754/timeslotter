@@ -6,7 +6,7 @@ import { PrismaService } from '@/common/prisma.service';
 import { EmailNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
-export class EmailNotificationService {
+export class EmailNotificationConfigService {
   constructor(private readonly prisma: PrismaService) {}
 
   public async getEmailNotificationConfig(

@@ -3,10 +3,11 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
 import { catchError, firstValueFrom } from 'rxjs';
 
+import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
+
 import {
   EmployeeChangeData,
-  type EmployeeCreationData,
-  EmployeeWorkingHoursOptions
+  type EmployeeCreationData
 } from '@/schemas/employee';
 
 type EmployeeReservationQueryOptions = {
@@ -19,29 +20,26 @@ export class EmployeeService {
 
   public async getEmployeeById(id: Employee['id']) {
     const { data } = await firstValueFrom(
-      this.httpService
-        .get(`${process.env.SKELETON_BACKEND_URL}/employees/${id}`)
-        .pipe(
-          catchError((error) => {
-            console.error(`Error fetching employee by ID: ${error.message}`);
-            throw new BadRequestException('Failed to fetch employee by ID');
-          })
-        )
+      this.httpService.get(`${SKELETON_BACKEND_BASE_URL}/employees/${id}`).pipe(
+        catchError((error) => {
+          console.error(`Error fetching employee by ID: ${error.message}`);
+          throw new BadRequestException('Failed to fetch employee by ID');
+        })
+      )
     );
     return data;
   }
 
   public async getAllEmployees() {
     const { data } = await firstValueFrom(
-      this.httpService
-        .get(`${process.env.SKELETON_BACKEND_URL}/employees`)
-        .pipe(
-          catchError((error) => {
-            console.error(`Error fetching all employees: ${error.message}`);
-            throw new BadRequestException('Failed to fetch all employees');
-          })
-        )
+      this.httpService.get(`${SKELETON_BACKEND_BASE_URL}/employees`).pipe(
+        catchError((error) => {
+          console.error(`Error fetching all employees: ${error.message}`);
+          throw new BadRequestException('Failed to fetch all employees');
+        })
+      )
     );
+
     return data;
   }
 
@@ -52,7 +50,7 @@ export class EmployeeService {
     const { data } = await firstValueFrom(
       this.httpService
         .get(
-          `${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}/visit-parts`,
+          `${SKELETON_BACKEND_BASE_URL}/employees/${employeeId}/visit-parts`,
           {
             params: { status }
           }
@@ -77,12 +75,9 @@ export class EmployeeService {
   ) {
     const { data } = await firstValueFrom(
       this.httpService
-        .get(
-          `${process.env.SKELETON_BACKEND_URL}/employees/${id}/reservations`,
-          {
-            params: options
-          }
-        )
+        .get(`${SKELETON_BACKEND_BASE_URL}/employees/${id}/reservations`, {
+          params: options
+        })
         .pipe(
           catchError((error) => {
             console.error(
@@ -100,7 +95,7 @@ export class EmployeeService {
   public async getEmployeeWithServices(employeeId: Employee['id']) {
     const { data } = await firstValueFrom(
       this.httpService
-        .get(`${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}`, {
+        .get(`${SKELETON_BACKEND_BASE_URL}/employees/${employeeId}`, {
           params: { includeServices: true }
         })
         .pipe(
@@ -123,7 +118,7 @@ export class EmployeeService {
   ) {
     const { data: createdEmployeeData } = await firstValueFrom(
       this.httpService
-        .post(`${process.env.SKELETON_BACKEND_URL}/employees`, data)
+        .post(`${SKELETON_BACKEND_BASE_URL}/employees`, data)
         .pipe(
           catchError((error) => {
             console.error(`Error creating employee: ${error.message}`);
@@ -141,10 +136,7 @@ export class EmployeeService {
   ) {
     const { data: changedEmployeeData } = await firstValueFrom(
       this.httpService
-        .put(
-          `${process.env.SKELETON_BACKEND_URL}/employees/${employeeId}`,
-          data
-        )
+        .put(`${SKELETON_BACKEND_BASE_URL}/employees/${employeeId}`, data)
         .pipe(
           catchError((error) => {
             console.error(`Error changing employee data: ${error.message}`);
@@ -153,28 +145,5 @@ export class EmployeeService {
         )
     );
     return changedEmployeeData;
-  }
-
-  public async getEmployeesBusyHoursForVisit(
-    options?: EmployeeWorkingHoursOptions
-  ) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .get(`${process.env.SKELETON_BACKEND_URL}/employees/busy-hours`, {
-          params: options
-        })
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching employees busy hours: ${error.message}`
-            );
-            throw new BadRequestException(
-              'Failed to fetch employees busy hours'
-            );
-          })
-        )
-    );
-
-    return data;
   }
 }

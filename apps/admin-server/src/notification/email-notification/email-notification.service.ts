@@ -3,6 +3,8 @@ import { Injectable } from '@nestjs/common';
 import { Company, NotificationEvent } from '@timeslotter/skeleton-db';
 import { catchError, firstValueFrom } from 'rxjs';
 
+import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
+
 import { EmailNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
@@ -16,7 +18,7 @@ export class EmailNotificationService {
     const { data } = await firstValueFrom(
       this.httpService
         .get(
-          `${process.env.SKELETON_BACKEND_URL}/email-notifications/config/${companyId}/${notificationEventId}`
+          `${SKELETON_BACKEND_BASE_URL}/email-notification-config/${companyId}/${notificationEventId}`
         )
         .pipe(
           catchError((error) => {
@@ -39,7 +41,7 @@ export class EmailNotificationService {
     const { data: newEmailNotificationConfig } = await firstValueFrom(
       this.httpService
         .put(
-          `${process.env.SKELETON_BACKEND_URL}/email-notifications/config/${companyId}/${notificationEventId}`,
+          `${SKELETON_BACKEND_BASE_URL}/email-notification-config/${companyId}/${notificationEventId}`,
           data
         )
         .pipe(

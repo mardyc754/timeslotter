@@ -21,6 +21,7 @@ import { ServiceModule } from './service/service.module';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
 import { VisitModule } from './visit/visit.module';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -36,7 +37,8 @@ import { VisitModule } from './visit/visit.module';
     ReservationModule,
     CompanyModule,
     NotificationModule,
-    PaymentModule
+    PaymentModule,
+    AdminModule
   ],
   controllers: [SkeletonController],
   providers: [SkeletonService, PrismaService]

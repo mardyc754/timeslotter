@@ -6,13 +6,13 @@ import { PrismaService } from '@/common/prisma.service';
 
 import { PaymentGatewayConfigData } from '@/schemas/company';
 
-import { StripeProductService } from './stripe-product.service';
+import { StripeServiceConnectionService } from './stripe-service-connection.service';
 
 @Injectable()
 export class PaymentGatewayService {
   constructor(
     private prisma: PrismaService,
-    private paymentService: StripeProductService
+    private paymentService: StripeServiceConnectionService
   ) {}
 
   public async getStripeGatewayConfig(id: Company['id']) {

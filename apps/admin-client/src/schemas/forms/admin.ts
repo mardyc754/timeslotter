@@ -108,7 +108,7 @@ export const createServiceDataSchema = z
           .string()
           .min(1, { message: 'Short name is required' })
           .max(10, { message: 'Short name is too long' }),
-        duration: z
+        duration: z.coerce
           .number()
           .int()
           .min(1, { message: 'Duration must be greater than 0' })
@@ -117,12 +117,12 @@ export const createServiceDataSchema = z
       .strict()
       .optional(),
     isPrimary: z.boolean(),
-    minNumberOfUnitsIfPrimary: z
+    minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()
       .max(500, { message: 'Minimum number of units must be less than 500' })
       .optional(),
-    minCostIfPrimary: z
+    minCostIfPrimary: z.coerce
       .string()
       .transform((val) => parseFloat(val))
       .optional(),
@@ -194,7 +194,7 @@ export const changeServiceDataSchema = z
           .string()
           .min(1, { message: 'Short name is required' })
           .max(12, { message: 'Short name is too long' }),
-        duration: z
+        duration: z.coerce
           .number()
           .int()
           .min(1, { message: 'Duration must be greater than 0' })
@@ -204,7 +204,7 @@ export const changeServiceDataSchema = z
       .optional(),
     isPrimary: z.boolean(),
     // detergentsCost: validPriceString,
-    minNumberOfUnitsIfPrimary: z
+    minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()
       .max(500, { message: 'Minimum number of units must be less than 500' })

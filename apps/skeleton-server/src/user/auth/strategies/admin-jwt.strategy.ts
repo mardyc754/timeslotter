@@ -1,0 +1,29 @@
+import { UnauthorizedException } from '@nestjs/common';
+import { PassportStrategy } from '@nestjs/passport';
+import { ExtractJwt, Strategy } from 'passport-jwt';
+
+import { Company } from '@/schemas/company';
+
+type ValidationPayload = {
+  email: string;
+  companyId: Company['id'];
+};
+
+export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
+  constructor() {
+    super({
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        (req) => req?.cookies?.adminAuthToken || null // extract the cookies from the request
+      ]),
+      ignoreExpiration: false, // if the cookie is expired, an exception will be thrown
+      secretOrKey: process.env.ADMIN_JWT_SECRET // the JWT Secret that will be used to check the integrity and authenticity of the token
+    });
+  }
+
+  async validate(payload: ValidationPayload) {
+    if (!payload || !payload.companyId) {
+      throw new UnauthorizedException('Invalid token payload');
+    }
+    return payload; // any other validation on the payload if needed
+  }
+}

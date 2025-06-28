@@ -4,14 +4,17 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 
 import { GoogleUser } from '@/schemas/auth';
 
-export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
+export class SkeletonJwtStrategy extends PassportStrategy(
+  Strategy,
+  'skeleton-jwt'
+) {
   constructor() {
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
         (req) => req?.cookies?.authToken || null // extract the cookies from the request
       ]),
       ignoreExpiration: false, // if the cookie is expired, an exception will be thrown
-      secretOrKey: process.env.JWT_SECRET // the JWT Secret that will be used to check the integrity and authenticity of the token
+      secretOrKey: process.env.SKELETON_JWT_SECRET // the JWT Secret that will be used to check the integrity and authenticity of the token
     });
   }
 

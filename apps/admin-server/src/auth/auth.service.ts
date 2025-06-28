@@ -38,7 +38,7 @@ export class AuthService {
     };
 
     res.cookie(
-      'authToken',
+      'adminAuthToken',
       this.jwtService.sign({
         userId: user.id,
         email: user.email,
@@ -154,12 +154,14 @@ export class AuthService {
   }
 
   logout(res: Response) {
-    res.clearCookie('authToken');
+    res.clearCookie('adminAuthToken');
     return { message: 'Logged out successfully', isAuthenticated: false };
   }
 
   async getCurrentUser(req: Request) {
-    const decoded = this.jwtService.decode(req.cookies.authToken) as JwtPayload;
+    const decoded = this.jwtService.decode(
+      req.cookies.adminAuthToken
+    ) as JwtPayload;
 
     const { userId, role } = decoded;
 
@@ -186,7 +188,9 @@ export class AuthService {
   }
 
   async changeCurrentUserData(req: Request, data: UserUpdateData) {
-    const decoded = this.jwtService.decode(req.cookies.authToken) as JwtPayload;
+    const decoded = this.jwtService.decode(
+      req.cookies.adminAuthToken
+    ) as JwtPayload;
 
     const { userId, role } = decoded;
 

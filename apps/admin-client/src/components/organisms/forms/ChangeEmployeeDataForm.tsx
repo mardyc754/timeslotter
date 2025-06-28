@@ -100,8 +100,6 @@ export const ChangeEmployeeDataForm = ({
     }
   });
 
-  console.log('ChangeEmployeeDataForm rendered', watch());
-
   return (
     <FormProvider {...methods}>
       <form

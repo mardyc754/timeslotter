@@ -4,13 +4,14 @@ import { Company } from '@prisma/admin-client';
 import { encrypt } from '@timeslotter/cryptography';
 import { catchError, firstValueFrom } from 'rxjs';
 
+import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
 import { PrismaService } from '@/common/prisma.service';
 
 import { PaymentGatewayConfigData } from '@/schemas/company';
 
 @Injectable()
-export class StripeProductService {
-  private logger = new Logger(StripeProductService.name);
+export class StripeServiceConnectionService {
+  private logger = new Logger(StripeServiceConnectionService.name);
 
   constructor(
     private prisma: PrismaService,
@@ -21,7 +22,7 @@ export class StripeProductService {
     const { data: services } = await firstValueFrom(
       this.httpService
         .put(
-          `${process.env.SKELETON_BACKEND_URL}/stripe-products/${companyId}/connect`
+          `${SKELETON_BACKEND_BASE_URL}/stripe-service-connection/${companyId}/connect`
         )
         .pipe(
           catchError((error) => {
@@ -41,7 +42,7 @@ export class StripeProductService {
     const { data: services } = await firstValueFrom(
       this.httpService
         .put(
-          `${process.env.SKELETON_BACKEND_URL}/stripe-products/${companyId}/disconnect`
+          `${SKELETON_BACKEND_BASE_URL}/stripe-service-connection/${companyId}/disconnect`
         )
         .pipe(
           catchError((error) => {
@@ -65,7 +66,7 @@ export class StripeProductService {
       async (tx) => {
         await firstValueFrom(
           this.httpService.put(
-            `${process.env.SKELETON_BACKEND_URL}/stripe-products/${companyId}`,
+            `${SKELETON_BACKEND_BASE_URL}/stripe-service-connection/${companyId}`,
             {
               data: {
                 stripeSecretKey: data.stripeSecretKey

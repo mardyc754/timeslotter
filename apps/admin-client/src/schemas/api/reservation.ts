@@ -25,7 +25,7 @@ export const visitPartWithEmployeeSchema = visitPartSchema.extend({
 });
 
 export const visitPartWithVisitData = visitPartWithEmployeeSchema.extend({
-  includeDetergents: z.boolean()
+  // includeDetergents: z.boolean()
 });
 
 export type VisitPartWithVisitData = z.infer<typeof visitPartWithVisitData>;
@@ -36,11 +36,10 @@ export type VisitPartWithEmployees = z.infer<
 
 export const visitSchema = z.object({
   id: z.number().int(),
-  detergentsCost: decimalToFloat,
+  // detergentsCost: decimalToFloat,
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
-  visitParts: z.array(visitPartSchema),
-  paymentStatus: z.nativeEnum(PaymentStatus)
+  visitParts: z.array(visitPartSchema)
 });
 
 export const visitSchemaWithEmployees = visitSchema.extend({

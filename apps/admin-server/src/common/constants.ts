@@ -1,6 +1,7 @@
 import 'dotenv/config';
 
-export const JWT_SECRET = process.env.JWT_SECRET || 'some_very_secret_key';
+export const ADMIN_JWT_SECRET =
+  process.env.JWT_SECRET || 'some_very_secret_key';
 
 export enum UserRole {
   CLIENT = 'client',
@@ -25,3 +26,5 @@ export const NotificationType = {
   VISIT_CANCELLED: 'Visit cancelled',
   VISIT_PART_CANCELLED: 'Visit part cancelled'
 };
+
+export const SKELETON_BACKEND_BASE_URL = `${process.env.SKELETON_BACKEND_URL}/admin`;

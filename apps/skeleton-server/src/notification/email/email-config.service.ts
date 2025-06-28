@@ -1,6 +1,5 @@
 import { CompanyService } from '@/company/company.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { decrypt } from '@timeslotter/cryptography';
 import { createTransport } from 'nodemailer';
 
 import { Company } from '@/schemas/company';

@@ -58,7 +58,7 @@ export const changeServiceDataSchema = z
       .int()
       .max(500, { message: 'Minimum number of units must be less than 500' })
       .optional(),
-    minCostIfPrimary: z
+    minCostIfPrimary: z.coerce
       .string()
       .transform((val) => parseFloat(val))
       .optional()
@@ -89,6 +89,7 @@ export const createServiceSchema = z.object({
   minCostIfPrimary: z
     .string()
     .transform((val) => parseFloat(val))
+    .nullable()
     .optional()
 });
 

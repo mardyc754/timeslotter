@@ -17,9 +17,9 @@ export const changeServiceDataSchema = z
       })
       .optional(),
     secondaryServices: z.number().int().array().optional(),
-    detergentsCost: z.number().optional(),
+    // detergentsCost: z.number().optional(),
     frequencies: z.array(z.nativeEnum(FrequencyValue)).optional(),
-    minNumberOfUnitsIfPrimary: z
+    minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()
       .max(500, { message: 'Minimum number of units must be less than 500' })
@@ -45,7 +45,7 @@ export const createServiceSchema = z.object({
     })
     .optional(),
   secondaryServices: z.number().int().array().optional(),
-  detergentsCost: z.number().optional(),
+  // detergentsCost: z.number().optional(),
   frequencies: z.array(z.nativeEnum(FrequencyValue)).optional(),
   minNumberOfUnitsIfPrimary: z
     .number()
@@ -55,6 +55,7 @@ export const createServiceSchema = z.object({
   minCostIfPrimary: z
     .string()
     .transform((val) => parseFloat(val))
+    .nullable()
     .optional()
 });
 

@@ -4,6 +4,8 @@ import { Company } from '@prisma/admin-client';
 import { NotificationEvent, SmsNotification } from '@timeslotter/skeleton-db';
 import { catchError, firstValueFrom } from 'rxjs';
 
+import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
+
 import { SmsNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
@@ -17,7 +19,7 @@ export class SmsNotificationService {
     const { data } = await firstValueFrom(
       this.httpService
         .get(
-          `${process.env.SKELETON_BACKEND_URL}/sms-notifications/config/${companyId}/${notificationEventId}`
+          `${SKELETON_BACKEND_BASE_URL}/sms-notification-config/${companyId}/${notificationEventId}`
         )
         .pipe(
           catchError((error) => {
@@ -41,7 +43,7 @@ export class SmsNotificationService {
     const { data: newSmsNotificationConfig } = await firstValueFrom(
       this.httpService
         .put(
-          `${process.env.SKELETON_BACKEND_URL}/sms-notifications/config/${companyId}/${notificationEventId}`,
+          `${SKELETON_BACKEND_BASE_URL}/sms-notification-config/${companyId}/${notificationEventId}`,
           data
         )
         .pipe(
@@ -61,7 +63,7 @@ export class SmsNotificationService {
   public async getSmsNotificationConfigById(id: SmsNotification['id']) {
     const { data } = await firstValueFrom(
       this.httpService
-        .get(`${process.env.SKELETON_BACKEND_URL}/sms-notifications/${id}`)
+        .get(`${SKELETON_BACKEND_BASE_URL}/sms-notification-config/${id}`)
         .pipe(
           catchError((error) => {
             console.error(

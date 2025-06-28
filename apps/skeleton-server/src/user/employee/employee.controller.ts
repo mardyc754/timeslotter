@@ -1,33 +1,26 @@
 import { Roles } from '@/user/auth/decorators/roles.decorator';
 import {
   BadRequestException,
-  Body,
   Controller,
   Get,
-  HttpCode,
-  NotFoundException,
   Param,
   ParseBoolPipe,
   ParseIntPipe,
-  Post,
   Query,
   UseGuards,
   UsePipes
 } from '@nestjs/common';
 import { Employee, FrequencyValue, Status } from '@prisma/client';
-import { omit } from 'lodash';
 
 import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
   EmployeeBusyHoursQueryType,
-  EmployeeCreationData,
-  employeeBusyHoursQuerySchema,
-  employeeCreationSchema
+  employeeBusyHoursQuerySchema
 } from '@/schemas/employee';
 
-import { JwtGuard } from '../auth/guards/jwt.guard';
+import { SkeletonJwtGuard } from '../auth/guards/skeleton-jwt.guard';
 import { EmployeeService } from './employee.service';
 
 @Controller('employees')
@@ -50,24 +43,15 @@ export class EmployeeController {
   @Get('busy-hours')
   @UsePipes(new ZodValidationPipe(employeeBusyHoursQuerySchema))
   async getEmployeesBusyHours(@Query() query: EmployeeBusyHoursQueryType) {
-    try {
-      const employees =
-        await this.employeeService.getEmployeesBusyHoursForVisit({
-          visitIds: query.visitIds
-            ? query.visitIds.split(',').map((id) => parseInt(id))
-            : undefined,
-          frequency: query.frequency as FrequencyValue | undefined,
-          period: query.period,
-          excludeFrom: query.excludeFrom,
-          excludeTo: query.excludeTo
-        });
-
-      return employees;
-    } catch (error) {
-      throw new BadRequestException({
-        message: 'Error when fetching employees busy hours'
-      });
-    }
+    return await this.employeeService.getEmployeesBusyHoursForVisit({
+      visitIds: query.visitIds
+        ? query.visitIds.split(',').map((id) => parseInt(id))
+        : undefined,
+      frequency: query.frequency as FrequencyValue | undefined,
+      period: query.period,
+      excludeFrom: query.excludeFrom,
+      excludeTo: query.excludeTo
+    });
   }
 
   @Get(':id')
@@ -75,85 +59,32 @@ export class EmployeeController {
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('includeServices', ParseBoolPipe) includeServices: boolean
   ) {
-    try {
-      if (includeServices) {
-        const employee = await this.employeeService.getEmployeeWithServices(id);
-
-        if (employee) {
-          return employee;
-        } else {
-          throw new NotFoundException({
-            message: `Employee with id=${id} not found`
-          });
-        }
-      }
-
-      const employee = await this.employeeService.getEmployeeById(id);
-
-      if (employee) {
-        return employee;
-      } else {
-        throw new NotFoundException({
-          message: `Employee with id=${id} not found`
-        });
-      }
-    } catch (error) {
-      throw new BadRequestException({
-        message: `Error when receiving employee data`
-      });
+    if (includeServices) {
+      return await this.employeeService.getEmployeeWithServices(id);
     }
+
+    return await this.employeeService.getEmployeeById(id);
   }
 
   @Get(':id/reservations')
-  @UseGuards(JwtGuard)
+  @UseGuards(SkeletonJwtGuard)
   @Roles(UserRole.EMPLOYEE)
   async getEmployeeReservations(
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('status') status: Status
   ) {
-    try {
-      const reservations =
-        await this.employeeService.getReservationsAssignedToEmployee(id, {
-          status
-        });
-
-      return reservations;
-    } catch (error) {
-      throw new BadRequestException({
-        message: `Error when receiving employee reservations`
-      });
-    }
+    return await this.employeeService.getReservationsAssignedToEmployee(id, {
+      status
+    });
   }
 
   @Get(':id/visits')
-  @UseGuards(JwtGuard)
+  @UseGuards(SkeletonJwtGuard)
   @Roles(UserRole.EMPLOYEE)
   async getEmployeeVisitParts(
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Query('status') status: Status
   ) {
-    try {
-      const visits = await this.employeeService.getEmployeeVisitParts(
-        id,
-        status
-      );
-
-      return visits;
-    } catch (error) {
-      throw new BadRequestException({
-        message: `Error when receiving employee visits`
-      });
-    }
-  }
-
-  @Post()
-  @HttpCode(201)
-  async createEmployee(
-    @Body(new ZodValidationPipe(employeeCreationSchema))
-    data: EmployeeCreationData
-  ) {
-    return await this.employeeService.createEmployee(
-      omit(data, 'confirmPassword')
-    );
+    return await this.employeeService.getEmployeeVisitParts(id, status);
   }
 }

@@ -216,13 +216,8 @@ export class VisitService {
       });
     }
 
-    const {
-      // reservation: {
-      //   client: { company }
-      // },
-      reservation,
-      ...cancelledVisitData
-    } = cancelledVisit;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { reservation, ...cancelledVisitData } = cancelledVisit;
 
     const company = await this.companyService.getCompanyById(1);
 

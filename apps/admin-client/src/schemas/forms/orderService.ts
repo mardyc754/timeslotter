@@ -151,7 +151,7 @@ export const contactDetailsResolver = zodResolver(contactDetailsForm);
 export const visitCreationDataSchema = z.object({
   endDate: ISOString,
   startDate: ISOString,
-  includeDetergents: z.boolean(),
+  // includeDetergents: z.boolean(),
   cost: z.number(),
   employeeIds: z.array(z.number().int())
 });

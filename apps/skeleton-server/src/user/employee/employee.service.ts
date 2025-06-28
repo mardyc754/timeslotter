@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@prisma/client';
-import * as bcrypt from 'bcrypt';
 import { omit, without } from 'lodash';
 
 import { PrismaService } from '@/common/prisma.service';
@@ -15,7 +14,6 @@ import {
 
 import {
   EmployeeChangeData,
-  EmployeeCreationData,
   EmployeeWorkingHoursOptions
 } from '@/schemas/employee';
 
@@ -135,48 +133,6 @@ export class EmployeeService {
     };
   }
 
-  public async changeEmployeeData(
-    employeeId: Employee['id'],
-    data: Partial<EmployeeChangeData>
-  ) {
-    return await this.prisma.$transaction(async (tx) => {
-      const employee = await tx.employee.findUnique({
-        where: { id: employeeId },
-        select: {
-          ...employeeData,
-          services: serviceWithUnit
-        }
-      });
-
-      if (!employee) return null;
-
-      const employeeServices = employee.services;
-
-      const newServiceIds = data.services ?? [];
-
-      const oldServicesIds = employeeServices.map((service) => service.id);
-
-      const removedServiceIds = without(oldServicesIds, ...newServiceIds);
-      const createdServiceIds = without(newServiceIds, ...oldServicesIds);
-
-      const updatedEmployee = await tx.employee.update({
-        where: { id: employeeId },
-        data: {
-          firstName: data.firstName,
-          lastName: data.lastName,
-          phone: data.phone,
-          services: {
-            connect: createdServiceIds.map((id) => ({ id })),
-            disconnect: removedServiceIds.map((id) => ({ id }))
-          }
-        },
-        ...selectEmployee
-      });
-
-      return updatedEmployee;
-    });
-  }
-
   public async getEmployeesBusyHoursForVisit(
     options?: EmployeeWorkingHoursOptions
   ) {
@@ -219,20 +175,45 @@ export class EmployeeService {
     };
   }
 
-  public async createEmployee(
-    data: Omit<EmployeeCreationData, 'confirmPassword'>
+  public async changeEmployeeData(
+    employeeId: Employee['id'],
+    data: Partial<EmployeeChangeData>
   ) {
-    const { password, ...restData } = data;
-
-    return await this.prisma.employee.create({
-      data: {
-        ...restData,
-        password: await bcrypt.hash(password, 8),
-        services: {
-          connect: data.services?.map((id) => ({ id })) ?? []
+    return await this.prisma.$transaction(async (tx) => {
+      const employee = await tx.employee.findUnique({
+        where: { id: employeeId },
+        select: {
+          ...employeeData,
+          services: serviceWithUnit
         }
-      },
-      ...selectEmployee
+      });
+
+      if (!employee) return null;
+
+      const employeeServices = employee.services;
+
+      const newServiceIds = data.services ?? [];
+
+      const oldServicesIds = employeeServices.map((service) => service.id);
+
+      const removedServiceIds = without(oldServicesIds, ...newServiceIds);
+      const createdServiceIds = without(newServiceIds, ...oldServicesIds);
+
+      const updatedEmployee = await tx.employee.update({
+        where: { id: employeeId },
+        data: {
+          firstName: data.firstName,
+          lastName: data.lastName,
+          phone: data.phone,
+          services: {
+            connect: createdServiceIds.map((id) => ({ id })),
+            disconnect: removedServiceIds.map((id) => ({ id }))
+          }
+        },
+        ...selectEmployee
+      });
+
+      return updatedEmployee;
     });
   }
 }

@@ -10,16 +10,14 @@ import {
   Put,
   Query
 } from '@nestjs/common';
-import { Employee, FrequencyValue, Status } from '@timeslotter/skeleton-db';
+import { Employee, Status } from '@timeslotter/skeleton-db';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  EmployeeBusyHoursQueryType,
   EmployeeChangeData,
   EmployeeCreationData,
   changeEmployeeDataSchema,
-  employeeBusyHoursQuerySchema,
   employeeCreationSchema
 } from '@/schemas/employee';
 
@@ -41,22 +39,6 @@ export class EmployeeController {
     data: EmployeeCreationData
   ) {
     return await this.employeeService.createEmployee(data);
-  }
-
-  @Get('busy-hours')
-  async getEmployeesBusyHours(
-    @Query(new ZodValidationPipe(employeeBusyHoursQuerySchema))
-    query: EmployeeBusyHoursQueryType
-  ) {
-    return await this.employeeService.getEmployeesBusyHoursForVisit({
-      visitIds: query.visitIds
-        ? query.visitIds.split(',').map((id) => parseInt(id))
-        : undefined,
-      frequency: query.frequency as FrequencyValue | undefined,
-      period: query.period,
-      excludeFrom: query.excludeFrom,
-      excludeTo: query.excludeTo
-    });
   }
 
   @Get(':id')

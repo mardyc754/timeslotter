@@ -2,6 +2,8 @@ import { HttpService } from '@nestjs/axios';
 import { Injectable } from '@nestjs/common';
 import { catchError, firstValueFrom } from 'rxjs';
 
+import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
+
 @Injectable()
 export class NotificationEventService {
   constructor(private readonly httpService: HttpService) {}
@@ -9,7 +11,7 @@ export class NotificationEventService {
   public async getAllNotificationEvents() {
     const { data } = await firstValueFrom(
       this.httpService
-        .get(`${process.env.SKELETON_BACKEND_URL}/notification-events`)
+        .get(`${SKELETON_BACKEND_BASE_URL}/notification-events`)
         .pipe(
           catchError((error) => {
             console.error(

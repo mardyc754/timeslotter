@@ -7,7 +7,7 @@ import { Company } from '@/schemas/company';
 import { SmsNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
-export class SmsNotificationService {
+export class SmsNotificationConfigService {
   constructor(private prisma: PrismaService) {}
 
   public async getSmsNotificationConfig(
