@@ -4,7 +4,7 @@ import { catchError, firstValueFrom } from 'rxjs';
 
 import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
 
-import { extractCookies } from './utils';
+import { createAuthorizationHeaderFromCookie } from './utils';
 
 @Injectable()
 export class ApiService {
@@ -21,8 +21,9 @@ export class ApiService {
         .get<T>(`${SKELETON_BACKEND_BASE_URL}/${url}`, {
           params,
           headers: {
+            authorization: createAuthorizationHeaderFromCookie(headers)
             // ...headers,
-            cookie: extractCookies(headers)
+            // cookie: extractCookies(headers)
           }
         })
         .pipe(
@@ -48,7 +49,8 @@ export class ApiService {
         .post<T>(`${SKELETON_BACKEND_BASE_URL}/${url}`, body, {
           headers: {
             // ...headers,
-            cookie: extractCookies(headers)
+            // cookie: extractCookies(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers)
           }
         })
         .pipe(
@@ -72,7 +74,8 @@ export class ApiService {
         .put<T>(`${SKELETON_BACKEND_BASE_URL}/${url}`, body, {
           headers: {
             // ...headers, // for some reason including all headers will break the put request
-            cookie: extractCookies(headers)
+            // cookie: extractCookies(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers)
           }
         })
         .pipe(
@@ -92,7 +95,8 @@ export class ApiService {
         .delete(`${SKELETON_BACKEND_BASE_URL}/${url}`, {
           headers: {
             // ...headers,
-            cookie: extractCookies(headers)
+            // cookie: extractCookies(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers)
           }
         })
         .pipe(

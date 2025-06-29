@@ -19,7 +19,8 @@ export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
           // console.log('Request URL:', req?.url);
           // console.log('Cookies:', req?.cookies);
           // console.log('Header:', req?.headers);
-          return req?.cookies?.adminAuthToken || null;
+          // return req?.cookies?.adminAuthToken || null;
+          return req.headers?.authorization?.replace('Bearer ', '') || null; // extract the JWT from the Authorization header
         } // extract the cookies from the request
       ]),
       ignoreExpiration: false, // if the cookie is expired, an exception will be thrown
