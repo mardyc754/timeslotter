@@ -1,33 +1,23 @@
-import { HttpService } from '@nestjs/axios';
 import { Injectable } from '@nestjs/common';
 import { Company, NotificationEvent } from '@timeslotter/skeleton-db';
-import { catchError, firstValueFrom } from 'rxjs';
-
-import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
 
 import { EmailNotificationUpsertData } from '@/schemas/company';
 
+import { ApiService } from '../api/api.service';
+
 @Injectable()
 export class EmailNotificationService {
-  constructor(private readonly httpService: HttpService) {}
+  constructor(private readonly apiService: ApiService) {}
 
   public async getEmailNotificationConfig(
     companyId: Company['id'],
-    notificationEventId: NotificationEvent['id']
+    notificationEventId: NotificationEvent['id'],
+    headers?: Record<string, string>
   ) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .get(
-          `${SKELETON_BACKEND_BASE_URL}/email-notification-config/${companyId}/${notificationEventId}`
-        )
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching email notification config: ${error.message}`
-            );
-            throw new Error('Failed to fetch email notification config');
-          })
-        )
+    const { data } = await this.apiService.get(
+      `email-notification-config/${companyId}/${notificationEventId}`,
+      undefined,
+      headers
     );
 
     return data;
@@ -36,24 +26,13 @@ export class EmailNotificationService {
   public async createOrUpdateEmailNotificationConfig(
     companyId: Company['id'],
     notificationEventId: NotificationEvent['id'],
-    data: EmailNotificationUpsertData
+    data: EmailNotificationUpsertData,
+    headers?: Record<string, string>
   ) {
-    const { data: newEmailNotificationConfig } = await firstValueFrom(
-      this.httpService
-        .put(
-          `${SKELETON_BACKEND_BASE_URL}/email-notification-config/${companyId}/${notificationEventId}`,
-          data
-        )
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error creating or updating email notification config: ${error.message}`
-            );
-            throw new Error(
-              'Failed to create or update email notification config'
-            );
-          })
-        )
+    const { data: newEmailNotificationConfig } = await this.apiService.put(
+      `email-notification-config/${companyId}/${notificationEventId}`,
+      data,
+      headers
     );
 
     return newEmailNotificationConfig;

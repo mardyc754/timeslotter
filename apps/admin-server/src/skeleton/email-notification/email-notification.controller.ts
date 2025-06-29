@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   Param,
   ParseIntPipe,
   Put
@@ -26,11 +27,13 @@ export class EmailNotificationController {
   async getEmailNotificationConfig(
     @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: EmailNotification['id']
+    notificationEventId: EmailNotification['id'],
+    @Headers() headers: Record<string, string>
   ) {
     return await this.emailNotificationService.getEmailNotificationConfig(
       companyId,
-      notificationEventId
+      notificationEventId,
+      headers
     );
   }
 
@@ -40,12 +43,14 @@ export class EmailNotificationController {
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id'],
     @Body(new ZodValidationPipe(emailNotificationUpsertSchema))
-    body: EmailNotificationUpsertData
+    body: EmailNotificationUpsertData,
+    @Headers() headers: Record<string, string>
   ) {
     return await this.emailNotificationService.createOrUpdateEmailNotificationConfig(
       companyId,
       notificationEventId,
-      body
+      body,
+      headers
     );
   }
 }

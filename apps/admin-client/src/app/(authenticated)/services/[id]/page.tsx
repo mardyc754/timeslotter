@@ -1,23 +1,11 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
-import {
-  fetchAllServiceData,
-  fetchServiceData
-} from '@/server/prefetchServiceData';
-import { fetchUserData } from '@/server/prefetchUserData';
+import { fetchDataForServicePage } from '@/server/prefetchServiceData';
 
-import { getServiceById } from '@/api/services';
-
-import { useServices } from '@/hooks/useServices';
-
-import { Heading1 } from '@/components/atoms/typography/headings';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ChangeServiceDataForm } from '@/components/organisms/forms/ChangeServiceDataForm';
-import { CreateServiceForm } from '@/components/organisms/forms/CreateServiceForm';
-
-import { isAdminUser } from '@/utils/userUtils';
 
 import { PageProps } from '@/types/general';
 
@@ -27,28 +15,22 @@ export const metadata: Metadata = {
 };
 
 const ChangeServiceDataPage = async ({
-  params,
-  searchParams
+  params
 }: PageProps<{ id: string }, { currentStep: string }>) => {
-  const data = await getServiceById(parseInt((await params).id));
+  const {
+    dehydratedState,
+    singleServiceData: data,
+    allServiceData
+  } = await fetchDataForServicePage(parseInt(await params.id));
+
   if (!data) {
     return notFound();
   }
 
-  const { serviceData, dehydratedState } = await fetchAllServiceData();
-
-  //   const initialData = await fetchUserData();
-
-  //   const { userData, dehydratedState } = initialData;
-
-  //   if (!isAdminUser(userData)) {
-  //     return redirect('/sign-in');
-  //   }
-
   return (
     <HydrationBoundary state={dehydratedState}>
       <WrapperWithHeading title={`Change ${data.name} service data`}>
-        <ChangeServiceDataForm data={data} allServices={serviceData} />
+        <ChangeServiceDataForm data={data} allServices={allServiceData} />
       </WrapperWithHeading>
     </HydrationBoundary>
   );

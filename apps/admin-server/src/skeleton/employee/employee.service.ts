@@ -1,14 +1,12 @@
-import { HttpService } from '@nestjs/axios';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
-import { catchError, firstValueFrom } from 'rxjs';
-
-import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
 
 import {
   EmployeeChangeData,
   type EmployeeCreationData
 } from '@/schemas/employee';
+
+import { ApiService } from '../api/api.service';
 
 type EmployeeReservationQueryOptions = {
   status: Status;
@@ -16,133 +14,94 @@ type EmployeeReservationQueryOptions = {
 
 @Injectable()
 export class EmployeeService {
-  constructor(private readonly httpService: HttpService) {}
+  constructor(private readonly apiService: ApiService) {}
 
-  public async getEmployeeById(id: Employee['id']) {
-    const { data } = await firstValueFrom(
-      this.httpService.get(`${SKELETON_BACKEND_BASE_URL}/employees/${id}`).pipe(
-        catchError((error) => {
-          console.error(`Error fetching employee by ID: ${error.message}`);
-          throw new BadRequestException('Failed to fetch employee by ID');
-        })
-      )
+  public async getEmployeeById(
+    id: Employee['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `employees/${id}`,
+      undefined,
+      headers
     );
+
     return data;
   }
 
-  public async getAllEmployees() {
-    const { data } = await firstValueFrom(
-      this.httpService.get(`${SKELETON_BACKEND_BASE_URL}/employees`).pipe(
-        catchError((error) => {
-          console.error(`Error fetching all employees: ${error.message}`);
-          throw new BadRequestException('Failed to fetch all employees');
-        })
-      )
-    );
+  public async getAllEmployees(headers?: Record<string, string>) {
+    const { data } = await this.apiService.get(`employees`, undefined, headers);
 
     return data;
   }
 
   public async getEmployeeVisitParts(
     employeeId: Employee['id'],
-    status?: VisitPart['status']
+    status?: VisitPart['status'],
+    headers?: Record<string, string>
   ) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .get(
-          `${SKELETON_BACKEND_BASE_URL}/employees/${employeeId}/visit-parts`,
-          {
-            params: { status }
-          }
-        )
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching visit parts for employee: ${error.message}`
-            );
-            throw new BadRequestException(
-              'Failed to fetch visit parts for employee'
-            );
-          })
-        )
+    const { data } = await this.apiService.get(
+      `employees/${employeeId}/visit-parts`,
+      {
+        params: { status }
+      },
+      headers
     );
     return data;
   }
 
   public async getReservationsAssignedToEmployee(
     id: Employee['id'],
-    options?: EmployeeReservationQueryOptions
+    options?: EmployeeReservationQueryOptions,
+    headers?: Record<string, string>
   ) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .get(`${SKELETON_BACKEND_BASE_URL}/employees/${id}/reservations`, {
-          params: options
-        })
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching reservations for employee: ${error.message}`
-            );
-            throw new BadRequestException(
-              'Failed to fetch reservations for employee'
-            );
-          })
-        )
+    const { data } = await this.apiService.get(
+      `employees/${id}/reservations`,
+      {
+        params: options
+      },
+      headers
     );
     return data;
   }
 
-  public async getEmployeeWithServices(employeeId: Employee['id']) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .get(`${SKELETON_BACKEND_BASE_URL}/employees/${employeeId}`, {
-          params: { includeServices: true }
-        })
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching employee with services: ${error.message}`
-            );
-            throw new BadRequestException(
-              'Failed to fetch employee with services'
-            );
-          })
-        )
+  public async getEmployeeWithServices(
+    employeeId: Employee['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `employees/${employeeId}`,
+      {
+        includeServices: true
+      },
+      headers
     );
+
     return data;
   }
 
   // admin only
   public async createEmployee(
-    data: Omit<EmployeeCreationData, 'confirmPassword'>
+    data: Omit<EmployeeCreationData, 'confirmPassword'>,
+    headers?: Record<string, string>
   ) {
-    const { data: createdEmployeeData } = await firstValueFrom(
-      this.httpService
-        .post(`${SKELETON_BACKEND_BASE_URL}/employees`, data)
-        .pipe(
-          catchError((error) => {
-            console.error(`Error creating employee: ${error.message}`);
-            throw new BadRequestException('Failed to create employee');
-          })
-        )
+    const { data: createdEmployeeData } = await this.apiService.post(
+      `employees`,
+      data,
+      headers
     );
-
     return createdEmployeeData;
   }
 
   public async changeEmployeeData(
     employeeId: Employee['id'],
-    data: Partial<EmployeeChangeData>
+    data: Partial<EmployeeChangeData>,
+    headers?: Record<string, string>
   ) {
-    const { data: changedEmployeeData } = await firstValueFrom(
-      this.httpService
-        .put(`${SKELETON_BACKEND_BASE_URL}/employees/${employeeId}`, data)
-        .pipe(
-          catchError((error) => {
-            console.error(`Error changing employee data: ${error.message}`);
-            throw new BadRequestException('Failed to change employee data');
-          })
-        )
+    const { data: changedEmployeeData } = await this.apiService.put(
+      `employees/${employeeId}`,
+      data,
+      headers
     );
     return changedEmployeeData;
   }

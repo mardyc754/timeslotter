@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Headers,
   HttpCode,
   Param,
   ParseIntPipe,
@@ -32,16 +33,25 @@ export class StripeGatewayConfigController {
   async updateStripeGatewayConfig(
     @Param('id', ParseIntPipe) id: Company['id'],
     @Body(new ZodValidationPipe(paymentGatewayConfigUpsertSchema))
-    data: PaymentGatewayConfigData
+    data: PaymentGatewayConfigData,
+    @Headers() headers: Record<string, string>
   ) {
-    return await this.paymentGatewayService.changeStripeGatewayConfig(id, data);
+    return await this.paymentGatewayService.changeStripeGatewayConfig(
+      id,
+      data,
+      headers
+    );
   }
 
   @Delete(':id')
   @HttpCode(204)
   async deleteStripeGatewayConfig(
-    @Param('id', ParseIntPipe) id: Company['id']
+    @Param('id', ParseIntPipe) id: Company['id'],
+    @Headers() headers: Record<string, string>
   ) {
-    return await this.paymentGatewayService.deleteStripeGatewayConfig(id);
+    return await this.paymentGatewayService.deleteStripeGatewayConfig(
+      id,
+      headers
+    );
   }
 }

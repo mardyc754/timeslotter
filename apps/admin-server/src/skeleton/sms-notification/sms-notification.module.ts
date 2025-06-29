@@ -1,11 +1,11 @@
-import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
 
+import { ApiModule } from '../api/api.module';
 import { SmsNotificationController } from './sms-notification.controller';
 import { SmsNotificationService } from './sms-notification.service';
 
 @Module({
-  imports: [HttpModule],
+  imports: [ApiModule],
   providers: [SmsNotificationService],
   exports: [SmsNotificationService],
   controllers: [SmsNotificationController]

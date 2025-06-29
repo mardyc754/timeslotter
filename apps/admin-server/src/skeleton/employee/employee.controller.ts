@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   HttpCode,
   Param,
   ParseBoolPipe,
@@ -28,55 +29,68 @@ export class EmployeeController {
   constructor(private employeeService: EmployeeService) {}
 
   @Get()
-  async getAllEmployees() {
-    return await this.employeeService.getAllEmployees();
+  async getAllEmployees(@Headers() headers: Record<string, string>) {
+    return await this.employeeService.getAllEmployees(headers);
   }
 
   @Post()
   @HttpCode(201)
   async createEmployee(
     @Body(new ZodValidationPipe(employeeCreationSchema))
-    data: EmployeeCreationData
+    data: EmployeeCreationData,
+    @Headers() headers: Record<string, string>
   ) {
-    return await this.employeeService.createEmployee(data);
+    return await this.employeeService.createEmployee(data, headers);
   }
 
   @Get(':id')
   async getEmployeeById(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('includeServices', ParseBoolPipe) includeServices: boolean
+    @Query('includeServices', ParseBoolPipe) includeServices: boolean,
+    @Headers() headers: Record<string, string>
   ) {
     if (includeServices) {
-      return await this.employeeService.getEmployeeWithServices(id);
+      return await this.employeeService.getEmployeeWithServices(id, headers);
     }
 
-    return await this.employeeService.getEmployeeById(id);
+    return await this.employeeService.getEmployeeById(id, headers);
   }
 
   @Get(':id/reservations')
   async getEmployeeReservations(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('status') status: Status
+    @Query('status') status: Status,
+    @Headers() headers: Record<string, string>
   ) {
-    return await this.employeeService.getReservationsAssignedToEmployee(id, {
-      status
-    });
+    return await this.employeeService.getReservationsAssignedToEmployee(
+      id,
+      {
+        status
+      },
+      headers
+    );
   }
 
   @Get(':id/visits')
   async getEmployeeVisitParts(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('status') status: Status
+    @Query('status') status: Status,
+    @Headers() headers: Record<string, string>
   ) {
-    return await this.employeeService.getEmployeeVisitParts(id, status);
+    return await this.employeeService.getEmployeeVisitParts(
+      id,
+      status,
+      headers
+    );
   }
 
   @Put(':id')
   async changeEmployeeData(
     @Param('id', ParseIntPipe) id: Employee['id'],
     @Body(new ZodValidationPipe(changeEmployeeDataSchema))
-    data: EmployeeChangeData
+    data: EmployeeChangeData,
+    @Headers() headers: Record<string, string>
   ) {
-    return await this.employeeService.changeEmployeeData(id, data);
+    return await this.employeeService.changeEmployeeData(id, data, headers);
   }
 }

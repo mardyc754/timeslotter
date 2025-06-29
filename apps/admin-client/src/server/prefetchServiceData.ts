@@ -28,7 +28,7 @@ export const fetchServiceQuery = async (
   queryClient: QueryClient,
   serviceId: Service['id']
 ) => {
-  const ServiceData = await queryClient.fetchQuery({
+  const serviceData = await queryClient.fetchQuery({
     queryKey: service.find(serviceId),
     queryFn: async () => {
       const res = await getServiceById(serviceId, {
@@ -39,7 +39,7 @@ export const fetchServiceQuery = async (
     }
   });
 
-  return ServiceData;
+  return serviceData;
 };
 
 export const fetchServiceData = async (serviceId: Service['id']) => {
@@ -87,5 +87,19 @@ export const fetchAllServiceData = async () => {
   return {
     dehydratedState: dehydrate(queryClient),
     serviceData
+  };
+};
+
+export const fetchDataForServicePage = async (serviceId: Service['id']) => {
+  const queryClient = new QueryClient();
+
+  const [singleServiceData, allServiceData] = await Promise.all([
+    fetchServiceQuery(queryClient, serviceId),
+    fetchAllServicesQuery(queryClient)
+  ]);
+  return {
+    dehydratedState: dehydrate(queryClient),
+    singleServiceData,
+    allServiceData
   };
 };

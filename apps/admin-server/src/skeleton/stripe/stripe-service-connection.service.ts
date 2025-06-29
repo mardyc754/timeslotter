@@ -1,13 +1,12 @@
-import { HttpService } from '@nestjs/axios';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { encrypt } from '@timeslotter/cryptography';
-import { catchError, firstValueFrom } from 'rxjs';
 
-import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
 import { PrismaService } from '@/common/prisma.service';
 
 import { PaymentGatewayConfigData } from '@/schemas/company';
+
+import { ApiService } from '../api/api.service';
 
 @Injectable()
 export class StripeServiceConnectionService {
@@ -15,72 +14,58 @@ export class StripeServiceConnectionService {
 
   constructor(
     private prisma: PrismaService,
-    private readonly httpService: HttpService
+    private readonly apiService: ApiService
   ) {}
 
-  async connectAllServicesToGatewayConfig(companyId: Company['id']) {
-    const { data: services } = await firstValueFrom(
-      this.httpService
-        .put(
-          `${SKELETON_BACKEND_BASE_URL}/stripe-service-connection/${companyId}/connect`
-        )
-        .pipe(
-          catchError((error) => {
-            this.logger.error(
-              `Error connecting Stripe products for company ${companyId}: ${error.message}`
-            );
-            throw new BadRequestException(
-              `Failed to connect Stripe products for company ${companyId}`
-            );
-          })
-        )
+  async connectAllServicesToGatewayConfig(
+    companyId: Company['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data: services } = await this.apiService.put(
+      `stripe-service-connection/${companyId}/connect`,
+      undefined,
+      headers
     );
     return services;
   }
 
-  async disconnectAllServicesFromGatewayConfig(companyId: Company['id']) {
-    const { data: services } = await firstValueFrom(
-      this.httpService
-        .put(
-          `${SKELETON_BACKEND_BASE_URL}/stripe-service-connection/${companyId}/disconnect`
-        )
-        .pipe(
-          catchError((error) => {
-            this.logger.error(
-              `Error disconnecting Stripe products for company ${companyId}: ${error.message}`
-            );
-            throw new BadRequestException(
-              `Failed to disconnect Stripe products for company ${companyId}`
-            );
-          })
-        )
+  async disconnectAllServicesFromGatewayConfig(
+    companyId: Company['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data: services } = await this.apiService.put(
+      `stripe-service-connection/${companyId}/disconnect`,
+      undefined,
+      headers
     );
     return services;
   }
 
   async updateServicesToGatewayConfig(
     companyId: Company['id'],
-    data: PaymentGatewayConfigData
+    data: PaymentGatewayConfigData,
+    headers?: Record<string, string>
   ) {
     const updatedConfig = await this.prisma.$transaction(
       async (tx) => {
-        await firstValueFrom(
-          this.httpService.put(
-            `${SKELETON_BACKEND_BASE_URL}/stripe-service-connection/${companyId}`,
+        await this.apiService
+          .put(
+            `stripe-service-connection/${companyId}`,
             {
               data: {
                 stripeSecretKey: data.stripeSecretKey
               }
-            }
+            },
+            headers
           )
-        ).catch((error) => {
-          this.logger.error(
-            `Error updating Stripe product for company ${companyId}: ${error.message}`
-          );
-          throw new BadRequestException(
-            `Failed to update Stripe product for company ${companyId}`
-          );
-        });
+          .catch((error) => {
+            this.logger.error(
+              `Error updating Stripe product for company ${companyId}: ${error.message}`
+            );
+            throw new BadRequestException(
+              `Failed to update Stripe product for company ${companyId}`
+            );
+          });
 
         return await tx.stripeGatewayConfig.update({
           where: { companyId },

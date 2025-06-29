@@ -12,7 +12,6 @@ import { basicError } from '@/schemas/common';
 import {
   ChangeServiceData,
   type CreateServiceData,
-  type UpdateServiceData,
   createServiceErrorSchema
 } from '@/schemas/forms/admin';
 import { busyHoursData } from '@/schemas/forms/orderService';
@@ -94,10 +93,6 @@ export const changeServiceData = async (
     method: 'put',
     successSchema: service as ZodType<Service>,
     errorSchema: createServiceErrorSchema,
-    params: {
-      includeSecondaryServices: true,
-      includeCleaningFrequencies: true
-    },
     data: {
       ...data,
       unit: {

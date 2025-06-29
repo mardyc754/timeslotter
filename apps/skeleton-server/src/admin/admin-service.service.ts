@@ -12,7 +12,11 @@ import {
 } from '@/common/prismaQuery';
 
 import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
+import {
+  ChangeServiceData,
+  CreateServiceData,
+  GetAllServicesQueryType
+} from '@/schemas/service';
 
 import { getResponseServiceData } from '@/utils/services';
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
@@ -30,7 +34,7 @@ export type AllServicesQueryOptions = {
 export class AdminServiceService {
   constructor(
     private prisma: PrismaService,
-    private readonly stripeServiceService: StripeProductService
+    private readonly stripeProductService: StripeProductService
   ) {}
 
   public async getServiceById(id: Service['id']) {
@@ -97,10 +101,10 @@ export class AdminServiceService {
 
     // update payment info for the created service if the payment gateway is configured
     const createdServicePaymentInfo =
-      await this.stripeServiceService.createService(createdService, 1);
+      await this.stripeProductService.createService(createdService, 1);
 
     if (createdServicePaymentInfo) {
-      createdService = await this.stripeServiceService.updateStripeProductId(
+      createdService = await this.stripeProductService.updateStripeProductId(
         createdService,
         createdServicePaymentInfo
       );
@@ -168,13 +172,13 @@ export class AdminServiceService {
     });
 
     // update payment info for the created service if the payment gateway is configured
-    const servicePaymentInfo = await this.stripeServiceService.updateService(
+    const servicePaymentInfo = await this.stripeProductService.updateService(
       service,
       1
     );
 
     if (servicePaymentInfo) {
-      service = await this.stripeServiceService.updateStripeProductId(
+      service = await this.stripeProductService.updateStripeProductId(
         service,
         servicePaymentInfo
       );

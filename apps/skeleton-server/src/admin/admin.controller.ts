@@ -1,3 +1,4 @@
+import { AdminJwtGuard } from '@/user/auth/guards/admin-jwt.guard';
 import {
   Body,
   Controller,
@@ -9,6 +10,7 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
   UsePipes
 } from '@nestjs/common';
 import {
@@ -58,6 +60,7 @@ import { SmsNotificationConfigService } from './sms-notification-config.service'
 import { StripeServiceConnectionService } from './stripe-service-connection.service';
 
 @Controller('admin')
+@UseGuards(AdminJwtGuard)
 export class AdminController {
   constructor(
     private emailNotificationConfigService: EmailNotificationConfigService,
@@ -190,7 +193,7 @@ export class AdminController {
   @Get('employees/:id')
   async getEmployeeById(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('includeServices', ParseBoolPipe) includeServices: boolean
+    @Query('includeServices', ParseBoolPipe) includeServices?: boolean
   ) {
     if (includeServices) {
       return await this.adminEmployeeService.getEmployeeWithServices(id);

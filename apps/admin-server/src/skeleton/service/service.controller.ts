@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   HttpCode,
   Param,
   ParseIntPipe,
@@ -31,28 +32,38 @@ export class ServiceController {
 
   @Get()
   @UsePipes(new ZodValidationPipe(getAllServicesQuerySchema))
-  async getAllServices(@Query() query?: GetAllServicesQueryType) {
-    return await this.serviceService.getAllServices(query);
+  async getAllServices(
+    @Headers() headers: Record<string, string>,
+    @Query() query?: GetAllServicesQueryType
+  ) {
+    return await this.serviceService.getAllServices(query, headers);
   }
 
   @Get(':id')
-  async getServiceById(@Param('id', ParseIntPipe) id: number) {
-    return await this.serviceService.getServiceById(id);
+  async getServiceById(
+    @Headers() headers: Record<string, string>,
+    @Param('id', ParseIntPipe) id: number
+  ) {
+    return await this.serviceService.getServiceById(id, headers);
   }
 
   @Post()
   @HttpCode(201)
   @UsePipes(new ZodValidationPipe(createServiceSchema))
-  async createService(@Body() body: CreateServiceData) {
-    return await this.serviceService.createService(body);
+  async createService(
+    @Body() body: CreateServiceData,
+    @Headers() headers: Record<string, string>
+  ) {
+    return await this.serviceService.createService(body, headers);
   }
 
   @Put(':id')
   async changeServiceData(
+    @Headers() headers: Record<string, string>,
     @Param('id', ParseIntPipe) id: Service['id'],
     @Body(new ZodValidationPipe(changeServiceDataSchema))
     body: ChangeServiceData
   ) {
-    return await this.serviceService.changeServiceData(id, body);
+    return await this.serviceService.changeServiceData(id, body, headers);
   }
 }

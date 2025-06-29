@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   Param,
   ParseIntPipe,
   Put
@@ -25,11 +26,13 @@ export class SmsNotificationController {
   async getSmsNotificationConfig(
     @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: Company['id']
+    notificationEventId: Company['id'],
+    @Headers() headers: Record<string, string>
   ) {
     return await this.smsNotificationService.getSmsNotificationConfig(
       companyId,
-      notificationEventId
+      notificationEventId,
+      headers
     );
   }
 
@@ -39,12 +42,14 @@ export class SmsNotificationController {
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: Company['id'],
     @Body(new ZodValidationPipe(smsNotificationUpsertSchema))
-    body: SmsNotificationUpsertData
+    body: SmsNotificationUpsertData,
+    @Headers() headers: Record<string, string>
   ) {
     return await this.smsNotificationService.createOrUpdateSmsNotificationConfig(
       companyId,
       notificationEventId,
-      body
+      body,
+      headers
     );
   }
 }

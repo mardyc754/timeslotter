@@ -1,11 +1,11 @@
-import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
 
+import { ApiModule } from '../api/api.module';
 import { VisitPartController } from './visit-part.controller';
 import { VisitPartService } from './visit-part.service';
 
 @Module({
-  imports: [HttpModule],
+  imports: [ApiModule],
   providers: [VisitPartService],
   controllers: [VisitPartController]
 })

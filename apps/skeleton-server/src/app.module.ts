@@ -10,6 +10,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { PrismaModule } from '@/common/prisma.module';
 import { PrismaService } from '@/common/prisma.service';
 
+import { AdminModule } from './admin/admin.module';
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
 import { CompanyModule } from './company/company.module';
@@ -21,7 +22,6 @@ import { ServiceModule } from './service/service.module';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
 import { VisitModule } from './visit/visit.module';
-import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [

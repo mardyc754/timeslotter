@@ -13,7 +13,14 @@ export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
   constructor() {
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
-        (req) => req?.cookies?.adminAuthToken || null // extract the cookies from the request
+        (req) => {
+          // console.log('Extracting admin JWT from request cookies');
+          // // console.log(req);
+          // console.log('Request URL:', req?.url);
+          // console.log('Cookies:', req?.cookies);
+          // console.log('Header:', req?.headers);
+          return req?.cookies?.adminAuthToken || null;
+        } // extract the cookies from the request
       ]),
       ignoreExpiration: false, // if the cookie is expired, an exception will be thrown
       secretOrKey: process.env.ADMIN_JWT_SECRET // the JWT Secret that will be used to check the integrity and authenticity of the token
@@ -21,6 +28,7 @@ export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
   }
 
   async validate(payload: ValidationPayload) {
+    // console.log('Admin JWT payload:', payload);
     if (!payload || !payload.companyId) {
       throw new UnauthorizedException('Invalid token payload');
     }

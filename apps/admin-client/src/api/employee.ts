@@ -63,12 +63,15 @@ export const getEmployeeReservations = async (
   });
 };
 
-export const getAllEmployees = async () => {
+export const getAllEmployees = async (
+  headers?: Record<string, string | null>
+) => {
   return await handleFetchingData({
     path: '/employees',
     method: 'get',
     successSchema: employeeSchema.array(),
-    errorSchema: basicError
+    errorSchema: basicError,
+    headers
   });
 };
 
@@ -155,13 +158,17 @@ export const getEmployeeById = async (id: string) => {
   });
 };
 
-export const getEmployeeWithServices = async (id: string) => {
+export const getEmployeeWithServices = async (
+  id: string,
+  headers?: Record<string, string | null>
+) => {
   return await handleFetchingData({
     path: `/employees/${id}`,
     method: 'get',
     successSchema:
       employeeWithServicesSchema as unknown as ZodType<EmployeeWithServices>,
     errorSchema: basicError,
-    params: { includeServices: true }
+    params: { includeServices: true },
+    headers
   });
 };

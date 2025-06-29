@@ -1,11 +1,9 @@
-import { HttpService } from '@nestjs/axios';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { type Service } from '@timeslotter/skeleton-db';
-import { catchError, firstValueFrom } from 'rxjs';
-
-import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
 
 import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
+
+import { ApiService } from '../api/api.service';
 
 export type AllServicesQueryOptions = {
   primaryOnly: boolean;
@@ -14,80 +12,67 @@ export type AllServicesQueryOptions = {
 
 @Injectable()
 export class ServiceService {
-  constructor(private readonly httpService: HttpService) {}
+  constructor(private readonly apiService: ApiService) {}
 
-  public async getServiceById(id: Service['id']) {
-    const { data } = await firstValueFrom(
-      this.httpService.get(`${SKELETON_BACKEND_BASE_URL}/services/${id}`).pipe(
-        catchError((error) => {
-          console.error(`Error fetching service by ID: ${error.message}`);
-          throw new BadRequestException('Failed to fetch service by ID');
-        })
-      )
+  public async getServiceById(
+    id: Service['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `services/${id}`,
+      undefined,
+      headers
     );
     return data;
   }
 
-  public async getAllServices(options?: Partial<AllServicesQueryOptions>) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .get(`${SKELETON_BACKEND_BASE_URL}/services`, {
-          params: options
-        })
-        .pipe(
-          catchError((error) => {
-            console.error(`Error fetching services: ${error.message}`);
-            throw new BadRequestException('Failed to fetch services');
-          })
-        )
+  public async getAllServices(
+    options?: Partial<AllServicesQueryOptions>,
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      'services',
+      {
+        params: options
+      },
+      headers
     );
 
     return data;
   }
 
   // admin only
-  public async createService(data: CreateServiceData) {
-    const { data: createdServiceData } = await firstValueFrom(
-      this.httpService
-        .post(`${SKELETON_BACKEND_BASE_URL}/services`, data)
-
-        .pipe(
-          catchError((error) => {
-            console.error(`Error creating service: ${error.message}`);
-            throw new BadRequestException('Failed to create service');
-          })
-        )
+  public async createService(
+    data: CreateServiceData,
+    headers?: Record<string, string>
+  ) {
+    const { data: createdServiceData } = await this.apiService.post(
+      'services/',
+      data,
+      headers
     );
 
     return createdServiceData;
   }
 
-  // admin only
-  public async changeServiceData(id: Service['id'], data: ChangeServiceData) {
-    const { data: changedServiceData } = await firstValueFrom(
-      this.httpService
-        .put(`${SKELETON_BACKEND_BASE_URL}/services/${id}`, data)
-        .pipe(
-          catchError((error) => {
-            console.error(`Error changing service data: ${error.message}`);
-            throw new BadRequestException('Failed to change service data');
-          })
-        )
+  public async changeServiceData(
+    id: Service['id'],
+    data: ChangeServiceData,
+    headers?: Record<string, string>
+  ) {
+    const { data: changedServiceData } = await this.apiService.put(
+      `services/${id}`,
+      data,
+      headers
     );
     return changedServiceData;
   }
 
-  public async deleteService(id: Service['id']) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .delete(SKELETON_BACKEND_BASE_URL + `/services/${id}`)
-        .pipe(
-          catchError((error) => {
-            console.error(`Error deleting service: ${error.message}`);
-            throw new BadRequestException('Failed to delete service');
-          })
-        )
-    );
+  public async deleteService(
+    id: Service['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.delete(`/services/${id}`, headers);
 
     return data;
   }

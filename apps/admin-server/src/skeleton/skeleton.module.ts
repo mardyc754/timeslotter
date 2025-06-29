@@ -7,6 +7,7 @@ import { ServiceModule } from './service/service.module';
 import { SmsNotificationModule } from './sms-notification/sms-notification.module';
 import { StripeModule } from './stripe/stripe.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
+import { ApiModule } from './api/api.module';
 
 @Module({
   imports: [
@@ -16,7 +17,8 @@ import { VisitPartModule } from './visit-part/visit-part.module';
     StripeModule,
     ServiceModule,
     EmployeeModule,
-    VisitPartModule
+    VisitPartModule,
+    ApiModule
   ]
 })
 export class SkeletonModule {}

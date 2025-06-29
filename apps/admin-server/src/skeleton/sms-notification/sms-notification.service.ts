@@ -1,36 +1,24 @@
-import { HttpService } from '@nestjs/axios';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { NotificationEvent, SmsNotification } from '@timeslotter/skeleton-db';
-import { catchError, firstValueFrom } from 'rxjs';
-
-import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
 
 import { SmsNotificationUpsertData } from '@/schemas/company';
 
+import { ApiService } from '../api/api.service';
+
 @Injectable()
 export class SmsNotificationService {
-  constructor(private httpService: HttpService) {}
+  constructor(private apiService: ApiService) {}
 
   public async getSmsNotificationConfig(
     companyId: Company['id'],
-    notificationEventId: NotificationEvent['id']
+    notificationEventId: NotificationEvent['id'],
+    headers?: Record<string, string>
   ) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .get(
-          `${SKELETON_BACKEND_BASE_URL}/sms-notification-config/${companyId}/${notificationEventId}`
-        )
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching SMS notification config: ${error.message}`
-            );
-            throw new BadRequestException(
-              'Failed to fetch SMS notification config'
-            );
-          })
-        )
+    const { data } = await this.apiService.get(
+      `sms-notification-config/${companyId}/${notificationEventId}`,
+      undefined,
+      headers
     );
     return data;
   }
@@ -38,42 +26,26 @@ export class SmsNotificationService {
   public async createOrUpdateSmsNotificationConfig(
     companyId: Company['id'],
     notificationEventId: NotificationEvent['id'],
-    data: SmsNotificationUpsertData
+    data: SmsNotificationUpsertData,
+    headers?: Record<string, string>
   ) {
-    const { data: newSmsNotificationConfig } = await firstValueFrom(
-      this.httpService
-        .put(
-          `${SKELETON_BACKEND_BASE_URL}/sms-notification-config/${companyId}/${notificationEventId}`,
-          data
-        )
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error creating or updating SMS notification config: ${error.message}`
-            );
-            throw new BadRequestException(
-              'Failed to create or update SMS notification config'
-            );
-          })
-        )
+    const { data: newSmsNotificationConfig } = await this.apiService.put(
+      `sms-notification-config/${companyId}/${notificationEventId}`,
+      data,
+      headers
     );
+
     return newSmsNotificationConfig;
   }
 
-  public async getSmsNotificationConfigById(id: SmsNotification['id']) {
-    const { data } = await firstValueFrom(
-      this.httpService
-        .get(`${SKELETON_BACKEND_BASE_URL}/sms-notification-config/${id}`)
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching SMS notification config by ID: ${error.message}`
-            );
-            throw new BadRequestException(
-              'Failed to fetch SMS notification config by ID'
-            );
-          })
-        )
+  public async getSmsNotificationConfigById(
+    id: SmsNotification['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `sms-notification-config/${id}`,
+      undefined,
+      headers
     );
 
     return data;

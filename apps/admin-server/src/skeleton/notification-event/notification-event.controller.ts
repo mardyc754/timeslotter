@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Headers } from '@nestjs/common';
 
 import { NotificationEventService } from './notification-event.service';
 
@@ -7,7 +7,9 @@ export class NotificationEventController {
   constructor(private notificationEventService: NotificationEventService) {}
 
   @Get('/')
-  async getAllNotificationEvents() {
-    return await this.notificationEventService.getAllNotificationEvents();
+  async getAllNotificationEvents(@Headers() headers: Record<string, string>) {
+    return await this.notificationEventService.getAllNotificationEvents(
+      headers
+    );
   }
 }
