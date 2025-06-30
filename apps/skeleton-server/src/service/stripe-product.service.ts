@@ -16,7 +16,6 @@ export class StripeProductService {
 
   constructor(
     private prisma: PrismaService,
-    // private readonly httpService: HttpService
     private readonly stripeService: StripeService
   ) {}
 

@@ -13,7 +13,6 @@ export class StripeServiceConnectionService {
 
   constructor(
     private prisma: PrismaService,
-    // private readonly httpService: HttpService
     private readonly stripeService: StripeService
   ) {}
 

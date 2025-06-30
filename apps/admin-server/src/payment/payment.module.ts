@@ -1,4 +1,4 @@
-import { StripeModule } from '@/skeleton/stripe/stripe.module';
+import { StripeModule } from '@/skeleton-components/stripe/stripe.module';
 import { Module } from '@nestjs/common';
 
 import { PrismaModule } from '@/common/prisma.module';

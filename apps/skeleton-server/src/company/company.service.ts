@@ -2,6 +2,8 @@ import { HttpService } from '@nestjs/axios';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { catchError, firstValueFrom } from 'rxjs';
 
+import { ADMIN_BACKEND_BASE_URL } from '@/common/constants';
+
 import { Company } from '@/schemas/company';
 
 @Injectable()
@@ -11,7 +13,7 @@ export class CompanyService {
   async getCompanyById(id: Company['id']) {
     const { data: company } = await firstValueFrom(
       this.httpService
-        .get<Company>(`${process.env.ADMIN_BACKEND_BASE_URL}/companies/${id}`)
+        .get<Company>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
         .pipe(
           catchError((error) => {
             console.error(
@@ -31,7 +33,7 @@ export class CompanyService {
   async getCompanyByIdForClient(id: Company['id']) {
     const { data: company } = await firstValueFrom(
       this.httpService
-        .get<Company>(`${process.env.ADMIN_BACKEND_BASE_URL}/companies/${id}`)
+        .get<Company>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
         .pipe(
           catchError((error) => {
             console.error(

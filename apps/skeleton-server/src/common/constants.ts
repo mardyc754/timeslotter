@@ -15,3 +15,5 @@ export enum LoginRole {
   CLIENT = 'client',
   EMPLOYEE = 'employee'
 }
+
+export const ADMIN_BACKEND_BASE_URL = `${process.env.ADMIN_BACKEND_BASE_URL}/skeleton`;

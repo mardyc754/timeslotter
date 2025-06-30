@@ -1,24 +1,14 @@
 import { Module } from '@nestjs/common';
 
-import { EmailNotificationModule } from './email-notification/email-notification.module';
-import { EmployeeModule } from './employee/employee.module';
-import { NotificationEventModule } from './notification-event/notification-event.module';
-import { ServiceModule } from './service/service.module';
-import { SmsNotificationModule } from './sms-notification/sms-notification.module';
-import { StripeModule } from './stripe/stripe.module';
-import { VisitPartModule } from './visit-part/visit-part.module';
-import { ApiModule } from './api/api.module';
+import { PrismaModule } from '@/common/prisma.module';
+
+import { SkeletonCompanyService } from './skeleton-company.service';
+import { SkeletonController } from './skeleton.controller';
+import { SkeletonStripeService } from './stripe.service';
 
 @Module({
-  imports: [
-    EmailNotificationModule,
-    NotificationEventModule,
-    SmsNotificationModule,
-    StripeModule,
-    ServiceModule,
-    EmployeeModule,
-    VisitPartModule,
-    ApiModule
-  ]
+  imports: [PrismaModule],
+  controllers: [SkeletonController],
+  providers: [SkeletonCompanyService, SkeletonStripeService]
 })
 export class SkeletonModule {}

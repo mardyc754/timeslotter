@@ -4,6 +4,8 @@ import { decrypt } from '@timeslotter/cryptography';
 import { catchError, firstValueFrom } from 'rxjs';
 import stripeModule from 'stripe';
 
+import { ADMIN_BACKEND_BASE_URL } from '@/common/constants';
+
 import { Company } from '@/schemas/company';
 
 @Injectable()
@@ -19,9 +21,7 @@ export class StripeService {
       this.httpService
         .get<{
           stripeSecretKey: string;
-        }>(
-          `${process.env.ADMIN_BACKEND_BASE_URL}/stripe-gateway-config/${companyId}`
-        )
+        }>(`${ADMIN_BACKEND_BASE_URL}/stripe-gateway-config/${companyId}`)
         .pipe(
           catchError((error) => {
             this.logger.error(`Error fetching Stripe config: ${error.message}`);

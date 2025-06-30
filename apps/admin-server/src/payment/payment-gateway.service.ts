@@ -1,4 +1,4 @@
-import { StripeServiceConnectionService } from '@/skeleton/stripe/stripe-service-connection.service';
+import { StripeServiceConnectionService } from '@/skeleton-components/stripe/stripe-service-connection.service';
 import { Injectable } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';

@@ -9,6 +9,7 @@ import { CompanyModule } from './company/company.module';
 import { ManagerModule } from './manager/manager.module';
 import { NotificationModule } from './notification/notification.module';
 import { PaymentModule } from './payment/payment.module';
+import { SkeletonComponentsModule } from './skeleton-components/skeleton-components.module';
 import { SkeletonModule } from './skeleton/skeleton.module';
 
 @Module({
@@ -19,6 +20,7 @@ import { SkeletonModule } from './skeleton/skeleton.module';
     ManagerModule,
     PaymentModule,
     NotificationModule,
+    SkeletonComponentsModule,
     SkeletonModule
   ],
   controllers: [AppController],
