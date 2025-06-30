@@ -44,13 +44,18 @@ export const companySchema = z.object({
   email: z.string().email(),
   bookingRules: bookingRulesSchema.nullable(),
   homepageMainTitle: z.string().nullable(),
-  homepageSubTitle: z.string().nullable(),
+  homepageSubTitle: z.string().nullable()
+});
+
+export type Company = z.infer<typeof companySchema>;
+
+export const fullCompanySchema = companySchema.extend({
   emailServerConfig: emailServerDataSchema.nullable(),
   smsGatewayConfig: smsGatewaySchema.nullable(),
   stripeGatewayConfig: paymentGatewayConfigSchema.nullable()
 });
 
-export type Company = z.infer<typeof companySchema>;
+export type FullCompany = z.infer<typeof fullCompanySchema>;
 
 export const emailNotificationUpsertSchema = z.object({
   enabledForClient: z.boolean(),

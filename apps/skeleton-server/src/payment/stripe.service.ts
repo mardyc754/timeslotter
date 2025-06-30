@@ -20,7 +20,7 @@ export class StripeService {
     const { data: stripeGatewayConfig } = await firstValueFrom(
       this.httpService
         .get<{
-          stripeSecretKey: string;
+          stripeSecretKey: string | null;
         }>(`${ADMIN_BACKEND_BASE_URL}/stripe-gateway-config/${companyId}`)
         .pipe(
           catchError((error) => {
@@ -32,6 +32,11 @@ export class StripeService {
         )
     );
 
-    return new stripeModule(stripeGatewayConfig.stripeSecretKey);
+    if (!stripeGatewayConfig.stripeSecretKey) {
+      this.logger.warn(`No Stripe secret key found for company ${companyId}.`);
+      return null;
+    }
+
+    return new stripeModule(decrypt(stripeGatewayConfig.stripeSecretKey));
   }
 }

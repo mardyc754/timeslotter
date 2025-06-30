@@ -14,7 +14,8 @@ export class EmailConfigService {
     html: string,
     companyId: Company['id']
   ) {
-    const companyData = await this.companyService.getCompanyById(companyId);
+    const companyData =
+      await this.companyService.getFullCompanyDataById(companyId);
     if (!companyData || !companyData.emailServerConfig) {
       throw new NotFoundException(
         'Email server config not found or not configured for requested company'

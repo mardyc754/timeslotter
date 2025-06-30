@@ -4,16 +4,18 @@ import { catchError, firstValueFrom } from 'rxjs';
 
 import { ADMIN_BACKEND_BASE_URL } from '@/common/constants';
 
-import { Company } from '@/schemas/company';
+import { Company, FullCompany } from '@/schemas/company';
+
+import { parseCompanyData } from './utils';
 
 @Injectable()
 export class CompanyService {
   constructor(private readonly httpService: HttpService) {}
 
-  async getCompanyById(id: Company['id']) {
+  async getFullCompanyDataById(id: Company['id']) {
     const { data: company } = await firstValueFrom(
       this.httpService
-        .get<Company>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
+        .get<FullCompany>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
         .pipe(
           catchError((error) => {
             console.error(
@@ -27,13 +29,13 @@ export class CompanyService {
         )
     );
 
-    return company;
+    return parseCompanyData(company);
   }
 
-  async getCompanyByIdForClient(id: Company['id']) {
+  async getCompanyById(id: Company['id']) {
     const { data: company } = await firstValueFrom(
       this.httpService
-        .get<Company>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
+        .get<FullCompany>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
         .pipe(
           catchError((error) => {
             console.error(

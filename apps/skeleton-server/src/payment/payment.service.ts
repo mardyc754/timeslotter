@@ -31,7 +31,8 @@ export class PaymentService {
   ) {}
 
   private async getStripeGatewayConfig(companyId: Company['id']) {
-    const companyData = await this.companyService.getCompanyById(companyId);
+    const companyData =
+      await this.companyService.getFullCompanyDataById(companyId);
 
     if (!companyData.stripeGatewayConfig) {
       this.logger.error(

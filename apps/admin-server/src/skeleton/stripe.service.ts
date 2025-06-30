@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
-import { decrypt, encrypt } from '@timeslotter/cryptography';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -24,9 +23,9 @@ export class SkeletonStripeService {
     }
 
     return {
-      stripePublishableKey: decrypt(gatewayConfig.stripePublishableKey),
-      stripeSecretKey: decrypt(gatewayConfig.stripeSecretKey),
-      stripeWebhookSecret: decrypt(gatewayConfig.stripeWebhookSecret)
+      stripePublishableKey: gatewayConfig.stripePublishableKey,
+      stripeSecretKey: gatewayConfig.stripeSecretKey,
+      stripeWebhookSecret: gatewayConfig.stripeWebhookSecret
     };
   }
 }

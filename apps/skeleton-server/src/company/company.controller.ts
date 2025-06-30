@@ -10,6 +10,6 @@ export class CompanyController {
 
   @Get(':id')
   async getCompanyById(@Param('id', ParseIntPipe) id: Company['id']) {
-    return await this.companyService.getCompanyByIdForClient(id);
+    return await this.companyService.getCompanyById(id);
   }
 }

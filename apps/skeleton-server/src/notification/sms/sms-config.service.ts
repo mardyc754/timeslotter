@@ -1,6 +1,5 @@
 import { CompanyService } from '@/company/company.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { decrypt } from '@timeslotter/cryptography';
 import twilio from 'twilio';
 
 import type { Company } from '@/schemas/company';
@@ -10,7 +9,8 @@ export class SmsConfigService {
   constructor(private companyService: CompanyService) {}
 
   async sendSms(sendTo: string, body: string, companyId: Company['id']) {
-    const companyData = await this.companyService.getCompanyById(companyId);
+    const companyData =
+      await this.companyService.getFullCompanyDataById(companyId);
 
     if (!companyData || !companyData.smsGatewayConfig) {
       throw new NotFoundException(
