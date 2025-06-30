@@ -10,7 +10,10 @@ async function bootstrap() {
   });
 
   app.enableCors({
-    origin: 'http://localhost:3000',
+    origin: [
+      'http://localhost:3000', // skeleton front
+      'http://localhost:8081' // admin backend
+    ],
     credentials: true
   });
 

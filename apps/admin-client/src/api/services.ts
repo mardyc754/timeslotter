@@ -12,7 +12,6 @@ import { basicError } from '@/schemas/common';
 import {
   ChangeServiceData,
   type CreateServiceData,
-  type UpdateServiceData,
   createServiceErrorSchema
 } from '@/schemas/forms/admin';
 import { busyHoursData } from '@/schemas/forms/orderService';
@@ -85,37 +84,28 @@ export const changeServiceData = async (
   id: Service['id'],
   data: ChangeServiceData
 ) => {
-  const secondaryServices = Object.entries(data.secondaryServices).filter(
-    ([_, value]) => value
-  );
-
+  const secondaryServices = [
+    ...(data.secondaryServices?.primaryServices ?? []),
+    ...(data.secondaryServices?.secondaryServices ?? [])
+  ];
   return await handleFetchingData({
     path: `/services/${id}`,
     method: 'put',
     successSchema: service as ZodType<Service>,
     errorSchema: createServiceErrorSchema,
-    params: {
-      includeSecondaryServices: true,
-      includeCleaningFrequencies: true
-    },
     data: {
       ...data,
       unit: {
         ...data.unit,
         price: data.unit?.price ? parseFloat(data.unit?.price) : undefined
       },
-      detergentsCost: data.detergentsCost
-        ? parseFloat(data.detergentsCost)
-        : undefined,
+      // detergentsCost: data.detergentsCost
+      //   ? parseFloat(data.detergentsCost)
+      //   : undefined,
       secondaryServices:
         data.isPrimary && secondaryServices.length > 0
-          ? secondaryServices.map(([key]) => parseInt(key))
-          : undefined,
-      frequencies: data.frequencies
-        ? Object.entries(data.frequencies)
-            .filter(([_, value]) => value)
-            .map(([key]) => key)
-        : undefined
+          ? secondaryServices
+          : undefined
     }
   });
 };
@@ -135,12 +125,7 @@ export const createService = async (data: CreateServiceData) => {
       secondaryServices:
         data.isPrimary && secondaryServices.length > 0
           ? secondaryServices.map(([key]) => parseInt(key))
-          : undefined,
-      frequencies: data.frequencies
-        ? Object.entries(data.frequencies)
-            .filter(([_, value]) => value)
-            .map(([key]) => key)
-        : undefined
+          : undefined
     }
   });
 };

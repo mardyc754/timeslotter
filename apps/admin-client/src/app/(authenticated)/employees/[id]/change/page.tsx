@@ -1,8 +1,12 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 
-import { fetchEmployeeData } from '@/server/prefetchEmployeeData';
+import {
+  fetchEmployeeData,
+  prefetchEmployeeDataForPage
+} from '@/server/prefetchEmployeeData';
 import { fetchUserData } from '@/server/prefetchUserData';
 
 import { getAllEmployees } from '@/api/employee';
@@ -26,8 +30,9 @@ export default async function ChangeEmployeeDataPage({
     return notFound();
   }
 
-  const { employeeData } = await fetchEmployeeData((await params).id);
-  const { userData, dehydratedState } = await fetchUserData();
+  const { employeeData, dehydratedState } = await prefetchEmployeeDataForPage(
+    (await params).id
+  );
 
   if (!employeeData) {
     return notFound();
@@ -45,22 +50,3 @@ export default async function ChangeEmployeeDataPage({
     </HydrationBoundary>
   );
 }
-
-export const getStaticPaths = async () => {
-  let data: Employee[] = [];
-  try {
-    data = await getAllEmployees();
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (error) {
-    return { paths: [], fallback: true }; // temporary
-  }
-
-  return {
-    paths: data.map(({ id }) => ({
-      params: {
-        id: `${id}`
-      }
-    })),
-    fallback: true
-  };
-};

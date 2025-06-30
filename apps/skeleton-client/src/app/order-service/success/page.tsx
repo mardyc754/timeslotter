@@ -10,7 +10,7 @@ import type { PaymentStatus } from '@/types/enums';
 import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
-  title: 'Order Created Successfully | Clean and Tidy',
+  title: 'Order Created Successfully | Reservation App',
   description: 'Professional cleaning services'
 };
 
@@ -38,7 +38,7 @@ const Success = async ({ searchParams }: SuccessPageProps) => {
       >
         <div className="flex flex-col space-y-8">
           <p>The code of your reservation is</p>
-          <div className="my-4 flex justify-center rounded-lg bg-cyan-500 p-4 text-sky-50">
+          <div className="my-4 flex justify-center rounded-lg bg-primary p-4 text-sky-50">
             <p className="font-bold">{reservationName ?? ''}</p>
           </div>
 

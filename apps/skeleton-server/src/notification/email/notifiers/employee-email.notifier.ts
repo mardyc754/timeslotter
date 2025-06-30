@@ -15,7 +15,7 @@ import { VisitDataChangedEvent } from '../../events/visit-data-changed.event';
 import { VisitPartCancelledEvent } from '../../events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from '../../events/visit-status-changed.event';
 import { EmailConfigService } from '../email-config.service';
-import { EmailNotificationService } from '../email-notification.service';
+import { EmailNotificationContentService } from '../email-notification-content.service';
 import { EmailNotifier } from './email.notifier';
 import { EmailNotificationData, EmailPayloadSendData } from './types';
 
@@ -23,7 +23,7 @@ import { EmailNotificationData, EmailPayloadSendData } from './types';
 export class EmployeeEmailNotifier extends EmailNotifier {
   constructor(
     private emailConfigService: EmailConfigService,
-    private emailNotificationService: EmailNotificationService
+    private emailNotificationService: EmailNotificationContentService
   ) {
     super(new Logger(EmployeeEmailNotifier.name));
   }

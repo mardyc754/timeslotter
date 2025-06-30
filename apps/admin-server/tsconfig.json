@@ -19,7 +19,8 @@
     "strict": true,
     "esModuleInterop": true,
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@prisma/admin-client": ["prisma/generated/prisma-admin"]
     }
   }
 }

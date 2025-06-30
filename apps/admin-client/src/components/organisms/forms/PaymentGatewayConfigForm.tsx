@@ -51,6 +51,7 @@ export const PaymentGatewayConfigForm = ({
       }
     >
       <Textfield
+        type="password"
         label="Stripe Publishable Key"
         name="stripePublishableKey"
         autoComplete="off"
@@ -58,6 +59,7 @@ export const PaymentGatewayConfigForm = ({
         errorLabel={errors.stripePublishableKey?.message}
       />
       <Textfield
+        type="password"
         label="Stripe Secret Key"
         name="stripeSecretKey"
         autoComplete="off"
@@ -65,6 +67,7 @@ export const PaymentGatewayConfigForm = ({
         errorLabel={errors.stripeSecretKey?.message}
       />
       <Textfield
+        type="password"
         label="Stripe Webhook Secret"
         name="stripeWebhookSecret"
         autoComplete="off"

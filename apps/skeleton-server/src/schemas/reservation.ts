@@ -30,7 +30,7 @@ export const reservationCreationSchema = z
   .object({
     frequency: FrequencySchema,
     bookerEmail: z.string().email(),
-    detergentsCost: z.number(),
+    // detergentsCost: z.number(),
     // detergentsCost: z.number().int().min(0),
     visitParts: z.array(visitPartCreationData),
     address: address,

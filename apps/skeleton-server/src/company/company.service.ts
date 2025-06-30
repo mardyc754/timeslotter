@@ -1,27 +1,63 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { Company } from '@prisma/client';
+import { HttpService } from '@nestjs/axios';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { catchError, firstValueFrom } from 'rxjs';
 
-import { PrismaService } from '@/common/prisma.service';
+import { ADMIN_BACKEND_BASE_URL } from '@/common/constants';
+
+import { Company, FullCompany } from '@/schemas/company';
+
+import { parseCompanyData } from './utils';
 
 @Injectable()
 export class CompanyService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly httpService: HttpService) {}
 
-  public async getCompanyById(id: Company['id']) {
-    const data = await this.prisma.company.findUnique({
-      where: { id },
-      include: { bookingRules: true, stripeGatewayConfig: true }
-    });
+  async getFullCompanyDataById(id: Company['id']) {
+    const { data: company } = await firstValueFrom(
+      this.httpService
+        .get<FullCompany>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching company with ID ${id}:`,
+              error.message
+            );
+            throw new BadRequestException(
+              `Could not fetch company with ID ${id}`
+            );
+          })
+        )
+    );
 
-    if (!data) {
-      throw new NotFoundException(`Company with id ${id} not found`);
-    }
+    return parseCompanyData(company);
+  }
 
-    const { stripeGatewayConfig, ...rest } = data;
+  async getCompanyById(id: Company['id']) {
+    const { data: company } = await firstValueFrom(
+      this.httpService
+        .get<FullCompany>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
+        .pipe(
+          catchError((error) => {
+            console.error(
+              `Error fetching company with ID ${id}:`,
+              error.message
+            );
+            throw new BadRequestException(
+              `Could not fetch company with ID ${id}`
+            );
+          })
+        )
+    );
 
     return {
-      ...rest,
-      hasPaymentGateway: !!stripeGatewayConfig
+      id: company.id,
+      name: company.name,
+      phone: company.phone,
+      email: company.email,
+      bookingRules: company.bookingRules,
+      homepageMainTitle: company.homepageMainTitle,
+      homepageSubTitle: company.homepageSubTitle,
+      hasPaymentGateway: !!company.stripeGatewayConfig
     };
   }
 }

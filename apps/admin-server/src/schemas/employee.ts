@@ -1,4 +1,4 @@
-import { FrequencyValue } from '@prisma/client';
+import { FrequencyValue } from '@timeslotter/skeleton-db';
 import { z } from 'zod';
 
 import { stringifiedBoolean } from './common';

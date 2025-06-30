@@ -7,7 +7,7 @@ const FormStepIndicator = ({
   stepName,
   rectangleColorClass
 }: FormStepIndicatorProps) => {
-  const fontColor = rectangleColorClass.includes('cyan') ? 'white' : 'black';
+  const fontColor = rectangleColorClass.includes('primary') ? 'white' : 'black';
 
   return (
     <div className="flex w-full md:w-1/3">

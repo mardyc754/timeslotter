@@ -1,6 +1,8 @@
-import { Company, Reservation } from '@prisma/client';
+import { Reservation } from '@prisma/client';
 
 import { ClientData, NotificationVisit } from '@/common/prismaTypes';
+
+import { Company } from '@/schemas/company';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from './notification.event';

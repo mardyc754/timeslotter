@@ -15,7 +15,7 @@ const Avatar = ({ size = 'small' }: AvatarProps) => {
 
   return (
     <div
-      className={`flex items-center justify-center rounded-full bg-cyan-500 ${styleData?.wrapperClasses}`}
+      className={`flex items-center justify-center rounded-full bg-primary ${styleData?.wrapperClasses}`}
     >
       <FontAwesomeIcon
         icon={faUser}

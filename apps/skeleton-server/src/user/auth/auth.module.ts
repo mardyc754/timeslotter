@@ -1,31 +1,32 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { JwtModule } from '@nestjs/jwt';
 
 import { PrismaModule } from '@/common/prisma.module';
 
 import { ClientModule } from '../client/client.module';
 import { EmployeeModule } from '../employee/employee.module';
+import { AdminJwtModule } from './admin-jwt/admin-jwt.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
+import { SkeletonJwtModule } from './skeleton-jwt/skeleton-jwt.module';
+import { AdminJwtStrategy } from './strategies/admin-jwt.strategy';
 import { GoogleStrategy } from './strategies/google.strategy';
-import { JwtStrategy } from './strategies/jwt.strategy';
+import { SkeletonJwtStrategy } from './strategies/skeleton-jwt.strategy';
 
 @Module({
   imports: [
     ClientModule,
     EmployeeModule,
     PrismaModule,
-    JwtModule.registerAsync({
-      imports: [ConfigModule],
-      useFactory: async (configService: ConfigService) => ({
-        secret: configService.get('JWT_SECRET')
-      }),
-      inject: [ConfigService]
-    })
+    SkeletonJwtModule,
+    AdminJwtModule
   ],
-  exports: [AuthService, JwtModule],
+  exports: [AuthService],
   controllers: [AuthController],
-  providers: [GoogleStrategy, AuthService, JwtStrategy]
+  providers: [
+    GoogleStrategy,
+    AuthService,
+    SkeletonJwtStrategy,
+    AdminJwtStrategy
+  ]
 })
 export class AuthModule {}

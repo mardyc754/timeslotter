@@ -1,23 +1,45 @@
+import { StripeServiceConnectionService } from '@/skeleton-components/stripe/stripe-service-connection.service';
 import { Injectable } from '@nestjs/common';
-import { Company } from '@prisma/client';
+import { Company } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
 
 import { PrismaService } from '@/common/prisma.service';
 
 import { PaymentGatewayConfigData } from '@/schemas/company';
 
-import { StripeProductService } from './stripe-product.service';
-
 @Injectable()
 export class PaymentGatewayService {
   constructor(
     private prisma: PrismaService,
-    private paymentService: StripeProductService
+    private stripeServiceConnectionService: StripeServiceConnectionService
   ) {}
+
+  public async getStripeGatewayConfig(id: Company['id']) {
+    const gatewayConfig = await this.prisma.stripeGatewayConfig.findFirst({
+      where: {
+        companyId: id
+      }
+    });
+
+    if (!gatewayConfig) {
+      return {
+        stripePublishableKey: null,
+        stripeSecretKey: null,
+        stripeWebhookSecret: null
+      };
+    }
+
+    return {
+      stripePublishableKey: decrypt(gatewayConfig.stripePublishableKey),
+      stripeSecretKey: decrypt(gatewayConfig.stripeSecretKey),
+      stripeWebhookSecret: decrypt(gatewayConfig.stripeWebhookSecret)
+    };
+  }
 
   public async createStripeGatewayConfig(
     id: Company['id'],
-    data: PaymentGatewayConfigData
+    data: PaymentGatewayConfigData,
+    headers?: Record<string, string>
   ) {
     const createdConfig = await this.prisma.stripeGatewayConfig.create({
       data: {
@@ -30,14 +52,18 @@ export class PaymentGatewayService {
     });
 
     // connect all company services to the stripe gateway config
-    await this.paymentService.connectAllServicesToGatewayConfig(id);
+    await this.stripeServiceConnectionService.connectAllServicesToGatewayConfig(
+      id,
+      headers
+    );
 
     return createdConfig;
   }
 
   public async changeStripeGatewayConfig(
     id: Company['id'],
-    data: PaymentGatewayConfigData
+    data: PaymentGatewayConfigData,
+    headers?: Record<string, string>
   ) {
     {
       const gatewayConfig = await this.prisma.stripeGatewayConfig.findFirst({
@@ -46,7 +72,7 @@ export class PaymentGatewayService {
         }
       });
       if (!gatewayConfig) {
-        return await this.createStripeGatewayConfig(id, data);
+        return await this.createStripeGatewayConfig(id, data, headers);
       }
 
       // do nothing if the keys stayed the same
@@ -59,11 +85,18 @@ export class PaymentGatewayService {
         return gatewayConfig;
       }
 
-      return await this.paymentService.updateServicesToGatewayConfig(id, data);
+      return await this.stripeServiceConnectionService.updateServicesToGatewayConfig(
+        id,
+        data,
+        headers
+      );
     }
   }
 
-  public async deleteStripeGatewayConfig(id: Company['id']) {
+  public async deleteStripeGatewayConfig(
+    id: Company['id'],
+    headers?: Record<string, string>
+  ) {
     const gatewayConfig = await this.prisma.stripeGatewayConfig.findFirst({
       where: {
         companyId: id
@@ -78,7 +111,10 @@ export class PaymentGatewayService {
     }
 
     // disconnect all company services from the stripe gateway config
-    await this.paymentService.disconnectAllServicesFromGatewayConfig(id);
+    await this.stripeServiceConnectionService.disconnectAllServicesFromGatewayConfig(
+      id,
+      headers
+    );
 
     await this.prisma.stripeGatewayConfig.delete({
       where: {

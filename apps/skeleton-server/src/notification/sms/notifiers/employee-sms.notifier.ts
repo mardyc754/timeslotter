@@ -15,7 +15,7 @@ import { VisitDataChangedEvent } from '../../events/visit-data-changed.event';
 import { VisitPartCancelledEvent } from '../../events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from '../../events/visit-status-changed.event';
 import { SmsConfigService } from '../sms-config.service';
-import { SmsNotificationService } from '../sms-notification.service';
+import { SmsNotificationContentService } from '../sms-notification-content.service';
 import { SmsNotifier } from './sms.notifier';
 import { SmsNotificationData, SmsPayloadSendData } from './types';
 
@@ -23,7 +23,7 @@ import { SmsNotificationData, SmsPayloadSendData } from './types';
 export class EmployeeSmsNotifier extends SmsNotifier {
   constructor(
     private smsConfigService: SmsConfigService,
-    private smsNotificationService: SmsNotificationService
+    private smsNotificationService: SmsNotificationContentService
   ) {
     super(new Logger(EmployeeSmsNotifier.name));
   }

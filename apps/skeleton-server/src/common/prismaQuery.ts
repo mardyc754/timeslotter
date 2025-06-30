@@ -213,9 +213,7 @@ export const includeFullReservationDetails =
           email: true,
           firstName: true,
           lastName: true,
-          companyId: true,
-          phone: true,
-          company: true
+          phone: true
         }
       }
     }
@@ -228,16 +226,7 @@ export const selectClientWithCompany =
       email: true,
       firstName: true,
       lastName: true,
-      companyId: true,
-      phone: true,
-      company: {
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          phone: true
-        }
-      }
+      phone: true
     }
   });
 

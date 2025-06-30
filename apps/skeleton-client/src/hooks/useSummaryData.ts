@@ -14,7 +14,7 @@ import {
 export const useSummaryData = (serviceName: string) => {
   const {
     totalCost: visitCost,
-    detergentsCost,
+    // detergentsCost,
     totalDuration,
     cleaningFrequency,
     startDate,
@@ -33,20 +33,17 @@ export const useSummaryData = (serviceName: string) => {
       clientData: state.clientData,
       addressData: state.addressData,
       extraInfo: state.extraInfo,
-      detergentsCost: state.detergentsCost,
+      // detergentsCost: state.detergentsCost,
       getAssignedEmployees: state.getAssignedEmployees
     }))
   );
 
   const summaryData = new Map([
     ['Selected service', `${serviceName}`],
+    ['Visit frequency', `${cleaningFrequency?.name ?? EMPTY_DATA_PLACEHOLDER}`],
+    ['Visit duration', `${displayTimeInHours(totalDuration)}`],
     [
-      'Cleaning frequency',
-      `${cleaningFrequency?.name ?? EMPTY_DATA_PLACEHOLDER}`
-    ],
-    ['Cleaning duration', `${displayTimeInHours(totalDuration)}`],
-    [
-      'First cleaning date',
+      'First visit date',
       `${displayDayDateAndHourDate(
         startDate as NullableDate,
         hourDate as NullableDate
@@ -59,7 +56,7 @@ export const useSummaryData = (serviceName: string) => {
   ]);
 
   return {
-    totalCost: visitCost + detergentsCost,
+    totalCost: visitCost, //+ detergentsCost,
     extraInfo,
     summaryData,
     contactDetails: { ...clientData, ...addressData, city: 'Kraków' },

@@ -1,7 +1,8 @@
-import { Company } from '@prisma/client';
 import { ValueOf } from 'type-fest';
 
 import { ClientData } from '@/common/prismaTypes';
+
+import { Company } from '@/schemas/company';
 
 import { NotificationType } from '../common/constants';
 

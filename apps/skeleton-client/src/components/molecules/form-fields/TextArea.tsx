@@ -7,6 +7,7 @@ import type { SetRequired } from 'type-fest';
 import { cn } from '@/lib/shadcn';
 
 import { ErrorLabel, Label } from '@/components/atoms/forms';
+import { Textarea } from '@/components/shadcn/ui/textarea';
 
 type TextAreaProps = {
   label: string;
@@ -43,7 +44,7 @@ const TextArea = ({
     >
       <Label htmlFor={name}>{label}</Label>
       {sublabel && <p className="pb-2 text-xs">{sublabel}</p>}
-      <textarea
+      <Textarea
         placeholder={placeholder ?? label}
         className={`resize-none rounded-lg p-4 outline-none ${className}`}
         {...register(name)}

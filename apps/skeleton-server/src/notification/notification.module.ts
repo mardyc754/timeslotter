@@ -1,29 +1,30 @@
+import { CompanyModule } from '@/company/company.module';
 import { Module } from '@nestjs/common';
 
 import { PrismaModule } from '@/common/prisma.module';
 
 import { EmailConfigService } from './email/email-config.service';
-import { EmailNotificationService } from './email/email-notification.service';
+import { EmailNotificationContentService } from './email/email-notification-content.service';
 import { ClientEmailNotifier } from './email/notifiers/client-email.notifier';
 import { EmployeeEmailNotifier } from './email/notifiers/employee-email.notifier';
 import { NotificationListener } from './notification.listener';
 import { ClientSmsNotifier } from './sms/notifiers/client-sms.notifier';
 import { EmployeeSmsNotifier } from './sms/notifiers/employee-sms.notifier';
 import { SmsConfigService } from './sms/sms-config.service';
-import { SmsNotificationService } from './sms/sms-notification.service';
+import { SmsNotificationContentService } from './sms/sms-notification-content.service';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, CompanyModule],
   providers: [
     NotificationListener,
     ClientEmailNotifier,
     EmployeeEmailNotifier,
     EmailConfigService,
-    EmailNotificationService,
+    EmailNotificationContentService,
     ClientSmsNotifier,
     EmployeeSmsNotifier,
     SmsConfigService,
-    SmsNotificationService
+    SmsNotificationContentService
   ]
 })
 export class NotificationModule {}

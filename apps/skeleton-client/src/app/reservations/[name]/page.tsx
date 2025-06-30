@@ -15,7 +15,7 @@ import { AuthenticatedReservationDetails } from '@/components/organisms/tables/A
 import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
-  title: 'Reservation details | Clean and Tidy',
+  title: 'Reservation details | Reservation App',
   description: 'Professional cleaning services'
 };
 
@@ -23,6 +23,7 @@ export default async function ReservationPage({
   params
 }: PageProps<{ name: string }>) {
   const awaitedParams = await params;
+  // If params are not awaited, it will be an empty object
 
   if (!awaitedParams) return notFound();
 

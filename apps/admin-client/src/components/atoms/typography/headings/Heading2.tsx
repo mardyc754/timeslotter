@@ -1,3 +1,5 @@
+import { CardTitle } from '@/components/ui/card';
+
 type Heading2Props = {
   children: string;
   className?: string;
@@ -11,11 +13,7 @@ const Heading2 = ({
   className = '',
   textSize = 'text-4xl'
 }: Heading2Props) => {
-  return (
-    <h2 className={`text-${color} font-emphasize ${textSize} ${className}`}>
-      {children}
-    </h2>
-  );
+  return <CardTitle>{children}</CardTitle>;
 };
 
 export default Heading2;

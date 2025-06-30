@@ -20,7 +20,7 @@ import {
 import { useServices } from '@/hooks/adminForms/useServices';
 
 import { Button } from '@/components/atoms/buttons';
-import { ErrorLabel, FormCheckbox } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms';
 import { Heading2 } from '@/components/atoms/typography/headings';
 import {
   PhoneNumberInput,
@@ -54,12 +54,14 @@ export const ChangeEmployeeDataForm = ({
       phone: employeeData.phone,
       // isAdmin: employeeData.isAdmin,
       isAdmin: false,
-      services: Object.fromEntries(
-        (services ?? []).map((service) => [
-          `${service.id}`,
-          employeeData.services?.some((s) => s.id === service.id) ?? false
-        ])
-      )
+      services: {
+        primaryServices: employeeData.services
+          .filter((service) => service.isPrimary)
+          .map((service) => service.id),
+        secondaryServices: employeeData.services
+          .filter((service) => !service.isPrimary)
+          .map((service) => service.id)
+      }
     },
 
     resolver: changeEmployeeDataResolver
@@ -67,7 +69,8 @@ export const ChangeEmployeeDataForm = ({
 
   const {
     formState: { errors },
-    handleSubmit
+    handleSubmit,
+    watch
   } = methods;
 
   const mutation = useMutation<
@@ -111,7 +114,7 @@ export const ChangeEmployeeDataForm = ({
             <CardHeader>
               <Heading2>General data</Heading2>
             </CardHeader>
-            <CardContent className="grid max-w-sm grid-rows-7">
+            <CardContent className="grid max-w-sm grid-rows-3">
               <Textfield
                 label="First Name"
                 name="firstName"
@@ -129,7 +132,6 @@ export const ChangeEmployeeDataForm = ({
                 name="phone"
                 placeholder="Phone"
               />
-              <FormCheckbox caption="Is admin" name="isAdmin" />
             </CardContent>
           </Card>
           <Card>

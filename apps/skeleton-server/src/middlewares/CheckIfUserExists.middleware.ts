@@ -1,8 +1,7 @@
+import { ClientService } from '@/user/client/client.service';
+import { EmployeeService } from '@/user/employee/employee.service';
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
-
-import { ClientService } from '../user/client/client.service';
-import { EmployeeService } from '../user/employee/employee.service';
 
 @Injectable()
 export class CheckIfUserExistsMiddleware implements NestMiddleware {

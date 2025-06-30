@@ -1,13 +1,12 @@
+import { CompanyService } from '@/company/company.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Company } from '@prisma/client';
-import { decrypt } from '@timeslotter/cryptography';
 import { createTransport } from 'nodemailer';
 
-import { PrismaService } from '@/common/prisma.service';
+import { Company } from '@/schemas/company';
 
 @Injectable()
 export class EmailConfigService {
-  constructor(private prismaService: PrismaService) {}
+  constructor(private companyService: CompanyService) {}
 
   async sendEmail(
     to: string,
@@ -15,11 +14,8 @@ export class EmailConfigService {
     html: string,
     companyId: Company['id']
   ) {
-    const companyData = await this.prismaService.company.findUnique({
-      where: { id: companyId },
-      include: { emailServerConfig: true }
-    });
-
+    const companyData =
+      await this.companyService.getFullCompanyDataById(companyId);
     if (!companyData || !companyData.emailServerConfig) {
       throw new NotFoundException(
         'Email server config not found or not configured for requested company'
@@ -45,7 +41,7 @@ export class EmailConfigService {
       secure: emailServerConfig.secure,
       auth: {
         user: emailServerConfig.authUser,
-        pass: decrypt(emailServerConfig.authPassword)
+        pass: emailServerConfig.authPassword
       }
     });
 

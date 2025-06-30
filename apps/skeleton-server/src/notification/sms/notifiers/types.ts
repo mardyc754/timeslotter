@@ -1,4 +1,6 @@
-import { Company, SmsNotification } from '@prisma/client';
+import { SmsNotification } from '@prisma/client';
+
+import { Company } from '@/schemas/company';
 
 export type SmsNotificationData = Pick<
   SmsNotification,

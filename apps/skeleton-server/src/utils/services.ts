@@ -6,7 +6,7 @@ import {
 } from '@prisma/client';
 import { omit } from 'lodash';
 
-type ServiceWithUnit = Service & {
+export type ServiceWithUnit = Service & {
   unit: Unit | null;
   secondaryServices?: ServiceWithUnit[];
   primaryServices?: ServiceWithUnit[];

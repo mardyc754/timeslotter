@@ -66,7 +66,7 @@ const Calendar = ({
         modifiers={{
           holidays: holidayDates
         }}
-        modifiersClassNames={{ holidays: 'text-cyan-500 font-bold' }}
+        modifiersClassNames={{ holidays: 'text-accent-foreground font-bold' }}
         onSelect={handleChange}
         selected={(getValues(name) ?? defaultValue) as Date}
         month={currentMonth}

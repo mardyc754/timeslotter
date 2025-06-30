@@ -1,3 +1,4 @@
+import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
 import {
@@ -7,7 +8,7 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Company, PaymentStatus } from '@prisma/client';
+import { PaymentStatus } from '@prisma/client';
 import { decrypt } from '@timeslotter/cryptography';
 import stripeModule, { Stripe } from 'stripe';
 
@@ -17,6 +18,7 @@ import {
   visitPartWithEmployeeAndService
 } from '@/common/prismaQuery';
 
+import { Company } from '@/schemas/company';
 import { CreateCheckoutSessionData } from '@/schemas/payment';
 
 @Injectable()
@@ -24,17 +26,32 @@ export class PaymentService {
   private logger = new Logger(PaymentService.name);
   constructor(
     private prisma: PrismaService,
+    private readonly companyService: CompanyService,
     private eventEmitter: EventEmitter2
   ) {}
 
+  private async getStripeGatewayConfig(companyId: Company['id']) {
+    const companyData =
+      await this.companyService.getFullCompanyDataById(companyId);
+
+    if (!companyData.stripeGatewayConfig) {
+      this.logger.error(
+        `Stripe gateway config not found for company ${companyId}`
+      );
+      return null;
+    }
+
+    const stripeGatewayConfig = companyData.stripeGatewayConfig;
+
+    return {
+      stripeSecretKey: stripeGatewayConfig.stripeSecretKey,
+      stripePublishableKey: stripeGatewayConfig.stripePublishableKey,
+      stripeWebhookSecret: stripeGatewayConfig.stripeWebhookSecret
+    };
+  }
+
   private async getStripe(companyId: Company['id']) {
-    const stripeGatewayConfig = await this.prisma.stripeGatewayConfig.findFirst(
-      {
-        where: {
-          companyId
-        }
-      }
-    );
+    const stripeGatewayConfig = await this.getStripeGatewayConfig(companyId);
 
     if (!stripeGatewayConfig) {
       this.logger.error(
@@ -43,7 +60,7 @@ export class PaymentService {
       return null;
     }
 
-    return new stripeModule(decrypt(stripeGatewayConfig.stripeSecretKey));
+    return new stripeModule(stripeGatewayConfig.stripeSecretKey);
   }
 
   private async handleStripeTransaction<T>(
@@ -131,17 +148,11 @@ export class PaymentService {
   }
 
   async getPublishableKey(companyId: Company['id']) {
-    const stripeGatewayConfig = await this.prisma.stripeGatewayConfig.findFirst(
-      {
-        where: {
-          companyId
-        }
-      }
-    );
+    const stripeGatewayConfig = await this.getStripeGatewayConfig(companyId);
 
     return {
       publishableKey: stripeGatewayConfig
-        ? decrypt(stripeGatewayConfig.stripePublishableKey)
+        ? stripeGatewayConfig.stripePublishableKey
         : null
     };
   }
@@ -160,13 +171,7 @@ export class PaymentService {
       );
     }
 
-    const stripeGatewayConfig = await this.prisma.stripeGatewayConfig.findFirst(
-      {
-        where: {
-          companyId
-        }
-      }
-    );
+    const stripeGatewayConfig = await this.getStripeGatewayConfig(companyId);
 
     if (!stripeGatewayConfig) {
       this.logger.error(
@@ -235,12 +240,7 @@ export class PaymentService {
 
         const paidVisits = await this.prisma.visit.findMany({
           where: {
-            id: { in: visitIds },
-            reservation: {
-              client: {
-                companyId
-              }
-            }
+            id: { in: visitIds }
           },
           include: {
             payment: {
@@ -257,6 +257,8 @@ export class PaymentService {
           }
         });
 
+        const companyData = await this.companyService.getCompanyById(companyId);
+
         // TODO: differentiate between created visit and reservation
         // just in case not to create 52 notifications for each visit :)
         paidVisits.slice(0, 1).forEach((visit) => {
@@ -265,7 +267,7 @@ export class PaymentService {
             new VisitPaidEvent(
               visit.reservation.client,
               visit,
-              visit.reservation.client.company,
+              companyData,
               visit.reservation.name
             )
           );

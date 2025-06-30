@@ -7,7 +7,7 @@ import { RegistrationForm } from '@/components/organisms/forms/RegistrationForm'
 import { SignInWithGoogleButton } from '@/components/organisms/forms/SignInWithGoogleButton';
 
 export const metadata: Metadata = {
-  title: 'Sign up | Clean and Tidy',
+  title: 'Sign up | Reservation App',
   description: 'Professional cleaning services'
 };
 
@@ -19,7 +19,7 @@ const SignUpPage = async () => {
       <RegistrationForm redirectOnSuccessTo={'/'} />
       <div className="flex flex-col items-center justify-center space-y-6">
         <p>Or</p>
-        <SignInWithGoogleButton label="'Sign up with Google" />
+        <SignInWithGoogleButton label="Sign up with Google" />
       </div>
     </HydrationBoundary>
   );

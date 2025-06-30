@@ -27,7 +27,7 @@ export const orderServiceSubmitDataSchema = z.object({
     required_error: 'Select an hour',
     invalid_type_error: 'Select an hour'
   }),
-  detergentsCost: z.number().min(0).optional(),
+  // detergentsCost: z.number().min(0).optional(),
   extraServices: z.array(z.number().int().or(z.undefined())).optional(),
   totalCost: z.number().min(0)
 });
@@ -39,7 +39,7 @@ export function createOrderServiceSubmitDataSchema(
   const minUnits = minNumberOfUnits ?? 0;
 
   const schema = orderServiceSubmitDataSchema.extend({
-    numberOfUnits: z
+    numberOfUnits: z.coerce
       .number()
       .int()
       .max(500, { message: 'Must be less than 500' })
@@ -151,7 +151,7 @@ export const contactDetailsResolver = zodResolver(contactDetailsForm);
 export const visitCreationDataSchema = z.object({
   endDate: ISOString,
   startDate: ISOString,
-  includeDetergents: z.boolean(),
+  // includeDetergents: z.boolean(),
   cost: z.number(),
   employeeIds: z.array(z.number().int())
 });
@@ -177,7 +177,7 @@ export const reservationCreationSchema = z
     ),
     address: address.or(z.number().int()),
     contactDetails: contactDetails,
-    detergentsCost: z.number().min(0).optional(),
+    // detergentsCost: z.number().min(0).optional(),
 
     services: z
       .array(

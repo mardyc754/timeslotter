@@ -1,3 +1,4 @@
+import { StripeProductService } from '@/service/stripe-product.service';
 import { Injectable } from '@nestjs/common';
 import { type Service } from '@prisma/client';
 
@@ -26,7 +27,10 @@ export type AllServicesQueryOptions = {
 
 @Injectable()
 export class ServiceService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly stripeServiceService: StripeProductService
+  ) {}
 
   public async getServiceById(id: Service['id']) {
     const service = await this.prisma.service.findUnique(

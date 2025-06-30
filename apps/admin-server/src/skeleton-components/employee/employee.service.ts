@@ -1,0 +1,108 @@
+import { Injectable } from '@nestjs/common';
+import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
+
+import {
+  EmployeeChangeData,
+  type EmployeeCreationData
+} from '@/schemas/employee';
+
+import { ApiService } from '../api/api.service';
+
+type EmployeeReservationQueryOptions = {
+  status: Status;
+};
+
+@Injectable()
+export class EmployeeService {
+  constructor(private readonly apiService: ApiService) {}
+
+  public async getEmployeeById(
+    id: Employee['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `employees/${id}`,
+      undefined,
+      headers
+    );
+
+    return data;
+  }
+
+  public async getAllEmployees(headers?: Record<string, string>) {
+    const { data } = await this.apiService.get(`employees`, undefined, headers);
+
+    return data;
+  }
+
+  public async getEmployeeVisitParts(
+    employeeId: Employee['id'],
+    status?: VisitPart['status'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `employees/${employeeId}/visit-parts`,
+      {
+        params: { status }
+      },
+      headers
+    );
+    return data;
+  }
+
+  public async getReservationsAssignedToEmployee(
+    id: Employee['id'],
+    options?: EmployeeReservationQueryOptions,
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `employees/${id}/reservations`,
+      {
+        params: options
+      },
+      headers
+    );
+    return data;
+  }
+
+  public async getEmployeeWithServices(
+    employeeId: Employee['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `employees/${employeeId}`,
+      {
+        includeServices: true
+      },
+      headers
+    );
+
+    return data;
+  }
+
+  // admin only
+  public async createEmployee(
+    data: Omit<EmployeeCreationData, 'confirmPassword'>,
+    headers?: Record<string, string>
+  ) {
+    const { data: createdEmployeeData } = await this.apiService.post(
+      `employees`,
+      data,
+      headers
+    );
+    return createdEmployeeData;
+  }
+
+  public async changeEmployeeData(
+    employeeId: Employee['id'],
+    data: Partial<EmployeeChangeData>,
+    headers?: Record<string, string>
+  ) {
+    const { data: changedEmployeeData } = await this.apiService.put(
+      `employees/${employeeId}`,
+      data,
+      headers
+    );
+    return changedEmployeeData;
+  }
+}

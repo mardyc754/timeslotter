@@ -1,8 +1,9 @@
 import clsx from 'clsx';
+import { useFormContext } from 'react-hook-form';
 
 import type { Service } from '@/schemas/api/services';
 
-import { FormCheckbox } from '@/components/atoms/forms';
+import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 
 interface ChangeEmployeeDataFormProps {
   serviceData: Array<Service>;
@@ -19,32 +20,58 @@ const ServicesMultiSelect = ({
   const primaryServices = serviceData.filter((service) => service.isPrimary);
   const secondaryServices = serviceData.filter((service) => !service.isPrimary);
 
+  const { register, setValue } = useFormContext();
+
   return (
     <div className="flex flex-col space-y-4">
       {showHeader && <p className="font-emphasize text-lg">Services</p>}
-      <div className={clsx('flex flex-col lg:flex-row lg:space-x-12')}>
+      <div className={clsx('grid lg:grid-cols-2 lg:flex-row lg:space-x-12')}>
         <div className="flex flex-col space-y-2">
           <p>Primary services</p>
           <div>
-            {primaryServices.map((service) => (
-              <FormCheckbox
-                key={`serviceDataCheckbox-primary-${name}-${service.id}`}
-                name={`${name}.${service.id}`}
-                caption={service.name}
-              />
-            ))}
+            <MultiSelect
+              {...register(`${name}.primaryServices`)}
+              onChange={(value) => {
+                setValue(
+                  `${name}.primaryServices`,
+                  value.map((v) => v.value)
+                );
+              }}
+              options={primaryServices.map((service) => ({
+                value: service.id,
+                label: service.name
+              }))}
+              defaultValue={
+                serviceData.primaryServices?.map((service) => ({
+                  value: service.id,
+                  label: service.name
+                })) ?? null
+              }
+            />
           </div>
         </div>
         <div className="flex flex-col space-y-2">
           <p>Secondary services</p>
           <div>
-            {secondaryServices.map((service) => (
-              <FormCheckbox
-                key={`serviceDataCheckbox-${name}-${service.id}`}
-                name={`${name}.${service.id}`}
-                caption={service.name}
-              />
-            ))}
+            <MultiSelect
+              {...register(`${name}.secondaryServices`)}
+              onChange={(value) => {
+                setValue(
+                  `${name}.secondaryServices`,
+                  value.map((v) => v.value)
+                );
+              }}
+              options={secondaryServices.map((service) => ({
+                value: service.id,
+                label: service.name
+              }))}
+              defaultValue={
+                serviceData.secondaryServices?.map((service) => ({
+                  value: service.id,
+                  label: service.name
+                })) ?? null
+              }
+            />
           </div>
         </div>
       </div>

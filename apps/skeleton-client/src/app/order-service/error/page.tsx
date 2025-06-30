@@ -10,7 +10,7 @@ import type { PageProps } from '@/types/general';
 type OrderErrorPageProps = PageProps<unknown, { message: string }>;
 
 export const metadata: Metadata = {
-  title: 'Something went wrong | Clean and Tidy',
+  title: 'Something went wrong | Reservation App',
   description: 'Professional cleaning services'
 };
 

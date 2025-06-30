@@ -16,6 +16,8 @@ export const companySchema = z.object({
   phone: z.string(),
   email: z.string().email(),
   bookingRules: bookingRulesSchema.nullable(),
+  homepageMainTitle: z.string(),
+  homepageSubTitle: z.string(),
   hasPaymentGateway: z.boolean()
 });
 

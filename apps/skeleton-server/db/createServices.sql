@@ -66,6 +66,32 @@ INSERT INTO "public"."Service" ("name", "isPrimary", "unitId", "minNumberOfUnits
   ('Chair/office chair/stool washing', false, 20, 1, NULL, 15, 1),
   ('Paint/glue from floor cleaning', false, 21, 1, NULL, 15, 1);
 
+
+  INSERT INTO "public"."Service" ("name", "isPrimary", "unitId", "minNumberOfUnitsIfPrimary", "minCostIfPrimary") VALUES
+  ('Home Cleaning', true, 1, 30, NULL),
+  ('Office Cleaning', true, 2, 30, NULL),
+  ('Cleaning after renovation', true, 3, 30, NULL),
+  ('Cleaning after moving', true, 4, 30, NULL),
+  ('Furniture cleaning', true, NULL, NULL, 120),
+  ('Window cleaning', true, 5, 5, NULL),
+  ('Ironing', true, 6, 1, NULL),
+  ('Oven cleaning', false, 7, 1, NULL),
+  ('Dishwashing', false, 8, 1, NULL),
+  ('Fridge cleaning', false, 9, 1, NULL),
+  ('Microwave oven cleaning', false, 10, 1, NULL),
+  ('Clothes/bedding/towels washing', false, 11, 1, NULL),
+  ('Balcony cleaning', false, 12, 1, NULL),
+  ('Window blinds cleaning', false, 13, 1, NULL),
+  ('Interior of the wardrobe cleaning', false, 14, 1, NULL),
+  ('Interior of the kitchen cabinets cleaning', false, 15, 1, NULL),
+  ('Couch washing', false, 16, 1, NULL),
+  ('Corner sofa washing', false, 17, 1, NULL),
+  ('Carpet washing', false, 18, 1, NULL),
+  ('Armchair washing', false, 19, 1, NULL),
+  ('Chair/office chair/stool washing', false, 20, 1, NULL),
+  ('Paint/glue from floor cleaning', false, 21, 1, NULL);
+
+
 INSERT INTO "public"."_PrimarySecondaryService" VALUES
   -- home cleaning
   (8,   1),

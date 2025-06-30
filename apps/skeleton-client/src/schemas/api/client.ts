@@ -8,8 +8,7 @@ export const clientSchema = z
     firstName: z.string().max(50).or(z.null()),
     lastName: z.string().max(50).or(z.null()),
     email: z.string().email(),
-    phone: z.string().max(15).or(z.null()),
-    companyId: z.number().int()
+    phone: z.string().max(15).or(z.null())
   })
   .strict();
 

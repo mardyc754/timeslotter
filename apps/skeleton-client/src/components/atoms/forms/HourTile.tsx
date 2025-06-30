@@ -19,23 +19,23 @@ const getHourTileStyle = (
 ) => {
   if (disabled) {
     // disabled hour tile is lighter than enabled
-    return available ? 'bg-cyan-100' : 'bg-slate-200';
+    return available ? 'bg-accent-foreground' : 'bg-muted-foreground';
   }
 
   if (available) {
     if (selected) {
-      return 'bg-cyan-500';
+      return 'bg-accent';
     }
 
     if (included) {
-      return 'bg-cyan-300';
+      return 'bg-primary';
     }
 
-    return 'bg-cyan-200';
+    return 'bg-secondary';
   }
 
   // if the hour is inavailable
-  return 'bg-slate-400';
+  return 'bg-muted-400';
 };
 
 /**

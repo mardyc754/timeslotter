@@ -17,10 +17,9 @@ import {
 } from '@/schemas/forms/company';
 
 import { Button } from '@/components/atoms/buttons';
-import { Heading2 } from '@/components/atoms/typography/headings';
 import { PhoneNumberInput } from '@/components/molecules/form-fields';
 import { Textfield } from '@/components/molecules/form-fields';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type ChangeCompanyDataFormProps = {
   companyData: Company;
@@ -35,7 +34,9 @@ export const CompanyInfoForm = ({
     defaultValues: {
       name: companyData.name,
       phone: companyData.phone,
-      email: companyData.email
+      email: companyData.email,
+      homepageMainTitle: companyData.homepageMainTitle,
+      homepageSubTitle: companyData.homepageSubTitle
     },
     resolver: companyChangeDataResolver
   });
@@ -83,9 +84,9 @@ export const CompanyInfoForm = ({
       >
         <Card className="items-start space-y-1 px-4">
           <CardHeader>
-            <Heading2>Company general data</Heading2>
+            <CardTitle>Company general data</CardTitle>
           </CardHeader>
-          <CardContent className="grid max-w-sm grid-rows-3">
+          <CardContent className="max-w-xxl grid grid-rows-3">
             <Textfield
               label="Company Name"
               name="name"
@@ -105,8 +106,27 @@ export const CompanyInfoForm = ({
               type="email"
               errorLabel={errors.email?.message}
             />
-            {/* Here will be input for uploading logo */}
           </CardContent>
+          <CardHeader>
+            <CardTitle>Home page settings</CardTitle>
+          </CardHeader>
+          <CardContent className="max-w-xxl grid grid-rows-2">
+            {/* Here will be input for uploading logo */}
+            <Textfield
+              label="Homepage main title"
+              name="homepageMainTitle"
+              placeholder="Homepage main title"
+              errorLabel={errors.homepageMainTitle?.message}
+            />
+            <Textfield
+              label="Homepage sub title"
+              name="homepageSubTitle"
+              placeholder="Homepage sub title"
+              errorLabel={errors.homepageSubTitle?.message}
+            />
+          </CardContent>
+
+          {/* Here will be input for uploading logo */}
         </Card>
         <div className="flex justify-end py-4">
           <Button className="w-28" type="submit">

@@ -37,7 +37,7 @@ function getCurrentStepComponent(
     case 2:
       componentData = {
         heading: 'Contact details',
-        stepColorClasses: ['bg-cyan-200', 'bg-cyan-500', 'bg-slate-200'],
+        stepColorClasses: ['bg-secondary', 'bg-primary', 'bg-muted'],
         stepComponent: () => (
           <ContactDetailsForm createReservationOnSubmit={withPaymentForm} />
         )
@@ -47,12 +47,12 @@ function getCurrentStepComponent(
       componentData = withPaymentForm
         ? {
             heading: 'Payment',
-            stepColorClasses: ['bg-cyan-200', 'bg-slate-200', 'bg-cyan-500'],
+            stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
             stepComponent: () => <OrderServiceCheckoutForm />
           }
         : {
             heading: 'Summary',
-            stepColorClasses: ['bg-cyan-200', 'bg-slate-200', 'bg-cyan-500'],
+            stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
             stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
           };
       break;
@@ -60,7 +60,7 @@ function getCurrentStepComponent(
     default:
       componentData = {
         heading: 'Configure details',
-        stepColorClasses: ['bg-cyan-500', 'bg-slate-200', 'bg-slate-200'],
+        stepColorClasses: ['bg-primary', 'bg-muted', 'bg-muted'],
         stepComponent: () =>
           data ? <CleaningDetailsForm data={data} /> : <></>
       };

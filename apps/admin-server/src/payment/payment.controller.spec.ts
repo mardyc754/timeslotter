@@ -1,15 +1,18 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { PaymentController } from './payment.controller';
+
+import { StripeGatewayConfigController } from './stripe-gateway-config.controller';
 
 describe('PaymentController', () => {
-  let controller: PaymentController;
+  let controller: StripeGatewayConfigController;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [PaymentController],
+      controllers: [StripeGatewayConfigController]
     }).compile();
 
-    controller = module.get<PaymentController>(PaymentController);
+    controller = module.get<StripeGatewayConfigController>(
+      StripeGatewayConfigController
+    );
   });
 
   it('should be defined', () => {

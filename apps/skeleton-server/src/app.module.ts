@@ -10,15 +10,11 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { PrismaModule } from '@/common/prisma.module';
 import { PrismaService } from '@/common/prisma.service';
 
+import { AdminModule } from './admin/admin.module';
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
 import { CompanyModule } from './company/company.module';
 import { CheckIfUserExistsMiddleware } from './middlewares/CheckIfUserExists.middleware';
-import {
-  // checkIsAdmin,
-  checkIsClient,
-  checkIsEmployee
-} from './middlewares/auth.middleware';
 import { NotificationModule } from './notification/notification.module';
 import { PaymentModule } from './payment/payment.module';
 import { ReservationModule } from './reservation/reservation.module';
@@ -41,27 +37,15 @@ import { VisitModule } from './visit/visit.module';
     ReservationModule,
     CompanyModule,
     NotificationModule,
-    PaymentModule
+    PaymentModule,
+    AdminModule
   ],
   controllers: [SkeletonController],
   providers: [SkeletonService, PrismaService]
 })
 export class SkeletonModule implements NestModule {
-  // TODO: Legacy implementation - replace auth middlewares with guards
   configure(consumer: MiddlewareConsumer) {
     consumer
-      .apply(checkIsEmployee)
-      .forRoutes(
-        { path: 'reservations/:name/confirm', method: RequestMethod.ALL },
-        { path: 'employees/:id/reservations', method: RequestMethod.ALL },
-        { path: 'employees/:id/visits', method: RequestMethod.ALL },
-        { path: 'visit-parts/:id/cancel', method: RequestMethod.ALL }
-      )
-      .apply(checkIsClient)
-      .forRoutes({
-        path: 'reservation/:name/cancel',
-        method: RequestMethod.ALL
-      })
       .apply(CheckIfUserExistsMiddleware)
       .forRoutes(
         { path: 'clients', method: RequestMethod.POST },

@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  Inject,
   Injectable,
   NotFoundException
 } from '@nestjs/common';
@@ -23,7 +24,7 @@ import { EmployeeService } from '../employee/employee.service';
 @Injectable()
 export class AuthService {
   constructor(
-    private jwtService: JwtService,
+    @Inject('SKELETON_JWT') private jwtService: JwtService,
     private clientService: ClientService,
     private employeeService: EmployeeService
   ) {}

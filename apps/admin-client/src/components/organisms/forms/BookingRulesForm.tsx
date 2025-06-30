@@ -19,7 +19,7 @@ import {
 import { Button } from '@/components/atoms/buttons';
 import { FormCheckbox } from '@/components/atoms/forms';
 import { Textfield } from '@/components/molecules/form-fields';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type BookingRulesFormProps = {
   companyData: Company;
@@ -77,8 +77,13 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
           mutation.mutate(data);
         })}
       >
-        <Card className="items-start space-y-1 px-4 py-8">
-          <CardContent className="grid max-w-sm grid-rows-3">
+        <Card className="items-start space-y-1">
+          <CardHeader>
+            <CardTitle className="text-lg font-semibold">
+              Change Booking Rules
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="grid max-w-xl grid-rows-3">
             <Textfield
               type="number"
               name="availableSlotOffset"
@@ -119,6 +124,16 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
               step={1}
               required
               errorLabel={errors.percentageToPayOnCancellation?.message}
+            />
+            <Textfield
+              type="number"
+              name="maximumBookingDaysAhead"
+              label="Maximum booking days ahead"
+              min={1}
+              max={365}
+              step={1}
+              required
+              errorLabel={errors.maximumBookingDaysAhead?.message}
             />
             <FormCheckbox name="addressRequired" caption="Require address" />
           </CardContent>

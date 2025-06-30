@@ -9,8 +9,7 @@ export const employeeSchema = z.object({
   firstName: z.string().max(50),
   lastName: z.string().max(50),
   phone: z.string().max(15).nullish(),
-  email: z.string().email().max(100),
-  companyId: z.number().int()
+  email: z.string().email().max(100)
 });
 
 export const employeeWithStatusSchema = z.object({

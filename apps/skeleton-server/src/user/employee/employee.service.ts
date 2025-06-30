@@ -41,7 +41,7 @@ export class EmployeeService {
 
   public async getEmployeeByEmail(email: Employee['email']) {
     return await this.prisma.employee.findUnique({
-      where: { companyId_email: { email, companyId: 1 } }
+      where: { email: email }
     });
   }
 
@@ -98,7 +98,8 @@ export class EmployeeService {
             visitParts: { some: { employeeId: id } }
           },
           include: {
-            visitParts: { where: { employeeId: id } }
+            visitParts: { where: { employeeId: id } },
+            payment: true
           }
         },
         services: {
@@ -129,6 +130,48 @@ export class EmployeeService {
     return {
       ...omit(employeeWithServices, 'services'),
       services: employeeWithServices?.services
+    };
+  }
+
+  public async getEmployeesBusyHoursForVisit(
+    options?: EmployeeWorkingHoursOptions
+  ) {
+    const periodParams = options?.period?.split('-');
+    // not sure if there should be added 1 to the month
+    // in order not to count it from 0
+    const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
+    const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
+
+    const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
+
+    const employees = await this.prisma.employee.findMany({
+      where: {
+        visitParts: {
+          some: { visitId: { in: options?.visitIds } }
+        }
+      },
+      select: {
+        ...employeeData,
+        services: {
+          include: {
+            visitParts: {
+              ...visitPartTimeframe(
+                cyclicRanges,
+                options?.excludeFrom,
+                options?.excludeTo
+              )
+            }
+          }
+        }
+      }
+    });
+
+    const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
+      getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
+
+    return {
+      employees: employeesWithWorkingHours,
+      busyHours: sumOfTimeslots(flattenedEmployeeVisitParts)
     };
   }
 
@@ -172,47 +215,5 @@ export class EmployeeService {
 
       return updatedEmployee;
     });
-  }
-
-  public async getEmployeesBusyHoursForVisit(
-    options?: EmployeeWorkingHoursOptions
-  ) {
-    const periodParams = options?.period?.split('-');
-    // not sure if there should be added 1 to the month
-    // in order not to count it from 0
-    const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
-    const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
-
-    const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
-
-    const employees = await this.prisma.employee.findMany({
-      where: {
-        visitParts: {
-          some: { visitId: { in: options?.visitIds } }
-        }
-      },
-      select: {
-        ...employeeData,
-        services: {
-          include: {
-            visitParts: {
-              ...visitPartTimeframe(
-                cyclicRanges,
-                options?.excludeFrom,
-                options?.excludeTo
-              )
-            }
-          }
-        }
-      }
-    });
-
-    const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
-
-    return {
-      employees: employeesWithWorkingHours,
-      busyHours: sumOfTimeslots(flattenedEmployeeVisitParts)
-    };
   }
 }

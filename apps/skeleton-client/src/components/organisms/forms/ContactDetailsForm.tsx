@@ -94,7 +94,6 @@ const ContactDetailsForm = ({
           />
           <div className="col-span-3 row-span-1 self-end md:col-span-8">
             <Heading3>Address</Heading3>
-            <p>Enter valid Krakow address</p>
           </div>
           <Textfield
             wrapperProps="md:col-span-4 row-span-1 col-span-3"
@@ -134,7 +133,7 @@ const ContactDetailsForm = ({
             wrapperProps="md:col-span-8 row-span-2 col-span-3"
             className="h-full w-full"
             label="Extra Data"
-            sublabel="Staircase number, floor, intercom code and other information that will help us find you"
+            // sublabel="Staircase number, floor, intercom code and other information that will help us find you"
             placeholder="Extra data"
             name="extraInfo"
             onChange={(value) => {

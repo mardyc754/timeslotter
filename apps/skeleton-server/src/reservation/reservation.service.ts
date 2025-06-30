@@ -1,3 +1,4 @@
+import { CompanyService } from '@/company/company.service';
 import { reservationEvent } from '@/notification/base/constants';
 import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from '@/notification/events/reservation-confirmed.event';
@@ -45,6 +46,7 @@ export type ReservationQueryOptions = RequireAtLeastOne<{
 export class ReservationService {
   constructor(
     private prisma: PrismaService,
+    private companyService: CompanyService,
     private eventEmitter: EventEmitter2
   ) {}
 
@@ -199,7 +201,7 @@ export class ReservationService {
     }
 
     const booker = await this.prisma.client.findUnique({
-      where: { companyId_email: { email: bookerEmail, companyId: 1 } }
+      where: { email: bookerEmail }
     });
 
     const { firstName: bookerFirstName, lastName: bookerLastName } =
@@ -257,13 +259,12 @@ export class ReservationService {
           connectOrCreate: {
             where: {
               id: booker?.id,
-              companyId_email: { companyId: 1, email: bookerEmail }
+              email: bookerEmail
             },
             create: {
               email: bookerEmail,
               firstName: bookerFirstName,
-              lastName: bookerLastName,
-              companyId: 1
+              lastName: bookerLastName
             }
           }
         },
@@ -285,9 +286,11 @@ export class ReservationService {
 
     const {
       visits,
-      client: { company, ...clientData },
+      client: clientData,
       ...createdReservationData
     } = createdReservation;
+
+    const company = await this.companyService.getCompanyById(1);
 
     this.eventEmitter.emit(
       reservationEvent.created,
@@ -345,7 +348,7 @@ export class ReservationService {
           update: oldReservation.visits.map((visit) => ({
             where: { id: visit.id },
             data: {
-              detergentsCost: 0,
+              // detergentsCost: 0,
               canDateBeChanged: false,
               visitParts: {
                 updateMany: visit.visitParts.map((visitPart) => ({
@@ -374,10 +377,10 @@ export class ReservationService {
       });
     }
 
-    const {
-      client: { company: companyData, ...clientData },
-      ...canceledReservationData
-    } = canceledReservation;
+    const { client: clientData, ...canceledReservationData } =
+      canceledReservation;
+
+    const companyData = await this.companyService.getCompanyById(1);
 
     this.eventEmitter.emit(
       reservationEvent.cancelled,
@@ -413,10 +416,9 @@ export class ReservationService {
       });
     }
 
-    const {
-      client: { company: companyData, ...clientData },
-      ...reservationData
-    } = reservation;
+    const { client: clientData, ...reservationData } = reservation;
+
+    const companyData = await this.companyService.getCompanyById(1);
 
     this.eventEmitter.emit(
       reservationEvent.confirmed,

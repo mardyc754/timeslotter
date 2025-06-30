@@ -1,19 +1,16 @@
+import { CompanyService } from '@/company/company.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Company } from '@prisma/client';
-import { decrypt } from '@timeslotter/cryptography';
 import twilio from 'twilio';
 
-import { PrismaService } from '@/common/prisma.service';
+import type { Company } from '@/schemas/company';
 
 @Injectable()
 export class SmsConfigService {
-  constructor(private prismaService: PrismaService) {}
+  constructor(private companyService: CompanyService) {}
 
   async sendSms(sendTo: string, body: string, companyId: Company['id']) {
-    const companyData = await this.prismaService.company.findUnique({
-      where: { id: companyId },
-      include: { smsGatewayConfig: true }
-    });
+    const companyData =
+      await this.companyService.getFullCompanyDataById(companyId);
 
     if (!companyData || !companyData.smsGatewayConfig) {
       throw new NotFoundException(
@@ -27,8 +24,8 @@ export class SmsConfigService {
       process.env.NODE_ENV === 'production'
         ? {
             from: smsGatewayConfig.from,
-            accountSid: decrypt(smsGatewayConfig.accountSid),
-            authToken: decrypt(smsGatewayConfig.authToken),
+            accountSid: smsGatewayConfig.accountSid,
+            authToken: smsGatewayConfig.authToken,
             to: sendTo
           }
         : {

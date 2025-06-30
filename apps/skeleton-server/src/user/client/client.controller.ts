@@ -1,3 +1,4 @@
+import { Roles } from '@/user/auth/decorators/roles.decorator';
 import {
   BadRequestException,
   Body,
@@ -9,10 +10,12 @@ import {
   ParseIntPipe,
   Post,
   Query,
+  UseGuards,
   UsePipes
 } from '@nestjs/common';
 import { Status } from '@prisma/client';
 
+import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
@@ -20,6 +23,7 @@ import {
   createAnonymousClientSchema
 } from '@/schemas/client';
 
+import { SkeletonJwtGuard } from '../auth/guards/skeleton-jwt.guard';
 import { ClientService } from './client.service';
 
 @Controller('clients')
@@ -57,6 +61,8 @@ export class ClientController {
   }
 
   @Get(':id/reservations')
+  @UseGuards(SkeletonJwtGuard)
+  @Roles(UserRole.CLIENT)
   async getClientReservations(
     @Param('id', ParseIntPipe) id: number,
     @Query('status') status?: Status

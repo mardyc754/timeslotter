@@ -26,7 +26,7 @@ export const basicService = z.object({
   unit: unitSchema.nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: z.number().int().min(0).nullish(),
-  detergentsCost: z.number().int().min(0).nullish(),
+  // detergentsCost: z.number().int().min(0).nullish(),
   stripeProductId: z.string().nullish()
 });
 
@@ -58,7 +58,7 @@ export const createdVisitPartSchema = z.object({
 
 export const createdVisitSchema = z.object({
   id: z.number().int(),
-  detergentsCost: z.number().min(0),
+  // detergentsCost: z.number().min(0),
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
   paymentId: z.number().int().nullable(),
@@ -98,4 +98,12 @@ export const createCheckoutSessionSchema = z.object({
 
 export type CreateCheckoutSessionData = z.infer<
   typeof createCheckoutSessionSchema
+>;
+
+export const updateStripeServicesForNewGatewayConfigSchema = z.object({
+  stripeSecretKey: z.string().max(1000)
+});
+
+export type UpdateStripeServicesForNewGatewayConfigData = z.infer<
+  typeof updateStripeServicesForNewGatewayConfigSchema
 >;

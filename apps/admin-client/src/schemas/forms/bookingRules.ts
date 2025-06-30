@@ -23,7 +23,14 @@ export const changeBookingRulesSchema = z.object({
     .int()
     .min(1)
     .max(100),
-  addressRequired: z.boolean().default(false)
+  addressRequired: z.boolean().default(false),
+  maximumBookingDaysAhead: z
+    .number({ coerce: true })
+    .int()
+    .min(1, { message: 'Maximum booking days ahead must be at least 1' })
+    .max(365, {
+      message: 'Maximum booking days ahead must be at most 365'
+    })
 });
 
 export type ChangeBookingRules = z.infer<typeof changeBookingRulesSchema>;

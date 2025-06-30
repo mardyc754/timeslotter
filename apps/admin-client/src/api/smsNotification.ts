@@ -18,7 +18,7 @@ export const changeSmsGatewayConfig = async (
   data: SmsGatewayData
 ) => {
   return await handleFetchingData({
-    path: `sms-notifications/sms-gateway-config/${companyId}`,
+    path: `sms-gateway-config/${companyId}`,
     method: 'put',
     successSchema: smsGatewaySchema,
     errorSchema: basicError,

@@ -23,8 +23,8 @@ export class NotificationListener {
   constructor(
     private clientEmailNotifier: ClientEmailNotifier,
     private employeeEmailNotifier: EmployeeEmailNotifier,
-    private clientSmsNotifier: ClientSmsNotifier, // TODO: implement this notifier
-    private employeeSmsNotifier: EmployeeSmsNotifier // TODO: implement this notifier
+    private clientSmsNotifier: ClientSmsNotifier,
+    private employeeSmsNotifier: EmployeeSmsNotifier
   ) {
     this.notificationChannels = [
       this.clientEmailNotifier,

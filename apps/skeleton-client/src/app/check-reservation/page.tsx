@@ -7,7 +7,7 @@ import { Heading1 } from '@/components/atoms/typography/headings';
 import { FindReservationForm } from '@/components/organisms/forms/FindReservationForm';
 
 export const metadata: Metadata = {
-  title: 'Check Reservation | Clean and Tidy',
+  title: 'Check Reservation | Reservation App',
   description: 'Professional cleaning services'
 };
 

@@ -15,7 +15,7 @@ import {
 import { ReservationDetails } from '@/components/organisms/tables';
 
 export const metadata: Metadata = {
-  title: 'Check Reservation | Clean and Tidy',
+  title: 'Check Reservation | Reservation App',
   description: 'Professional cleaning services'
 };
 

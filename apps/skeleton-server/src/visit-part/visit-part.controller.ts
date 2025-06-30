@@ -1,9 +1,21 @@
-import { Controller, Get, Param, ParseIntPipe, Put } from '@nestjs/common';
+import { Roles } from '@/user/auth/decorators/roles.decorator';
+import { SkeletonJwtGuard } from '@/user/auth/guards/skeleton-jwt.guard';
+import {
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Put,
+  UseGuards
+} from '@nestjs/common';
 import { VisitPart } from '@prisma/client';
+
+import { UserRole } from '@/common/constants';
 
 import { VisitPartService } from './visit-part.service';
 
 @Controller('visit-parts')
+@UseGuards(SkeletonJwtGuard) // Assuming JwtGuard is imported from the correct path
 export class VisitPartController {
   constructor(private visitPartService: VisitPartService) {}
 
@@ -13,6 +25,7 @@ export class VisitPartController {
   }
 
   @Put(':id/cancel')
+  @Roles(UserRole.EMPLOYEE)
   async cancelVisitPart(@Param('id', ParseIntPipe) id: VisitPart['id']) {
     return await this.visitPartService.cancelVisitPart(id);
   }
