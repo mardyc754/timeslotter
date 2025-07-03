@@ -1,9 +1,12 @@
 import { z } from 'zod';
 
+import { company } from '@/constants/queryKeys';
+
 import { AuthType, UserRole } from '@/types/enums';
 
 import { basicError } from '../common';
 import { clientSchema } from './client';
+import { companySchema } from './company';
 import { employeeSchema } from './employee';
 
 export const authTypeSchema = z.nativeEnum(AuthType);
@@ -52,7 +55,8 @@ export const regularEmployeeUserSchema = employeeSchema.extend({
 });
 
 export const adminUserSchema = employeeSchema.extend({
-  role: z.literal(UserRole.ADMIN)
+  role: z.literal(UserRole.ADMIN),
+  company: companySchema.nullable()
 });
 
 export const employeeUserSchema = employeeSchema.extend({

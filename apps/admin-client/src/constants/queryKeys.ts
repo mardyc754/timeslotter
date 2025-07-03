@@ -8,7 +8,7 @@ import type {
   VisitQueryOptions
 } from '@/api/types';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import type { Reservation, Visit } from '@/schemas/api/reservation';
 
@@ -105,7 +105,7 @@ export const company = {
 export const emailNotificationEvent = {
   all: ['emailNotificationEvents'] as const,
   find: (
-    companyId: Company['id'],
+    companyId: FullCompany['id'],
     notificationEventId: NotificationEvent['id']
   ) =>
     [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
@@ -114,7 +114,7 @@ export const emailNotificationEvent = {
 export const smsNotificationEvent = {
   all: ['smsNotificationEvents'] as const,
   find: (
-    companyId: Company['id'],
+    companyId: FullCompany['id'],
     notificationEventId: NotificationEvent['id']
   ) =>
     [...emailNotificationEvent.all, { companyId, notificationEventId }] as const

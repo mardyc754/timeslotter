@@ -8,12 +8,12 @@ import { company } from '@/constants/queryKeys';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { deleteStripeGatewayConfig } from '@/api/payment';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { BackendBasicErrorData } from '@/schemas/common';
 import { DeletePaymentGatewayConfigData } from '@/schemas/forms/payment';
 
 type StripeGatewayFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 export const usePaymentGatewayFormReset = ({

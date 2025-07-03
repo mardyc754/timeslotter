@@ -20,12 +20,26 @@ export const companySchema = z.object({
   name: z.string(),
   phone: z.string(),
   email: z.string().email(),
-  bookingRules: bookingRulesSchema.nullable(),
   homepageMainTitle: z.string().nullable(),
   homepageSubTitle: z.string().nullable(),
+  bookingRules: bookingRulesSchema.nullable()
+});
+
+export const fullCompanySchema = companySchema.extend({
   emailServerConfig: emailServerDataSchema.nullable(),
   smsGatewayConfig: smsGatewaySchema.nullable(),
   stripeGatewayConfig: paymentGatewayConfigSchema.nullable()
 });
 
+export const emptyCompanySchema = fullCompanySchema.extend({
+  id: z.literal(0),
+  name: z.literal(''),
+  phone: z.literal(''),
+  email: z.literal(''),
+  homepageMainTitle: z.literal(''),
+  homepageSubTitle: z.literal('')
+});
+
 export type Company = z.infer<typeof companySchema>;
+
+export type FullCompany = z.infer<typeof fullCompanySchema>;

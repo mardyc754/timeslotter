@@ -9,7 +9,7 @@ import { company } from '@/constants/queryKeys';
 import { changeEmailServerConfig } from '@/api/emailNotification';
 import { ResponseError } from '@/api/errors/ResponseError';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { EmailServerConfig } from '@/schemas/api/emailNotification';
 import { BackendBasicErrorData } from '@/schemas/common';
 import {
@@ -23,7 +23,7 @@ import { Textfield } from '@/components/molecules/form-fields';
 import { FormCard } from '../layout/FormCard';
 
 type EmailServerFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {

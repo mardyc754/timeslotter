@@ -6,14 +6,11 @@ import { user as userQueryKey } from '@/constants/queryKeys';
 
 import { getCurrentUser } from '@/api/auth';
 
-import type { AuthenticatedUser } from '@/schemas/api/auth';
+import type { AdminUser, AuthenticatedUser } from '@/schemas/api/auth';
 
 import { isAuthenticated } from '@/utils/userUtils';
 
-export const useAuth = (
-  validationCallback?: (user: AuthenticatedUser) => boolean,
-  redirectIfUnauthenticated = false
-) => {
+export const useAuth = (redirectIfUnauthenticated = false) => {
   const router = useRouter();
   const {
     data: user,
@@ -26,8 +23,7 @@ export const useAuth = (
     queryFn: getCurrentUser
   });
 
-  const hasAccess =
-    isAuthenticated(user) && (!validationCallback || validationCallback(user));
+  const hasAccess = isAuthenticated(user);
 
   const getUser = () => {
     return hasAccess ? user : undefined;

@@ -5,11 +5,11 @@ import { company } from '@/constants/queryKeys';
 
 import { getCompanyById } from '@/api/company';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 
 export const prefetchCompanyQuery = async (
   queryClient: QueryClient,
-  companyId: Company['id']
+  companyId: FullCompany['id']
 ) => {
   const companyData = await queryClient.prefetchQuery({
     queryKey: company.find(companyId),
@@ -26,7 +26,7 @@ export const prefetchCompanyQuery = async (
 
 export const fetchCompanyQuery = async (
   queryClient: QueryClient,
-  companyId: Company['id']
+  companyId: FullCompany['id']
 ) => {
   const companyData = await queryClient.fetchQuery({
     queryKey: company.find(companyId),
@@ -42,7 +42,7 @@ export const fetchCompanyQuery = async (
   return companyData;
 };
 
-export const fetchCompanyData = async (companyId: Company['id']) => {
+export const fetchCompanyData = async (companyId: FullCompany['id']) => {
   const queryClient = new QueryClient();
 
   const companyData = await fetchCompanyQuery(queryClient, companyId);
@@ -53,7 +53,7 @@ export const fetchCompanyData = async (companyId: Company['id']) => {
   };
 };
 
-export const prefetchCompanyData = async (companyId: Company['id']) => {
+export const prefetchCompanyData = async (companyId: FullCompany['id']) => {
   const queryClient = new QueryClient();
 
   const companyData = await prefetchCompanyQuery(queryClient, companyId);

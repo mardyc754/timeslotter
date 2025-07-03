@@ -15,11 +15,12 @@ const Button = ({
   href,
   ref,
   anchorProps,
+  disabled,
   ...props
 }: ButtonProps) => {
   return (
-    <OptionalLink href={href} passHref {...anchorProps}>
-      <ShadcnButton ref={ref} {...props}>
+    <OptionalLink href={!disabled ? href : undefined} passHref {...anchorProps}>
+      <ShadcnButton ref={ref} disabled={disabled} {...props}>
         {children}
       </ShadcnButton>
     </OptionalLink>

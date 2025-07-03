@@ -4,11 +4,11 @@ import { emailNotificationEvent } from '@/constants/queryKeys';
 
 import { getEmailNotificationConfigByCompanyAndEventId } from '@/api/emailNotification';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 
 export const useEmailNotificationEvent = (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   notificationEventId: NotificationEvent['id']
 ) => {
   const query = useQuery({

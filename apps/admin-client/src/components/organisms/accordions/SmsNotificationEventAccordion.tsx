@@ -1,4 +1,4 @@
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 
 import { useSmsNotificationEvent } from '@/hooks/sms-notification/smsNotificationQueries';
 
@@ -8,7 +8,7 @@ import { SMSNotificationEventForm } from '../forms/SMSNotificationEventForm';
 import { Accordion } from './Accordion';
 
 type EmailNotificationAccordionProps = {
-  companyData: Company;
+  companyData: FullCompany;
   name: string;
   notificationEventId: number;
 };

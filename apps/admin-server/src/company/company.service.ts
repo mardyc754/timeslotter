@@ -12,12 +12,29 @@ export class CompanyService {
   constructor(private prisma: PrismaService) {}
 
   public async getCompanyById(id: Company['id']) {
-    return parseCompanyData(
+    const companyData = parseCompanyData(
       await this.prisma.company.findUnique({
         where: { id },
         ...includeFullCompanyDetails
       })
     );
+
+    if (!companyData) {
+      return {
+        id: 0,
+        name: '',
+        phone: '',
+        email: '',
+        homepageMainTitle: '',
+        homepageSubTitle: '',
+        bookingRules: null,
+        emailServerConfig: null,
+        smsGatewayConfig: null,
+        stripeGatewayConfig: null
+      };
+    }
+
+    return companyData;
   }
 
   public async getCompanyByUserId(userId: Manager['id']) {

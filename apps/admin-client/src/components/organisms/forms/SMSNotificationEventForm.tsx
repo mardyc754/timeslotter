@@ -2,7 +2,7 @@
 
 import { useForm } from 'react-hook-form';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import {
   SmsNotificationData,
@@ -20,7 +20,7 @@ import { filterSmsParametersByNotificationEventType } from '@/utils/smsUtils';
 import { FormWrapper } from '../wrappers/FormWrapper';
 
 type SMSNotificationEventProps = {
-  companyData: Company;
+  companyData: FullCompany;
   notificationEventId: NotificationEvent['id'];
   notificationEventName: NotificationEvent['name'];
   smsNotificationData?: SmsNotificationData;

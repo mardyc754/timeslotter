@@ -1,4 +1,4 @@
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import {
   nullableSmsNotificationConfigSchema,
@@ -14,7 +14,7 @@ import {
 import { handleFetchingData } from './handleFetchingData';
 
 export const changeSmsGatewayConfig = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   data: SmsGatewayData
 ) => {
   return await handleFetchingData({
@@ -27,7 +27,7 @@ export const changeSmsGatewayConfig = async (
 };
 
 export const changeSmsNotificationConfig = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   notificationEventId: NotificationEvent['id'],
   data: SmsNotificationData
 ) => {
@@ -41,7 +41,7 @@ export const changeSmsNotificationConfig = async (
 };
 
 export const getSmsNotificationConfigByCompanyAndEventId = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   notificationEventId: NotificationEvent['id']
 ) => {
   return await handleFetchingData({

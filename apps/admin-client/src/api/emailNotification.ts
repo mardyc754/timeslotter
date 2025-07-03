@@ -1,4 +1,4 @@
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import {
   NotificationEvent,
   emailNotificationConfigSchema,
@@ -14,7 +14,7 @@ import {
 import { handleFetchingData } from './handleFetchingData';
 
 export const changeEmailServerConfig = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   data: EmailServerData
 ) => {
   return await handleFetchingData({
@@ -27,7 +27,7 @@ export const changeEmailServerConfig = async (
 };
 
 export const changeEmailNotificationConfig = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   notificationEventId: NotificationEvent['id'],
   data: EmailNotificationEventData
 ) => {
@@ -41,7 +41,7 @@ export const changeEmailNotificationConfig = async (
 };
 
 export const getEmailNotificationConfigByCompanyAndEventId = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   notificationEventId: NotificationEvent['id']
 ) => {
   return await handleFetchingData({

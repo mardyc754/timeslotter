@@ -136,7 +136,6 @@ export class AuthService {
         email,
         firstName,
         lastName,
-        companyId: 1, // TODO: remove hardcoded companyId
         password: hashedPassword
       }
     });
@@ -167,7 +166,14 @@ export class AuthService {
     const { userId, role } = decoded;
 
     const user = await this.prismaService.manager.findUnique({
-      where: { id: userId }
+      where: { id: userId },
+      include: {
+        company: {
+          include: {
+            bookingRules: true
+          }
+        }
+      }
     });
 
     if (!user) {
@@ -176,7 +182,7 @@ export class AuthService {
       });
     }
 
-    const { id, email, firstName, lastName, phone } = user;
+    const { id, email, firstName, lastName, phone, company } = user;
 
     return {
       id,
@@ -184,7 +190,17 @@ export class AuthService {
       firstName,
       lastName,
       phone,
-      role
+      role,
+      // company: {
+      //   id: company?.id || 0,
+      //   name: company?.name || '',
+      //   phone: company?.phone || '',
+      //   email: company?.email || '',
+      //   homepageMainTitle: company?.homepageMainTitle || '',
+      //   homepageSubTitle: company?.homepageSubTitle || '',
+      //   bookingRules: company?.bookingRules || null
+      // }
+      company
     };
   }
 

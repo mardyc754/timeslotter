@@ -9,7 +9,7 @@ import { company } from '@/constants/queryKeys';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsGatewayConfig } from '@/api/smsNotification';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { BackendBasicErrorData } from '@/schemas/common';
 import { SmsGatewayData, smsGatewayDataResolver } from '@/schemas/forms/sms';
 
@@ -21,7 +21,7 @@ import {
 import { FormCard } from '../layout/FormCard';
 
 type SMSGatewayFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 export const SMSGatewayForm = ({ companyData }: SMSGatewayFormProps) => {

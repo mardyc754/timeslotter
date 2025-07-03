@@ -6,13 +6,13 @@ import { company, emailNotificationEvent } from '@/constants/queryKeys';
 import { changeEmailNotificationConfig } from '@/api/emailNotification';
 import { ResponseError } from '@/api/errors/ResponseError';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import { BackendBasicErrorData } from '@/schemas/common';
 import { EmailNotificationEventData } from '@/schemas/forms/email';
 
 type ChangeEmailNotificationMutationOptions = {
-  companyId: Company['id'];
+  companyId: FullCompany['id'];
   notificationEventId: NotificationEvent['id'];
 };
 

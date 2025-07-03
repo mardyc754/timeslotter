@@ -6,13 +6,13 @@ import { smsNotificationEvent } from '@/constants/queryKeys';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsNotificationConfig } from '@/api/smsNotification';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import { BackendBasicErrorData } from '@/schemas/common';
 import { SmsNotificationData } from '@/schemas/forms/sms';
 
 type ChangeSmsNotificationMutationOptions = {
-  companyId: Company['id'];
+  companyId: FullCompany['id'];
   notificationEventId: NotificationEvent['id'];
 };
 

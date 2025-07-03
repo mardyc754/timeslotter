@@ -9,7 +9,7 @@ import { company } from '@/constants/queryKeys';
 import { changeCompanyData } from '@/api/company';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
-import type { Company } from '@/schemas/api/company';
+import type { FullCompany } from '@/schemas/api/company';
 import type { BackendBasicErrorData } from '@/schemas/common';
 import {
   CompanyChangeData,
@@ -22,7 +22,7 @@ import { Textfield } from '@/components/molecules/form-fields';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type ChangeCompanyDataFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 export const CompanyInfoForm = ({
@@ -47,7 +47,7 @@ export const CompanyInfoForm = ({
   } = methods;
 
   const mutation = useMutation<
-    Company,
+    FullCompany,
     ResponseError<BackendBasicErrorData>,
     CompanyChangeData
   >({

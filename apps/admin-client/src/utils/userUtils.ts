@@ -50,10 +50,8 @@ export const isAdminUser = (user: User | undefined): user is AdminUser => {
   return !!user && 'role' in user && user.role === UserRole.ADMIN;
 };
 
-export const isAuthenticated = (
-  user: User | undefined
-): user is AuthenticatedUser => {
-  return !!user && 'role' in user;
+export const isAuthenticated = (user: User | undefined): user is AdminUser => {
+  return !!user && 'id' in user;
 };
 
 export const generateAddressAsString = (address: Address) => {

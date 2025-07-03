@@ -1,4 +1,8 @@
-import { Company, companySchema } from '@/schemas/api/company';
+import {
+  FullCompany,
+  emptyCompanySchema,
+  fullCompanySchema
+} from '@/schemas/api/company';
 import { basicError } from '@/schemas/common';
 import { ChangeBookingRules } from '@/schemas/forms/bookingRules';
 import { CompanyChangeData } from '@/schemas/forms/company';
@@ -6,39 +10,39 @@ import { CompanyChangeData } from '@/schemas/forms/company';
 import { handleFetchingData } from './handleFetchingData';
 
 export const getCompanyById = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   headers?: Record<string, string | null>
 ) => {
   return await handleFetchingData({
     path: `/companies/${companyId}`,
     method: 'get',
-    successSchema: companySchema,
+    successSchema: fullCompanySchema.or(emptyCompanySchema),
     errorSchema: basicError,
     headers
   });
 };
 
 export const changeCompanyData = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   data: Partial<CompanyChangeData>
 ) => {
   return await handleFetchingData({
     path: `/companies/${companyId}`,
     method: 'put',
-    successSchema: companySchema,
+    successSchema: fullCompanySchema,
     errorSchema: basicError,
     data
   });
 };
 
 export const changeBookingRules = async (
-  companyId: Company['id'],
+  companyId: FullCompany['id'],
   data: ChangeBookingRules
 ) => {
   return await handleFetchingData({
     path: `/companies/${companyId}/booking-rules`,
     method: 'put',
-    successSchema: companySchema,
+    successSchema: fullCompanySchema,
     errorSchema: basicError,
     data
   });

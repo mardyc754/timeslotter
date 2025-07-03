@@ -9,7 +9,7 @@ import { company } from '@/constants/queryKeys';
 import { changeBookingRules } from '@/api/company';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import type { BackendBasicErrorData } from '@/schemas/common';
 import {
   type ChangeBookingRules,
@@ -22,7 +22,7 @@ import { Textfield } from '@/components/molecules/form-fields';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type BookingRulesFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
@@ -41,7 +41,7 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
   } = methods;
 
   const mutation = useMutation<
-    Company,
+    FullCompany,
     ResponseError<BackendBasicErrorData>,
     ChangeBookingRules
   >({

@@ -13,6 +13,8 @@ import {
   Users
 } from 'lucide-react';
 
+import { useAuth } from '@/hooks/auth/useAuth';
+
 import { Button } from '@/components/atoms/buttons';
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
 import { Separator } from '@/components/ui/separator';
@@ -35,11 +37,11 @@ import { SidebarDropdown } from './SidebarDropdown';
 // here will be the sidebar item configuration
 const data = {
   navMain: [
-    {
-      title: 'Home',
-      url: '/',
-      icon: Home
-    },
+    // {
+    //   title: 'Home',
+    //   url: '/',
+    //   icon: Home
+    // },
     {
       title: 'Home page settings',
       url: '/general',
@@ -116,6 +118,8 @@ const data = {
 };
 
 export function AppSidebar() {
+  const { currentUser } = useAuth();
+
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
@@ -171,6 +175,7 @@ export function AppSidebar() {
               <Button
                 variant="outline"
                 className="w-full"
+                disabled={!currentUser?.company}
                 anchorProps={{
                   target: '_blank',
                   rel: 'noopener noreferrer'
