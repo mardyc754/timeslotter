@@ -35,7 +35,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
           </a>
         </SidebarMenuButton>
       </SidebarMenuItem>
-      {company?.name && (
+      {company && (
         <>
           <Separator />
           <SidebarMenuItem>

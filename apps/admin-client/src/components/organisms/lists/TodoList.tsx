@@ -22,7 +22,7 @@ export const TodoList = ({ companyData }: TodoListProps) => {
         title="Configure booking rules"
         description="Set up your booking rules, such as minimum and maximum working hours, cancellation policies,
         and more."
-        status={companyData?.bookingRules ? 'done' : 'todo'}
+        status={companyData?.bookingRules?.changed ? 'done' : 'todo'}
       />
     </div>
   );

@@ -9,7 +9,7 @@ import { company } from '@/constants/queryKeys';
 import { changeBookingRules } from '@/api/company';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
-import { FullCompany } from '@/schemas/api/company';
+import { Company } from '@/schemas/api/company';
 import type { BackendBasicErrorData } from '@/schemas/common';
 import {
   type ChangeBookingRules,
@@ -22,15 +22,23 @@ import { Textfield } from '@/components/molecules/form-fields';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type BookingRulesFormProps = {
-  companyData: FullCompany;
+  companyData: Company;
 };
 
 export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
   const queryClient = useQueryClient();
 
+  const { bookingRules } = companyData;
   const methods = useForm<ChangeBookingRules>({
     defaultValues: {
-      ...companyData.bookingRules
+      availableSlotOffset: bookingRules?.availableSlotOffset,
+      workingFrom: bookingRules?.workingFrom,
+      workingTo: bookingRules?.workingTo,
+      hoursWithoutFreeCancellation: bookingRules?.hoursWithoutFreeCancellation,
+      percentageToPayOnCancellation:
+        bookingRules?.percentageToPayOnCancellation,
+      addressRequired: bookingRules?.addressRequired ?? false,
+      maximumBookingDaysAhead: bookingRules?.maximumBookingDaysAhead
     },
     resolver: changeBookingRulesResolver
   });
@@ -41,19 +49,18 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
   } = methods;
 
   const mutation = useMutation<
-    FullCompany,
+    Company,
     ResponseError<BackendBasicErrorData>,
     ChangeBookingRules
   >({
     mutationFn: (data: ChangeBookingRules) =>
-      changeBookingRules(companyData.id, data), // TODO: make companyId dynamic
+      changeBookingRules(companyData.id, data),
     onSuccess: () => {
       return toast.promise(
         (async () => {
           await queryClient.invalidateQueries({
             queryKey: company.all
           });
-          // router.refresh();
         })(),
         {
           loading: 'Changing booking rules...',

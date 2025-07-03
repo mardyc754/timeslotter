@@ -1,4 +1,5 @@
 import {
+  Company,
   FullCompany,
   companySchema,
   emptyCompanySchema,
@@ -11,13 +12,9 @@ import { CompanyChangeData, CreateCompanyData } from '@/schemas/forms/company';
 import { handleFetchingData } from './handleFetchingData';
 
 export const getCompanyById = async (
-  companyId: FullCompany['id'] | undefined,
+  companyId: FullCompany['id'],
   headers?: Record<string, string | null>
 ) => {
-  if (!companyId) {
-    return null;
-  }
-
   return await handleFetchingData({
     path: `/companies/${companyId}`,
     method: 'get',
@@ -51,7 +48,7 @@ export const changeCompanyData = async (
 };
 
 export const changeBookingRules = async (
-  companyId: FullCompany['id'],
+  companyId: Company['id'],
   data: ChangeBookingRules
 ) => {
   return await handleFetchingData({

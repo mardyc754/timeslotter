@@ -1,12 +1,13 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-import { fetchCompanyData } from '@/server/prefetchCompanyData';
-
-import { redirectIfUnauthenticated } from '@/hooks/auth/redirectIfUnauthenticated';
+import { fetchUserData } from '@/server/prefetchUserData';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { BookingRulesForm } from '@/components/organisms/forms/BookingRulesForm';
+
+import { isAdminUser } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Change Booking Rules | Timeslotter',
@@ -14,14 +15,18 @@ export const metadata: Metadata = {
 };
 
 export default async function BookingRules() {
-  const { dehydratedState, companyData } = await fetchCompanyData(1); // TODO: Hardcoded ID for now, make it dynamic
+  const { dehydratedState, userData } = await fetchUserData();
 
-  await redirectIfUnauthenticated();
+  if (!isAdminUser(userData)) {
+    return redirect('/sign-in');
+  }
 
   return (
     <HydrationBoundary state={dehydratedState}>
       <WrapperWithHeading title="Booking Rules">
-        <BookingRulesForm companyData={companyData} />
+        {userData.company && (
+          <BookingRulesForm companyData={userData.company} />
+        )}
       </WrapperWithHeading>
     </HydrationBoundary>
   );

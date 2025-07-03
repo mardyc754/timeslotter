@@ -175,7 +175,7 @@ export function AppSidebar() {
               <Button
                 variant="outline"
                 className="w-full"
-                disabled={!currentUser?.company?.bookingRules}
+                disabled={!currentUser?.company}
                 anchorProps={{
                   target: '_blank',
                   rel: 'noopener noreferrer'

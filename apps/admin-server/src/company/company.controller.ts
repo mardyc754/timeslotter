@@ -55,7 +55,6 @@ export class CompanyController {
     body: CreateCompanyData,
     @User('id') managerId: Manager['id'] // Assuming managerId is the id of the user creating the company
   ) {
-    console.log('Creating company with user ID:', managerId);
     return await this.companyService.createCompany(body, managerId);
   }
 

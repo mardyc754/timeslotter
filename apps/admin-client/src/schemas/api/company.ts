@@ -12,7 +12,8 @@ export const bookingRulesSchema = z.object({
   hoursWithoutFreeCancellation: z.number().int(),
   percentageToPayOnCancellation: z.number().int(),
   addressRequired: z.boolean(),
-  maximumBookingDaysAhead: z.number().int()
+  maximumBookingDaysAhead: z.number().int(),
+  changed: z.boolean()
 });
 
 export const companySchema = z.object({

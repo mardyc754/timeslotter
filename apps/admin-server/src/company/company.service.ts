@@ -9,6 +9,8 @@ import { includeFullCompanyDetails } from '@/queries/serviceQuery';
 
 import { parseCompanyData } from '@/utils/companyUtils';
 
+import { defaultBookingRules } from './constants';
+
 @Injectable()
 export class CompanyService {
   constructor(private prisma: PrismaService) {}
@@ -65,6 +67,9 @@ export class CompanyService {
       await this.prisma.company.create({
         data: {
           ...data,
+          bookingRules: {
+            create: defaultBookingRules
+          },
           managers: {
             connect: { id: managerId }
           }
@@ -84,7 +89,7 @@ export class CompanyService {
     );
   }
 
-  public async changeBookingRules(data: Omit<BookingRules, 'id'>) {
+  public async changeBookingRules(data: Omit<BookingRules, 'id' | 'changed'>) {
     const { companyId, ...creationData } = data;
     return parseCompanyData(
       await this.prisma.company.update({
@@ -94,7 +99,7 @@ export class CompanyService {
             upsert: {
               where: { companyId: companyId },
               create: creationData,
-              update: creationData
+              update: { ...creationData, changed: true }
             }
           }
         },

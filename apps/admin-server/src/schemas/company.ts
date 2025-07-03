@@ -21,7 +21,11 @@ export const createCompanySchema = z.object({
   subdomain: z
     .string()
     .min(5, { message: 'Subdomain name is required' })
-    .max(50, { message: 'Subdomain name is too long' }),
+    .max(50, { message: 'Subdomain name is too long' })
+    .refine((value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value), {
+      message:
+        'Subdomain can only contain lowercase letters, numbers, and hyphens'
+    }),
   homepageMainTitle: z
     .string()
     .min(1, { message: 'Homepage main title is required' })
