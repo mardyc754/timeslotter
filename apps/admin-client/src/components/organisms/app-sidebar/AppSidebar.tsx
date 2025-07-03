@@ -13,6 +13,7 @@ import {
   Users
 } from 'lucide-react';
 
+import { Button } from '@/components/atoms/buttons';
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -21,8 +22,10 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
-  SidebarMenu
+  SidebarMenu,
+  SidebarSeparator
 } from '@/components/ui/sidebar';
 
 import { AppLogo } from './AppLogo';
@@ -38,12 +41,7 @@ const data = {
       icon: Home
     },
     {
-      title: 'Calendar',
-      url: '/calendar',
-      icon: Calendar
-    },
-    {
-      title: 'General settings',
+      title: 'Home page settings',
       url: '/general',
       icon: Store
     },
@@ -51,6 +49,36 @@ const data = {
       title: 'Booking rules',
       url: '/booking-rules',
       icon: CalendarCog
+    },
+    {
+      title: 'Notification settings',
+      url: '/notifications',
+      icon: MessageSquareDot,
+      // isActive: true,
+      items: [
+        {
+          title: 'Email notifications',
+          url: '/notifications/email',
+          Icon: Mail
+        },
+        {
+          title: 'SMS notifications',
+          url: '/notifications/sms',
+          Icon: MessageCircle
+        }
+      ]
+    },
+    {
+      title: 'Payments',
+      url: '/payments',
+      icon: Banknote
+    }
+  ],
+  serviceOptions: [
+    {
+      title: 'Calendar',
+      url: '/calendar',
+      icon: Calendar
     },
     {
       title: 'Services',
@@ -83,29 +111,6 @@ const data = {
       //     url: '/services/create'
       //   }
       // ]
-    },
-    {
-      title: 'Notification settings',
-      url: '/notifications',
-      icon: MessageSquareDot,
-      // isActive: true,
-      items: [
-        {
-          title: 'Email notifications',
-          url: '/notifications/email',
-          Icon: Mail
-        },
-        {
-          title: 'SMS notifications',
-          url: '/notifications/sms',
-          Icon: MessageCircle
-        }
-      ]
-    },
-    {
-      title: 'Payments',
-      url: '/payments',
-      icon: Banknote
     }
   ]
 };
@@ -119,7 +124,7 @@ export function AppSidebar() {
       <Separator />
       <SidebarContent>
         <SidebarGroup>
-          {/* <SidebarGroupLabel>Application</SidebarGroupLabel> */}
+          <SidebarGroupLabel>Page settings</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {data.navMain.map((item) =>
@@ -143,10 +148,43 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Reservation aspects settings</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {data.serviceOptions.map((item) => (
+                <SidebarButton
+                  key={item.title}
+                  title={item.title}
+                  url={item.url}
+                  icon={item.icon}
+                />
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarSeparator />
+        <SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>Preview</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <Button
+                variant="outline"
+                className="w-full"
+                anchorProps={{
+                  target: '_blank',
+                  rel: 'noopener noreferrer'
+                }}
+                // TODO: here instead of localhost, use the booking page URL from the config
+                href="http://localhost:3000"
+              >
+                Show booking page preview
+              </Button>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarGroup>
       </SidebarContent>
-      {/* <Separator /> */}
       <SidebarFooter>
-        {/* TODO: Get user from AuthProvider */}
         <UserDropdown />
       </SidebarFooter>
     </Sidebar>

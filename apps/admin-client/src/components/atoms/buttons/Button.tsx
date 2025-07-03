@@ -7,11 +7,18 @@ import { OptionalLink } from '../links';
 
 export type ButtonProps = {
   href?: string;
+  anchorProps?: React.AnchorHTMLAttributes<HTMLAnchorElement>;
 } & ShadcnButtonProps;
 
-const Button = ({ children, href, ref, ...props }: ButtonProps) => {
+const Button = ({
+  children,
+  href,
+  ref,
+  anchorProps,
+  ...props
+}: ButtonProps) => {
   return (
-    <OptionalLink href={href} passHref>
+    <OptionalLink href={href} passHref {...anchorProps}>
       <ShadcnButton ref={ref} {...props}>
         {children}
       </ShadcnButton>
