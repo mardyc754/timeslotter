@@ -17,11 +17,12 @@ export const bookingRulesSchema = z.object({
 
 export const companySchema = z.object({
   id: z.number().int(),
+  subdomain: z.string(),
   name: z.string(),
   phone: z.string(),
   email: z.string().email(),
-  homepageMainTitle: z.string().nullable(),
-  homepageSubTitle: z.string().nullable(),
+  homepageMainTitle: z.string(),
+  homepageSubTitle: z.string(),
   bookingRules: bookingRulesSchema.nullable()
 });
 

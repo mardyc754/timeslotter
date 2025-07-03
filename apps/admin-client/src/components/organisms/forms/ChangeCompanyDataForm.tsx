@@ -9,7 +9,7 @@ import { company } from '@/constants/queryKeys';
 import { changeCompanyData } from '@/api/company';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
-import type { FullCompany } from '@/schemas/api/company';
+import type { Company } from '@/schemas/api/company';
 import type { BackendBasicErrorData } from '@/schemas/common';
 import {
   CompanyChangeData,
@@ -22,16 +22,17 @@ import { Textfield } from '@/components/molecules/form-fields';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type ChangeCompanyDataFormProps = {
-  companyData: FullCompany;
+  companyData: Company;
 };
 
-export const CompanyInfoForm = ({
+export const ChangeCompanyDataForm = ({
   companyData
 }: ChangeCompanyDataFormProps) => {
   const queryClient = useQueryClient();
 
   const methods = useForm<CompanyChangeData>({
     defaultValues: {
+      subdomain: companyData.subdomain,
       name: companyData.name,
       phone: companyData.phone,
       email: companyData.email,
@@ -47,7 +48,7 @@ export const CompanyInfoForm = ({
   } = methods;
 
   const mutation = useMutation<
-    FullCompany,
+    Company,
     ResponseError<BackendBasicErrorData>,
     CompanyChangeData
   >({
@@ -59,6 +60,7 @@ export const CompanyInfoForm = ({
           await queryClient.invalidateQueries({
             queryKey: company.all
           });
+
           // router.refresh();
         })(),
         {
@@ -92,6 +94,13 @@ export const CompanyInfoForm = ({
               name="name"
               placeholder="Company Name"
               errorLabel={errors.name?.message}
+            />
+            <Textfield
+              label="Subdomain name"
+              name="subdomain"
+              placeholder="Subdomain name"
+              disabled
+              // description="This will be used as a subdomain for your company. It must be unique and it can be set only once."
             />
             <PhoneNumberInput
               label="Phone Number"

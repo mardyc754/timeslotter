@@ -1,22 +1,25 @@
 import { PassportStrategy } from '@nestjs/passport';
+import { Manager } from '@prisma/admin-client';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
-import { GoogleUser } from '@/schemas/auth';
+import { JwtPayload } from '../types';
 
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   constructor() {
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
-        (req) => req?.cookies?.authToken || null // extract the cookies from the request
+        (req) => req?.cookies?.adminAuthToken || null // extract the cookies from the request
       ]),
       ignoreExpiration: false, // if the cookie is expired, an exception will be thrown
       secretOrKey: process.env.JWT_SECRET // the JWT Secret that will be used to check the integrity and authenticity of the token
     });
   }
 
-  async validate(
-    payload: Pick<GoogleUser, 'email' | 'firstName' | 'lastName'>
-  ) {
-    return payload; // any other validation on the payload if needed
+  async validate(payload: Pick<Manager, 'id' | 'email' | 'companyId'>) {
+    return {
+      id: payload.id,
+      email: payload.email,
+      companyId: payload.companyId
+    } satisfies JwtPayload;
   }
 }

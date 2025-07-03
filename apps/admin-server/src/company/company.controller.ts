@@ -1,19 +1,25 @@
+import { User } from '@/auth/decorators/user.decorator';
+import { JwtGuard } from '@/auth/guards/jwt.guard';
 import {
   Body,
   Controller,
   Get,
   Param,
   ParseIntPipe,
-  Put
+  Post,
+  Put,
+  UseGuards
 } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
+import { Company, Manager } from '@prisma/admin-client';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
   ChangeBookingRules,
   CompanyChangeData,
-  companyChangeDataSchema
+  CreateCompanyData,
+  companyChangeDataSchema,
+  createCompanySchema
 } from '@/schemas/company';
 
 import { CompanyService } from './company.service';
@@ -34,7 +40,27 @@ export class CompanyController {
     return company;
   }
 
+  @Get('subdomain/:subdomain')
+  async getCompanyBySubdomain(
+    @Param('subdomain') subdomain: Company['subdomain']
+  ) {
+    const company = await this.companyService.getCompanyBySubdomain(subdomain);
+    return company;
+  }
+
+  @Post()
+  @UseGuards(JwtGuard)
+  async createCompany(
+    @Body(new ZodValidationPipe(createCompanySchema))
+    body: CreateCompanyData,
+    @User('id') managerId: Manager['id'] // Assuming managerId is the id of the user creating the company
+  ) {
+    console.log('Creating company with user ID:', managerId);
+    return await this.companyService.createCompany(body, managerId);
+  }
+
   @Put(':id')
+  @UseGuards(JwtGuard)
   async changeCompanyData(
     @Param('id', ParseIntPipe) id: Company['id'],
     @Body(new ZodValidationPipe(companyChangeDataSchema))

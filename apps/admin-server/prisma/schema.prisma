@@ -38,6 +38,7 @@ model Company {
   email                         String                        @db.VarChar(40)
   homepageMainTitle             String?                       @db.VarChar(100)
   homepageSubTitle              String?                       @db.VarChar(100)
+  subdomain                     String                        @db.VarChar(50) @unique
   managers                      Manager[]
   bookingRules                  BookingRules?
   emailServerConfig             EmailServerConfig?

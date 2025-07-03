@@ -40,7 +40,7 @@ export class AuthService {
     res.cookie(
       'adminAuthToken',
       this.jwtService.sign({
-        userId: user.id,
+        id: user.id,
         email: user.email,
         role,
         companyId: user.companyId
@@ -163,7 +163,7 @@ export class AuthService {
       req.cookies.adminAuthToken
     ) as JwtPayload;
 
-    const { userId, role } = decoded;
+    const { id: userId, role } = decoded;
 
     const user = await this.prismaService.manager.findUnique({
       where: { id: userId },
@@ -209,12 +209,12 @@ export class AuthService {
       req.cookies.adminAuthToken
     ) as JwtPayload;
 
-    const { userId, role } = decoded;
+    const { id, role } = decoded;
 
     const { firstName, lastName, phone } = data;
 
     const user = await this.prismaService.manager.update({
-      where: { id: userId },
+      where: { id },
       data: {
         firstName,
         lastName,

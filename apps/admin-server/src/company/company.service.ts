@@ -3,6 +3,8 @@ import { BookingRules, Company, Manager } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
 
+import { CreateCompanyData } from '@/schemas/company';
+
 import { includeFullCompanyDetails } from '@/queries/serviceQuery';
 
 import { parseCompanyData } from '@/utils/companyUtils';
@@ -46,7 +48,33 @@ export class CompanyService {
     );
   }
 
-  public async changeCompanyData(data: Company) {
+  public async getCompanyBySubdomain(subdomain: Company['subdomain']) {
+    return parseCompanyData(
+      await this.prisma.company.findUnique({
+        where: { subdomain },
+        ...includeFullCompanyDetails
+      })
+    );
+  }
+
+  public async createCompany(
+    data: CreateCompanyData,
+    managerId: Manager['id']
+  ) {
+    return parseCompanyData(
+      await this.prisma.company.create({
+        data: {
+          ...data,
+          managers: {
+            connect: { id: managerId }
+          }
+        },
+        ...includeFullCompanyDetails
+      })
+    );
+  }
+
+  public async changeCompanyData(data: Partial<Omit<Company, 'subdomain'>>) {
     return parseCompanyData(
       await this.prisma.company.update({
         where: { id: data.id },

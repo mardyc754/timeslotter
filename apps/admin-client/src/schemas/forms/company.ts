@@ -1,22 +1,32 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
-const companyChangeDataSchema = z.object({
+const createCompanySchema = z.object({
   name: z.string().min(1, { message: 'Company name is required' }),
   phone: z
     .string()
     .min(9, { message: 'Phone number must have at least 9 digits' })
     .max(15, { message: 'Phone number is too long' }),
   email: z.string().email(),
+  subdomain: z
+    .string()
+    .min(5, { message: 'Subdomain name is required' })
+    .max(50, { message: 'Subdomain name is too long' }),
   homepageMainTitle: z
     .string()
     .min(1, { message: 'Homepage main title is required' })
-    .max(100, { message: 'Homepage main title is too long' })
-    .nullable(),
+    .max(100, { message: 'Homepage main title is too long' }),
   homepageSubTitle: z
     .string()
     .max(100, { message: 'Homepage sub title is too long' })
-    .nullable()
+});
+
+export type CreateCompanyData = z.infer<typeof createCompanySchema>;
+export const createCompanyResolver = zodResolver(createCompanySchema);
+
+const companyChangeDataSchema = createCompanySchema.partial({
+  homepageMainTitle: true,
+  homepageSubTitle: true
 });
 
 export type CompanyChangeData = z.infer<typeof companyChangeDataSchema>;

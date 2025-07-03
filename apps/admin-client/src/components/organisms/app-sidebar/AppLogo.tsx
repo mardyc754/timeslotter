@@ -2,7 +2,9 @@
 
 import { GalleryVerticalEnd, Store } from 'lucide-react';
 
-import { useAuth } from '@/hooks/auth/useAuth';
+import { Company } from '@/schemas/api/company';
+
+import { useCompany } from '@/hooks/company/companyQueries';
 
 import { Separator } from '@/components/ui/separator';
 import {
@@ -11,8 +13,12 @@ import {
   SidebarMenuItem
 } from '@/components/ui/sidebar';
 
-export const AppLogo = () => {
-  const { currentUser } = useAuth();
+type AppLogoProps = {
+  companyData?: Company | null;
+};
+
+export const AppLogo = ({ companyData }: AppLogoProps) => {
+  const { data: company } = useCompany(companyData?.id);
 
   return (
     <SidebarMenu>
@@ -29,7 +35,7 @@ export const AppLogo = () => {
           </a>
         </SidebarMenuButton>
       </SidebarMenuItem>
-      {currentUser?.company?.name && (
+      {company?.name && (
         <>
           <Separator />
           <SidebarMenuItem>
@@ -40,7 +46,7 @@ export const AppLogo = () => {
                   <Store className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="">{currentUser.company.name}</span>
+                  <span className="">{company.name}</span>
                 </div>
               </a>
             </SidebarMenuButton>

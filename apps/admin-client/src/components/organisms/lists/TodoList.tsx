@@ -13,8 +13,8 @@ export const TodoList = ({ companyData }: TodoListProps) => {
       <TodoListLink
         href="/general"
         title="Configure general settings"
-        description="Configure your company settings, such as name, address, and contact information. Also
-        , configure the appearance settings, such as colors, logo and home page content."
+        description="Configure your company settings, such as name, address, and contact information. Also,
+         configure the appearance settings, such as colors, logo and home page content."
         status={companyData ? 'done' : 'todo'}
       />
       <TodoListLink

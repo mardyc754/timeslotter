@@ -99,7 +99,7 @@ export const service = {
 
 export const company = {
   all: ['companies'] as const,
-  find: (id: number) => [...company.all, { id }] as const
+  find: (id: number | undefined) => [...company.all, { id }] as const
 };
 
 export const emailNotificationEvent = {

@@ -6,8 +6,6 @@ import { user as userQueryKey } from '@/constants/queryKeys';
 
 import { getCurrentUser } from '@/api/auth';
 
-import type { AdminUser, AuthenticatedUser } from '@/schemas/api/auth';
-
 import { isAuthenticated } from '@/utils/userUtils';
 
 export const useAuth = (redirectIfUnauthenticated = false) => {

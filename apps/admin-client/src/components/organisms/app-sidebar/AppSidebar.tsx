@@ -123,7 +123,7 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <AppLogo />
+        <AppLogo companyData={currentUser?.company} />
       </SidebarHeader>
       <Separator />
       <SidebarContent>
@@ -175,7 +175,7 @@ export function AppSidebar() {
               <Button
                 variant="outline"
                 className="w-full"
-                disabled={!currentUser?.company}
+                disabled={!currentUser?.company?.bookingRules}
                 anchorProps={{
                   target: '_blank',
                   rel: 'noopener noreferrer'
