@@ -2,7 +2,9 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { fetchDataForServicePage } from '@/server/prefetchServiceData';
+import { fetchDataForServicePage } from '@/server/service';
+
+import { redirectIfUnauthenticated } from '@/hooks/auth/redirectIfUnauthenticated';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ChangeServiceDataForm } from '@/components/organisms/forms/ChangeServiceDataForm';
@@ -17,11 +19,13 @@ export const metadata: Metadata = {
 const ChangeServiceDataPage = async ({
   params
 }: PageProps<{ id: string }, { currentStep: string }>) => {
+  await redirectIfUnauthenticated();
+
   const {
     dehydratedState,
     singleServiceData: data,
     allServiceData
-  } = await fetchDataForServicePage(parseInt(await params.id));
+  } = await fetchDataForServicePage(parseInt((await params).id));
 
   if (!data) {
     return notFound();

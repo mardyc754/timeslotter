@@ -34,12 +34,13 @@ export const login = async (data: LoginData) => {
   });
 };
 
-export const getCurrentUser = async () => {
+export const getCurrentUser = async (headers?: Record<string, string>) => {
   return await handleFetchingData({
     path: '/auth/user',
     method: 'get',
     successSchema: userSchema,
-    errorSchema: basicError
+    errorSchema: basicError,
+    headers
   });
 };
 

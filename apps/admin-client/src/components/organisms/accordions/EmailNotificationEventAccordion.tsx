@@ -1,3 +1,5 @@
+'use client';
+
 import { FullCompany } from '@/schemas/api/company';
 
 import { useEmailNotificationEvent } from '@/hooks/email-notifcation/emailNotificationQueries';

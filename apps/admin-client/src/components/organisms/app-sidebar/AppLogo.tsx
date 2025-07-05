@@ -35,7 +35,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
           </a>
         </SidebarMenuButton>
       </SidebarMenuItem>
-      {company && (
+      {companyData && (
         <>
           <Separator />
           <SidebarMenuItem>
@@ -46,7 +46,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
                   <Store className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="">{company.name}</span>
+                  <span className="">{company?.name ?? companyData.name}</span>
                 </div>
               </a>
             </SidebarMenuButton>

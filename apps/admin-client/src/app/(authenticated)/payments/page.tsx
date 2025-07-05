@@ -1,10 +1,12 @@
-import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-import { fetchCompanyData } from '@/server/prefetchCompanyData';
+import { getCurrentUserAndCompanySsr } from '@/server/company';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { PaymentGatewayConfigForm } from '@/components/organisms/forms/PaymentGatewayConfigForm';
+
+import { isAdminUser } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Payment Gateway Settings | Timeslotter',
@@ -13,18 +15,16 @@ export const metadata: Metadata = {
 };
 
 const PaymentSettingsPage = async () => {
-  const { dehydratedState, companyData } = await fetchCompanyData(1); // TODO: Hardcoded ID for now, make it dynamic
+  const { companyData, userData } = await getCurrentUserAndCompanySsr();
 
-  // if (!isAdminUser(userData)) {
-  //   return redirect('/sign-in');
-  // }
+  if (!isAdminUser(userData)) {
+    return redirect('/sign-in');
+  }
 
   return (
-    <HydrationBoundary state={dehydratedState}>
-      <WrapperWithHeading title="Payment gateway settings">
-        <PaymentGatewayConfigForm companyData={companyData} />
-      </WrapperWithHeading>
-    </HydrationBoundary>
+    <WrapperWithHeading title="Payment gateway settings">
+      <PaymentGatewayConfigForm companyData={companyData} />
+    </WrapperWithHeading>
   );
 };
 

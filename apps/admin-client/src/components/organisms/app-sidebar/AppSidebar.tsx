@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Banknote,
   Calendar,
@@ -12,6 +10,9 @@ import {
   Store,
   Users
 } from 'lucide-react';
+
+import { AdminUser } from '@/schemas/api/auth';
+import { Company } from '@/schemas/api/company';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
@@ -117,13 +118,16 @@ const data = {
   ]
 };
 
-export function AppSidebar() {
-  const { currentUser } = useAuth();
+type AppSidebarProps = {
+  companyData: Company | null;
+  userData: AdminUser;
+};
 
+export function AppSidebar({ companyData, userData }: AppSidebarProps) {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <AppLogo companyData={currentUser?.company} />
+        <AppLogo companyData={companyData} />
       </SidebarHeader>
       <Separator />
       <SidebarContent>
@@ -175,12 +179,12 @@ export function AppSidebar() {
               <Button
                 variant="outline"
                 className="w-full"
-                disabled={!currentUser?.company}
+                disabled={!companyData}
                 anchorProps={{
                   target: '_blank',
                   rel: 'noopener noreferrer'
                 }}
-                href={`http://${currentUser?.company?.subdomain}.localhost:3000`}
+                href={`http://${companyData?.subdomain}.localhost:3000`}
               >
                 Show booking page preview
               </Button>
@@ -189,7 +193,7 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <UserDropdown />
+        <UserDropdown userData={userData} />
       </SidebarFooter>
     </Sidebar>
   );

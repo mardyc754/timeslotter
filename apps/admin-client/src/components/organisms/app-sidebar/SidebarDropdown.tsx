@@ -1,5 +1,3 @@
-'use client';
-
 import { ChevronRight, LucideIcon } from 'lucide-react';
 
 import {
