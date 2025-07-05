@@ -1,10 +1,16 @@
 import { cn } from '@/lib/shadcn';
 
+import type { Company } from '@/schemas/api/company';
+
 import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 import { Logo } from '@/components/atoms/logo';
 import { NavbarButtons } from '@/components/molecules';
 
-const Navbar = () => {
+type NavbarProps = {
+  companyData: Company;
+};
+
+const Navbar = ({ companyData }: NavbarProps) => {
   // const { isMobile } = useMobileCheck();
 
   return (
@@ -16,7 +22,7 @@ const Navbar = () => {
         // )}
         className={cn('flex', 'w-1/2')}
       >
-        <Logo />
+        <Logo data={companyData} />
       </div>
 
       {/* <nav className={cn(!isMobile && 'flex w-3/4 items-end lg:w-1/2')}> */}

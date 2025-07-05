@@ -2,10 +2,13 @@ import { config, library } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Toaster } from 'react-hot-toast';
 
 import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
+
+import { getCurrentCompany } from '@/api/company';
 
 import { Footer, Navbar } from '@/components/organisms/layout';
 
@@ -22,7 +25,12 @@ export const metadata: Metadata = {
   description: 'Professional cleaning services'
 };
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+const RootLayout = async ({ children }: { children: React.ReactNode }) => {
+  const companyData = await getCurrentCompany({
+    Cookie: (await headers()).get('cookie'),
+    'x-ssr-origin': (await headers()).get('host') ?? ''
+  });
+
   return (
     <html
       lang="en"
@@ -57,11 +65,11 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           />
           {/* <ClientProviders isSsrMobile={isSsrMobile}> */}
           <ClientProviders isSsrMobile={false}>
-            <Navbar />
+            <Navbar companyData={companyData} />
             <main className="flex min-h-screen flex-col bg-background">
               {children}
             </main>
-            <Footer />
+            <Footer companyData={companyData} />
           </ClientProviders>
         </Providers>
       </body>

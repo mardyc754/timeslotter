@@ -8,8 +8,6 @@ export function extractSubdomainFromHeaders(
     headers['x-ssr-origin'] || headers['origin'] || headers['referer'];
   if (!origin) return undefined;
 
-  console.log('Origin:', origin);
-
   const protocol = /^https?:\/\//i;
   if (protocol.test(origin)) {
     // Remove protocol (http:// or https://)

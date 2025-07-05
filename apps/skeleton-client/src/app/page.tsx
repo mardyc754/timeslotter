@@ -1,10 +1,13 @@
 import { HydrationBoundary } from '@tanstack/react-query';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchCompanyAndUserData } from '@/server/home';
 
+import { getCurrentCompany } from '@/api/company';
 import { getAllServices } from '@/api/services';
 
+import type { Company } from '@/schemas/api/company';
 import type { Service } from '@/schemas/api/services';
 
 import { HeroSection } from '@/components/organisms/layout';
@@ -22,16 +25,25 @@ const Home = async () => {
     return redirect('/employee/profile');
   }
 
-  let data: Service[] = [];
+  let serviceData: Service[] = [];
+  let companyData: Company | null = null;
   try {
-    data = await getAllServices({ primaryOnly: true });
+    [serviceData, companyData] = await Promise.all([
+      getAllServices({ primaryOnly: true }),
+      getCurrentCompany({
+        'x-ssr-origin': (await headers()).get('host') ?? ''
+      })
+    ]);
   } catch (error) {
-    data = [];
+    serviceData = [];
+    companyData = null;
   }
 
   return (
     <HydrationBoundary state={dehydratedState}>
-      <HeroSection services={data} />
+      {companyData && (
+        <HeroSection services={serviceData} companyData={companyData} />
+      )}
     </HydrationBoundary>
   );
 };

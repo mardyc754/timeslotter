@@ -1,6 +1,6 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
 
-import { fetchCompanyQuery, prefetchCompanyQuery } from './company';
+import { prefetchCompanyQuery } from './company';
 import { fetchUserQuery, prefetchUserQuery } from './prefetchUserData';
 
 export const fetchCompanyAndUserData = async () => {
@@ -12,15 +12,15 @@ export const fetchCompanyAndUserData = async () => {
     }
   });
 
-  const [userData, companyData] = await Promise.all([
-    fetchUserQuery(client),
-    fetchCompanyQuery(client)
+  const [userData] = await Promise.all([
+    fetchUserQuery(client)
+    // fetchCompanyQuery(client)
   ]);
 
   return {
     dehydratedState: dehydrate(client),
-    userData,
-    companyData
+    userData
+    // companyData
   };
 };
 

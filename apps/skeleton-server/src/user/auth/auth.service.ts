@@ -42,6 +42,10 @@ export class AuthService {
 
     const cookieOptions: CookieOptions = {
       httpOnly: true,
+      // domain: 'awesomecompany.localhost',
+      path: '/',
+      sameSite: 'none',
+      secure: true, // set to true in production
       expires: new Date(expirationDateInMilliseconds)
     };
 
@@ -172,10 +176,10 @@ export class AuthService {
   }
 
   async getCurrentUser(req: Request) {
+    console.log('getCurrentUser called', req.cookies.authToken);
     const decoded = this.jwtService.decode(req.cookies.authToken) as JwtPayload;
 
     const { userId, role } = decoded;
-
     let user: Client | Omit<Employee, 'password'> | null = null;
 
     if (role === UserRole.CLIENT) {

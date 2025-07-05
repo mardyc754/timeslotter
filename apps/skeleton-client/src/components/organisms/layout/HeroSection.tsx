@@ -3,10 +3,9 @@
 // import Image from 'next/image';
 import { useMemo, useState } from 'react';
 
+import type { Company } from '@/schemas/api/company';
 // import HeroSectionImage from '@/assets/living_room.jpg';
 import type { Service } from '@/schemas/api/services';
-
-import { useCompany } from '@/hooks/company/useCompany';
 
 import { Button } from '@/components/atoms/buttons';
 import { Heading1 } from '@/components/atoms/typography/headings';
@@ -15,16 +14,16 @@ import { Dropdown } from '@/components/molecules/form-fields';
 
 type HeroSectionProps = {
   services: Service[];
+  companyData: Company;
 };
 
-const HeroSection = ({ services }: HeroSectionProps) => {
+const HeroSection = ({ services, companyData }: HeroSectionProps) => {
   const options = useMemo(
     () => services.map(({ id, name }) => ({ id, name })),
     [services]
   );
 
   const [selectedValue, setSelectedValue] = useState(options[0]);
-  const { data: companyData } = useCompany(1);
 
   return (
     <div className="position-relative bg-hero-pattern flex flex-1 flex-col bg-transparent p-0 shadow-md">
