@@ -1,7 +1,7 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import { redirect } from 'next/navigation';
 
-import { fetchUserData } from '@/server/app-router/prefetchUserData';
+import { fetchCompanyAndUserData } from '@/server/home';
 
 import { getAllServices } from '@/api/services';
 
@@ -12,13 +12,13 @@ import { HeroSection } from '@/components/organisms/layout';
 import { isClientUser, isEmployeeUser } from '@/utils/userUtils';
 
 const Home = async () => {
-  const fetchedData = await fetchUserData();
+  const { dehydratedState, userData } = await fetchCompanyAndUserData();
 
-  if (isClientUser(fetchedData.userData)) {
+  if (isClientUser(userData)) {
     return redirect('/client/profile');
   }
 
-  if (isEmployeeUser(fetchedData.userData)) {
+  if (isEmployeeUser(userData)) {
     return redirect('/employee/profile');
   }
 
@@ -30,7 +30,7 @@ const Home = async () => {
   }
 
   return (
-    <HydrationBoundary state={fetchedData.dehydratedState}>
+    <HydrationBoundary state={dehydratedState}>
       <HeroSection services={data} />
     </HydrationBoundary>
   );

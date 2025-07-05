@@ -3,6 +3,7 @@ import { SkeletonJwtGuard } from '@/user/auth/guards/skeleton-jwt.guard';
 import {
   Controller,
   Get,
+  Headers,
   Param,
   ParseIntPipe,
   Put,
@@ -26,7 +27,10 @@ export class VisitPartController {
 
   @Put(':id/cancel')
   @Roles(UserRole.EMPLOYEE)
-  async cancelVisitPart(@Param('id', ParseIntPipe) id: VisitPart['id']) {
-    return await this.visitPartService.cancelVisitPart(id);
+  async cancelVisitPart(
+    @Param('id', ParseIntPipe) id: VisitPart['id'],
+    @Headers() headers: Record<string, string>
+  ) {
+    return await this.visitPartService.cancelVisitPart(id, headers);
   }
 }

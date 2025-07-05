@@ -1,6 +1,13 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  UseGuards
+} from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 
+import { CompanyGuard } from './guards/company.guard';
 import { SkeletonCompanyService } from './skeleton-company.service';
 import { SkeletonStripeService } from './stripe.service';
 
@@ -11,9 +18,20 @@ export class SkeletonController {
     private readonly skeletonStripeService: SkeletonStripeService
   ) {}
 
+  @UseGuards(CompanyGuard)
   @Get('companies/:id')
   async getCompanyById(@Param('id', ParseIntPipe) id: Company['id']) {
     return await this.skeletonCompanyService.getCompanyByUserId(id);
+  }
+
+  @UseGuards(CompanyGuard)
+  @Get('companies/subdomain/:subdomain')
+  async getCompanyBySubdomain(
+    @Param('subdomain') subdomain: Company['subdomain']
+  ) {
+    const company =
+      await this.skeletonCompanyService.getCompanyBySubdomain(subdomain);
+    return company;
   }
 
   @Get('stripe-gateway-config/:id')

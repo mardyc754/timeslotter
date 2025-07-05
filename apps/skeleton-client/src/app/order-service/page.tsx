@@ -1,7 +1,7 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import Link from 'next/link';
 
-import { prefetchUserData } from '@/server/app-router/prefetchUserData';
+import { prefetchCompanyAndUserData } from '@/server/home';
 
 import { getAllServices } from '@/api/services';
 
@@ -10,7 +10,7 @@ import type { Service } from '@/schemas/api/services';
 import { Heading1 } from '@/components/atoms/typography/headings';
 
 const OrderServicePage = async () => {
-  const { dehydratedState } = await prefetchUserData();
+  const { dehydratedState } = await prefetchCompanyAndUserData();
   let data: Service[] = [];
   try {
     data = await getAllServices({ primaryOnly: true });

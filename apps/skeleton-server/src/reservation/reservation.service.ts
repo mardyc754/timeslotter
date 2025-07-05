@@ -180,7 +180,10 @@ export class ReservationService {
    * @param data
    * @returns
    */
-  public async createReservation(data: ReservationCreationData) {
+  public async createReservation(
+    data: ReservationCreationData,
+    headers: Record<string, string>
+  ) {
     const allPendingVisits = (
       await this.getAllPendingReservations(data)
     ).flatMap((reservation) => reservation.visits);
@@ -290,7 +293,7 @@ export class ReservationService {
       ...createdReservationData
     } = createdReservation;
 
-    const company = await this.companyService.getCompanyById(1);
+    const company = await this.companyService.getCompanyFromSubdomain(headers);
 
     this.eventEmitter.emit(
       reservationEvent.created,
@@ -315,7 +318,10 @@ export class ReservationService {
     };
   }
 
-  public async cancelReservation(name: Reservation['name']) {
+  public async cancelReservation(
+    name: Reservation['name'],
+    headers: Record<string, string>
+  ) {
     // return await this.prisma.$transaction(async (tx) => {
     const oldReservation = await this.getReservationByName(name);
     if (!oldReservation) {
@@ -380,7 +386,8 @@ export class ReservationService {
     const { client: clientData, ...canceledReservationData } =
       canceledReservation;
 
-    const companyData = await this.companyService.getCompanyById(1);
+    const companyData =
+      await this.companyService.getCompanyFromSubdomain(headers);
 
     this.eventEmitter.emit(
       reservationEvent.cancelled,
@@ -396,7 +403,8 @@ export class ReservationService {
 
   public async confirmReservation(
     reservationName: Reservation['name'],
-    employeeId: Employee['id']
+    employeeId: Employee['id'],
+    headers: Record<string, string>
   ) {
     await this.prisma.visitPart.updateMany({
       where: {
@@ -418,7 +426,8 @@ export class ReservationService {
 
     const { client: clientData, ...reservationData } = reservation;
 
-    const companyData = await this.companyService.getCompanyById(1);
+    const companyData =
+      await this.companyService.getCompanyFromSubdomain(headers);
 
     this.eventEmitter.emit(
       reservationEvent.confirmed,

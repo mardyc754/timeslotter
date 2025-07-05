@@ -3,6 +3,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   HttpCode,
   Param,
   ParseBoolPipe,
@@ -250,7 +251,10 @@ export class AdminController {
   }
 
   @Put('visit-parts/:id/cancel')
-  async cancelVisitPart(@Param('id', ParseIntPipe) id: VisitPart['id']) {
-    return await this.adminVisitPartService.cancelVisitPart(id);
+  async cancelVisitPart(
+    @Param('id', ParseIntPipe) id: VisitPart['id'],
+    @Headers() headers: Record<string, string>
+  ) {
+    return await this.adminVisitPartService.cancelVisitPart(id, headers);
   }
 }

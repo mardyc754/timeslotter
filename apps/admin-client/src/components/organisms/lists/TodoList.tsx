@@ -9,7 +9,7 @@ type TodoListProps = {
 export const TodoList = ({ companyData }: TodoListProps) => {
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-2xl font-bold">Todo List</h2>
+      <h2 className="text-2xl font-bold">First steps</h2>
       <TodoListLink
         href="/general"
         title="Configure general settings"

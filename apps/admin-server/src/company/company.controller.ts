@@ -40,14 +40,6 @@ export class CompanyController {
     return company;
   }
 
-  @Get('subdomain/:subdomain')
-  async getCompanyBySubdomain(
-    @Param('subdomain') subdomain: Company['subdomain']
-  ) {
-    const company = await this.companyService.getCompanyBySubdomain(subdomain);
-    return company;
-  }
-
   @Post()
   @UseGuards(JwtGuard)
   async createCompany(

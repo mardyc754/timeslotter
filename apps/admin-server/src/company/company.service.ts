@@ -50,15 +50,6 @@ export class CompanyService {
     );
   }
 
-  public async getCompanyBySubdomain(subdomain: Company['subdomain']) {
-    return parseCompanyData(
-      await this.prisma.company.findUnique({
-        where: { subdomain },
-        ...includeFullCompanyDetails
-      })
-    );
-  }
-
   public async createCompany(
     data: CreateCompanyData,
     managerId: Manager['id']

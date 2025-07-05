@@ -59,7 +59,10 @@ export class VisitService {
     return visit;
   }
 
-  public async changeVisitData(data: ChangeVisitData & { id: Visit['id'] }) {
+  public async changeVisitData(
+    data: ChangeVisitData & { id: Visit['id'] },
+    headers: Record<string, string>
+  ) {
     const { id, startDate } = data;
 
     const { oldVisit, newVisit, clientData, companyData } =
@@ -141,7 +144,8 @@ export class VisitService {
         });
 
         const { client: clientData } = visit.reservation;
-        const company = await this.companyService.getCompanyById(1);
+        const company =
+          await this.companyService.getCompanyFromSubdomain(headers);
 
         return { oldVisit, newVisit: visit, companyData: company, clientData };
       });
@@ -160,7 +164,7 @@ export class VisitService {
     return newVisit;
   }
 
-  public async cancelVisit(id: Visit['id']) {
+  public async cancelVisit(id: Visit['id'], headers: Record<string, string>) {
     const oldVisit = await this.prisma.visit.findUnique({
       where: { id },
       include: {
@@ -219,7 +223,7 @@ export class VisitService {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { reservation, ...cancelledVisitData } = cancelledVisit;
 
-    const company = await this.companyService.getCompanyById(1);
+    const company = await this.companyService.getCompanyFromSubdomain(headers);
 
     this.eventEmitter.emit(
       visitEvent.cancelled,

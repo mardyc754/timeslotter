@@ -22,4 +22,11 @@ export class SkeletonCompanyService {
       ...includeFullCompanyDetails
     });
   }
+
+  public async getCompanyBySubdomain(subdomain: Company['subdomain']) {
+    return await this.prisma.company.findUnique({
+      where: { subdomain },
+      ...includeFullCompanyDetails
+    });
+  }
 }

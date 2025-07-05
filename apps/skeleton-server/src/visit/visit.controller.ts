@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   Param,
   ParseIntPipe,
   Put
@@ -26,16 +27,23 @@ export class VisitController {
   @Put(':id')
   async changeVisitData(
     @Param('id', ParseIntPipe) id: Visit['id'],
-    @Body(new ZodValidationPipe(changeVisitDataSchema)) body: ChangeVisitData
+    @Body(new ZodValidationPipe(changeVisitDataSchema)) body: ChangeVisitData,
+    @Headers() headers: Record<string, string>
   ) {
-    return await this.visitService.changeVisitData({
-      ...body,
-      id
-    });
+    return await this.visitService.changeVisitData(
+      {
+        ...body,
+        id
+      },
+      headers
+    );
   }
 
   @Put(':id/cancel')
-  async cancelVisit(@Param('id', ParseIntPipe) id: Visit['id']) {
-    return await this.visitService.cancelVisit(id);
+  async cancelVisit(
+    @Param('id', ParseIntPipe) id: Visit['id'],
+    @Headers() headers: Record<string, string>
+  ) {
+    return await this.visitService.cancelVisit(id, headers);
   }
 }

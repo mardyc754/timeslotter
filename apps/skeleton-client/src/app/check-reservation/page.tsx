@@ -1,7 +1,7 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
-import { getServerSideUserData } from '@/server/app-router/prefetchUserData';
+import { prefetchCompanyAndUserData } from '@/server/home';
 
 import { Heading1 } from '@/components/atoms/typography/headings';
 import { FindReservationForm } from '@/components/organisms/forms/FindReservationForm';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const CheckReservationPage = async () => {
-  const { dehydratedState } = await getServerSideUserData();
+  const { dehydratedState } = await prefetchCompanyAndUserData();
 
   return (
     <HydrationBoundary state={dehydratedState}>

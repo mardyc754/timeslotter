@@ -1,7 +1,7 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
-import { getServerSideUserData } from '@/server/app-router/prefetchUserData';
+import { prefetchCompanyAndUserData } from '@/server/home';
 
 import { Button } from '@/components/atoms/buttons';
 import { ResultPageWrapper } from '@/components/template/ResultPageWrapper';
@@ -20,7 +20,7 @@ type SuccessPageProps = PageProps<
 >;
 
 const Success = async ({ searchParams }: SuccessPageProps) => {
-  const { dehydratedState } = await getServerSideUserData();
+  const { dehydratedState } = await prefetchCompanyAndUserData();
 
   const { reservationName } = await searchParams;
   return (
@@ -50,7 +50,9 @@ const Success = async ({ searchParams }: SuccessPageProps) => {
             <Button className="self-center" href="/check-reservation">
               Check reservation status
             </Button>
-            <p>Payment status: {searchParams.paymentStatus ?? 'Not paid'}</p>
+            <p>
+              Payment status: {(await searchParams).paymentStatus ?? 'Not paid'}
+            </p>
           </div>
           {/* The lines below may be hidden for logged in user 
       and the link to the profile page can be seen instead */}

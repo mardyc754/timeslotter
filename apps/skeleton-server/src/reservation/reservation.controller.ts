@@ -4,6 +4,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   HttpCode,
   Param,
   Post,
@@ -41,8 +42,11 @@ export class ReservationController {
   @Post()
   @HttpCode(201)
   @UsePipes(new ZodValidationPipe(reservationCreationSchema))
-  async createReservation(@Body() body: ReservationCreationData) {
-    return await this.reservationService.createReservation(body);
+  async createReservation(
+    @Body() body: ReservationCreationData,
+    @Headers() headers: Record<string, string>
+  ) {
+    return await this.reservationService.createReservation(body, headers);
   }
 
   @Put(':name/confirm')
@@ -51,18 +55,23 @@ export class ReservationController {
   async confirmReservation(
     @Param('name') name: string,
     @Body(new ZodValidationPipe(reservationConfirmationSchema))
-    body: ReservationConfirmationData
+    body: ReservationConfirmationData,
+    @Headers() headers: Record<string, string>
   ) {
     return await this.reservationService.confirmReservation(
       name,
-      body.employeeId
+      body.employeeId,
+      headers
     );
   }
 
   @Put(':name/cancel')
   @UseGuards(SkeletonJwtGuard)
   @Roles(UserRole.EMPLOYEE, UserRole.CLIENT)
-  async cancelReservation(@Param('name') name: string) {
-    return await this.reservationService.cancelReservation(name);
+  async cancelReservation(
+    @Param('name') name: string,
+    @Headers() headers: Record<string, string>
+  ) {
+    return await this.reservationService.cancelReservation(name, headers);
   }
 }

@@ -42,6 +42,7 @@ export const companySchema = z.object({
   name: z.string(),
   phone: z.string(),
   email: z.string().email(),
+  subdomain: z.string().min(1, { message: 'Subdomain is required' }),
   bookingRules: bookingRulesSchema.nullable(),
   homepageMainTitle: z.string().nullable(),
   homepageSubTitle: z.string().nullable()

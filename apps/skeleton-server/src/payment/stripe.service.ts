@@ -1,10 +1,7 @@
-import { HttpService } from '@nestjs/axios';
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { AdminApiService } from '@/admin-api/admin-api.service';
+import { Injectable, Logger } from '@nestjs/common';
 import { decrypt } from '@timeslotter/cryptography';
-import { catchError, firstValueFrom } from 'rxjs';
 import stripeModule from 'stripe';
-
-import { ADMIN_BACKEND_BASE_URL } from '@/common/constants';
 
 import { Company } from '@/schemas/company';
 
@@ -12,25 +9,14 @@ import { Company } from '@/schemas/company';
 export class StripeService {
   private logger = new Logger(StripeService.name);
 
-  constructor(private readonly httpService: HttpService) {}
+  constructor(private readonly adminApiService: AdminApiService) {}
 
   // stripe config may come from admin app
   // or different service
-  async getStripe(companyId: Company['id']) {
-    const { data: stripeGatewayConfig } = await firstValueFrom(
-      this.httpService
-        .get<{
-          stripeSecretKey: string | null;
-        }>(`${ADMIN_BACKEND_BASE_URL}/stripe-gateway-config/${companyId}`)
-        .pipe(
-          catchError((error) => {
-            this.logger.error(`Error fetching Stripe config: ${error.message}`);
-            throw new BadRequestException(
-              `Could not fetch Stripe config for company ${companyId}`
-            );
-          })
-        )
-    );
+  async getStripe(companyId: Company['id'], headers?: Record<string, string>) {
+    const { data: stripeGatewayConfig } = await this.adminApiService.get<{
+      stripeSecretKey: string | null;
+    }>(`stripe-gateway-config/${companyId}`, undefined, headers);
 
     if (!stripeGatewayConfig.stripeSecretKey) {
       this.logger.warn(`No Stripe secret key found for company ${companyId}.`);

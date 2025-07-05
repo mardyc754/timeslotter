@@ -46,7 +46,10 @@ export class VisitPartService {
     };
   }
 
-  public async cancelVisitPart(id: VisitPart['id']) {
+  public async cancelVisitPart(
+    id: VisitPart['id'],
+    headers: Record<string, string>
+  ) {
     const canceledVisitPart = await this.prisma.visitPart.update({
       where: { id },
       data: {
@@ -76,7 +79,8 @@ export class VisitPartService {
       });
     }
 
-    const companyData = await this.companyService.getCompanyById(1);
+    const companyData =
+      await this.companyService.getCompanyFromSubdomain(headers);
 
     const { client: clientData, name: reservationName } =
       canceledVisitPart.visit.reservation;

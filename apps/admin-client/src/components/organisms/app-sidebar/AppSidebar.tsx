@@ -180,8 +180,7 @@ export function AppSidebar() {
                   target: '_blank',
                   rel: 'noopener noreferrer'
                 }}
-                // TODO: here instead of localhost, use the booking page URL from the config
-                href="http://localhost:3000"
+                href={`http://${currentUser?.company?.subdomain}.localhost:3000`}
               >
                 Show booking page preview
               </Button>

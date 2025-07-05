@@ -1,7 +1,7 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
-import { getServerSideUserData } from '@/server/app-router/prefetchUserData';
+import { prefetchCompanyAndUserData } from '@/server/home';
 
 import { ResultPageWrapper } from '@/components/template/ResultPageWrapper';
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const OrderErrorPage = async ({ searchParams }: OrderErrorPageProps) => {
-  const { dehydratedState } = await getServerSideUserData();
+  const { dehydratedState } = await prefetchCompanyAndUserData();
 
   return (
     <HydrationBoundary state={dehydratedState}>
@@ -34,7 +34,7 @@ const OrderErrorPage = async ({ searchParams }: OrderErrorPageProps) => {
         <p>Error when adding a new order service:</p>
         <p>
           <span className="font-emphasize">Error message:</span>{' '}
-          {await searchParams.message}
+          {(await searchParams).message}
         </p>
       </ResultPageWrapper>
     </HydrationBoundary>

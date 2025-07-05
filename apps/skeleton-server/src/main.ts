@@ -9,11 +9,25 @@ async function bootstrap() {
     rawBody: true
   });
 
+  const allowedOrigins = [];
+
+  const frontendBaseUrl = process.env.FRONTEND_BASE_URL; // skeleton front
+  const adminBackendUrl = process.env.ADMIN_BACKEND_BASE_URL; // admin backend
+
+  if (adminBackendUrl) {
+    allowedOrigins.push(adminBackendUrl);
+  }
+
+  if (frontendBaseUrl) {
+    allowedOrigins.push(frontendBaseUrl);
+    const subdomains = new RegExp(
+      `^https?://([a-z0-9-]+\\.)*${frontendBaseUrl.replace('https://', '').replace('http://', '')}$`
+    ); // skeleton front - accept all subdomains
+    allowedOrigins.push(subdomains);
+  }
+
   app.enableCors({
-    origin: [
-      'http://localhost:3000', // skeleton front
-      'http://localhost:8081' // admin backend
-    ],
+    origin: allowedOrigins,
     credentials: true
   });
 
