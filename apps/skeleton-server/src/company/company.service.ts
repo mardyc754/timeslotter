@@ -4,7 +4,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 
 import { Company, FullCompany } from '@/schemas/company';
 
-import { parseCompanyData } from './utils';
+import { getEssentialCompanyData, parseCompanyData } from './utils';
 
 @Injectable()
 export class CompanyService {
@@ -30,20 +30,10 @@ export class CompanyService {
       headers
     );
 
-    return {
-      id: company.id,
-      name: company.name,
-      phone: company.phone,
-      subdomain: company.subdomain,
-      email: company.email,
-      bookingRules: company.bookingRules,
-      homepageMainTitle: company.homepageMainTitle,
-      homepageSubTitle: company.homepageSubTitle,
-      hasPaymentGateway: !!company.stripeGatewayConfig
-    };
+    return getEssentialCompanyData(company);
   }
 
-  async getCompanyFromSubdomain(headers: Record<string, string>) {
+  async getCompanyFromHeaders(headers: Record<string, string>) {
     const subdomain = extractSubdomainFromHeaders(headers);
     if (!subdomain) {
       throw new BadRequestException('Subdomain not found in headers');
@@ -55,16 +45,49 @@ export class CompanyService {
       headers
     );
 
-    return {
-      id: company.id,
-      name: company.name,
-      phone: company.phone,
-      subdomain: company.subdomain,
-      email: company.email,
-      bookingRules: company.bookingRules,
-      homepageMainTitle: company.homepageMainTitle,
-      homepageSubTitle: company.homepageSubTitle,
-      hasPaymentGateway: !!company.stripeGatewayConfig
-    };
+    return getEssentialCompanyData(company);
+  }
+
+  async getFullCompanyDataFromHeaders(
+    headers: Record<string, string>
+  ): Promise<FullCompany> {
+    const subdomain = extractSubdomainFromHeaders(headers);
+    if (!subdomain) {
+      throw new BadRequestException('Subdomain not found in headers');
+    }
+
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/subdomain/${subdomain}`,
+      undefined,
+      headers
+    );
+
+    return parseCompanyData(company);
+  }
+
+  async getCompanyFromSubdomain(subdomain: string) {
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/subdomain/${subdomain}`,
+      undefined,
+      {
+        'x-subdomain': subdomain
+      }
+    );
+
+    return getEssentialCompanyData(company);
+  }
+
+  async getFullCompanyDataFromSubdomain(
+    subdomain: string
+  ): Promise<FullCompany> {
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/subdomain/${subdomain}`,
+      undefined,
+      {
+        'x-subdomain': subdomain
+      }
+    );
+
+    return parseCompanyData(company);
   }
 }

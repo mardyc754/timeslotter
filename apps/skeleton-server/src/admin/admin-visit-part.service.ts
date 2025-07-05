@@ -80,7 +80,7 @@ export class AdminVisitPartService {
     }
 
     const companyData =
-      await this.companyService.getCompanyFromSubdomain(headers);
+      await this.companyService.getCompanyFromHeaders(headers);
 
     const { client: clientData, name: reservationName } =
       canceledVisitPart.visit.reservation;

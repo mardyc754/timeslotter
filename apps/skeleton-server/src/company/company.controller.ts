@@ -10,7 +10,7 @@ export class CompanyController {
 
   @Get('current')
   async getCurrentCompany(@Headers() headers: Record<string, string>) {
-    return await this.companyService.getCompanyFromSubdomain(headers);
+    return await this.companyService.getCompanyFromHeaders(headers);
   }
 
   @Get(':id')

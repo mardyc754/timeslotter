@@ -293,7 +293,7 @@ export class ReservationService {
       ...createdReservationData
     } = createdReservation;
 
-    const company = await this.companyService.getCompanyFromSubdomain(headers);
+    const company = await this.companyService.getCompanyFromHeaders(headers);
 
     this.eventEmitter.emit(
       reservationEvent.created,
@@ -387,7 +387,7 @@ export class ReservationService {
       canceledReservation;
 
     const companyData =
-      await this.companyService.getCompanyFromSubdomain(headers);
+      await this.companyService.getCompanyFromHeaders(headers);
 
     this.eventEmitter.emit(
       reservationEvent.cancelled,
@@ -431,7 +431,7 @@ export class ReservationService {
     const { client: clientData, ...reservationData } = reservation;
 
     const companyData =
-      await this.companyService.getCompanyFromSubdomain(headers);
+      await this.companyService.getCompanyFromHeaders(headers);
 
     this.eventEmitter.emit(
       reservationEvent.confirmed,

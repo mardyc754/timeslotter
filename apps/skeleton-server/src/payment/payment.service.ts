@@ -1,3 +1,4 @@
+import { extractSubdomainFromHeaders } from '@/admin-api/utils';
 import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
@@ -18,7 +19,6 @@ import {
   visitPartWithEmployeeAndService
 } from '@/common/prismaQuery';
 
-import { Company } from '@/schemas/company';
 import { CreateCheckoutSessionData } from '@/schemas/payment';
 
 @Injectable()
@@ -30,13 +30,13 @@ export class PaymentService {
     private eventEmitter: EventEmitter2
   ) {}
 
-  private async getStripeGatewayConfig(companyId: Company['id']) {
+  private async getStripeGatewayConfig(subdomain: string) {
     const companyData =
-      await this.companyService.getFullCompanyDataById(companyId);
+      await this.companyService.getFullCompanyDataFromSubdomain(subdomain);
 
     if (!companyData.stripeGatewayConfig) {
       this.logger.error(
-        `Stripe gateway config not found for company ${companyId}`
+        `Stripe gateway config not found for company ${subdomain}`
       );
       return null;
     }
@@ -50,12 +50,12 @@ export class PaymentService {
     };
   }
 
-  private async getStripe(companyId: Company['id']) {
-    const stripeGatewayConfig = await this.getStripeGatewayConfig(companyId);
+  private async getStripe(subdomain: string) {
+    const stripeGatewayConfig = await this.getStripeGatewayConfig(subdomain);
 
     if (!stripeGatewayConfig) {
       this.logger.error(
-        `Stripe gateway config not found for company ${companyId}`
+        `Stripe gateway config not found for company ${subdomain}`
       );
       return null;
     }
@@ -64,10 +64,18 @@ export class PaymentService {
   }
 
   private async handleStripeTransaction<T>(
-    companyId: Company['id'],
+    headers: Record<string, string>,
     callback: (stripe: stripeModule) => Promise<T>
   ) {
-    const stripe = await this.getStripe(companyId);
+    const subdomain = extractSubdomainFromHeaders(headers);
+    if (!subdomain) {
+      this.logger.error(
+        `Subdomain not found in headers for Stripe transaction`
+      );
+      return null;
+    }
+
+    const stripe = await this.getStripe(subdomain);
     if (!stripe) {
       return null;
     }
@@ -76,16 +84,16 @@ export class PaymentService {
   }
 
   async createCheckoutSession(
-    companyId: Company['id'],
-    checkoutSessionData: CreateCheckoutSessionData
+    checkoutSessionData: CreateCheckoutSessionData,
+    headers: Record<string, string>
   ) {
     const { visits } = checkoutSessionData;
 
     if (!visits || visits.length === 0) {
       this.logger.error(
-        `No visits provided for checkout session creation for company ${companyId}`
+        `No visits provided for checkout session creation for company ${extractSubdomainFromHeaders(headers)}`
       );
-      return null;
+      return { clientSecret: null };
     }
 
     const serviceSummaryMap = new Map<
@@ -93,37 +101,35 @@ export class PaymentService {
       { serviceId: number; price: number; quantity: number; priceId?: string }
     >();
 
-    for (const visit of visits) {
-      for (const part of visit.visitParts) {
-        const serviceId = part.service.id;
+    for (const part of visits[0].visitParts) {
+      const serviceId = part.service.id;
 
-        if (!serviceSummaryMap.has(serviceId)) {
-          serviceSummaryMap.set(serviceId, {
-            serviceId,
-            price: 0,
-            priceId: part.service.unit?.stripePriceId ?? undefined,
-            quantity: 0
-          });
-        }
-
-        const current = serviceSummaryMap.get(serviceId)!;
-        current.price += part.cost;
-        current.quantity += part.numberOfUnits;
+      if (!serviceSummaryMap.has(serviceId)) {
+        serviceSummaryMap.set(serviceId, {
+          serviceId,
+          price: 0,
+          priceId: part.service.unit?.stripePriceId ?? undefined,
+          quantity: 0
+        });
       }
+
+      const current = serviceSummaryMap.get(serviceId)!;
+      current.price += part.cost;
+      current.quantity += part.numberOfUnits;
     }
 
     const serviceSummary = Array.from(serviceSummaryMap.values()).filter(
       (item) => !!item.priceId
     );
 
-    return await this.handleStripeTransaction(companyId, async (stripe) => {
+    return await this.handleStripeTransaction(headers, async (stripe) => {
       const session = await stripe.checkout.sessions.create({
         ui_mode: 'embedded',
         line_items: serviceSummary.map(({ priceId, quantity }) => ({
           price: priceId,
           quantity
         })),
-        mode: 'payment', // TODO: handle recurring payments
+        mode: 'payment', // we only pay for the first visit
         redirect_on_completion: 'never', // the frontend will handle the redirect
         // return_url: `${process.env.FRONTEND_BASE_URL}/order-service/success?session_id={CHECKOUT_SESSION_ID}`
         // return_url: 'http://localhost:3000/order-service/success'
@@ -136,8 +142,8 @@ export class PaymentService {
     });
   }
 
-  async getSessionStatus(companyId: Company['id'], sessionId: string) {
-    return await this.handleStripeTransaction(companyId, async (stripe) => {
+  async getSessionStatus(sessionId: string, headers: Record<string, string>) {
+    return await this.handleStripeTransaction(headers, async (stripe) => {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       return {
         status: session.status,
@@ -147,8 +153,14 @@ export class PaymentService {
     });
   }
 
-  async getPublishableKey(companyId: Company['id']) {
-    const stripeGatewayConfig = await this.getStripeGatewayConfig(companyId);
+  async getPublishableKey(headers: Record<string, string>) {
+    const subdomain = extractSubdomainFromHeaders(headers);
+    if (!subdomain) {
+      this.logger.error(`Subdomain not found in headers for publishable key`);
+      throw new BadRequestException('Subdomain not found in headers');
+    }
+
+    const stripeGatewayConfig = await this.getStripeGatewayConfig(subdomain);
 
     return {
       publishableKey: stripeGatewayConfig
@@ -158,33 +170,33 @@ export class PaymentService {
   }
 
   async handleWebhook(
-    companyId: Company['id'],
+    subdomain: string,
     stripeSignature: string,
     body: string | Buffer
   ) {
     if (!stripeSignature || !body) {
       this.logger.error(
-        `Stripe webhook signature or body is missing for company ${companyId}`
+        `Stripe webhook signature or body is missing for company ${subdomain}`
       );
       throw new BadRequestException(
-        `Stripe webhook signature or body is missing for company ${companyId}`
+        `Stripe webhook signature or body is missing for company ${subdomain}`
       );
     }
 
-    const stripeGatewayConfig = await this.getStripeGatewayConfig(companyId);
+    const stripeGatewayConfig = await this.getStripeGatewayConfig(subdomain);
 
     if (!stripeGatewayConfig) {
       this.logger.error(
-        `Stripe gateway config not found for company ${companyId}`
+        `Stripe gateway config not found for company ${subdomain}`
       );
       return null;
     }
 
-    const stripe = await this.getStripe(companyId);
+    const stripe = await this.getStripe(subdomain);
 
     if (!stripe) {
       throw new NotFoundException(
-        `Stripe webhook not found for company ${companyId}`
+        `Stripe webhook not found for company ${subdomain}`
       );
     }
 
@@ -199,15 +211,15 @@ export class PaymentService {
     } catch (err) {
       if (err instanceof Error) {
         this.logger.error(
-          `Error constructing Stripe webhook event for company ${companyId}: ${err.message}`
+          `Error constructing Stripe webhook event for company ${subdomain}: ${err.message}`
         );
         throw new BadRequestException(
-          `Error constructing Stripe webhook event for company ${companyId}: ${err.message}`
+          `Error constructing Stripe webhook event for company ${subdomain}: ${err.message}`
         );
       }
 
       throw new BadRequestException(
-        `Error constructing Stripe webhook event for company ${companyId}`
+        `Error constructing Stripe webhook event for company ${subdomain}`
       );
     }
 
@@ -219,7 +231,7 @@ export class PaymentService {
 
         if (!visitIdsString) {
           this.logger.error(
-            `Visit ids not found in session metadata for company ${companyId}`
+            `Visit ids not found in session metadata for company ${subdomain}`
           );
           return null;
         }
@@ -257,7 +269,8 @@ export class PaymentService {
           }
         });
 
-        const companyData = await this.companyService.getCompanyById(companyId);
+        const companyData =
+          await this.companyService.getCompanyFromSubdomain(subdomain);
 
         // TODO: differentiate between created visit and reservation
         // just in case not to create 52 notifications for each visit :)

@@ -9,12 +9,9 @@ import { basicError } from '@/schemas/common';
 
 import { handleFetchingData } from './handleFetchingData';
 
-export const createCheckoutSession = async (
-  visits: CreatedVisit[],
-  companyId: Company['id']
-) => {
+export const createCheckoutSession = async (visits: CreatedVisit[]) => {
   return await handleFetchingData({
-    path: `/payments/create-checkout-session/${companyId}`,
+    path: `/payments/create-checkout-session`,
     method: 'post',
     successSchema: createCheckoutSessionSchema,
     errorSchema: basicError,
@@ -34,11 +31,12 @@ export const getSessionStatus = async (
   });
 };
 
-export const getPublishableKey = async (companyId: Company['id']) => {
+export const getPublishableKey = async (headers?: Record<string, string>) => {
   return await handleFetchingData({
-    path: `/payments/publishable-key/${companyId}`,
+    path: `/payments/publishable-key`,
     method: 'get',
     successSchema: publishableKeySchema,
-    errorSchema: basicError
+    errorSchema: basicError,
+    headers: headers
   });
 };

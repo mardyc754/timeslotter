@@ -145,7 +145,7 @@ export class VisitService {
 
         const { client: clientData } = visit.reservation;
         const company =
-          await this.companyService.getCompanyFromSubdomain(headers);
+          await this.companyService.getCompanyFromHeaders(headers);
 
         return { oldVisit, newVisit: visit, companyData: company, clientData };
       });
@@ -223,7 +223,7 @@ export class VisitService {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { reservation, ...cancelledVisitData } = cancelledVisit;
 
-    const company = await this.companyService.getCompanyFromSubdomain(headers);
+    const company = await this.companyService.getCompanyFromHeaders(headers);
 
     this.eventEmitter.emit(
       visitEvent.cancelled,
