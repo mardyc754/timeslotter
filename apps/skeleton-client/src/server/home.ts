@@ -3,7 +3,7 @@ import { QueryClient, dehydrate } from '@tanstack/react-query';
 import { prefetchCompanyQuery } from './company';
 import { fetchUserQuery, prefetchUserQuery } from './prefetchUserData';
 
-export const fetchCompanyAndUserData = async () => {
+export const fetchUserData = async () => {
   const client = new QueryClient({
     defaultOptions: {
       // queries: {

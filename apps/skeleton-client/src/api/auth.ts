@@ -1,3 +1,5 @@
+import axios from 'axios';
+
 import {
   loginError,
   loginSuccess,
@@ -25,12 +27,8 @@ export const register = async (
 };
 
 export const login = async (data: LoginData) => {
-  return await handleFetchingData({
-    path: '/auth/login',
-    method: 'post',
-    successSchema: loginSuccess,
-    errorSchema: loginError,
-    data
+  return await axios.post('/api/login', data, {
+    withCredentials: true
   });
 };
 
@@ -44,12 +42,13 @@ export const getCurrentUser = async () => {
 };
 
 export const logout = async () => {
-  return await handleFetchingData({
-    path: '/auth/logout',
-    method: 'post',
-    successSchema: logoutSuccess,
-    errorSchema: basicError
-  });
+  return await axios.post(
+    '/api/logout',
+    {},
+    {
+      withCredentials: true
+    }
+  );
 };
 
 export const changeCurrentUserData = async (data: ChangeUserData) => {

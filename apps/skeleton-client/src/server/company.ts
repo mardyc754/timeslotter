@@ -5,8 +5,6 @@ import { company } from '@/constants/queryKeys';
 
 import { getCurrentCompany } from '@/api/company';
 
-import type { Company } from '@/schemas/api/company';
-
 export const prefetchCompanyQuery = async (queryClient: QueryClient) => {
   await queryClient.prefetchQuery({
     queryKey: company.current(),
@@ -36,3 +34,8 @@ export const fetchCompanyQuery = async (queryClient: QueryClient) => {
 
   return companyData;
 };
+
+export const getCurrentCompanySsr = async () =>
+  await getCurrentCompany({
+    'x-ssr-origin': (await headers()).get('host') ?? ''
+  });

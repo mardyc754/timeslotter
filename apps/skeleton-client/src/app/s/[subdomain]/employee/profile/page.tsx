@@ -2,7 +2,7 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
-import { fetchCompanyAndUserData } from '@/server/home';
+import { fetchUserData } from '@/server/home';
 
 import { EmployeeScheduler } from '@/components/organisms/scheduler/EmployeeScheduler';
 import { EmployeeReservationTable } from '@/components/organisms/tables/EmployeeReservationTable';
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function EmployeeProfilePage() {
-  const initialData = await fetchCompanyAndUserData();
+  const initialData = await fetchUserData();
 
   const { userData, dehydratedState } = initialData;
 

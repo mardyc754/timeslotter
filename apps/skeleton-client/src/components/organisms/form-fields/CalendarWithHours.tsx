@@ -43,7 +43,7 @@ const CalendarWithHours = ({
   ...props
 }: CalendarWithLabelProps) => {
   const currentDate = useWatch({ name: calendarInputName }) as ValidDate;
-  const { data: companyData } = useCompany(1); // TODO: replace with company id from user data
+  const { data: companyData } = useCompany();
 
   return (
     <div className="flex flex-col">

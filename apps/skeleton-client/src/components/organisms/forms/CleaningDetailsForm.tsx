@@ -12,10 +12,6 @@ import { useCleaningDetailsForm } from '@/hooks/orderServiceForm/useCleaningDeta
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
 import { useServicesBusyHours } from '@/hooks/orderServiceForm/useServicesBusyHours';
 
-import {
-  //  FormCheckbox,
-  NumericInput
-} from '@/components/atoms/forms';
 import { Textfield } from '@/components/molecules/form-fields';
 
 import { extractYearAndMonthFromDateToString } from '@timeslotter/date-utils';

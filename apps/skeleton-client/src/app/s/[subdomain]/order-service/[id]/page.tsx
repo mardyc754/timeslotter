@@ -1,9 +1,12 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
-import { fetchCompanyAndUserData } from '@/server/home';
+import { getCurrentCompanySsr } from '@/server/company';
+import { fetchUserData } from '@/server/home';
 
 import { getAllServices, getServiceById } from '@/api/services';
+
+import type { Company } from '@/schemas/api/company';
 
 import { OrderServiceFormPage } from '@/components/template/OrderServiceFormPage';
 
@@ -18,7 +21,7 @@ const OrderServicePage = async ({
   params,
   searchParams
 }: PageProps<{ id: string }, { currentStep: string }>) => {
-  const { dehydratedState, companyData } = await fetchCompanyAndUserData();
+  const { dehydratedState } = await fetchUserData();
 
   const data = await getServiceById((await params).id);
 
@@ -26,12 +29,20 @@ const OrderServicePage = async ({
     ? parseInt((await searchParams).currentStep)
     : 0;
 
+  let companyData: Company | null = null;
+  try {
+    companyData = await getCurrentCompanySsr();
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (error) {
+    companyData = null;
+  }
+
   return (
     <HydrationBoundary state={dehydratedState}>
       <OrderServiceFormPage
         data={data}
         currentStep={currentStep}
-        withPaymentForm={companyData.hasPaymentGateway}
+        withPaymentForm={!!companyData?.hasPaymentGateway}
       />
     </HydrationBoundary>
   );

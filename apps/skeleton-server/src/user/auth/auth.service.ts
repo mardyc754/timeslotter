@@ -42,10 +42,11 @@ export class AuthService {
 
     const cookieOptions: CookieOptions = {
       httpOnly: true,
-      // domain: 'awesomecompany.localhost',
       path: '/',
       sameSite: 'none',
       secure: true, // set to true in production
+      // sameSite: 'lax', // for local development
+      // secure: false,
       expires: new Date(expirationDateInMilliseconds)
     };
 

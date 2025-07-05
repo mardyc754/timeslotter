@@ -1,10 +1,9 @@
 import { HydrationBoundary } from '@tanstack/react-query';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { fetchCompanyAndUserData } from '@/server/home';
+import { getCurrentCompanySsr } from '@/server/company';
+import { fetchUserData } from '@/server/home';
 
-import { getCurrentCompany } from '@/api/company';
 import { getAllServices } from '@/api/services';
 
 import type { Company } from '@/schemas/api/company';
@@ -15,7 +14,7 @@ import { HeroSection } from '@/components/organisms/layout';
 import { isClientUser, isEmployeeUser } from '@/utils/userUtils';
 
 const Home = async () => {
-  const { dehydratedState, userData } = await fetchCompanyAndUserData();
+  const { dehydratedState, userData } = await fetchUserData();
 
   if (isClientUser(userData)) {
     return redirect('/client/profile');
@@ -30,9 +29,7 @@ const Home = async () => {
   try {
     [serviceData, companyData] = await Promise.all([
       getAllServices({ primaryOnly: true }),
-      getCurrentCompany({
-        'x-ssr-origin': (await headers()).get('host') ?? ''
-      })
+      getCurrentCompanySsr()
     ]);
   } catch (error) {
     serviceData = [];
