@@ -1,6 +1,8 @@
+import { getCookie, setCookie } from 'cookies-next/server';
 import { type NextRequest, NextResponse } from 'next/server';
 
-const rootDomain = 'localhost:3000';
+// TODO: change on production
+const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? 'localhost:3000';
 
 function extractSubdomain(request: NextRequest) {
   const url = request.url;
@@ -41,14 +43,35 @@ function extractSubdomain(request: NextRequest) {
   return isSubdomain ? hostname.replace(`.${rootDomainFormatted}`, '') : null;
 }
 
-export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+export async function middleware(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+
   const subdomain = extractSubdomain(request);
+
+  // attach authToken to client side requests if available
+  if (pathname.startsWith('/api')) {
+    // if sending a request to /api/...
+    const newResponse = NextResponse.next(); // prepare a new response
+
+    // modify your response if needed
+    // const authCookie = request.cookies.get('authToken');
+    const authToken = await getCookie('authToken', {
+      req: request
+    });
+
+    if (authToken) {
+      await setCookie('authToken', authToken, {
+        res: newResponse
+      });
+    }
+
+    return newResponse; // return the modified response
+  }
 
   // For the root path on a subdomain, rewrite to the subdomain page
   if (subdomain && pathname.startsWith('/')) {
     return NextResponse.rewrite(
-      new URL(`/s/${subdomain}${pathname}`, request.url)
+      new URL(`/s/${subdomain}${pathname}${search}`, request.url)
     );
   }
 
@@ -60,10 +83,10 @@ export const config = {
   matcher: [
     /*
      * Match all paths except for:
-     * 1. /api routes
-     * 2. /_next (Next.js internals)
-     * 3. all root files inside /public (e.g. /favicon.ico)
+    //  * 1. /api routes
+     * 1. /_next (Next.js internals)
+     * 2. all root files inside /public (e.g. /favicon.ico)
      */
-    '/((?!api|_next|[\\w-]+\\.\\w+).*)'
+    '/((?!_next|[\\w-]+\\.\\w+).*)'
   ]
 };

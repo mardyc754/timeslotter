@@ -24,7 +24,10 @@ export const createReservation = async (data: ReservationCreationData) => {
   });
 };
 
-export const getReservationByName = async (name: string) => {
+export const getReservationByName = async (
+  name: string,
+  headers?: Record<string, string>
+) => {
   return await handleFetchingData({
     path: `/reservations/${name}`,
     method: 'get',
@@ -35,7 +38,8 @@ export const getReservationByName = async (name: string) => {
       includeVisits: true,
       includeServices: true,
       includeAddress: true
-    }
+    },
+    headers
   });
 };
 

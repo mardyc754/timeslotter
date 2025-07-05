@@ -1,4 +1,9 @@
-import { AxiosError, type AxiosRequestConfig, type AxiosResponse } from 'axios';
+import axios, {
+  AxiosError,
+  type AxiosInstance,
+  type AxiosRequestConfig,
+  type AxiosResponse
+} from 'axios';
 import { ZodError, type ZodType } from 'zod';
 
 import { fetcher } from '@/lib/axios';
@@ -48,7 +53,7 @@ type FetchingData<
 function handleTypeErrors(err: unknown) {
   if (err instanceof ZodError) {
     // eslint-disable-next-line no-console
-    console.error(err.errors);
+    console.error('Type error of received data', err.message);
     return { message: 'Type error of received data', hasError: true };
   } else {
     throw err;
@@ -66,18 +71,40 @@ export async function handleFetchingData<
   errorSchema,
   data,
   params,
-  headers
+  headers // headers should always be passed with SSR requests
 }: FetchingData<SuccessData, ErrorData, InputData>) {
   let responseData = { message: 'Connection error', hasError: true } as
     | SuccessData
     | (ErrorData & { hasError: true });
   // return Promise.resolve(responseData);
-  return await fetcher<
+
+  let client: AxiosInstance;
+
+  let baseURL: string;
+
+  // the ssr headers are used to construct the base URL
+  // it can be anything that identifies the server, like a subdomain or a domain
+  // if the headers are not provided, it will default to the /api path
+  // and it will be proxied by the Next.js server
+  if (headers?.['x-is-ssr']) {
+    // If headers are provided, use them to construct the base URL
+    // const protocol = headers['x-forwarded-proto'] || 'http';
+    // const host = headers.host;
+    baseURL = path;
+    client = fetcher;
+    // baseURL = `${host}/api${path}`;
+  } else {
+    baseURL = `/api${path}`;
+    client = axios;
+  }
+
+  return await client<
     AxiosRequestConfig<InputData>,
     AxiosResponse<SuccessData>
   >({
     method,
-    url: path,
+    url: baseURL,
+    // url: 'http://awesomecompany.localhost:3000/api/' + path,
     data,
     withCredentials: true,
     params,

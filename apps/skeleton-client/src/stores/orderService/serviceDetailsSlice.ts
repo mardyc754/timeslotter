@@ -15,7 +15,7 @@ import type {
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 
 import type { Frequency } from '@/types/enums';
-import type { CleaningFrequencyData, ValidDate } from '@/types/forms';
+import type { FrequencyData, ValidDate } from '@/types/forms';
 
 import {
   advanceByMinutes,
@@ -34,7 +34,7 @@ import {
 
 type StoredDate = ValidDate | string;
 
-interface CleaningDetailsSliceData {
+interface ServiceDetailsSliceData {
   totalCost: number;
   durationInMinutes: number;
   // includeDetergents: boolean;
@@ -45,19 +45,19 @@ interface CleaningDetailsSliceData {
   startDate: StoredDate;
   hourDate: StoredDate;
   orderedServices: (OrderedService | undefined)[];
-  cleaningFrequencyDisplayData: CleaningFrequencyData | null;
+  frequencyDisplayData: FrequencyData | null;
 }
 
-const initialCleaningDetailsFormData = {
+const initialServiceDetailsFormData = {
   numberOfUnits: 0,
   // includeDetergents: false,
-  cleaningFrequency: null,
+  frequency: null,
   startDate: null,
   hourDate: null,
   extraServices: [] as (number | undefined)[]
 } as const;
 
-export interface CleaningDetailsSlice extends CleaningDetailsSliceData {
+export interface ServiceDetailsSlice extends ServiceDetailsSliceData {
   availableEmployees: EmployeeAvailabilityData[];
   isReservationAvailable: boolean;
   onChangeServiceNumberOfUnits: (
@@ -72,14 +72,14 @@ export interface CleaningDetailsSlice extends CleaningDetailsSliceData {
   fullStartDate: () => StoredDate;
   getServiceById: (id: BasicServiceData['id']) => OrderedService | undefined;
   removeService: (id: BasicServiceData['id']) => void;
-  onChangeCleaningFrequency: (
-    cleaningFrequency: Frequency,
-    availableFrequencies: CleaningFrequencyData[]
+  onChangeFrequency: (
+    frequency: Frequency,
+    availableFrequencies: FrequencyData[]
   ) => void;
   endDate: () => ValidDate;
-  getInitialCleaningDetailsFormData: () => OrderServiceInputData;
+  getInitialServiceDetailsFormData: () => OrderServiceInputData;
   getOrderedServicesIds: () => Array<Service['id']>;
-  resetCleaningDetailsData: () => void;
+  resetServiceDetailsData: () => void;
   setAvailableEmployees: (employees: EmployeeAvailabilityData[]) => void;
   getAvailableEmployeesForService: (
     serviceId: Service['id']
@@ -116,20 +116,20 @@ const checkReservationAvailability = (
   );
 };
 
-export const initialCleaningDetailsState = {
-  ...omit(initialCleaningDetailsFormData, ['extraServices']),
+export const initialServiceDetailsState = {
+  ...omit(initialServiceDetailsFormData, ['extraServices']),
   totalCost: 0,
   durationInMinutes: 0,
   // detergentsCost: 0,
   orderedServices: [],
-  cleaningFrequencyDisplayData: null
+  frequencyDisplayData: null
 };
 
-export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
+export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
   set,
   get
 ) => ({
-  ...initialCleaningDetailsState,
+  ...initialServiceDetailsState,
   availableEmployees: [],
   // detergentsCost: 0,
   isReservationAvailable: false,
@@ -226,12 +226,12 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
 
     return mergeDayDateAndHourDate(new Date(startDate), new Date(hourDate));
   },
-  onChangeCleaningFrequency: (cleaningFrequency, availableFrequencies) => {
+  onChangeFrequency: (newFrequency, availableFrequencies) => {
     set((state) => {
       return {
-        cleaningFrequencyDisplayData:
+        frequencyDisplayData:
           availableFrequencies.find(
-            (frequency) => cleaningFrequency === frequency.value
+            (frequency) => newFrequency === frequency.value
           ) ?? null,
         hourDate: null,
         orderedServices: resetAssignedEmployees(state.orderedServices),
@@ -287,10 +287,10 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
       };
     });
   },
-  getInitialCleaningDetailsFormData: () => {
+  getInitialServiceDetailsFormData: () => {
     const {
       orderedServices,
-      cleaningFrequencyDisplayData,
+      frequencyDisplayData,
       startDate,
       hourDate,
       // includeDetergents,
@@ -302,7 +302,7 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
       numberOfUnits: calculateServiceNumberOfUnits(
         orderedServices.find((service) => service?.isMainServiceForReservation)
       ),
-      cleaningFrequency: cleaningFrequencyDisplayData?.value ?? null,
+      frequency: frequencyDisplayData?.value ?? null,
       startDate: startDate ? new Date(startDate) : null,
       hourDate: hourDate ? new Date(hourDate) : null,
       extraServices:
@@ -314,9 +314,9 @@ export const createCleaningDetailsSlice: StateCreator<CleaningDetailsSlice> = (
       // detergentsCost: includeDetergents ? detergentsCost : 0
     };
   },
-  resetCleaningDetailsData: () => {
+  resetServiceDetailsData: () => {
     set({
-      ...initialCleaningDetailsState
+      ...initialServiceDetailsState
     });
   },
   getOrderedServicesIds: () =>

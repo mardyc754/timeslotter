@@ -14,13 +14,13 @@ import { MultiStepFormIndicator } from '@/components/molecules';
 import { SummarySection } from '@/components/organisms/layout';
 
 import {
-  CleaningDetailsForm,
   ContactDetailsForm,
   OrderServiceCheckoutForm,
+  ServiceDetailsForm,
   SummaryForm
 } from '../organisms/forms';
 
-type OrderCleaningFormPageProps = {
+type OrderServiceFormPageProps = {
   currentStep: number;
   data: Service;
   withPaymentForm?: boolean;
@@ -61,8 +61,7 @@ function getCurrentStepComponent(
       componentData = {
         heading: 'Configure details',
         stepColorClasses: ['bg-primary', 'bg-muted', 'bg-muted'],
-        stepComponent: () =>
-          data ? <CleaningDetailsForm data={data} /> : <></>
+        stepComponent: () => (data ? <ServiceDetailsForm data={data} /> : <></>)
       };
   }
 
@@ -84,7 +83,7 @@ export const OrderServiceFormPage = ({
   currentStep,
   data,
   withPaymentForm = false
-}: OrderCleaningFormPageProps) => {
+}: OrderServiceFormPageProps) => {
   const { serviceIdChecked } = useOrderServicePageLoading({
     data,
     currentStep

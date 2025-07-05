@@ -8,8 +8,8 @@ import { type Service } from '@/schemas/api/services';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
-import { useCleaningDetailsForm } from '@/hooks/orderServiceForm/useCleaningDetailsForm';
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
+import { useServiceDetailsForm } from '@/hooks/orderServiceForm/useServiceDetailsForm';
 import { useServicesBusyHours } from '@/hooks/orderServiceForm/useServicesBusyHours';
 
 import { Textfield } from '@/components/molecules/form-fields';
@@ -23,11 +23,11 @@ import {
   StepButtons
 } from '../form-fields';
 
-interface CleaningDetailsFormProps {
+interface ServiceDetailsFormProps {
   data: Service;
 }
 
-const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
+const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
   const {
     unit,
     id,
@@ -41,11 +41,11 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
   const {
     methods,
     errors,
-    cleaningFrequencyData,
+    frequencyData,
     secondaryServicesWithUnit,
     orderedServicesIds,
     onSubmit
-  } = useCleaningDetailsForm({
+  } = useServiceDetailsForm({
     data,
     submitHandler: () => onChangeStep(2)
   });
@@ -53,25 +53,25 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
   const {
     // onChangeDetergentsCost,
     onChangeServiceNumberOfUnits,
-    onChangeCleaningFrequency,
+    onChangeFrequency,
     onChangeStartDate,
     onChangeHourDate,
     setAvailableEmployees,
     getAvailableEmployeesForService,
     isReservationAvailable,
-    cleaningFrequencyDisplayData,
+    frequencyDisplayData,
     duration,
     startDate
   } = useOrderServiceFormStore(
     useShallow((state) => ({
       // onChangeDetergentsCost: state.onChangeDetergentsCost,
       onChangeServiceNumberOfUnits: state.onChangeServiceNumberOfUnits,
-      onChangeCleaningFrequency: state.onChangeCleaningFrequency,
+      onChangeFrequency: state.onChangeFrequency,
       onChangeStartDate: state.onChangeStartDate,
       onChangeHourDate: state.onChangeHourDate,
       setAvailableEmployees: state.setAvailableEmployees,
       getAvailableEmployeesForService: state.getAvailableEmployeesForService,
-      cleaningFrequencyDisplayData: state.cleaningFrequencyDisplayData,
+      frequencyDisplayData: state.frequencyDisplayData,
       duration: state.durationInMinutes,
       startDate: state.startDate,
       isReservationAvailable: state.isReservationAvailable
@@ -93,7 +93,7 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
         ? Array.from(new Set([id, ...orderedServicesIds]))
         : [id],
     period,
-    frequency: cleaningFrequencyDisplayData?.value
+    frequency: frequencyDisplayData?.value
   });
 
   useEffect(() => {
@@ -135,14 +135,14 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
       <form onSubmit={onSubmit}>
         <div className="flex flex-col items-stretch space-y-4 py-16">
           {mainSlot}
-          {cleaningFrequencyData.length > 1 && (
+          {frequencyData.length > 1 && (
             <RadioGroup
-              name="cleaningFrequency"
+              name="frequency"
               label="Visit frequency"
-              defaultValue={methods.watch('cleaningFrequency')}
-              optionList={cleaningFrequencyData}
-              onChange={onChangeCleaningFrequency}
-              errorLabel={errors.cleaningFrequency?.message}
+              defaultValue={methods.watch('frequency')}
+              optionList={frequencyData}
+              onChange={onChangeFrequency}
+              errorLabel={errors.frequency?.message}
             />
           )}
           {/* {detergentsCost && detergentsCost > 0 && (
@@ -192,4 +192,4 @@ const CleaningDetailsForm = ({ data }: CleaningDetailsFormProps) => {
   );
 };
 
-export default CleaningDetailsForm;
+export default ServiceDetailsForm;

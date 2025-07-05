@@ -1,10 +1,10 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
-import { getCurrentCompanySsr } from '@/server/company';
-import { fetchUserData } from '@/server/home';
+import { getCurrentCompanySsr } from '@/server/api';
+import { fetchUserData } from '@/server/user';
 
-import { getAllServices, getServiceById } from '@/api/services';
+import { getServiceById } from '@/api/services';
 
 import type { Company } from '@/schemas/api/company';
 
@@ -14,7 +14,7 @@ import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
   title: 'Order Service | Reservation App',
-  description: 'Professional cleaning services'
+  description: 'Professional services'
 };
 
 const OrderServicePage = async ({
@@ -23,7 +23,9 @@ const OrderServicePage = async ({
 }: PageProps<{ id: string }, { currentStep: string }>) => {
   const { dehydratedState } = await fetchUserData();
 
-  const data = await getServiceById((await params).id);
+  const data = await getServiceById((await params).id, {
+    'x-is-ssr': 'true'
+  });
 
   const currentStep = isFinite(parseInt((await searchParams).currentStep))
     ? parseInt((await searchParams).currentStep)
@@ -46,12 +48,6 @@ const OrderServicePage = async ({
       />
     </HydrationBoundary>
   );
-};
-
-export const generateStaticParams = async () => {
-  const data = await getAllServices({ primaryOnly: true });
-
-  return data.map(({ id }) => ({ id: `${id}` }));
 };
 
 export default OrderServicePage;

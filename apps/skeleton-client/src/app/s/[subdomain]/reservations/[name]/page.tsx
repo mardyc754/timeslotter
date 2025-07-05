@@ -2,7 +2,7 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { fetchUserData } from '@/server/home';
+import { getCurrentCompanySsr } from '@/server/api';
 import { fetchReservationDetails } from '@/server/prefetchReservationData';
 
 import { getAllReservations } from '@/api/reservation';
@@ -16,7 +16,7 @@ import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
   title: 'Reservation details | Reservation App',
-  description: 'Professional cleaning services'
+  description: 'Professional services'
 };
 
 export default async function ReservationPage({
@@ -31,7 +31,7 @@ export default async function ReservationPage({
     awaitedParams.name
   );
 
-  const { companyData } = await fetchUserData(); // TODO: get company id from user data
+  const companyData = await getCurrentCompanySsr();
 
   if (!reservationData || Object.keys(reservationData).length === 0) {
     return notFound();

@@ -23,7 +23,9 @@ export const fetchReservationDetails = async (reservationName: string) => {
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: reservation.byName(reservationName),
       queryFn: async () => {
-        const res = await getReservationByName(reservationName);
+        const res = await getReservationByName(reservationName, {
+          'x-is-ssr': 'true'
+        });
 
         return res;
       }

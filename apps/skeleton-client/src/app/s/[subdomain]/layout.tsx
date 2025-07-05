@@ -2,34 +2,27 @@ import { config, library } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Toaster } from 'react-hot-toast';
 
-import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
-
-import { getCurrentCompany } from '@/api/company';
+import { getCurrentCompanySsr } from '@/server/api';
 
 import { Footer, Navbar } from '@/components/organisms/layout';
 
 import '@/styles/globals.css';
 
 import ClientProviders from '../../client-providers';
-import Providers from './providers';
 
 config.autoAddCss = false;
 library.add(fas);
 
 export const metadata: Metadata = {
   title: 'Home | Reservation App',
-  description: 'Professional cleaning services'
+  description: 'Professional services'
 };
 
 const SubdomainLayout = async ({ children }: { children: React.ReactNode }) => {
-  const companyData = await getCurrentCompany({
-    Cookie: (await headers()).get('cookie'),
-    'x-ssr-origin': (await headers()).get('host') ?? ''
-  });
+  const companyData = await getCurrentCompanySsr();
 
   return (
     <>

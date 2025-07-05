@@ -17,7 +17,10 @@ import type {
   ServiceBusyHoursQueryOptions
 } from './types';
 
-export const getAllServices = async (options?: AllServicesQueryOptions) => {
+export const getAllServices = async (
+  options?: AllServicesQueryOptions,
+  headers?: Record<string, string>
+) => {
   const primaryOnly = options?.primaryOnly ?? false;
 
   return await handleFetchingData({
@@ -27,11 +30,15 @@ export const getAllServices = async (options?: AllServicesQueryOptions) => {
       ? (primaryServices as ZodType<PrimaryService[]>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
-    params: options
+    params: options,
+    headers
   });
 };
 
-export const getServiceById = async (id: string) => {
+export const getServiceById = async (
+  id: string,
+  headers?: Record<string, string>
+) => {
   return await handleFetchingData({
     path: `/services/${id}`,
     method: 'get',
@@ -40,7 +47,8 @@ export const getServiceById = async (id: string) => {
     params: {
       includeSecondaryServices: true,
       includefrequencies: true
-    }
+    },
+    headers
   });
 };
 

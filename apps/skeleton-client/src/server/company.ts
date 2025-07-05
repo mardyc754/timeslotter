@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import { company } from '@/constants/queryKeys';
 
 import { getCurrentCompany } from '@/api/company';
+import { getAllServices } from '@/api/services';
 
 export const prefetchCompanyQuery = async (queryClient: QueryClient) => {
   await queryClient.prefetchQuery({
@@ -25,7 +26,8 @@ export const fetchCompanyQuery = async (queryClient: QueryClient) => {
     queryFn: async () => {
       const res = await getCurrentCompany({
         Cookie: (await headers()).get('cookie'),
-        'x-ssr-origin': (await headers()).get('host') ?? ''
+        'x-ssr-origin': (await headers()).get('host') ?? '',
+        'x-is-ssr': 'true'
       });
 
       return res;
@@ -34,8 +36,3 @@ export const fetchCompanyQuery = async (queryClient: QueryClient) => {
 
   return companyData;
 };
-
-export const getCurrentCompanySsr = async () =>
-  await getCurrentCompany({
-    'x-ssr-origin': (await headers()).get('host') ?? ''
-  });

@@ -177,7 +177,6 @@ export class AuthService {
   }
 
   async getCurrentUser(req: Request) {
-    console.log('getCurrentUser called', req.cookies.authToken);
     const decoded = this.jwtService.decode(req.cookies.authToken) as JwtPayload;
 
     const { userId, role } = decoded;

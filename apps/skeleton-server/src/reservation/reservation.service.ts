@@ -398,7 +398,11 @@ export class ReservationService {
       )
     );
 
-    return canceledReservation;
+    return {
+      ...canceledReservationData,
+      visits: canceledReservation.visits,
+      services: flattenNestedReservationServices(canceledReservation.services)
+    };
   }
 
   public async confirmReservation(

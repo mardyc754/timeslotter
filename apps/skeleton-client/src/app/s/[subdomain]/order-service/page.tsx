@@ -1,43 +1,38 @@
-import { HydrationBoundary } from '@tanstack/react-query';
 import Link from 'next/link';
 
-import { prefetchCompanyAndUserData } from '@/server/home';
-
-import { getAllServices } from '@/api/services';
+import { getAllServicesSsr } from '@/server/api';
 
 import type { Service } from '@/schemas/api/services';
 
 import { Heading1 } from '@/components/atoms/typography/headings';
 
 const OrderServicePage = async () => {
-  const { dehydratedState } = await prefetchCompanyAndUserData();
   let data: Service[] = [];
   try {
-    data = await getAllServices({ primaryOnly: true });
+    data = await getAllServicesSsr();
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
     data = [];
   }
 
   return (
-    <HydrationBoundary state={dehydratedState}>
-      <div className="p-16">
-        <Heading1>Select service</Heading1>
+    <div className="p-16">
+      <Heading1>Select service</Heading1>
 
-        <div className="grid gap-x-8 sm:grid-cols-2 md:grid-cols-3">
-          {/* <div> */}
-          {data.map((service) => (
-            <Link
-              href={`/order-service/${service.id}`}
-              key={`OrderService-${service.id}`}
-            >
-              <div className="my-8 flex items-center justify-between gap-16 rounded-xl bg-secondary p-8 shadow-md">
-                <p className="font-emphasize text-xl">{service.name}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+      <div className="grid gap-x-8 sm:grid-cols-2 md:grid-cols-3">
+        {/* <div> */}
+        {data.map((service) => (
+          <Link
+            href={`/order-service/${service.id}`}
+            key={`OrderService-${service.id}`}
+          >
+            <div className="my-8 flex items-center justify-between gap-16 rounded-xl bg-secondary p-8 shadow-md">
+              <p className="font-emphasize text-xl">{service.name}</p>
+            </div>
+          </Link>
+        ))}
       </div>
-    </HydrationBoundary>
+    </div>
   );
 };
 

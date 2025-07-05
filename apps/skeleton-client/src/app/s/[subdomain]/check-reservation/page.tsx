@@ -1,14 +1,14 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
-import { prefetchCompanyAndUserData } from '@/server/home';
+import { prefetchCompanyAndUserData } from '@/server/user';
 
 import { Heading1 } from '@/components/atoms/typography/headings';
 import { FindReservationForm } from '@/components/organisms/forms/FindReservationForm';
 
 export const metadata: Metadata = {
   title: 'Check Reservation | Reservation App',
-  description: 'Professional cleaning services'
+  description: 'Professional services'
 };
 
 const CheckReservationPage = async () => {

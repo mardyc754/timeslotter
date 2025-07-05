@@ -15,9 +15,9 @@ export const orderServiceSubmitDataSchema = z.object({
     .int()
     .max(500, { message: 'Must be less than 500' })
     .min(1, { message: `Must be atleast 1` }),
-  cleaningFrequency: z.nativeEnum(Frequency, {
-    required_error: 'Cleaning frequency is required',
-    invalid_type_error: 'Cleaning frequency is required'
+  frequency: z.nativeEnum(Frequency, {
+    required_error: 'Frequency is required',
+    invalid_type_error: 'Frequency is required'
   }),
   startDate: z.date({
     required_error: 'Select a date',
@@ -63,7 +63,7 @@ export function createOrderServiceSubmitDataSchema(
 }
 
 export const orderServiceInputDataSchema = orderServiceSubmitDataSchema.extend({
-  cleaningFrequency: z.nativeEnum(Frequency).nullable(),
+  frequency: z.nativeEnum(Frequency).nullable(),
   startDate: z.date().nullable(),
   hourDate: z.date().nullable()
 });
@@ -74,7 +74,7 @@ export type OrderServiceSubmitData = z.infer<
 
 export type OrderServiceInputData = z.infer<typeof orderServiceInputDataSchema>;
 
-export function cleaningDetailsResolver(
+export function serviceDetailsResolver(
   minNumberOfUnits?: number | null,
   minTotalCost?: number | null
 ) {

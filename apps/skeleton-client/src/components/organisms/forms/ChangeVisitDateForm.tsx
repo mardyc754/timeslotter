@@ -160,7 +160,7 @@ const ChangeVisitDateForm = () => {
         <CalendarWithHours
           calendarInputName="startDate"
           hourInputName="hourDate"
-          label="New cleaning start date"
+          label="New visit start date"
           startMonth={
             new Date(
               visitData?.visitParts[visitData.visitParts.length - 1]!.endDate ??

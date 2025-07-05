@@ -5,7 +5,7 @@ import { service } from '@/constants/queryKeys';
 import { getServicesBusyHours } from '@/api/services';
 import type { ServiceBusyHoursQueryOptions } from '@/api/types';
 
-// TODO: Maybe it can be connected with the useCleaningDetailsForm hook?
+// TODO: Maybe it can be connected with the useServiceDetailsForm hook?
 export function useServicesBusyHours(options: ServiceBusyHoursQueryOptions) {
   const { data: busyHoursData, isSuccess } = useQuery({
     queryKey: service.workingHours(options),

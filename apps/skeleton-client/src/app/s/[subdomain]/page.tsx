@@ -1,11 +1,8 @@
 import { HydrationBoundary } from '@tanstack/react-query';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { fetchUserData } from '@/server/home';
-
-import { getCurrentCompany } from '@/api/company';
-import { getAllServices } from '@/api/services';
+import { getAllServicesSsr, getCurrentCompanySsr } from '@/server/api';
+import { fetchUserData } from '@/server/user';
 
 import type { Company } from '@/schemas/api/company';
 import type { Service } from '@/schemas/api/services';
@@ -29,10 +26,8 @@ const Home = async () => {
   let companyData: Company | null = null;
   try {
     [serviceData, companyData] = await Promise.all([
-      getAllServices({ primaryOnly: true }),
-      getCurrentCompany({
-        'x-ssr-origin': (await headers()).get('host') ?? ''
-      })
+      getAllServicesSsr(),
+      getCurrentCompanySsr()
     ]);
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {

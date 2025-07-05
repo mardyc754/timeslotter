@@ -15,15 +15,10 @@ library.add(fas);
 
 export const metadata: Metadata = {
   title: 'Home | Reservation App',
-  description: 'Professional cleaning services'
+  description: 'Professional services'
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
-  // const companyData = await getCurrentCompany({
-  //   Cookie: (await headers()).get('cookie'),
-  //   'x-ssr-origin': (await headers()).get('host') ?? ''
-  // });
-
   return (
     <html
       lang="en"

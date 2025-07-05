@@ -5,20 +5,20 @@ import { useShallow } from 'zustand/react/shallow';
 import { type Service, type ServiceWithUnit } from '@/schemas/api/services';
 import {
   type OrderServiceInputData,
-  cleaningDetailsResolver
+  serviceDetailsResolver
 } from '@/schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
-interface CleaningDetailsFormProps {
+interface UseServiceDetailsFormProps {
   data: Service;
   submitHandler: SubmitHandler<OrderServiceInputData>;
 }
 
-export function useCleaningDetailsForm({
+export function useServiceDetailsForm({
   data,
   submitHandler
-}: CleaningDetailsFormProps) {
+}: UseServiceDetailsFormProps) {
   const { id, name, unit, minNumberOfUnitsIfPrimary, minCostIfPrimary } = data;
 
   const secondaryServicesWithUnit = useMemo(
@@ -28,7 +28,7 @@ export function useCleaningDetailsForm({
 
   const {
     onChangeServiceNumberOfUnits,
-    getInitialCleaningDetailsFormData,
+    getInitialServiceDetailsFormData,
     getOrderedServicesIds,
     canAddMoreServices,
     totalCost
@@ -36,16 +36,15 @@ export function useCleaningDetailsForm({
     useShallow((state) => ({
       onChangeServiceNumberOfUnits: state.onChangeServiceNumberOfUnits,
       getOrderedServicesIds: state.getOrderedServicesIds,
-      getInitialCleaningDetailsFormData:
-        state.getInitialCleaningDetailsFormData,
+      getInitialServiceDetailsFormData: state.getInitialServiceDetailsFormData,
       canAddMoreServices: state.canAddMoreServices,
       totalCost: state.totalCost
     }))
   );
 
   const methods = useForm<OrderServiceInputData>({
-    defaultValues: getInitialCleaningDetailsFormData(),
-    resolver: cleaningDetailsResolver(
+    defaultValues: getInitialServiceDetailsFormData(),
+    resolver: serviceDetailsResolver(
       minNumberOfUnitsIfPrimary,
       minCostIfPrimary
     )
@@ -56,7 +55,7 @@ export function useCleaningDetailsForm({
     formState: { errors }
   } = methods;
 
-  const cleaningFrequencyData = useMemo(() => data?.frequencies ?? [], [data]);
+  const frequencyData = useMemo(() => data?.frequencies ?? [], [data]);
 
   // initialize total cost value
   useEffect(() => {
@@ -97,7 +96,7 @@ export function useCleaningDetailsForm({
       minNumberOfUnitsIfPrimary,
       minCostIfPrimary
     },
-    cleaningFrequencyData,
+    frequencyData,
     secondaryServicesWithUnit,
     orderedServicesIds: getOrderedServicesIds(),
     onSubmit,

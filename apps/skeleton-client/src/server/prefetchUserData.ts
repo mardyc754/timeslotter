@@ -17,7 +17,8 @@ export const prefetchUserQuery = async (queryClient: QueryClient) => {
         withCredentials: true,
         headers: {
           Cookie: (await headers()).get('cookie'),
-          'x-ssr-origin': (await headers()).get('host') ?? ''
+          'x-ssr-origin': (await headers()).get('host') ?? '',
+          'x-is-ssr': 'true'
         }
       });
 
@@ -37,7 +38,8 @@ export const fetchUserQuery = async (queryClient: QueryClient) => {
           withCredentials: true,
           headers: {
             Cookie: (await headers()).get('cookie'),
-            'x-ssr-origin': (await headers()).get('host') ?? ''
+            'x-ssr-origin': (await headers()).get('host') ?? '',
+            'x-is-ssr': 'true'
           }
         });
 

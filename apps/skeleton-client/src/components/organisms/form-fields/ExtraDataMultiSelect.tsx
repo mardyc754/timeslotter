@@ -4,7 +4,7 @@ import type {
   OrderServiceInputData
 } from '@/schemas/forms/orderService';
 
-import type { CleaningDetailsSlice } from '@/stores/orderService/cleaningDetailsSlice';
+import type { ServiceDetailsSlice } from '@/stores/orderService/serviceDetailsSlice';
 
 import { ExtraDataField } from '@/components/molecules/form-fields';
 
@@ -14,7 +14,7 @@ type ExtraDataMultiSelectProps = {
   data: ServiceWithUnit[];
   defaultValues?: OrderServiceInputData['extraServices'];
   className?: string;
-  onChangeNumberOfUnits: CleaningDetailsSlice['onChangeServiceNumberOfUnits'];
+  onChangeNumberOfUnits: ServiceDetailsSlice['onChangeServiceNumberOfUnits'];
   serviceAvailabilityGetter?: (
     serviceId: Service['id']
   ) => EmployeeAvailabilityData[];
