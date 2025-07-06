@@ -1,3 +1,4 @@
+import { CacheModule } from '@nestjs/cache-manager';
 import {
   MiddlewareConsumer,
   Module,
@@ -30,6 +31,10 @@ import { VisitModule } from './visit/visit.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true
+    }),
+    CacheModule.register({
+      ttl: 60000, // 60 seconds cache time
+      isGlobal: true // Make cache available globally
     }),
     EventEmitterModule.forRoot(),
     PrismaModule,

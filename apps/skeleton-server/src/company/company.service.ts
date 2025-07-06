@@ -1,6 +1,8 @@
 import { AdminApiService } from '@/admin-api/admin-api.service';
 import { extractSubdomainFromHeaders } from '@/admin-api/utils';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
+import { Cache } from 'cache-manager';
 
 import { Company, FullCompany } from '@/schemas/company';
 
@@ -8,7 +10,10 @@ import { getEssentialCompanyData, parseCompanyData } from './utils';
 
 @Injectable()
 export class CompanyService {
-  constructor(private readonly adminApiService: AdminApiService) {}
+  constructor(
+    private readonly adminApiService: AdminApiService,
+    @Inject(CACHE_MANAGER) private readonly cacheManager: Cache
+  ) {}
 
   async getFullCompanyDataById(
     id: Company['id'],
@@ -96,6 +101,14 @@ export class CompanyService {
   }
 
   async getDatabaseUrl(subdomain: string) {
+    const cacheKey = `database-url:${subdomain}`;
+
+    const cachedUrl = await this.cacheManager.get<string>(cacheKey);
+
+    if (cachedUrl) {
+      return cachedUrl;
+    }
+
     const { data: databaseUrl } = await this.adminApiService.get<string>(
       `companies/database-url/${subdomain}`,
       undefined,
@@ -103,6 +116,8 @@ export class CompanyService {
         'x-subdomain': subdomain
       }
     );
+
+    await this.cacheManager.set(cacheKey, databaseUrl, 60000); // Cache for 1 hour
 
     return databaseUrl;
   }
