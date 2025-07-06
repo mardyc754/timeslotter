@@ -1,6 +1,6 @@
+import { StripeProductService } from '@/admin/stripe-product.service';
 import { CompanyModule } from '@/company/company.module';
 import { PaymentModule } from '@/payment/payment.module';
-import { StripeProductService } from '@/service/stripe-product.service';
 import { Module } from '@nestjs/common';
 
 import { PrismaModule } from '@/common/prisma.module';

@@ -36,7 +36,7 @@ export const getAllServices = async (
 };
 
 export const getServiceById = async (
-  id: string,
+  id: Service['id'],
   headers?: Record<string, string>
 ) => {
   return await handleFetchingData({

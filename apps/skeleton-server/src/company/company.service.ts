@@ -36,7 +36,9 @@ export class CompanyService {
   async getCompanyFromHeaders(headers: Record<string, string>) {
     const subdomain = extractSubdomainFromHeaders(headers);
     if (!subdomain) {
-      throw new BadRequestException('Subdomain not found in headers');
+      throw new BadRequestException(
+        'getCompanyFromHeaders: Subdomain not found in headers'
+      );
     }
 
     const { data: company } = await this.adminApiService.get<FullCompany>(
@@ -53,7 +55,9 @@ export class CompanyService {
   ): Promise<FullCompany> {
     const subdomain = extractSubdomainFromHeaders(headers);
     if (!subdomain) {
-      throw new BadRequestException('Subdomain not found in headers');
+      throw new BadRequestException(
+        'getFullCompanyDataFromHeaders: Subdomain not found in headers'
+      );
     }
 
     const { data: company } = await this.adminApiService.get<FullCompany>(
@@ -89,5 +93,17 @@ export class CompanyService {
     );
 
     return parseCompanyData(company);
+  }
+
+  async getDatabaseUrl(subdomain: string) {
+    const { data: databaseUrl } = await this.adminApiService.get<string>(
+      `companies/database-url/${subdomain}`,
+      undefined,
+      {
+        'x-subdomain': subdomain
+      }
+    );
+
+    return databaseUrl;
   }
 }

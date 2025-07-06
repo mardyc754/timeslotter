@@ -1,4 +1,4 @@
-import { StripeProductService } from '@/service/stripe-product.service';
+import { StripeProductService } from '@/admin/stripe-product.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Service } from '@prisma/client';
 
@@ -12,11 +12,7 @@ import {
 } from '@/common/prismaQuery';
 
 import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-import {
-  ChangeServiceData,
-  CreateServiceData,
-  GetAllServicesQueryType
-} from '@/schemas/service';
+import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
 
 import { getResponseServiceData } from '@/utils/services';
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';

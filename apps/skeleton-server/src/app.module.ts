@@ -10,10 +10,13 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { PrismaModule } from '@/common/prisma.module';
 import { PrismaService } from '@/common/prisma.service';
 
+import { AdminApiModule } from './admin-api/admin-api.module';
 import { AdminModule } from './admin/admin.module';
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
 import { CompanyModule } from './company/company.module';
+import { DatabaseInfoModule } from './database-info/database-info.module';
+import { DynamicDbModule } from './dynamic-db/dynamic-db.module';
 import { CheckIfUserExistsMiddleware } from './middlewares/CheckIfUserExists.middleware';
 import { NotificationModule } from './notification/notification.module';
 import { PaymentModule } from './payment/payment.module';
@@ -22,7 +25,6 @@ import { ServiceModule } from './service/service.module';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
 import { VisitModule } from './visit/visit.module';
-import { AdminApiModule } from './admin-api/admin-api.module';
 
 @Module({
   imports: [
@@ -31,16 +33,18 @@ import { AdminApiModule } from './admin-api/admin-api.module';
     }),
     EventEmitterModule.forRoot(),
     PrismaModule,
-    ServiceModule,
     VisitModule,
     VisitPartModule,
     UserModule,
     ReservationModule,
     CompanyModule,
+    DatabaseInfoModule,
+    ServiceModule,
     NotificationModule,
     PaymentModule,
     AdminModule,
-    AdminApiModule
+    AdminApiModule,
+    DynamicDbModule
   ],
   controllers: [SkeletonController],
   providers: [SkeletonService, PrismaService]

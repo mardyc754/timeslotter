@@ -54,10 +54,12 @@ export class CompanyService {
     data: CreateCompanyData,
     managerId: Manager['id']
   ) {
+    // TODO: create the logic for creating a company with custom database URL
     return parseCompanyData(
       await this.prisma.company.create({
         data: {
           ...data,
+          databaseUrl: process.env.SKELETON_DATABASE_URL || '',
           bookingRules: {
             create: defaultBookingRules
           },

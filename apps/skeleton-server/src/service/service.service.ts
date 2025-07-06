@@ -1,8 +1,7 @@
-import { StripeProductService } from '@/service/stripe-product.service';
+import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
 import { Injectable } from '@nestjs/common';
 import { type Service } from '@prisma/client';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   employeeData,
   getSingleServiceData,
@@ -27,28 +26,30 @@ export type AllServicesQueryOptions = {
 
 @Injectable()
 export class ServiceService {
-  constructor(
-    private prisma: PrismaService,
-    private readonly stripeServiceService: StripeProductService
-  ) {}
+  constructor(private prisma: DynamicDbService) {}
 
-  public async getServiceById(id: Service['id']) {
-    const service = await this.prisma.service.findUnique(
-      getSingleServiceData(id)
-    );
+  public async getServiceById(id: Service['id'], databaseURL: string) {
+    const prisma = await this.prisma.getClient(databaseURL);
+
+    const service = await prisma.service.findUnique(getSingleServiceData(id));
     return service ? getResponseServiceData(service) : null;
   }
 
-  public async getAllServices(options?: Partial<AllServicesQueryOptions>) {
+  public async getAllServices(
+    databaseURL: string,
+    options?: Partial<AllServicesQueryOptions>
+  ) {
+    const prisma = await this.prisma.getClient(databaseURL);
+
     const services = options?.includeEmployees
-      ? await this.prisma.service.findMany({
+      ? await prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
             employees: serviceEmployees
           }
         })
-      : await this.prisma.service.findMany({
+      : await prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit
@@ -58,7 +59,12 @@ export class ServiceService {
     return services.map((service) => getResponseServiceData(service));
   }
 
-  public async getAllServicesBusyHours(options?: ServicesWorkingHoursOptions) {
+  public async getAllServicesBusyHours(
+    databaseUrl: string,
+    options?: ServicesWorkingHoursOptions
+  ) {
+    const prisma = await this.prisma.getClient(databaseUrl);
+
     const periodParams = options?.period?.split('-');
 
     const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
@@ -66,7 +72,7 @@ export class ServiceService {
 
     const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
 
-    const employees = await this.prisma.employee.findMany({
+    const employees = await prisma.employee.findMany({
       where: {
         services: { some: { id: { in: options?.serviceIds } } }
       },

@@ -34,6 +34,14 @@ export class SkeletonController {
     return company;
   }
 
+  @UseGuards(CompanyGuard)
+  @Get('companies/database-url/:subdomain')
+  async getDatabaseUrl(@Param('subdomain') subdomain: Company['subdomain']) {
+    const databaseUrl =
+      await this.skeletonCompanyService.getDatabaseUrl(subdomain);
+    return databaseUrl;
+  }
+
   @Get('stripe-gateway-config/:id')
   async getStripeGatewayConfig(@Param('id', ParseIntPipe) id: Company['id']) {
     return await this.skeletonStripeService.getStripeGatewayConfig(id);

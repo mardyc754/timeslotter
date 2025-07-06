@@ -12,4 +12,7 @@ export type FullCompanyData = Prisma.CompanyGetPayload<{
     bookingRules: true;
     stripeGatewayConfig: true;
   };
+  omit: {
+    databaseUrl: true;
+  };
 }>;

@@ -1,4 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
 import { Company, Manager } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
@@ -28,5 +32,26 @@ export class SkeletonCompanyService {
       where: { subdomain },
       ...includeFullCompanyDetails
     });
+  }
+
+  public async getDatabaseUrl(subdomain: Company['subdomain']) {
+    const result = await this.prisma.company.findFirst({
+      where: { subdomain },
+      select: { databaseUrl: true }
+    });
+
+    if (!result) {
+      throw new NotFoundException(
+        `Company with subdomain ${subdomain} not found`
+      );
+    }
+
+    if (!result.databaseUrl) {
+      throw new BadRequestException(
+        `Database URL for company with subdomain ${subdomain} not found`
+      );
+    }
+
+    return result.databaseUrl;
   }
 }

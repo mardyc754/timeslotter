@@ -4,7 +4,7 @@ import { Prisma } from '@prisma/admin-client';
 import {
   Service,
   Prisma as SkeletonPrisma,
-  prismaExclude
+  prismaExclude as skeletonPrismaExclude
 } from '@timeslotter/skeleton-db';
 
 export const serviceUnit =
@@ -19,12 +19,12 @@ export const serviceWithUnit =
 
 export const selectEmployee =
   SkeletonPrisma.validator<SkeletonPrisma.EmployeeDefaultArgs>()({
-    select: prismaExclude('Employee', ['password'])
+    select: skeletonPrismaExclude('Employee', ['password'])
   });
 
 export const employeeData =
   SkeletonPrisma.validator<SkeletonPrisma.EmployeeSelect>()(
-    prismaExclude('Employee', ['password'])
+    skeletonPrismaExclude('Employee', ['password'])
   );
 
 export const getSingleServiceData = (id: Service['id']) => {
@@ -69,11 +69,13 @@ export const includeServiceVisitPartsAndReservation =
 
 export const includeFullCompanyDetails =
   Prisma.validator<Prisma.CompanyDefaultArgs>()({
+    omit: {
+      databaseUrl: true
+    },
     include: {
       emailServerConfig: true,
       smsGatewayConfig: true,
       bookingRules: true,
-
       stripeGatewayConfig: true
     }
   });
