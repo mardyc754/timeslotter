@@ -2,12 +2,7 @@ import { UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
-import { Company } from '@/schemas/company';
-
-type ValidationPayload = {
-  email: string;
-  companyId: Company['id'];
-};
+import { AdminJwtPayload } from '../types';
 
 export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
   constructor() {
@@ -28,9 +23,9 @@ export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
     });
   }
 
-  async validate(payload: ValidationPayload) {
+  async validate(payload: AdminJwtPayload) {
     // console.log('Admin JWT payload:', payload);
-    if (!payload || !payload.companyId) {
+    if (!payload || !payload.id || !payload.email) {
       throw new UnauthorizedException('Invalid token payload');
     }
     return payload; // any other validation on the payload if needed

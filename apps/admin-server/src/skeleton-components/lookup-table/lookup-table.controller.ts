@@ -1,12 +1,12 @@
 import { Controller, Get, Headers } from '@nestjs/common';
 
-import { NotificationEventService } from './notification-event.service';
+import { LookupTableService } from './lookup-table.service';
 
-@Controller('notification-events')
-export class NotificationEventController {
-  constructor(private notificationEventService: NotificationEventService) {}
+@Controller('lookup-tables')
+export class LookupTableController {
+  constructor(private notificationEventService: LookupTableService) {}
 
-  @Get('/')
+  @Get('notification-events')
   async getAllNotificationEvents(@Headers() headers: Record<string, string>) {
     return await this.notificationEventService.getAllNotificationEvents(
       headers

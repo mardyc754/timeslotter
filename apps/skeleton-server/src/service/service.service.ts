@@ -36,10 +36,10 @@ export class ServiceService {
   }
 
   public async getAllServices(
-    databaseURL: string,
+    subdomain: string,
     options?: Partial<AllServicesQueryOptions>
   ) {
-    const prisma = await this.prisma.getClient(databaseURL);
+    const prisma = await this.prisma.getClient(subdomain);
 
     const services = options?.includeEmployees
       ? await prisma.service.findMany({
@@ -60,10 +60,10 @@ export class ServiceService {
   }
 
   public async getAllServicesBusyHours(
-    databaseUrl: string,
+    subdomain: string,
     options?: ServicesWorkingHoursOptions
   ) {
-    const prisma = await this.prisma.getClient(databaseUrl);
+    const prisma = await this.prisma.getClient(subdomain);
 
     const periodParams = options?.period?.split('-');
 

@@ -31,12 +31,12 @@ export class ServiceController {
 
   @Get()
   async getAllServices(
-    @Database()
-    databaseURL: string,
+    @Database('subdomain')
+    subdomain: string,
     @Query(new ZodValidationPipe(getAllServicesQuerySchema))
     query?: GetAllServicesQueryType
   ) {
-    const services = await this.serviceService.getAllServices(databaseURL, {
+    const services = await this.serviceService.getAllServices(subdomain, {
       primaryOnly: query?.primaryOnly,
       includeEmployees: query?.includeEmployees
     });
@@ -48,13 +48,13 @@ export class ServiceController {
   async getAllServicesBusyHours(
     @Query(new ZodValidationPipe(serviceBusyHoursQuerySchema))
     query: ServiceBusyHoursQueryType,
-    @Database()
-    databaseURL: string
+    @Database('subdomain')
+    subdomain: string
   ) {
     const { period, serviceIds, frequency, excludeFrom, excludeTo } = query;
 
     const services = await this.serviceService.getAllServicesBusyHours(
-      databaseURL,
+      subdomain,
       {
         period: period,
         serviceIds: serviceIds
@@ -72,10 +72,10 @@ export class ServiceController {
   @Get(':id')
   async getServiceById(
     @Param('id', ParseIntPipe) id: number,
-    @Database()
-    databaseURL: string
+    @Database('subdomain')
+    subdomain: string
   ) {
-    const service = await this.serviceService.getServiceById(id, databaseURL);
+    const service = await this.serviceService.getServiceById(id, subdomain);
 
     if (service !== null) {
       return service;

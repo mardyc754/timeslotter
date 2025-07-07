@@ -31,6 +31,13 @@ model Manager {
   company                       Company?                      @relation(fields: [companyId], references: [id])
 }
 
+model DatabaseConfig {
+  id                            Int                           @id @default(autoincrement())
+  databaseUrl                   String                        @db.VarChar(500)
+  companyId                     Int                           @unique
+  company                       Company                       @relation(fields: [companyId], references: [id])
+}
+
 model Company {
   id                            Int                           @id @default(autoincrement())
   name                          String                        @db.VarChar(100)
@@ -39,7 +46,8 @@ model Company {
   homepageMainTitle             String                        @db.VarChar(100)
   homepageSubTitle              String                        @db.VarChar(100)
   subdomain                     String                        @db.VarChar(50) @unique
-  databaseUrl                   String                        @db.VarChar(300)
+  databaseConfigId              Int?                          @unique
+  databaseConfig                DatabaseConfig?
   managers                      Manager[]
   bookingRules                  BookingRules?
   emailServerConfig             EmailServerConfig?

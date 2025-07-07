@@ -15,6 +15,13 @@ export async function getCompanyByIdSsr(companyId: Company['id']) {
 
 export async function getCurrentUserAndCompanySsr() {
   const userData = await getCurrentUserSsr();
+  if (Object.keys(userData).length === 0) {
+    return {
+      userData,
+      companyData: null
+      // companyData: null
+    };
+  }
   if (!('company' in userData) || !userData.company) {
     throw new Error('User does not belong to any company');
 

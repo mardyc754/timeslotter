@@ -3,7 +3,7 @@ import {
   Injectable,
   NotFoundException
 } from '@nestjs/common';
-import { Company, Manager } from '@prisma/admin-client';
+import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -37,7 +37,7 @@ export class SkeletonCompanyService {
   public async getDatabaseUrl(subdomain: Company['subdomain']) {
     const result = await this.prisma.company.findFirst({
       where: { subdomain },
-      select: { databaseUrl: true }
+      select: { id: true, databaseConfig: { select: { databaseUrl: true } } }
     });
 
     if (!result) {
@@ -46,12 +46,28 @@ export class SkeletonCompanyService {
       );
     }
 
-    if (!result.databaseUrl) {
+    if (!result.databaseConfig?.databaseUrl) {
       throw new BadRequestException(
         `Database URL for company with subdomain ${subdomain} not found`
       );
     }
 
-    return result.databaseUrl;
+    return {
+      id: result.id,
+      databaseUrl: result.databaseConfig.databaseUrl
+    };
+  }
+
+  public async getDatabaseUrlById(id: DatabaseConfig['id']) {
+    const result = await this.prisma.databaseConfig.findUnique({
+      where: { id },
+      select: { id: true, databaseUrl: true }
+    });
+
+    if (!result) {
+      throw new NotFoundException(`DatabaseConfig with id ${id} not found`);
+    }
+
+    return result;
   }
 }

@@ -23,7 +23,7 @@ const PaymentSettingsPage = async () => {
 
   return (
     <WrapperWithHeading title="Payment gateway settings">
-      <PaymentGatewayConfigForm companyData={companyData} />
+      {companyData && <PaymentGatewayConfigForm companyData={companyData} />}
     </WrapperWithHeading>
   );
 };

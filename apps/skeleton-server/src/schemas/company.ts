@@ -78,3 +78,12 @@ export const smsNotificationUpsertSchema = z.object({
 export type SmsNotificationUpsertData = z.infer<
   typeof smsNotificationUpsertSchema
 >;
+
+export const createLookupTableSchema = z.object({
+  databaseConfigId: z.number().int().min(1, {
+    message: 'Database config ID is required'
+  }),
+  subdomain: z.string().min(1, { message: 'Subdomain is required' })
+});
+
+export type CreateLookupTableData = z.infer<typeof createLookupTableSchema>;

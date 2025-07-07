@@ -1,5 +1,6 @@
 import { StripeProductService } from '@/admin/stripe-product.service';
 import { CompanyModule } from '@/company/company.module';
+import { DynamicDbModule } from '@/dynamic-db/dynamic-db.module';
 import { PaymentModule } from '@/payment/payment.module';
 import { Module } from '@nestjs/common';
 
@@ -10,15 +11,15 @@ import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
 import { AdminController } from './admin.controller';
 import { EmailNotificationConfigService } from './email-notification-config.service';
-import { NotificationEventService } from './notification-event.service';
+import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
 import { StripeServiceConnectionService } from './stripe-service-connection.service';
 
 @Module({
-  imports: [PrismaModule, PaymentModule, CompanyModule],
+  imports: [PrismaModule, PaymentModule, CompanyModule, DynamicDbModule],
   providers: [
     EmailNotificationConfigService,
-    NotificationEventService,
+    LookupTableService,
     SmsNotificationConfigService,
     StripeServiceConnectionService,
     StripeProductService,

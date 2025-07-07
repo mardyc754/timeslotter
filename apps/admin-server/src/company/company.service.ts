@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { DatabaseService } from '@/database/database.service';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { BookingRules, Company, Manager } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
@@ -13,7 +14,10 @@ import { defaultBookingRules } from './constants';
 
 @Injectable()
 export class CompanyService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly databaseService: DatabaseService
+  ) {}
 
   public async getCompanyById(id: Company['id']) {
     const companyData = parseCompanyData(
@@ -52,14 +56,13 @@ export class CompanyService {
 
   public async createCompany(
     data: CreateCompanyData,
-    managerId: Manager['id']
+    managerId: Manager['id'],
+    headers?: Record<string, string>
   ) {
-    // TODO: create the logic for creating a company with custom database URL
-    return parseCompanyData(
+    const createdCompany = parseCompanyData(
       await this.prisma.company.create({
         data: {
           ...data,
-          databaseUrl: process.env.SKELETON_DATABASE_URL || '',
           bookingRules: {
             create: defaultBookingRules
           },
@@ -70,9 +73,23 @@ export class CompanyService {
         ...includeFullCompanyDetails
       })
     );
+
+    if (!createdCompany) {
+      throw new BadRequestException('Failed to create company');
+    }
+
+    await this.databaseService.createSkeletonDatabase(
+      data.subdomain,
+      createdCompany.id,
+      headers
+    );
+
+    return createdCompany;
   }
 
-  public async changeCompanyData(data: Partial<Omit<Company, 'subdomain'>>) {
+  public async changeCompanyData(
+    data: Partial<Omit<Company, 'subdomain' | 'databaseUrl'>>
+  ) {
     return parseCompanyData(
       await this.prisma.company.update({
         where: { id: data.id },

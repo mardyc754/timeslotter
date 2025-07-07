@@ -70,7 +70,7 @@ export const includeServiceVisitPartsAndReservation =
 export const includeFullCompanyDetails =
   Prisma.validator<Prisma.CompanyDefaultArgs>()({
     omit: {
-      databaseUrl: true
+      databaseConfigId: true
     },
     include: {
       emailServerConfig: true,

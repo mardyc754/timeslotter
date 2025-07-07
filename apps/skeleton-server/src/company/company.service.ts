@@ -1,15 +1,23 @@
 import { AdminApiService } from '@/admin-api/admin-api.service';
 import { extractSubdomainFromHeaders } from '@/admin-api/utils';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { BadRequestException, Inject, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  Logger
+} from '@nestjs/common';
 import { Cache } from 'cache-manager';
 
 import { Company, FullCompany } from '@/schemas/company';
 
+import { DatabaseInfo } from './types';
 import { getEssentialCompanyData, parseCompanyData } from './utils';
 
 @Injectable()
 export class CompanyService {
+  private readonly logger = new Logger(CompanyService.name);
+
   constructor(
     private readonly adminApiService: AdminApiService,
     @Inject(CACHE_MANAGER) private readonly cacheManager: Cache
@@ -103,13 +111,15 @@ export class CompanyService {
   async getDatabaseUrl(subdomain: string) {
     const cacheKey = `database-url:${subdomain}`;
 
-    const cachedUrl = await this.cacheManager.get<string>(cacheKey);
+    const cachedUrl = await this.cacheManager.get<DatabaseInfo>(cacheKey);
 
     if (cachedUrl) {
-      return cachedUrl;
+      return {
+        ...cachedUrl
+      };
     }
 
-    const { data: databaseUrl } = await this.adminApiService.get<string>(
+    const { data } = await this.adminApiService.get<DatabaseInfo>(
       `companies/database-url/${subdomain}`,
       undefined,
       {
@@ -117,8 +127,39 @@ export class CompanyService {
       }
     );
 
-    await this.cacheManager.set(cacheKey, databaseUrl, 60000); // Cache for 1 hour
+    this.logger.verbose(`Caching database URL for subdomain: ${subdomain}`);
+    await this.cacheManager.set(cacheKey, data, 60 * 1000 * 1000); // Cache for 1 hour
 
-    return databaseUrl;
+    return data;
+  }
+
+  async getDatabaseUrlById(id: number, subdomain: string) {
+    const cacheKey = `database-url:${subdomain}`;
+
+    const cachedUrl = await this.cacheManager.get<DatabaseInfo>(cacheKey);
+
+    if (cachedUrl) {
+      return {
+        ...cachedUrl
+      };
+    }
+
+    this.logger.verbose(
+      `Fetching database URL for ID: ${id} and subdomain: ${subdomain}`
+    );
+
+    const { data } = await this.adminApiService.get<DatabaseInfo>(
+      `companies/database-url/id/${id}`,
+      undefined,
+      {
+        'x-subdomain': subdomain
+      }
+    );
+
+    this.logger.verbose(`Caching database URL for subdomain: ${subdomain}`);
+
+    await this.cacheManager.set(cacheKey, data, 60 * 1000 * 1000); // Cache for 1 hour
+
+    return data;
   }
 }

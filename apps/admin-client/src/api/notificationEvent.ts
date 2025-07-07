@@ -7,7 +7,7 @@ export const getAllNotificationEvents = async (
   headers?: Record<string, string | null>
 ) => {
   return await handleFetchingData({
-    path: `/notification-events`,
+    path: `lookup-tables/notification-events`,
     method: 'get',
     successSchema: notificationEventSchema.array(),
     errorSchema: basicError,
