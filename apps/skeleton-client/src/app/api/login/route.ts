@@ -1,3 +1,4 @@
+import { headers } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
 
 import { fetcher } from '@/lib/axios';
@@ -12,10 +13,12 @@ export async function POST(req: NextRequest) {
 
   try {
     const backendRes = await fetcher.post('/auth/login', body, {
-      // Add withCredentials to ensure cookies are sent and received
       withCredentials: true,
       maxRedirects: 0, // not to lose cookies on redirect
-      validateStatus: () => true // do not throw on error status codes
+      headers: {
+        'x-ssr-origin': (await headers()).get('host') ?? '',
+        'x-is-ssr': 'true'
+      }
     });
 
     const setCookie = backendRes.headers['set-cookie'];

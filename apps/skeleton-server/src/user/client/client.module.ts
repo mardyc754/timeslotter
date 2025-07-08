@@ -1,12 +1,11 @@
+import { TenantModule } from '@/tenant/tenant.module';
 import { Module } from '@nestjs/common';
-
-import { PrismaModule } from '@/common/prisma.module';
 
 import { ClientController } from './client.controller';
 import { ClientService } from './client.service';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [TenantModule],
   controllers: [ClientController],
   providers: [ClientService],
   exports: [ClientService]

@@ -2,13 +2,15 @@ import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitCancelledEvent } from '@/notification/events/visit-cancelled.event';
 import { VisitDataChangedEvent } from '@/notification/events/visit-data-changed.event';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import {
   BadRequestException,
+  Inject,
   Injectable,
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Status, type Visit, VisitPart } from '@prisma/client';
+import { PrismaClient, Status, type Visit, VisitPart } from '@prisma/client';
 import {
   advanceDateByMinutes,
   isAtLeastOneDayBetween,
@@ -16,7 +18,6 @@ import {
   minutesBetween
 } from '@timeslotter/date-utils';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   selectClientWithCompany,
   visitPartWithEmployee,
@@ -28,9 +29,9 @@ import { ChangeVisitData } from '@/schemas/visit';
 @Injectable()
 export class VisitService {
   constructor(
-    private prisma: PrismaService,
     private companyService: CompanyService,
-    private eventEmitter: EventEmitter2
+    private eventEmitter: EventEmitter2,
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   public async getAllVisits() {

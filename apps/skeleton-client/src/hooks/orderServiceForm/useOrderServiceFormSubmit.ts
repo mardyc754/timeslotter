@@ -35,7 +35,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     setReservation
   } = useOrderServiceFormStore(
     useShallow((state) => ({
-      frequency: state.cleaningFrequencyDisplayData?.value,
+      frequency: state.frequencyDisplayData?.value,
       // detergentsCost: state.detergentsCost,
       address: state.addressData,
       clientData: state.clientData,

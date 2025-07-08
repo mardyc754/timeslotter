@@ -2,18 +2,19 @@ import { extractSubdomainFromHeaders } from '@/admin-api/utils';
 import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import {
   BadRequestException,
+  Inject,
   Injectable,
   Logger,
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PaymentStatus } from '@prisma/client';
+import { PaymentStatus, PrismaClient } from '@prisma/client';
 import { decrypt } from '@timeslotter/cryptography';
 import stripeModule, { Stripe } from 'stripe';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   selectClientWithCompany,
   visitPartWithEmployeeAndService
@@ -25,9 +26,9 @@ import { CreateCheckoutSessionData } from '@/schemas/payment';
 export class PaymentService {
   private logger = new Logger(PaymentService.name);
   constructor(
-    private prisma: PrismaService,
     private readonly companyService: CompanyService,
-    private eventEmitter: EventEmitter2
+    private eventEmitter: EventEmitter2,
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   private async getStripeGatewayConfig(subdomain: string) {
@@ -35,7 +36,7 @@ export class PaymentService {
       await this.companyService.getFullCompanyDataFromSubdomain(subdomain);
 
     if (!companyData.stripeGatewayConfig) {
-      this.logger.error(
+      this.logger.warn(
         `Stripe gateway config not found for company ${subdomain}`
       );
       return null;
@@ -54,7 +55,7 @@ export class PaymentService {
     const stripeGatewayConfig = await this.getStripeGatewayConfig(subdomain);
 
     if (!stripeGatewayConfig) {
-      this.logger.error(
+      this.logger.warn(
         `Stripe gateway config not found for company ${subdomain}`
       );
       return null;
@@ -69,9 +70,7 @@ export class PaymentService {
   ) {
     const subdomain = extractSubdomainFromHeaders(headers);
     if (!subdomain) {
-      this.logger.error(
-        `Subdomain not found in headers for Stripe transaction`
-      );
+      this.logger.warn(`Subdomain not found in headers for Stripe transaction`);
       return null;
     }
 
@@ -90,7 +89,7 @@ export class PaymentService {
     const { visits } = checkoutSessionData;
 
     if (!visits || visits.length === 0) {
-      this.logger.error(
+      this.logger.warn(
         `No visits provided for checkout session creation for company ${extractSubdomainFromHeaders(headers)}`
       );
       return { clientSecret: null };
@@ -156,7 +155,7 @@ export class PaymentService {
   async getPublishableKey(headers: Record<string, string>) {
     const subdomain = extractSubdomainFromHeaders(headers);
     if (!subdomain) {
-      this.logger.error(`Subdomain not found in headers for publishable key`);
+      this.logger.warn(`Subdomain not found in headers for publishable key`);
       throw new BadRequestException('Subdomain not found in headers');
     }
 
@@ -175,7 +174,7 @@ export class PaymentService {
     body: string | Buffer
   ) {
     if (!stripeSignature || !body) {
-      this.logger.error(
+      this.logger.warn(
         `Stripe webhook signature or body is missing for company ${subdomain}`
       );
       throw new BadRequestException(
@@ -186,7 +185,7 @@ export class PaymentService {
     const stripeGatewayConfig = await this.getStripeGatewayConfig(subdomain);
 
     if (!stripeGatewayConfig) {
-      this.logger.error(
+      this.logger.warn(
         `Stripe gateway config not found for company ${subdomain}`
       );
       return null;
@@ -210,7 +209,7 @@ export class PaymentService {
       );
     } catch (err) {
       if (err instanceof Error) {
-        this.logger.error(
+        this.logger.warn(
           `Error constructing Stripe webhook event for company ${subdomain}: ${err.message}`
         );
         throw new BadRequestException(
@@ -230,7 +229,7 @@ export class PaymentService {
         const visitIdsString = session.metadata?.visitIds;
 
         if (!visitIdsString) {
-          this.logger.error(
+          this.logger.warn(
             `Visit ids not found in session metadata for company ${subdomain}`
           );
           return null;

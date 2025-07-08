@@ -1,3 +1,4 @@
+import { AdminApiModule } from '@/admin-api/admin-api.module';
 import { StripeProductService } from '@/admin/stripe-product.service';
 import { CompanyModule } from '@/company/company.module';
 import { PaymentModule } from '@/payment/payment.module';
@@ -14,9 +15,16 @@ import { EmailNotificationConfigService } from './email-notification-config.serv
 import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
 import { StripeServiceConnectionService } from './stripe-service-connection.service';
+import { StripeService } from './stripe.service';
 
 @Module({
-  imports: [PaymentModule, CompanyModule, TenantModule, AdminJwtModule],
+  imports: [
+    PaymentModule,
+    CompanyModule,
+    TenantModule,
+    AdminJwtModule,
+    AdminApiModule
+  ],
   providers: [
     AdminDatabaseInterceptor,
     EmailNotificationConfigService,
@@ -26,7 +34,8 @@ import { StripeServiceConnectionService } from './stripe-service-connection.serv
     StripeProductService,
     AdminServiceService,
     AdminEmployeeService,
-    AdminVisitPartService
+    AdminVisitPartService,
+    StripeService
   ],
   controllers: [AdminController]
 })

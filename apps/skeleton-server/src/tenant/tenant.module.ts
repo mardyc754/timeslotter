@@ -7,6 +7,7 @@ import {
 import { AdminJwtPayload } from '@/user/auth/types';
 import {
   BadRequestException,
+  Logger,
   Module,
   Scope,
   UnauthorizedException
@@ -37,7 +38,18 @@ const connectionProvider = {
   ) => {
     // TODO: instead of subdomain we may use x-tenant-id header
     // to get the tenant id from the request headers
-    const subdomain = extractSubdomainFromHeaders(req.headers) ?? '';
+
+    const subdomain = extractSubdomainFromHeaders(req.headers);
+    const logger = new Logger('TenantModule prisma client provider');
+
+    if (!subdomain) {
+      logger.error(
+        `Prisma client connection provider: Subdomain not found in request headers`
+      );
+      throw new BadRequestException(
+        'Prisma client connection provider: Subdomain not found in request headers'
+      );
+    }
 
     return await tenantService.getPrismaClient(subdomain);
   },
@@ -63,10 +75,13 @@ const adminConnectionProvider = {
     jwtService: JwtService,
     tenantService: TenantService
   ) => {
+    const logger = new Logger('TenantModule admin prisma client provider');
+
     const headers = req.headers;
 
     const authHeader = headers['authorization'];
     if (!authHeader) {
+      logger.error('AdminDatabaseInterceptor: Authorization header is missing');
       throw new UnauthorizedException(
         'AdminDatabaseInterceptor: Authorization header is missing'
       );
@@ -74,6 +89,9 @@ const adminConnectionProvider = {
 
     const token = authHeader.replace('Bearer ', '');
     if (!token) {
+      logger.error(
+        'AdminDatabaseInterceptor: Token is missing in the Authorization header'
+      );
       throw new UnauthorizedException(
         'AdminDatabaseInterceptor: Token is missing in the Authorization header'
       );
@@ -82,6 +100,7 @@ const adminConnectionProvider = {
     const subdomain = jwtService.decode<AdminJwtPayload>(token)?.subdomain;
 
     if (!subdomain) {
+      logger.error('AdminDatabaseInterceptor: Subdomain not found in token');
       throw new BadRequestException(
         'AdminDatabaseInterceptor: Subdomain not found in token'
       );

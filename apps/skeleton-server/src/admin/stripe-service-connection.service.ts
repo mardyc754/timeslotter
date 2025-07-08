@@ -1,4 +1,4 @@
-import { StripeService } from '@/payment/stripe.service';
+import { StripeService } from '@/admin/stripe.service';
 import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
 import {
   BadRequestException,
