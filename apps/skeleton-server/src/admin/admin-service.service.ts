@@ -1,8 +1,8 @@
 import { StripeProductService } from '@/admin/stripe-product.service';
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { type Service } from '@prisma/client';
+import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaClient, type Service } from '@prisma/client';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   employeeData,
   getSingleServiceData,
@@ -26,11 +26,12 @@ export type AllServicesQueryOptions = {
   includeEmployees: boolean;
 };
 
+// @Injectable({ scope: Scope.REQUEST })
 @Injectable()
 export class AdminServiceService {
   constructor(
-    private prisma: PrismaService,
-    private readonly stripeProductService: StripeProductService
+    private readonly stripeProductService: StripeProductService,
+    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   public async getServiceById(id: Service['id']) {

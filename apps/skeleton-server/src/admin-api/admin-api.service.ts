@@ -1,5 +1,5 @@
 import { HttpService } from '@nestjs/axios';
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, Scope } from '@nestjs/common';
 import { catchError, firstValueFrom } from 'rxjs';
 
 import { ADMIN_BACKEND_BASE_URL } from '@/common/constants';
@@ -13,7 +13,7 @@ export class AdminApiService {
 
   public async get<T>(
     url: string,
-    params?: Record<string, unknown>,
+    params?: Record<string, string>,
     headers?: Record<string, string>
   ) {
     const { data } = await firstValueFrom(

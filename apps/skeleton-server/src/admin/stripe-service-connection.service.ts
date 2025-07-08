@@ -1,8 +1,13 @@
 import { StripeService } from '@/payment/stripe.service';
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  Logger
+} from '@nestjs/common';
+import { PrismaClient } from '@prisma/client';
 import stripeModule from 'stripe';
-
-import { PrismaService } from '@/common/prisma.service';
 
 import { Company } from '@/schemas/company';
 import { UpdateStripeServicesForNewGatewayConfigData } from '@/schemas/payment';
@@ -12,8 +17,8 @@ export class StripeServiceConnectionService {
   private logger = new Logger(StripeServiceConnectionService.name);
 
   constructor(
-    private prisma: PrismaService,
-    private readonly stripeService: StripeService
+    private readonly stripeService: StripeService,
+    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   private async handleStripeTransaction<T>(

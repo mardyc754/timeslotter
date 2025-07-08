@@ -9,9 +9,10 @@ import {
 } from '@nestjs/common';
 import { Cache } from 'cache-manager';
 
+import type { DatabaseInfo } from '@/common/types';
+
 import { Company, FullCompany } from '@/schemas/company';
 
-import { DatabaseInfo } from './types';
 import { getEssentialCompanyData, parseCompanyData } from './utils';
 
 @Injectable()

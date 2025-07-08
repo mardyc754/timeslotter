@@ -1,17 +1,17 @@
-import { DynamicDbService } from '@/dynamic-db/dynamic-db.service';
-import { Injectable, Logger } from '@nestjs/common';
-import { FrequencyValue } from '@prisma/client';
+import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { FrequencyValue, PrismaClient } from '@prisma/client';
 
 @Injectable()
 export class LookupTableService {
   private readonly logger = new Logger(LookupTableService.name);
 
-  constructor(private readonly prisma: DynamicDbService) {}
+  constructor(
+    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
+  ) {}
 
-  private async createFrequencies(subdomain: string) {
-    const prisma = await this.prisma.getClient(subdomain);
-
-    const existingFrequencies = await prisma.frequency.findMany();
+  private async createFrequencies() {
+    const existingFrequencies = await this.prisma.frequency.findMany();
 
     if (existingFrequencies.length > 0) {
       this.logger.verbose(
@@ -20,7 +20,7 @@ export class LookupTableService {
       return existingFrequencies;
     }
 
-    return await prisma.frequency.createMany({
+    return await this.prisma.frequency.createMany({
       data: [
         {
           name: 'Once',
@@ -42,10 +42,8 @@ export class LookupTableService {
     });
   }
 
-  private async createNotificationEvents(subdomain: string) {
-    const prisma = await this.prisma.getClient(subdomain);
-
-    const existingEvents = await prisma.notificationEvent.findMany();
+  private async createNotificationEvents() {
+    const existingEvents = await this.prisma.notificationEvent.findMany();
 
     if (existingEvents.length > 0) {
       this.logger.verbose(
@@ -54,7 +52,7 @@ export class LookupTableService {
       return existingEvents;
     }
 
-    return await prisma.notificationEvent.createMany({
+    return await this.prisma.notificationEvent.createMany({
       data: [
         {
           name: 'Reservation created'
@@ -87,20 +85,17 @@ export class LookupTableService {
     });
   }
 
-  public async getAllNotificationEvents(subdomain: string) {
-    const prisma = await this.prisma.getClient(subdomain);
-
-    return await prisma.notificationEvent.findMany();
+  public async getAllNotificationEvents() {
+    return await this.prisma.notificationEvent.findMany();
   }
 
-  public async fillLookupTablesWithData(subdomain: string) {
-    this.logger.verbose(`Creating lookup tables for subdomain: ${subdomain}`);
+  public async fillLookupTablesWithData() {
+    this.logger.verbose(`Creating lookup tables`);
 
-    const createdFrequencies = await this.createFrequencies(subdomain);
-    const createdNotificationEvents =
-      await this.createNotificationEvents(subdomain);
+    const createdFrequencies = await this.createFrequencies();
+    const createdNotificationEvents = await this.createNotificationEvents();
 
-    this.logger.verbose(`Lookup tables created for subdomain: ${subdomain}`);
+    this.logger.verbose(`Lookup tables created`);
 
     return {
       frequencies: createdFrequencies,

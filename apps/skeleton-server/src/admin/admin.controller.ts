@@ -1,5 +1,3 @@
-import { NewDatabaseInterceptor } from '@/database-info/new-database.interceptor';
-import { User } from '@/user/auth/decorators/user.decorator';
 import { AdminJwtGuard } from '@/user/auth/guards/admin-jwt.guard';
 import {
   Body,
@@ -14,7 +12,6 @@ import {
   Put,
   Query,
   UseGuards,
-  UseInterceptors,
   UsePipes
 } from '@nestjs/common';
 import {
@@ -31,10 +28,8 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
   Company,
-  CreateLookupTableData,
   EmailNotificationUpsertData,
   SmsNotificationUpsertData,
-  createLookupTableSchema,
   emailNotificationUpsertSchema,
   smsNotificationUpsertSchema
 } from '@/schemas/company';
@@ -57,6 +52,7 @@ import {
   getAllServicesQuerySchema
 } from '@/schemas/service';
 
+// import { AdminDatabaseInterceptor } from './admin-database-info.interceptor';
 import { AdminEmployeeService } from './admin-employee.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
@@ -65,6 +61,7 @@ import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
 import { StripeServiceConnectionService } from './stripe-service-connection.service';
 
+// @Controller({ path: 'admin', scope: Scope.REQUEST })
 @Controller('admin')
 @UseGuards(AdminJwtGuard)
 export class AdminController {
@@ -103,44 +100,34 @@ export class AdminController {
   }
 
   @Post('lookup-tables')
-  @UseInterceptors(NewDatabaseInterceptor)
   @HttpCode(201)
-  async fillLookupTablesWithData(
-    @Body(new ZodValidationPipe(createLookupTableSchema))
-    body: CreateLookupTableData
-  ) {
-    return await this.lookupTableService.fillLookupTablesWithData(
-      body.subdomain
-    );
+  async fillLookupTablesWithData() {
+    return await this.lookupTableService.fillLookupTablesWithData();
   }
 
   @Get('lookup-tables/notification-events')
-  async getAllNotificationEvents(@User('subdomain') subdomain: string) {
-    return await this.lookupTableService.getAllNotificationEvents(subdomain);
+  async getAllNotificationEvents() {
+    return await this.lookupTableService.getAllNotificationEvents();
   }
 
   @Get('sms-notification-config/:companyId/:notificationEventId')
   async getSmsNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: NotificationEvent['id']
   ) {
     return await this.smsNotificationConfigService.getSmsNotificationConfig(
-      companyId,
       notificationEventId
     );
   }
 
   @Put('sms-notification-config/:companyId/:notificationEventId')
   async createOrUpdateSmsNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: Company['id'],
     @Body(new ZodValidationPipe(smsNotificationUpsertSchema))
     body: SmsNotificationUpsertData
   ) {
     return await this.smsNotificationConfigService.createOrUpdateSmsNotificationConfig(
-      companyId,
       notificationEventId,
       body
     );

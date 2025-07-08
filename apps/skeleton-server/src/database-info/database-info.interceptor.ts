@@ -1,6 +1,5 @@
 import { extractSubdomainFromHeaders } from '@/admin-api/utils';
 import { CompanyService } from '@/company/company.service';
-import { DatabaseInfo, DatabaseInfoWithSubdomain } from '@/company/types';
 import {
   BadRequestException,
   CallHandler,
@@ -11,6 +10,8 @@ import {
 } from '@nestjs/common';
 import { Observable, from } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
+
+import { DatabaseInfo, DatabaseInfoWithSubdomain } from '@/common/types';
 
 /**
  * Interceptor to handle the extraction of database information

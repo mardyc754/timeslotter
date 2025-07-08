@@ -1,11 +1,11 @@
 import { StripeProductService } from '@/admin/stripe-product.service';
 import { CompanyModule } from '@/company/company.module';
-import { DynamicDbModule } from '@/dynamic-db/dynamic-db.module';
 import { PaymentModule } from '@/payment/payment.module';
+import { TenantModule } from '@/tenant/tenant.module';
+import { AdminJwtModule } from '@/user/auth/admin-jwt/admin-jwt.module';
 import { Module } from '@nestjs/common';
 
-import { PrismaModule } from '@/common/prisma.module';
-
+import { AdminDatabaseInterceptor } from './admin-database-info.interceptor';
 import { AdminEmployeeService } from './admin-employee.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
@@ -16,8 +16,9 @@ import { SmsNotificationConfigService } from './sms-notification-config.service'
 import { StripeServiceConnectionService } from './stripe-service-connection.service';
 
 @Module({
-  imports: [PrismaModule, PaymentModule, CompanyModule, DynamicDbModule],
+  imports: [PaymentModule, CompanyModule, TenantModule, AdminJwtModule],
   providers: [
+    AdminDatabaseInterceptor,
     EmailNotificationConfigService,
     LookupTableService,
     SmsNotificationConfigService,

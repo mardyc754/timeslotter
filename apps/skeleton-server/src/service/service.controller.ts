@@ -1,12 +1,9 @@
-import { DatabaseInfoInterceptor } from '@/database-info/database-info.interceptor';
-import { Database } from '@/database-info/database.decorator';
 import {
   Controller,
   Get,
   NotFoundException,
   Param,
-  ParseIntPipe,
-  UseInterceptors
+  ParseIntPipe
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
 import { FrequencyValue } from '@prisma/client';
@@ -25,18 +22,17 @@ import {
 import { ServiceService } from './service.service';
 
 @Controller('services')
-@UseInterceptors(DatabaseInfoInterceptor)
+// @Controller({ path: 'services', scope: Scope.REQUEST })
+// @UseInterceptors(DatabaseInfoInterceptor)
 export class ServiceController {
   constructor(private serviceService: ServiceService) {}
 
   @Get()
   async getAllServices(
-    @Database('subdomain')
-    subdomain: string,
     @Query(new ZodValidationPipe(getAllServicesQuerySchema))
     query?: GetAllServicesQueryType
   ) {
-    const services = await this.serviceService.getAllServices(subdomain, {
+    const services = await this.serviceService.getAllServices({
       primaryOnly: query?.primaryOnly,
       includeEmployees: query?.includeEmployees
     });
@@ -47,35 +43,26 @@ export class ServiceController {
   @Get('busy-hours')
   async getAllServicesBusyHours(
     @Query(new ZodValidationPipe(serviceBusyHoursQuerySchema))
-    query: ServiceBusyHoursQueryType,
-    @Database('subdomain')
-    subdomain: string
+    query: ServiceBusyHoursQueryType
   ) {
     const { period, serviceIds, frequency, excludeFrom, excludeTo } = query;
 
-    const services = await this.serviceService.getAllServicesBusyHours(
-      subdomain,
-      {
-        period: period,
-        serviceIds: serviceIds
-          ? serviceIds.split(',').map((id) => parseInt(id))
-          : undefined,
-        frequency: frequency as FrequencyValue | undefined,
-        excludeFrom: excludeFrom,
-        excludeTo: excludeTo
-      }
-    );
+    const services = await this.serviceService.getAllServicesBusyHours({
+      period: period,
+      serviceIds: serviceIds
+        ? serviceIds.split(',').map((id) => parseInt(id))
+        : undefined,
+      frequency: frequency as FrequencyValue | undefined,
+      excludeFrom: excludeFrom,
+      excludeTo: excludeTo
+    });
 
     return services;
   }
 
   @Get(':id')
-  async getServiceById(
-    @Param('id', ParseIntPipe) id: number,
-    @Database('subdomain')
-    subdomain: string
-  ) {
-    const service = await this.serviceService.getServiceById(id, subdomain);
+  async getServiceById(@Param('id', ParseIntPipe) id: number) {
+    const service = await this.serviceService.getServiceById(id);
 
     if (service !== null) {
       return service;
