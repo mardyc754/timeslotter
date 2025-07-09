@@ -2,7 +2,6 @@ import { HydrationBoundary } from '@tanstack/react-query';
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
-import { fetchUserData } from '@/server/prefetchUserData';
 import { getCurrentUserSsr } from '@/server/user';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';

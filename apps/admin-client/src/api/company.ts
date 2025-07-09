@@ -24,6 +24,22 @@ export const getCompanyById = async (
   });
 };
 
+export const getCompanyByTenantId = async (
+  companyTenantId: FullCompany['subdomain'],
+  headers?: Record<string, string | null>
+) => {
+  return await handleFetchingData({
+    path: `/companies/current`,
+    method: 'get',
+    successSchema: fullCompanySchema.or(emptyCompanySchema),
+    errorSchema: basicError,
+    headers: {
+      ...headers,
+      'x-tenant-id': companyTenantId
+    }
+  });
+};
+
 export const createCompany = async (data: CreateCompanyData) => {
   return await handleFetchingData({
     path: '/companies',

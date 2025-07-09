@@ -45,6 +45,32 @@ export class CompanyService {
     return companyData;
   }
 
+  public async getCompanyByTenantId(id: Company['subdomain']) {
+    const companyData = parseCompanyData(
+      await this.prisma.company.findUnique({
+        where: { subdomain: id },
+        ...includeFullCompanyDetails
+      })
+    );
+
+    if (!companyData) {
+      return {
+        id: 0,
+        name: '',
+        phone: '',
+        email: '',
+        homepageMainTitle: '',
+        homepageSubTitle: '',
+        bookingRules: null,
+        emailServerConfig: null,
+        smsGatewayConfig: null,
+        stripeGatewayConfig: null
+      };
+    }
+
+    return companyData;
+  }
+
   public async getCompanyByUserId(userId: Manager['id']) {
     return parseCompanyData(
       await this.prisma.company.findFirst({

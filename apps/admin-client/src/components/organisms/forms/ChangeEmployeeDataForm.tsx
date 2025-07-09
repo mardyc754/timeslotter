@@ -69,8 +69,7 @@ export const ChangeEmployeeDataForm = ({
 
   const {
     formState: { errors },
-    handleSubmit,
-    watch
+    handleSubmit
   } = methods;
 
   const mutation = useMutation<

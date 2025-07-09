@@ -48,7 +48,7 @@ export const SMSNotificationEventForm = ({
   } = methods;
 
   const mutation = useChangeSmsNotificationMutation({
-    companyId: companyData.id,
+    tenantId: companyData.subdomain,
     notificationEventId
   });
 

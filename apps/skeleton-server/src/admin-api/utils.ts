@@ -22,3 +22,22 @@ export function extractSubdomainFromHeaders(
 
   return origin.split('.')[0]; // Extract the subdomain
 }
+
+export function extractSubdomainFromAuthHeader(
+  headers: Record<string, string> | IncomingHttpHeaders | undefined
+) {
+  if (!headers) return undefined;
+
+  const authHeader = headers['authorization'];
+  if (!authHeader) return undefined;
+
+  // Assuming the format is "Bearer <token>"
+  const parts = authHeader.split(' ');
+  if (parts.length !== 2 || parts[0] !== 'Bearer') return undefined;
+
+  const token = parts[1];
+  // Decode the token to extract the subdomain (this is a placeholder, actual decoding logic may vary)
+  const decodedToken = Buffer.from(token, 'base64').toString('utf-8');
+
+  return extractSubdomainFromHeaders({ origin: decodedToken });
+}

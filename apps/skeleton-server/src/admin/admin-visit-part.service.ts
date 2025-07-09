@@ -1,6 +1,6 @@
 import { CompanyService } from '@/company/company.service';
 import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancelled.event';
-import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaClient, Status, VisitPart } from '@prisma/client';
@@ -17,7 +17,7 @@ export class AdminVisitPartService {
   constructor(
     private companyService: CompanyService,
     private eventEmitter: EventEmitter2,
-    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   public async getVisitPartById(id: VisitPart['id']) {

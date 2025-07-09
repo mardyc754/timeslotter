@@ -23,6 +23,7 @@ import type {
 } from './types';
 
 export const getAllServices = async (
+  tenantId: string,
   options?: AllServicesQueryOptions,
   headers?: Record<string, string | null>
 ) => {
@@ -36,7 +37,10 @@ export const getAllServices = async (
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
     params: options,
-    headers
+    headers: {
+      ...headers,
+      'x-tenant-id': tenantId
+    }
   });
 };
 

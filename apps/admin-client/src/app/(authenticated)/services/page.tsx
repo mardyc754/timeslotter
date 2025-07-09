@@ -1,9 +1,12 @@
 import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-import { redirectIfUnauthenticated } from '@/hooks/auth/redirectIfUnauthenticated';
+import { getCurrentUserSsr } from '@/server/user';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ServiceTable } from '@/components/organisms/tables';
+
+import { isAdminUser } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Change Services Data | Timeslotter',
@@ -11,7 +14,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Services() {
-  await redirectIfUnauthenticated();
+  const userData = await getCurrentUserSsr();
+
+  if (!isAdminUser(userData)) {
+    redirect('/sign-in');
+  }
+
   return (
     <WrapperWithHeading title="Services">
       <ServiceTable />

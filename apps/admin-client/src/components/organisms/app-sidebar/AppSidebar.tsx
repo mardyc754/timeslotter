@@ -3,7 +3,6 @@ import {
   Calendar,
   CalendarCog,
   HandHelping,
-  Home,
   Mail,
   MessageCircle,
   MessageSquareDot,
@@ -13,8 +12,6 @@ import {
 
 import { AdminUser } from '@/schemas/api/auth';
 import { Company } from '@/schemas/api/company';
-
-import { useAuth } from '@/hooks/auth/useAuth';
 
 import { Button } from '@/components/atoms/buttons';
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';

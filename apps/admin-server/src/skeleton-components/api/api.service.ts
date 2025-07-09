@@ -21,7 +21,8 @@ export class ApiService {
         .get<T>(`${SKELETON_BACKEND_BASE_URL}/${url}`, {
           params,
           headers: {
-            authorization: createAuthorizationHeaderFromCookie(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers),
+            'x-tenant-id': headers?.['x-tenant-id']
             // ...headers,
             // cookie: extractCookies(headers)
           }
@@ -50,7 +51,8 @@ export class ApiService {
           headers: {
             // ...headers,
             // cookie: extractCookies(headers)
-            authorization: createAuthorizationHeaderFromCookie(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers),
+            'x-tenant-id': headers?.['x-tenant-id']
           }
         })
         .pipe(
@@ -75,7 +77,8 @@ export class ApiService {
           headers: {
             // ...headers, // for some reason including all headers will break the put request
             // cookie: extractCookies(headers)
-            authorization: createAuthorizationHeaderFromCookie(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers),
+            'x-tenant-id': headers?.['x-tenant-id']
           }
         })
         .pipe(
@@ -96,7 +99,8 @@ export class ApiService {
           headers: {
             // ...headers,
             // cookie: extractCookies(headers)
-            authorization: createAuthorizationHeaderFromCookie(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers),
+            'x-tenant-id': headers?.['x-tenant-id']
           }
         })
         .pipe(

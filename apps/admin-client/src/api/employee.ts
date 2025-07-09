@@ -36,7 +36,10 @@ export type AllEmployeesQueryOptions = RequireAtLeastOne<{
   includeVisits: boolean;
 }>;
 
-export const getEmployeeVisits = async (employeeId: number) => {
+export const getEmployeeVisits = async (
+  tenantId: string,
+  employeeId: number
+) => {
   return await handleFetchingData({
     path: `/employees/${employeeId}/visits`,
     method: 'get',
@@ -44,11 +47,15 @@ export const getEmployeeVisits = async (employeeId: number) => {
       visitPartWithServiceAndReservation.array() as unknown as ZodType<
         VisitPartWithServiceAndReservation[]
       >,
-    errorSchema: basicError
+    errorSchema: basicError,
+    headers: {
+      'x-tenant-id': tenantId
+    }
   });
 };
 
 export const getEmployeeReservations = async (
+  tenantId: string,
   employeeId: number,
   params?: EmployeeReservationQueryOptions
 ) => {
@@ -59,7 +66,10 @@ export const getEmployeeReservations = async (
       EmployeeReservation[]
     >,
     errorSchema: basicError,
-    params
+    params,
+    headers: {
+      'x-tenant-id': tenantId
+    }
   });
 };
 
@@ -75,7 +85,7 @@ export const getAllEmployees = async (
   });
 };
 
-export const getAllEmployeesWithVisits = async () => {
+export const getAllEmployeesWithVisits = async (tenantId: string) => {
   return await handleFetchingData({
     path: '/employees',
     method: 'get',
@@ -83,7 +93,10 @@ export const getAllEmployeesWithVisits = async () => {
       EmployeeWithVisits[]
     >,
     errorSchema: basicError,
-    params: { includeVisits: true }
+    params: { includeVisits: true },
+    headers: {
+      'x-tenant-id': tenantId
+    }
   });
 };
 

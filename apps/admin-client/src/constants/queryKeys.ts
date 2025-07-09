@@ -99,25 +99,19 @@ export const service = {
 
 export const company = {
   all: ['companies'] as const,
-  find: (id: number | undefined) => [...company.all, { id }] as const
+  find: (id: string | undefined) => [...company.all, { id }] as const
 };
 
 export const emailNotificationEvent = {
   all: ['emailNotificationEvents'] as const,
-  find: (
-    companyId: FullCompany['id'],
-    notificationEventId: NotificationEvent['id']
-  ) =>
-    [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
+  find: (tenantId: string, notificationEventId: NotificationEvent['id']) =>
+    [...emailNotificationEvent.all, { tenantId, notificationEventId }] as const
 };
 
 export const smsNotificationEvent = {
   all: ['smsNotificationEvents'] as const,
-  find: (
-    companyId: FullCompany['id'],
-    notificationEventId: NotificationEvent['id']
-  ) =>
-    [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
+  find: (tenantId: string, notificationEventId: NotificationEvent['id']) =>
+    [...emailNotificationEvent.all, { tenantId, notificationEventId }] as const
 };
 
 export const notificationEvent = {

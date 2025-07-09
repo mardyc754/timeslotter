@@ -1,4 +1,4 @@
-import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { FrequencyValue, PrismaClient } from '@prisma/client';
 
@@ -6,9 +6,7 @@ import { FrequencyValue, PrismaClient } from '@prisma/client';
 export class LookupTableService {
   private readonly logger = new Logger(LookupTableService.name);
 
-  constructor(
-    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
-  ) {}
+  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
   private async createFrequencies() {
     const existingFrequencies = await this.prisma.frequency.findMany();

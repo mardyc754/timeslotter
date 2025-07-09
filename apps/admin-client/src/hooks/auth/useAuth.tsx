@@ -18,7 +18,7 @@ export const useAuth = (redirectIfUnauthenticated = false) => {
     isSuccess
   } = useQuery({
     queryKey: userQueryKey,
-    queryFn: getCurrentUser
+    queryFn: () => getCurrentUser()
   });
 
   const hasAccess = isAuthenticated(user);

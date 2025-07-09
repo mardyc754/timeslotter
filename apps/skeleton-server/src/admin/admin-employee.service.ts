@@ -1,4 +1,4 @@
-import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
@@ -32,9 +32,7 @@ type EmployeeReservationQueryOptions = {
 
 @Injectable()
 export class AdminEmployeeService {
-  constructor(
-    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
-  ) {}
+  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
   public async getEmployeeById(id: Employee['id']) {
     const employee = await this.prisma.employee.findUnique({

@@ -1,5 +1,5 @@
 import { StripeService } from '@/admin/stripe.service';
-import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import {
   BadRequestException,
   Inject,
@@ -18,7 +18,7 @@ export class StripeServiceConnectionService {
 
   constructor(
     private readonly stripeService: StripeService,
-    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   private async handleStripeTransaction<T>(

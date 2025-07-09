@@ -1,5 +1,5 @@
 import { StripeService } from '@/admin/stripe.service';
-import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaClient, Service } from '@prisma/client';
 import stripeModule, { Stripe } from 'stripe';
@@ -16,7 +16,7 @@ export class StripeProductService {
 
   constructor(
     private readonly stripeService: StripeService,
-    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   private async handleStripeTransaction<T>(

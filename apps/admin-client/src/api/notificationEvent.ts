@@ -4,6 +4,7 @@ import { basicError } from '@/schemas/common';
 import { handleFetchingData } from './handleFetchingData';
 
 export const getAllNotificationEvents = async (
+  tenantId: string,
   headers?: Record<string, string | null>
 ) => {
   return await handleFetchingData({
@@ -11,6 +12,9 @@ export const getAllNotificationEvents = async (
     method: 'get',
     successSchema: notificationEventSchema.array(),
     errorSchema: basicError,
-    headers
+    headers: {
+      ...headers,
+      'x-tenant-id': tenantId
+    }
   });
 };

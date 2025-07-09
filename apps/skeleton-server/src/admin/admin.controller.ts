@@ -27,7 +27,6 @@ import { omit } from 'lodash';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  Company,
   EmailNotificationUpsertData,
   SmsNotificationUpsertData,
   emailNotificationUpsertSchema,
@@ -75,7 +74,7 @@ export class AdminController {
     private adminVisitPartService: AdminVisitPartService
   ) {}
 
-  @Get('email-notification-config/:companyId/:notificationEventId')
+  @Get('email-notification-config/:notificationEventId')
   async getEmailNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id']
@@ -85,9 +84,8 @@ export class AdminController {
     );
   }
 
-  @Put('email-notification-config/:companyId/:notificationEventId')
+  @Put('email-notification-config/:notificationEventId')
   async createOrUpdateEmailNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id'],
     @Body(new ZodValidationPipe(emailNotificationUpsertSchema))
@@ -110,7 +108,7 @@ export class AdminController {
     return await this.lookupTableService.getAllNotificationEvents();
   }
 
-  @Get('sms-notification-config/:companyId/:notificationEventId')
+  @Get('sms-notification-config/:notificationEventId')
   async getSmsNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: NotificationEvent['id']
@@ -120,10 +118,10 @@ export class AdminController {
     );
   }
 
-  @Put('sms-notification-config/:companyId/:notificationEventId')
+  @Put('sms-notification-config/:notificationEventId')
   async createOrUpdateSmsNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: Company['id'],
+    notificationEventId: NotificationEvent['id'],
     @Body(new ZodValidationPipe(smsNotificationUpsertSchema))
     body: SmsNotificationUpsertData
   ) {
@@ -133,7 +131,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection/:companyId')
+  @Put('stripe-service-connection')
   async updateServicesToGatewayConfig(
     @Param('companyId', ParseIntPipe) companyId: number,
     @Body(new ZodValidationPipe(updateStripeServicesForNewGatewayConfigSchema))
@@ -145,7 +143,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection/:companyId/connect')
+  @Put('stripe-service-connection/connect')
   async connectAllServicesToGatewayConfig(
     @Param('companyId', ParseIntPipe) companyId: number
   ) {
@@ -154,7 +152,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection/:companyId/disconnect')
+  @Put('stripe-service-connection/disconnect')
   async disconnectAllServicesFromGatewayConfig(
     @Param('companyId', ParseIntPipe) companyId: number
   ) {

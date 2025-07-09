@@ -18,7 +18,7 @@ type AppLogoProps = {
 };
 
 export const AppLogo = ({ companyData }: AppLogoProps) => {
-  const { data: company } = useCompany(companyData?.id);
+  const { data: company } = useCompany(companyData?.subdomain);
 
   return (
     <SidebarMenu>

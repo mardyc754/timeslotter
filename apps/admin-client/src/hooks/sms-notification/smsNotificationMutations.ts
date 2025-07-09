@@ -6,18 +6,17 @@ import { smsNotificationEvent } from '@/constants/queryKeys';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsNotificationConfig } from '@/api/smsNotification';
 
-import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import { BackendBasicErrorData } from '@/schemas/common';
 import { SmsNotificationData } from '@/schemas/forms/sms';
 
 type ChangeSmsNotificationMutationOptions = {
-  companyId: FullCompany['id'];
+  tenantId: string;
   notificationEventId: NotificationEvent['id'];
 };
 
 export const useChangeSmsNotificationMutation = ({
-  companyId,
+  tenantId,
   notificationEventId
 }: ChangeSmsNotificationMutationOptions) => {
   const queryClient = useQueryClient();
@@ -28,12 +27,12 @@ export const useChangeSmsNotificationMutation = ({
     SmsNotificationData
   >({
     mutationFn: (data: SmsNotificationData) =>
-      changeSmsNotificationConfig(companyId, notificationEventId, data),
+      changeSmsNotificationConfig(tenantId, notificationEventId, data),
     onSuccess: () => {
       return toast.promise(
         (async () => {
           await queryClient.invalidateQueries({
-            queryKey: smsNotificationEvent.find(companyId, notificationEventId)
+            queryKey: smsNotificationEvent.find(tenantId, notificationEventId)
           });
           // router.refresh();
         })(),

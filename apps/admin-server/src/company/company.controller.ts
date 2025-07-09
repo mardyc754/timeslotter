@@ -29,6 +29,12 @@ import { CompanyService } from './company.service';
 export class CompanyController {
   constructor(private companyService: CompanyService) {}
 
+  @Get('current')
+  async getCurrentCompany(@Headers('x-tenant-id') id: Company['subdomain']) {
+    const company = await this.companyService.getCompanyByTenantId(id);
+    return company;
+  }
+
   @Get(':id')
   async getCompanyById(@Param('id', ParseIntPipe) id: Company['id']) {
     const company = await this.companyService.getCompanyById(id);

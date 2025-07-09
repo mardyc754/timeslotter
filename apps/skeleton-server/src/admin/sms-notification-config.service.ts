@@ -1,4 +1,4 @@
-import { ADMIN_PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
 import {
   NotificationEvent,
@@ -10,9 +10,7 @@ import { SmsNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
 export class SmsNotificationConfigService {
-  constructor(
-    @Inject(ADMIN_PRISMA_CLIENT) private readonly prisma: PrismaClient
-  ) {}
+  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
   public async getSmsNotificationConfig(
     notificationEventId: NotificationEvent['id']

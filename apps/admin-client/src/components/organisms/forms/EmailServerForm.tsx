@@ -47,7 +47,7 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
     EmailServerData
   >({
     mutationFn: (data: EmailServerData) =>
-      changeEmailServerConfig(companyData.id, data), // TODO: make companyId dynamic
+      changeEmailServerConfig(companyData.id, data),
     onSuccess: () => {
       return toast.promise(
         (async () => {

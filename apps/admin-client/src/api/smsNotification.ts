@@ -27,27 +27,33 @@ export const changeSmsGatewayConfig = async (
 };
 
 export const changeSmsNotificationConfig = async (
-  companyId: FullCompany['id'],
+  tenantId: string,
   notificationEventId: NotificationEvent['id'],
   data: SmsNotificationData
 ) => {
   return await handleFetchingData({
-    path: `sms-notifications/config/${companyId}/${notificationEventId}`,
+    path: `sms-notifications/config/${notificationEventId}`,
     method: 'put',
     successSchema: smsNotificationConfigSchema,
     errorSchema: basicError,
-    data
+    data,
+    headers: {
+      'x-tenant-id': tenantId
+    }
   });
 };
 
-export const getSmsNotificationConfigByCompanyAndEventId = async (
-  companyId: FullCompany['id'],
+export const getSmsNotificationConfigByTenantAndEventId = async (
+  tenantId: string,
   notificationEventId: NotificationEvent['id']
 ) => {
   return await handleFetchingData({
-    path: `sms-notifications/config/${companyId}/${notificationEventId}`,
+    path: `sms-notifications/config/${notificationEventId}`,
     method: 'get',
     successSchema: nullableSmsNotificationConfigSchema,
-    errorSchema: basicError
+    errorSchema: basicError,
+    headers: {
+      'x-tenant-id': tenantId
+    }
   });
 };

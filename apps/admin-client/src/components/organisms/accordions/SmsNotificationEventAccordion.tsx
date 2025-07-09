@@ -21,7 +21,7 @@ export const SmsNotificationAccordion = ({
   notificationEventId
 }: EmailNotificationAccordionProps) => {
   const { data: smsNotificationEventsData, isLoading } =
-    useSmsNotificationEvent(companyData.id, notificationEventId);
+    useSmsNotificationEvent(companyData.subdomain, notificationEventId);
 
   return (
     <Accordion key={name} title={name}>

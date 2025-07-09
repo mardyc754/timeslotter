@@ -27,27 +27,33 @@ export const changeEmailServerConfig = async (
 };
 
 export const changeEmailNotificationConfig = async (
-  companyId: FullCompany['id'],
+  tenantId: string,
   notificationEventId: NotificationEvent['id'],
   data: EmailNotificationEventData
 ) => {
   return await handleFetchingData({
-    path: `email-notifications/config/${companyId}/${notificationEventId}`,
+    path: `email-notifications/config/${notificationEventId}`,
     method: 'put',
     successSchema: emailNotificationConfigSchema,
     errorSchema: basicError,
-    data
+    data,
+    headers: {
+      'x-tenant-id': tenantId
+    }
   });
 };
 
-export const getEmailNotificationConfigByCompanyAndEventId = async (
-  companyId: FullCompany['id'],
+export const getEmailNotificationConfigByTenantAndEventId = async (
+  tenantId: string,
   notificationEventId: NotificationEvent['id']
 ) => {
   return await handleFetchingData({
-    path: `email-notifications/config/${companyId}/${notificationEventId}`,
+    path: `email-notifications/config/${notificationEventId}`,
     method: 'get',
     successSchema: nullableEmailNotificationConfigSchema,
-    errorSchema: basicError
+    errorSchema: basicError,
+    headers: {
+      'x-tenant-id': tenantId
+    }
   });
 };
