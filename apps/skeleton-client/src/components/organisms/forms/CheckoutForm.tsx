@@ -7,6 +7,7 @@ import {
 import { loadStripe } from '@stripe/stripe-js';
 import { useMemo } from 'react';
 
+import { clientAPI } from '@/api/core/clientAPI';
 import { createCheckoutSession, getPublishableKey } from '@/api/payment';
 
 import type { CreatedVisit } from '@/schemas/api/reservation';
@@ -17,12 +18,10 @@ type CheckoutFormProps = {
 };
 
 const stripePromise = (async function handleStripeLoading() {
-  return getPublishableKey({
-    // this is not ssr exactly, but it helps to mark
-    // the request that cannot be proxied
-    'x-is-ssr': 'true',
-    'x-ssr-origin': window.location.host
-  })
+  // this is not ssr exactly, but it helps to mark
+  // the request that cannot be proxied
+  return clientAPI()
+    .handleRequest(getPublishableKey())
     .then(async (data) => {
       if (data.publishableKey) {
         return await loadStripe(data.publishableKey);
@@ -43,9 +42,11 @@ const CheckoutForm = ({
     if (!visits) {
       return Promise.resolve('');
     }
-    return createCheckoutSession(visits).then((json) => {
-      return json.clientSecret ?? '';
-    });
+    return clientAPI()
+      .handleRequest(createCheckoutSession(visits))
+      .then((json) => {
+        return json.clientSecret ?? '';
+      });
   }, [visits]);
 
   return (

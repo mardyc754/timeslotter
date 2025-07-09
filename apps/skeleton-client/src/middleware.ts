@@ -6,7 +6,10 @@ import { extractSubdomain } from './utils/api';
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  const subdomain = extractSubdomain(request);
+  const subdomain = extractSubdomain(
+    request.url,
+    request.headers.get('host') ?? ''
+  );
 
   // attach authToken to client side requests if available
   if (pathname.startsWith('/api')) {

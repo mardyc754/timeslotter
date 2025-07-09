@@ -1,5 +1,4 @@
 import { AdminApiService } from '@/admin-api/admin-api.service';
-import { extractSubdomainFromHeaders } from '@/admin-api/utils';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import {
   BadRequestException,
@@ -48,15 +47,15 @@ export class CompanyService {
   }
 
   async getCompanyFromHeaders(headers: Record<string, string>) {
-    const subdomain = extractSubdomainFromHeaders(headers);
-    if (!subdomain) {
+    const tenantId = headers['x-tenant-id'];
+    if (!tenantId) {
       throw new BadRequestException(
-        'getCompanyFromHeaders: Subdomain not found in headers'
+        'getCompanyFromHeaders: Tenant id not found in headers'
       );
     }
 
     const { data: company } = await this.adminApiService.get<FullCompany>(
-      `companies/subdomain/${subdomain}`,
+      `companies/subdomain/${tenantId}`,
       undefined,
       headers
     );
@@ -67,15 +66,15 @@ export class CompanyService {
   async getFullCompanyDataFromHeaders(
     headers: Record<string, string>
   ): Promise<FullCompany> {
-    const subdomain = extractSubdomainFromHeaders(headers);
-    if (!subdomain) {
+    const tenantId = headers['x-tenant-id'];
+    if (!tenantId) {
       throw new BadRequestException(
-        'getFullCompanyDataFromHeaders: Subdomain not found in headers'
+        'getFullCompanyDataFromHeaders: Tenant id not found in headers'
       );
     }
 
     const { data: company } = await this.adminApiService.get<FullCompany>(
-      `companies/subdomain/${subdomain}`,
+      `companies/subdomain/${tenantId}`,
       undefined,
       headers
     );
@@ -83,34 +82,32 @@ export class CompanyService {
     return parseCompanyData(company);
   }
 
-  async getCompanyFromSubdomain(subdomain: string) {
+  async getCompanyFromTenantId(tenantId: string) {
     const { data: company } = await this.adminApiService.get<FullCompany>(
-      `companies/subdomain/${subdomain}`,
+      `companies/subdomain/${tenantId}`,
       undefined,
       {
-        'x-subdomain': subdomain
+        'x-tenant-id': tenantId
       }
     );
 
     return getEssentialCompanyData(company);
   }
 
-  async getFullCompanyDataFromSubdomain(
-    subdomain: string
-  ): Promise<FullCompany> {
+  async getFullCompanyDataFromTenantId(tenantId: string): Promise<FullCompany> {
     const { data: company } = await this.adminApiService.get<FullCompany>(
-      `companies/subdomain/${subdomain}`,
+      `companies/subdomain/${tenantId}`,
       undefined,
       {
-        'x-subdomain': subdomain
+        'x-tenant-id': tenantId
       }
     );
 
     return parseCompanyData(company);
   }
 
-  async getDatabaseUrl(subdomain: string) {
-    const cacheKey = `database-url:${subdomain}`;
+  async getDatabaseUrl(tenantId: string) {
+    const cacheKey = `database-url:${tenantId}`;
 
     const cachedUrl = await this.cacheManager.get<DatabaseInfo>(cacheKey);
 
@@ -121,21 +118,21 @@ export class CompanyService {
     }
 
     const { data } = await this.adminApiService.get<DatabaseInfo>(
-      `companies/database-url/${subdomain}`,
+      `companies/database-url/${tenantId}`,
       undefined,
       {
-        'x-subdomain': subdomain
+        'x-tenant-id': tenantId
       }
     );
 
-    this.logger.verbose(`Caching database URL for subdomain: ${subdomain}`);
+    this.logger.verbose(`Caching database URL for tenant ID: ${tenantId}`);
     await this.cacheManager.set(cacheKey, data, 60 * 1000 * 1000); // Cache for 1 hour
 
     return data;
   }
 
-  async getDatabaseUrlById(id: number, subdomain: string) {
-    const cacheKey = `database-url:${subdomain}`;
+  async getDatabaseUrlById(id: number, tenantId: string) {
+    const cacheKey = `database-url:${tenantId}`;
 
     const cachedUrl = await this.cacheManager.get<DatabaseInfo>(cacheKey);
 
@@ -146,18 +143,18 @@ export class CompanyService {
     }
 
     this.logger.verbose(
-      `Fetching database URL for ID: ${id} and subdomain: ${subdomain}`
+      `Fetching database URL for ID: ${id} and tenant ID: ${tenantId}`
     );
 
     const { data } = await this.adminApiService.get<DatabaseInfo>(
       `companies/database-url/id/${id}`,
       undefined,
       {
-        'x-subdomain': subdomain
+        'x-tenant-id': tenantId
       }
     );
 
-    this.logger.verbose(`Caching database URL for subdomain: ${subdomain}`);
+    this.logger.verbose(`Caching database URL for tenant ID: ${tenantId}`);
 
     await this.cacheManager.set(cacheKey, data, 60 * 1000 * 1000); // Cache for 1 hour
 

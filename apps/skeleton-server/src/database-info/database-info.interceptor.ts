@@ -1,4 +1,3 @@
-import { extractSubdomainFromHeaders } from '@/admin-api/utils';
 import { CompanyService } from '@/company/company.service';
 import {
   BadRequestException,
@@ -28,9 +27,9 @@ export class DatabaseInfoInterceptor implements NestInterceptor {
     next: CallHandler
   ): Observable<DatabaseInfoWithSubdomain> {
     const request = context.switchToHttp().getRequest();
-    const subdomain = extractSubdomainFromHeaders(request.headers);
+    const tenantId = request.headers['x-tenant-id'];
 
-    if (!subdomain) {
+    if (!tenantId) {
       this.logger.error(
         'DatabaseInfoInterceptor: Subdomain not found in headers'
       );
@@ -39,11 +38,11 @@ export class DatabaseInfoInterceptor implements NestInterceptor {
       );
     }
 
-    return from(this.companyService.getDatabaseUrl(subdomain)).pipe(
+    return from(this.companyService.getDatabaseUrl(tenantId)).pipe(
       switchMap((database: DatabaseInfo) => {
         request.database = {
           ...database,
-          subdomain
+          subdomain: tenantId
         };
         return next.handle();
       })

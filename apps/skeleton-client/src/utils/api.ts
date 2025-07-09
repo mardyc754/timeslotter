@@ -1,11 +1,9 @@
-import type { NextRequest } from 'next/server';
+import { headers } from 'next/headers';
 
 // TODO: change on production
 const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? 'localhost:3000';
 
-export function extractSubdomain(request: NextRequest) {
-  const url = request.url;
-  const host = request.headers.get('host') ?? '';
+export function extractSubdomain(url: string, host = url) {
   const hostname = host.split(':')[0] ?? '';
 
   // Local development environment
@@ -41,3 +39,10 @@ export function extractSubdomain(request: NextRequest) {
 
   return isSubdomain ? hostname.replace(`.${rootDomainFormatted}`, '') : null;
 }
+
+export const ssrHeaders = async () => {
+  return {
+    'x-tenant-id': extractSubdomain((await headers()).get('host') ?? '') ?? '',
+    'x-is-ssr': 'true'
+  };
+};

@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
+import { clientAPI } from '@/api/core/clientAPI';
 import { getEmployeeReservations, getEmployeeVisits } from '@/api/employee';
 
 import { getEventsForEmployee } from '@/utils/scheduler';
@@ -14,12 +15,13 @@ type useEmployeeVisitsOptions = {
 export function useEmployeeVisits({ employeeId }: useEmployeeVisitsOptions) {
   const { data: visitList, isLoading } = useQuery({
     queryKey: visit.employee(employeeId),
-    queryFn: () => getEmployeeVisits(employeeId)
+    queryFn: () => clientAPI().handleRequest(getEmployeeVisits(employeeId))
   });
 
   const { data: reservationList } = useQuery({
     queryKey: reservation.employee(employeeId),
-    queryFn: () => getEmployeeReservations(employeeId)
+    queryFn: () =>
+      clientAPI().handleRequest(getEmployeeReservations(employeeId))
   });
 
   const visitEvents = useMemo(

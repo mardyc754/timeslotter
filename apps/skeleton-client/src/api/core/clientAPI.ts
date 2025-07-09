@@ -1,0 +1,22 @@
+import axios from 'axios';
+
+import { API } from './API';
+
+/**
+ * this is an axios client that proxies requests through the Next.js `middleware.ts`
+ * to the backend API.
+ */
+const csrClient = axios.create({
+  baseURL: '/api',
+  withCredentials: true
+});
+
+/**
+ * Creates an instance of the API class
+ * that is used for client side rendering (CSR) requests.
+ * It sets the base URL to `/api` and uses the default axios client
+ * to proxy requests through the Next.js `middleware.ts` that are sent to the backend from there.
+ */
+export function clientAPI(headers: Record<string, string | null> = {}): API {
+  return new API(headers, csrClient);
+}

@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
 import { getAddress } from '@/api/address';
+import { clientAPI } from '@/api/core/clientAPI';
 import { ResponseError } from '@/api/errors/ResponseError';
 
 import {
@@ -38,11 +39,14 @@ export function useContactDetailsForm({
   const onSubmit = handleSubmit(async (data, e) => {
     e?.preventDefault();
 
-    await getAddress({
-      street: data.street,
-      postCode: data.postCode,
-      houseNumber: data.houseNumber
-    })
+    await clientAPI()
+      .handleRequest(
+        getAddress({
+          street: data.street,
+          postCode: data.postCode,
+          houseNumber: data.houseNumber
+        })
+      )
       .then(() => {
         onSuccess(e);
       })

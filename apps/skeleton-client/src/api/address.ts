@@ -1,14 +1,14 @@
 import { basicError } from '@/schemas/common';
 import { type Address, address } from '@/schemas/forms/orderService';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const getAddress = async (data: Address) => {
-  return await handleFetchingData({
+export const getAddress = (data: Address) => {
+  return {
     path: `/addresses/check`,
-    method: 'post',
+    method: RequestMethod.POST,
     successSchema: address,
     errorSchema: basicError,
     data
-  });
+  };
 };

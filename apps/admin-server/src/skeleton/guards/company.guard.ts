@@ -8,13 +8,11 @@ export class CompanyGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext) {
     const req = context.switchToHttp().getRequest();
-    const origin = req.headers['x-subdomain'] as string;
-
-    const subdomain = origin?.split('.')[0];
+    const tenantId = req.headers['x-tenant-id'] as string;
 
     const company = await this.prisma.company.findFirst({
       where: {
-        subdomain: subdomain
+        subdomain: tenantId
       },
       select: {
         id: true

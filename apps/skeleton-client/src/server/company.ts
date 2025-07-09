@@ -1,19 +1,16 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { headers } from 'next/headers';
 
 import { company } from '@/constants/queryKeys';
 
 import { getCurrentCompany } from '@/api/company';
-import { getAllServices } from '@/api/services';
+import { ssrApi } from '@/api/core/ssrAPI';
 
 export const prefetchCompanyQuery = async (queryClient: QueryClient) => {
   await queryClient.prefetchQuery({
     queryKey: company.current(),
     queryFn: async () => {
-      const res = await getCurrentCompany({
-        Cookie: (await headers()).get('cookie'),
-        'x-ssr-origin': (await headers()).get('host') ?? ''
-      });
+      const api = await ssrApi();
+      const res = await api.handleRequest(getCurrentCompany());
 
       return res;
     }
@@ -24,11 +21,8 @@ export const fetchCompanyQuery = async (queryClient: QueryClient) => {
   const companyData = await queryClient.fetchQuery({
     queryKey: company.current(),
     queryFn: async () => {
-      const res = await getCurrentCompany({
-        Cookie: (await headers()).get('cookie'),
-        'x-ssr-origin': (await headers()).get('host') ?? '',
-        'x-is-ssr': 'true'
-      });
+      const api = await ssrApi();
+      const res = await api.handleRequest(getCurrentCompany());
 
       return res;
     }

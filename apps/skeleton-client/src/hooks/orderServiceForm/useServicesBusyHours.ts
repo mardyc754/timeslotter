@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { service } from '@/constants/queryKeys';
 
+import { clientAPI } from '@/api/core/clientAPI';
 import { getServicesBusyHours } from '@/api/services';
 import type { ServiceBusyHoursQueryOptions } from '@/api/types';
 
@@ -9,7 +10,7 @@ import type { ServiceBusyHoursQueryOptions } from '@/api/types';
 export function useServicesBusyHours(options: ServiceBusyHoursQueryOptions) {
   const { data: busyHoursData, isSuccess } = useQuery({
     queryKey: service.workingHours(options),
-    queryFn: () => getServicesBusyHours(options)
+    queryFn: () => clientAPI().handleRequest(getServicesBusyHours(options))
     // enabled: options?.from !== undefined || options?.to !== undefined
   });
 

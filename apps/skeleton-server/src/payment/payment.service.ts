@@ -1,4 +1,3 @@
-import { extractSubdomainFromHeaders } from '@/admin-api/utils';
 import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
@@ -33,7 +32,7 @@ export class PaymentService {
 
   private async getStripeGatewayConfig(subdomain: string) {
     const companyData =
-      await this.companyService.getFullCompanyDataFromSubdomain(subdomain);
+      await this.companyService.getFullCompanyDataFromTenantId(subdomain);
 
     if (!companyData.stripeGatewayConfig) {
       this.logger.warn(
@@ -68,13 +67,13 @@ export class PaymentService {
     headers: Record<string, string>,
     callback: (stripe: stripeModule) => Promise<T>
   ) {
-    const subdomain = extractSubdomainFromHeaders(headers);
-    if (!subdomain) {
-      this.logger.warn(`Subdomain not found in headers for Stripe transaction`);
+    const tenantId = headers['x-tenant-id'];
+    if (!tenantId) {
+      this.logger.warn(`Tenant id not found in headers for Stripe transaction`);
       return null;
     }
 
-    const stripe = await this.getStripe(subdomain);
+    const stripe = await this.getStripe(tenantId);
     if (!stripe) {
       return null;
     }
@@ -90,7 +89,7 @@ export class PaymentService {
 
     if (!visits || visits.length === 0) {
       this.logger.warn(
-        `No visits provided for checkout session creation for company ${extractSubdomainFromHeaders(headers)}`
+        `No visits provided for checkout session creation for company ${headers['x-tenant-id']}`
       );
       return { clientSecret: null };
     }
@@ -153,7 +152,7 @@ export class PaymentService {
   }
 
   async getPublishableKey(headers: Record<string, string>) {
-    const subdomain = extractSubdomainFromHeaders(headers);
+    const subdomain = headers['x-tenant-id'];
     if (!subdomain) {
       this.logger.warn(`Subdomain not found in headers for publishable key`);
       throw new BadRequestException('Subdomain not found in headers');
@@ -269,7 +268,7 @@ export class PaymentService {
         });
 
         const companyData =
-          await this.companyService.getCompanyFromSubdomain(subdomain);
+          await this.companyService.getCompanyFromTenantId(subdomain);
 
         // TODO: differentiate between created visit and reservation
         // just in case not to create 52 notifications for each visit :)

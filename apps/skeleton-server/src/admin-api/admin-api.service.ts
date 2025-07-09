@@ -1,10 +1,8 @@
 import { HttpService } from '@nestjs/axios';
-import { BadRequestException, Injectable, Logger, Scope } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { catchError, firstValueFrom } from 'rxjs';
 
 import { ADMIN_BACKEND_BASE_URL } from '@/common/constants';
-
-import { extractSubdomainFromHeaders } from './utils';
 
 @Injectable()
 export class AdminApiService {
@@ -21,7 +19,7 @@ export class AdminApiService {
         .get<T>(`${ADMIN_BACKEND_BASE_URL}/${url}`, {
           params,
           headers: {
-            'x-subdomain': extractSubdomainFromHeaders(headers)
+            'x-tenant-id': headers?.['x-tenant-id']
             // ...headers,
             // cookie: extractCookies(headers)
           }
@@ -48,7 +46,7 @@ export class AdminApiService {
       this.httpService
         .post<T>(`${ADMIN_BACKEND_BASE_URL}/${url}`, body, {
           headers: {
-            'x-subdomain': extractSubdomainFromHeaders(headers)
+            'x-tenant-id': headers?.['x-tenant-id']
 
             // ...headers,
             // cookie: extractCookies(headers)
@@ -74,7 +72,7 @@ export class AdminApiService {
       this.httpService
         .put<T>(`${ADMIN_BACKEND_BASE_URL}/${url}`, body, {
           headers: {
-            'x-subdomain': extractSubdomainFromHeaders(headers)
+            'x-tenant-id': headers?.['x-tenant-id']
             // ...headers, // for some reason including all headers will break the put request
             // cookie: extractCookies(headers)
           }
@@ -95,7 +93,7 @@ export class AdminApiService {
       this.httpService
         .delete(`${ADMIN_BACKEND_BASE_URL}/${url}`, {
           headers: {
-            'x-subdomain': extractSubdomainFromHeaders(headers)
+            'x-tenant-id': headers?.['x-tenant-id']
             // ...headers,
             // cookie: extractCookies(headers)
             // authorization: createAuthorizationHeaderFromCookie(headers)

@@ -7,36 +7,36 @@ import {
 import type { CreatedVisit } from '@/schemas/api/reservation';
 import { basicError } from '@/schemas/common';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const createCheckoutSession = async (visits: CreatedVisit[]) => {
-  return await handleFetchingData({
+export const createCheckoutSession = (visits: CreatedVisit[]) => {
+  return {
     path: `/payments/create-checkout-session`,
-    method: 'post',
+    method: RequestMethod.POST,
     successSchema: createCheckoutSessionSchema,
     errorSchema: basicError,
     data: { visits }
-  });
+  };
 };
 
-export const getSessionStatus = async (
+export const getSessionStatus = (
   sessionId: string,
   companyId: Company['id']
 ) => {
-  return await handleFetchingData({
+  return {
     path: `/payments/session-status/${companyId}?sessionId=${sessionId}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: sessionStatusSchema,
     errorSchema: basicError
-  });
+  };
 };
 
-export const getPublishableKey = async (headers?: Record<string, string>) => {
-  return await handleFetchingData({
+export const getPublishableKey = (headers?: Record<string, string>) => {
+  return {
     path: `/payments/publishable-key`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: publishableKeySchema,
     errorSchema: basicError,
     headers: headers
-  });
+  };
 };

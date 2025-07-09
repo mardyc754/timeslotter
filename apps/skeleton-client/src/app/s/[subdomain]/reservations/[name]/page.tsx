@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { getCurrentCompanySsr } from '@/server/api';
 import { fetchReservationDetails } from '@/server/prefetchReservationData';
 
+import { clientAPI } from '@/api/core/clientAPI';
 import { getAllReservations } from '@/api/reservation';
 
 import type { Reservation } from '@/schemas/api/reservation';
@@ -53,7 +54,7 @@ export default async function ReservationPage({
 export const generateStaticParams = async () => {
   let data: Reservation[] = [];
   try {
-    data = await getAllReservations();
+    data = await clientAPI().handleRequest(getAllReservations());
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
     return [];

@@ -1,29 +1,27 @@
 import { type Company, companySchema } from '@/schemas/api/company';
 import { basicError } from '@/schemas/common';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const getCompanyById = async (
+export const getCompanyById = (
   companyId: Company['id'],
   headers?: Record<string, string | null>
 ) => {
-  return await handleFetchingData({
+  return {
     path: `/companies/${companyId}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: companySchema,
     errorSchema: basicError,
     headers
-  });
+  };
 };
 
-export const getCurrentCompany = async (
-  headers?: Record<string, string | null>
-) => {
-  return await handleFetchingData({
+export const getCurrentCompany = (headers?: Record<string, string | null>) => {
+  return {
     path: `/companies/current`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: companySchema,
     errorSchema: basicError,
     headers
-  });
+  };
 };

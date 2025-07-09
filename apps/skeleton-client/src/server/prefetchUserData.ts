@@ -1,10 +1,9 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
-import type { AxiosResponse } from 'axios';
-import { headers } from 'next/headers';
 
 import { user } from '@/constants/queryKeys';
 
-import { fetcher } from '@/lib/axios';
+import { getCurrentUser } from '@/api/auth';
+import { ssrApi } from '@/api/core/ssrAPI';
 
 import type { User } from '@/schemas/api/auth';
 
@@ -13,16 +12,9 @@ export const prefetchUserQuery = async (queryClient: QueryClient) => {
     // eslint-disable-next-line @tanstack/query/exhaustive-deps
     queryKey: user,
     queryFn: async () => {
-      const res = await fetcher.get<AxiosResponse<User>>('auth/user', {
-        withCredentials: true,
-        headers: {
-          Cookie: (await headers()).get('cookie'),
-          'x-ssr-origin': (await headers()).get('host') ?? '',
-          'x-is-ssr': 'true'
-        }
-      });
-
-      return res.data;
+      const api = await ssrApi();
+      const res = await api.handleRequest(getCurrentUser());
+      return res;
     }
   });
 };
@@ -34,16 +26,9 @@ export const fetchUserQuery = async (queryClient: QueryClient) => {
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: user,
       queryFn: async () => {
-        const res = await fetcher.get<AxiosResponse<User>>('auth/user', {
-          withCredentials: true,
-          headers: {
-            Cookie: (await headers()).get('cookie'),
-            'x-ssr-origin': (await headers()).get('host') ?? '',
-            'x-is-ssr': 'true'
-          }
-        });
-
-        return res.data;
+        const api = await ssrApi();
+        const res = await api.handleRequest(getCurrentUser());
+        return res;
       }
     });
   } catch (error) {

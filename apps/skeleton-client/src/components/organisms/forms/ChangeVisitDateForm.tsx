@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
+import { clientAPI } from '@/api/core/clientAPI';
 import { changeVisitData } from '@/api/visit';
 
 import { changeVisitDataResolver } from '@/schemas/forms/reservationManagement';
@@ -72,7 +73,8 @@ const ChangeVisitDateForm = () => {
   };
 
   const mutation = useMutation({
-    mutationFn: (newDate: string) => changeVisitData(visitData!.id, newDate),
+    mutationFn: (newDate: string) =>
+      clientAPI().handleRequest(changeVisitData(visitData!.id, newDate)),
     onSuccess: () => {
       if (!visitData) {
         return null;
