@@ -6,8 +6,8 @@ import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainH
 import { CreateServiceForm } from '@/components/organisms/forms/CreateServiceForm';
 
 export const metadata: Metadata = {
-  title: 'Create Service | Clean and Tidy',
-  description: 'Professional cleaning services'
+  title: 'Create Service | Timeslotter',
+  description: 'Professional services'
 };
 
 const CreateServicePage = async () => {

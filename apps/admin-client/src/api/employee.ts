@@ -74,6 +74,7 @@ export const getEmployeeReservations = async (
 };
 
 export const getAllEmployees = async (
+  tenantId: string,
   headers?: Record<string, string | null>
 ) => {
   return await handleFetchingData({
@@ -81,7 +82,10 @@ export const getAllEmployees = async (
     method: 'get',
     successSchema: employeeSchema.array(),
     errorSchema: basicError,
-    headers
+    headers: {
+      ...headers,
+      'x-tenant-id': tenantId
+    }
   });
 };
 
@@ -101,6 +105,7 @@ export const getAllEmployeesWithVisits = async (tenantId: string) => {
 };
 
 export const changeEmployeeData = async (
+  tenantId: string,
   employeeId: Employee['id'],
   data: Partial<EmployeeChangeData>
 ) => {
@@ -116,7 +121,10 @@ export const changeEmployeeData = async (
     method: 'put',
     successSchema: employeeSchema,
     errorSchema: basicError,
-    data: changeData
+    data: changeData,
+    headers: {
+      'x-tenant-id': tenantId
+    }
   });
 };
 
@@ -143,7 +151,10 @@ export const getEmployeesBusyHours = async (
   });
 };
 
-export const createEmployee = async (data: CreateEmployeeData) => {
+export const createEmployee = async (
+  tenantId: string,
+  data: CreateEmployeeData
+) => {
   return await handleFetchingData({
     path: '/employees',
     method: 'post',
@@ -158,6 +169,9 @@ export const createEmployee = async (data: CreateEmployeeData) => {
         ...(data.services?.primaryServices ?? []),
         ...(data.services?.secondaryServices ?? [])
       ]
+    },
+    headers: {
+      'x-tenant-id': tenantId
     }
   });
 };
@@ -172,6 +186,7 @@ export const getEmployeeById = async (id: string) => {
 };
 
 export const getEmployeeWithServices = async (
+  tenantId: string,
   id: string,
   headers?: Record<string, string | null>
 ) => {
@@ -182,6 +197,9 @@ export const getEmployeeWithServices = async (
       employeeWithServicesSchema as unknown as ZodType<EmployeeWithServices>,
     errorSchema: basicError,
     params: { includeServices: true },
-    headers
+    headers: {
+      ...headers,
+      'x-tenant-id': tenantId
+    }
   });
 };

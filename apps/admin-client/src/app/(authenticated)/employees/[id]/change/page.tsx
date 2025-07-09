@@ -1,19 +1,20 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
 import { prefetchEmployeeDataForPage } from '@/server/prefetchEmployeeData';
-
-import { redirectIfUnauthenticated } from '@/hooks/auth/redirectIfUnauthenticated';
+import { getCurrentUserSsr } from '@/server/user';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ChangeEmployeeDataForm } from '@/components/organisms/forms/ChangeEmployeeDataForm';
 
+import { isAdminUser } from '@/utils/userUtils';
+
 import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
-  title: 'Change Employee Data | Clean and Tidy',
-  description: 'Professional cleaning services'
+  title: 'Change Employee Data | Timeslotter',
+  description: 'Professional services'
 };
 
 export default async function ChangeEmployeeDataPage({
@@ -23,19 +24,26 @@ export default async function ChangeEmployeeDataPage({
     return notFound();
   }
 
-  await redirectIfUnauthenticated();
+  const userData = await getCurrentUserSsr();
+
+  if (!isAdminUser(userData)) {
+    return redirect('/sign-in');
+  }
+
+  const tenantId = userData?.company?.subdomain;
+
+  if (!tenantId) {
+    return redirect('/');
+  }
 
   const { employeeData, dehydratedState } = await prefetchEmployeeDataForPage(
+    tenantId,
     (await params).id
   );
 
   if (!employeeData) {
     return notFound();
   }
-
-  // if (!isAdminUser(userData)) {
-  //   return redirect('/sign-in');
-  // }
 
   return (
     <HydrationBoundary state={dehydratedState}>

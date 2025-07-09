@@ -1,20 +1,10 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { FormProvider, useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
-
-import { company } from '@/constants/queryKeys';
-
-import { changeBookingRules } from '@/api/company';
-import type { ResponseError } from '@/api/errors/ResponseError';
+import { FormProvider } from 'react-hook-form';
 
 import { Company } from '@/schemas/api/company';
-import type { BackendBasicErrorData } from '@/schemas/common';
-import {
-  type ChangeBookingRules,
-  changeBookingRulesResolver
-} from '@/schemas/forms/bookingRules';
+
+import { useChangeBookingRules } from '@/hooks/bookingRules/mutations';
 
 import { Button } from '@/components/atoms/buttons';
 import { FormCheckbox } from '@/components/atoms/forms';
@@ -26,64 +16,13 @@ type BookingRulesFormProps = {
 };
 
 export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
-  const queryClient = useQueryClient();
-
-  const { bookingRules } = companyData;
-  const methods = useForm<ChangeBookingRules>({
-    defaultValues: {
-      availableSlotOffset: bookingRules?.availableSlotOffset,
-      workingFrom: bookingRules?.workingFrom,
-      workingTo: bookingRules?.workingTo,
-      hoursWithoutFreeCancellation: bookingRules?.hoursWithoutFreeCancellation,
-      percentageToPayOnCancellation:
-        bookingRules?.percentageToPayOnCancellation,
-      addressRequired: bookingRules?.addressRequired ?? false,
-      maximumBookingDaysAhead: bookingRules?.maximumBookingDaysAhead
-    },
-    resolver: changeBookingRulesResolver
-  });
-
-  const {
-    formState: { errors },
-    handleSubmit
-  } = methods;
-
-  const mutation = useMutation<
-    Company,
-    ResponseError<BackendBasicErrorData>,
-    ChangeBookingRules
-  >({
-    mutationFn: (data: ChangeBookingRules) =>
-      changeBookingRules(companyData.id, data),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: company.all
-          });
-        })(),
-        {
-          loading: 'Changing booking rules...',
-          success: 'Booking rules changed successfully',
-          error: 'Failed to change booking rules'
-        }
-      );
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    }
+  const { methods, errors, onSubmit } = useChangeBookingRules({
+    companyData
   });
 
   return (
     <FormProvider {...methods}>
-      <form
-        className="flex flex-col"
-        onSubmit={handleSubmit((data, e) => {
-          e?.preventDefault();
-
-          mutation.mutate(data);
-        })}
-      >
+      <form className="flex flex-col" onSubmit={onSubmit}>
         <Card className="items-start space-y-1">
           <CardHeader>
             <CardTitle className="text-lg font-semibold">

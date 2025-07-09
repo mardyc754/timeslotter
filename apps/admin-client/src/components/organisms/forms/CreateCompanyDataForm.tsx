@@ -1,21 +1,9 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { FormProvider, useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
+import { FormProvider } from 'react-hook-form';
 
-import { company } from '@/constants/queryKeys';
-
-import { createCompany } from '@/api/company';
-import type { ResponseError } from '@/api/errors/ResponseError';
-
-import type { Company } from '@/schemas/api/company';
-import type { BackendBasicErrorData } from '@/schemas/common';
-import {
-  CreateCompanyData,
-  createCompanyResolver
-} from '@/schemas/forms/company';
+import { useCreateCompany } from '@/hooks/company/mutations';
 
 import { Button } from '@/components/atoms/buttons';
 import { PhoneNumberInput } from '@/components/molecules/form-fields';
@@ -25,55 +13,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 export const CreateCompanyDataForm = () => {
   const router = useRouter();
 
-  const queryClient = useQueryClient();
-
-  const methods = useForm<CreateCompanyData>({
-    resolver: createCompanyResolver
-  });
-
-  const {
-    formState: { errors },
-    handleSubmit
-  } = methods;
-
-  const mutation = useMutation<
-    Company,
-    ResponseError<BackendBasicErrorData>,
-    CreateCompanyData
-  >({
-    mutationFn: (data: CreateCompanyData) => createCompany(data),
+  const { methods, errors, onSubmit } = useCreateCompany({
     onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: company.all
-          });
-
-          router.push('/');
-
-          // router.refresh();
-        })(),
-        {
-          loading: 'Creating company data...',
-          success: 'Company data created successfully',
-          error: 'Failed to create company data'
-        }
-      );
-    },
-    onError: (error) => {
-      toast.error(error.message);
+      router.push('/');
     }
   });
 
   return (
     <FormProvider {...methods}>
-      <form
-        className="flex flex-col"
-        onSubmit={handleSubmit((data, e) => {
-          e?.preventDefault();
-          mutation.mutate(data);
-        })}
-      >
+      <form className="flex flex-col" onSubmit={onSubmit}>
         <Card className="items-start space-y-1 px-4">
           <CardHeader>
             <CardTitle>Company general data</CardTitle>

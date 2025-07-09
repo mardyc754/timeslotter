@@ -22,23 +22,20 @@ import { SmsNotificationService } from './sms-notification.service';
 export class SmsNotificationController {
   constructor(private smsNotificationService: SmsNotificationService) {}
 
-  @Get('config/:companyId/:notificationEventId')
+  @Get('config/:notificationEventId')
   async getSmsNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: Company['id'],
     @Headers() headers: Record<string, string>
   ) {
     return await this.smsNotificationService.getSmsNotificationConfig(
-      companyId,
       notificationEventId,
       headers
     );
   }
 
-  @Put('config/:companyId/:notificationEventId')
+  @Put('config/:notificationEventId')
   async createOrUpdateSmsNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: Company['id'],
     @Body(new ZodValidationPipe(smsNotificationUpsertSchema))
@@ -46,7 +43,6 @@ export class SmsNotificationController {
     @Headers() headers: Record<string, string>
   ) {
     return await this.smsNotificationService.createOrUpdateSmsNotificationConfig(
-      companyId,
       notificationEventId,
       body,
       headers

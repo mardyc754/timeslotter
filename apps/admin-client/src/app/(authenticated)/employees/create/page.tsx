@@ -6,8 +6,8 @@ import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainH
 import { CreateEmployeeForm } from '@/components/organisms/forms/CreateEmployeeForm';
 
 export const metadata: Metadata = {
-  title: 'Create Employee | Clean and Tidy',
-  description: 'Professional cleaning services'
+  title: 'Create Employee | Timeslotter',
+  description: 'Professional services'
 };
 
 const CreateEmployeePage = async () => {

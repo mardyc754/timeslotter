@@ -1,20 +1,10 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { FormProvider, useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
-
-import { company } from '@/constants/queryKeys';
-
-import { changeCompanyData } from '@/api/company';
-import type { ResponseError } from '@/api/errors/ResponseError';
+import { FormProvider } from 'react-hook-form';
 
 import type { Company } from '@/schemas/api/company';
-import type { BackendBasicErrorData } from '@/schemas/common';
-import {
-  CompanyChangeData,
-  companyChangeDataResolver
-} from '@/schemas/forms/company';
+
+import { useChangeCompanyData } from '@/hooks/company/mutations';
 
 import { Button } from '@/components/atoms/buttons';
 import { PhoneNumberInput } from '@/components/molecules/form-fields';
@@ -28,62 +18,13 @@ type ChangeCompanyDataFormProps = {
 export const ChangeCompanyDataForm = ({
   companyData
 }: ChangeCompanyDataFormProps) => {
-  const queryClient = useQueryClient();
-
-  const methods = useForm<CompanyChangeData>({
-    defaultValues: {
-      subdomain: companyData.subdomain,
-      name: companyData.name,
-      phone: companyData.phone,
-      email: companyData.email,
-      homepageMainTitle: companyData.homepageMainTitle,
-      homepageSubTitle: companyData.homepageSubTitle
-    },
-    resolver: companyChangeDataResolver
-  });
-
-  const {
-    formState: { errors },
-    handleSubmit
-  } = methods;
-
-  const mutation = useMutation<
-    Company,
-    ResponseError<BackendBasicErrorData>,
-    CompanyChangeData
-  >({
-    mutationFn: (data: CompanyChangeData) =>
-      changeCompanyData(companyData.id, data),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: company.all
-          });
-
-          // router.refresh();
-        })(),
-        {
-          loading: 'Changing company data...',
-          success: 'Company data changed successfully',
-          error: 'Failed to change company data'
-        }
-      );
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    }
+  const { methods, errors, onSubmit } = useChangeCompanyData({
+    initialCompanyData: companyData
   });
 
   return (
     <FormProvider {...methods}>
-      <form
-        className="flex flex-col"
-        onSubmit={handleSubmit((data, e) => {
-          e?.preventDefault();
-          mutation.mutate(data);
-        })}
-      >
+      <form className="flex flex-col" onSubmit={onSubmit}>
         <Card className="items-start space-y-1 px-4">
           <CardHeader>
             <CardTitle>Company general data</CardTitle>

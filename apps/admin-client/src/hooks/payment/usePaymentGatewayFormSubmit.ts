@@ -32,8 +32,6 @@ export const usePaymentGatewayFormSubmit = ({
     resolver: paymentGatewayConfigResolver
   });
 
-  const { handleSubmit } = methods;
-
   const mutation = useMutation<
     PaymentGatewayConfigData,
     ResponseError<BackendBasicErrorData>,
@@ -62,7 +60,7 @@ export const usePaymentGatewayFormSubmit = ({
 
   return {
     methods,
-    onSubmit: handleSubmit((data, e) => {
+    onSubmit: methods.handleSubmit((data, e) => {
       e?.preventDefault();
       mutation.mutate(data);
     })

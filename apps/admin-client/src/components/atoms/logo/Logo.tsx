@@ -9,7 +9,7 @@ type LogoProps = {
 const Logo = ({ color = 'ring' }: LogoProps) => {
   return (
     <p className={`${robotoBold.className} text-${color}`}>
-      <Link href="/">Clean and Tidy</Link>
+      <Link href="/">Timeslotter</Link>
     </p>
     // from https://thenounproject.com/icon/cleaning-111269/
   );

@@ -45,6 +45,7 @@ export const getAllServices = async (
 };
 
 export const getServiceById = async (
+  tenantId: string,
   id: Service['id'],
   headers?: Record<string, string | null>
 ) => {
@@ -57,7 +58,10 @@ export const getServiceById = async (
       includeSecondaryServices: true,
       includeCleaningFrequencies: true
     },
-    headers
+    headers: {
+      ...headers,
+      'x-tenant-id': tenantId
+    }
   });
 };
 
@@ -85,6 +89,7 @@ export const getServicesBusyHours = async (
 };
 
 export const changeServiceData = async (
+  tenantId: string,
   id: Service['id'],
   data: ChangeServiceData
 ) => {
@@ -110,11 +115,17 @@ export const changeServiceData = async (
         data.isPrimary && secondaryServices.length > 0
           ? secondaryServices
           : undefined
+    },
+    headers: {
+      'x-tenant-id': tenantId
     }
   });
 };
 
-export const createService = async (data: CreateServiceData) => {
+export const createService = async (
+  tenantId: string,
+  data: CreateServiceData
+) => {
   const secondaryServices = Object.entries(data.secondaryServices).filter(
     ([_, value]) => value
   );

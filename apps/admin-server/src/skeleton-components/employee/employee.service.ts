@@ -29,8 +29,11 @@ export class EmployeeService {
     return data;
   }
 
-  public async getAllEmployees(headers?: Record<string, string>) {
-    const { data } = await this.apiService.get(`employees`, undefined, headers);
+  public async getAllEmployees(
+    params?: Record<string, string>,
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(`employees`, params, headers);
 
     return data;
   }

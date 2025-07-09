@@ -4,7 +4,7 @@ import { GalleryVerticalEnd, Store } from 'lucide-react';
 
 import { Company } from '@/schemas/api/company';
 
-import { useCompany } from '@/hooks/company/companyQueries';
+import { useCompany } from '@/hooks/company/queries';
 
 import { Separator } from '@/components/ui/separator';
 import {

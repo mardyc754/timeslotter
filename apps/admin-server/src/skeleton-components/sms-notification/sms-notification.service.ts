@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
 import { NotificationEvent, SmsNotification } from '@timeslotter/skeleton-db';
 
 import { SmsNotificationUpsertData } from '@/schemas/company';
@@ -11,12 +10,11 @@ export class SmsNotificationService {
   constructor(private apiService: ApiService) {}
 
   public async getSmsNotificationConfig(
-    companyId: Company['id'],
     notificationEventId: NotificationEvent['id'],
     headers?: Record<string, string>
   ) {
     const { data } = await this.apiService.get(
-      `sms-notification-config/${companyId}/${notificationEventId}`,
+      `sms-notification-config/${notificationEventId}`,
       undefined,
       headers
     );
@@ -24,13 +22,12 @@ export class SmsNotificationService {
   }
 
   public async createOrUpdateSmsNotificationConfig(
-    companyId: Company['id'],
     notificationEventId: NotificationEvent['id'],
     data: SmsNotificationUpsertData,
     headers?: Record<string, string>
   ) {
     const { data: newSmsNotificationConfig } = await this.apiService.put(
-      `sms-notification-config/${companyId}/${notificationEventId}`,
+      `sms-notification-config/${notificationEventId}`,
       data,
       headers
     );

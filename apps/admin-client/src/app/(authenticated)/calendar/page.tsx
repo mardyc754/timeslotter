@@ -5,8 +5,6 @@ export default async function CalendarPage() {
   return (
     // <HydrationBoundary state={state.dehydratedState}>
     <WrapperWithHeading title="Calendar">
-      {/* TODO: Replace with admin scheduler when authorization will be done on backend */}
-      {/* <Scheduler events={visitEvents} userRole="client" /> */}
       <AdminScheduler />
     </WrapperWithHeading>
     // </HydrationBoundary>
