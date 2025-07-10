@@ -28,7 +28,10 @@ export class AggregateByTenantContextIdStrategy implements ContextIdStrategy {
     }
 
     // If tree is not durable, return the original "contextId" object
-    return (info: HostComponentInfo) =>
-      info.isTreeDurable ? tenantSubTreeId : contextId;
+    return {
+      resolve: (info: HostComponentInfo) =>
+        info.isTreeDurable ? tenantSubTreeId : contextId,
+      payload: { tenantId, url: request.url }
+    };
   }
 }

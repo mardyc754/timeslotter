@@ -2,8 +2,6 @@ import { CompanyModule } from '@/company/company.module';
 import { BadRequestException, Logger, Module, Scope } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 
-import { RequestWithDatabase } from '@/common/types';
-
 import { TenantService } from './tenant.service';
 
 export const PRISMA_CLIENT = 'PRISMA_CLIENT';
@@ -19,12 +17,12 @@ export const ADMIN_PRISMA_CLIENT = 'ADMIN_PRISMA_CLIENT';
 const prismaClientProvider = {
   provide: PRISMA_CLIENT,
   scope: Scope.REQUEST,
-  // durable: true, // this is important to make sure that the context id is not lost
+  durable: true, // this is important to make sure that the context id is not lost
   useFactory: async (
-    req: RequestWithDatabase,
+    req: { tenantId: string; url: string }, // the payload from AggregateByTenantContextIdStrategy
     tenantService: TenantService
   ) => {
-    const tenantId = req.headers['x-tenant-id'];
+    const tenantId = req.tenantId;
     const logger = new Logger('PrismaClientConnectionProvider');
 
     if (!tenantId) {

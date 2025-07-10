@@ -1,3 +1,4 @@
+import { TenantService } from '@/tenant/tenant.service';
 import { Injectable } from '@nestjs/common';
 import { render } from '@react-email/components';
 import {
@@ -13,8 +14,6 @@ import {
 } from '@timeslotter/email-templates';
 import { JSX } from 'react';
 import { ValueOf } from 'type-fest';
-
-import { PrismaService } from '@/common/prisma.service';
 
 import {
   convertPriceToNumberFromVisit,
@@ -35,14 +34,18 @@ import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
 
 @Injectable()
 export class EmailNotificationContentService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly tenantService: TenantService) {}
 
   private async getEmailData<T extends NotificationEvent>(
     payload: T,
     notificationType: ValueOf<typeof NotificationType>,
     EmailBodyComponent: JSX.Element
   ) {
-    const notificationEvent = await this.prisma.notificationEvent.findFirst({
+    const prisma = await this.tenantService.getPrismaClient(
+      payload.companyData.subdomain
+    );
+
+    const notificationEvent = await prisma.notificationEvent.findFirst({
       where: {
         name: notificationType
       }
@@ -50,12 +53,11 @@ export class EmailNotificationContentService {
 
     if (!notificationEvent) return null;
 
-    const emailNotificationConfig =
-      await this.prisma.emailNotification.findUnique({
-        where: {
-          notificationEventId: notificationEvent.id
-        }
-      });
+    const emailNotificationConfig = await prisma.emailNotification.findUnique({
+      where: {
+        notificationEventId: notificationEvent.id
+      }
+    });
 
     if (!emailNotificationConfig) return null;
 

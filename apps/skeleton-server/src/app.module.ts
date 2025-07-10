@@ -9,9 +9,6 @@ import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { JwtModule } from '@nestjs/jwt';
 
-import { PrismaModule } from '@/common/prisma.module';
-import { PrismaService } from '@/common/prisma.service';
-
 import { AdminApiModule } from './admin-api/admin-api.module';
 import { AdminModule } from './admin/admin.module';
 import { SkeletonController } from './app.controller';
@@ -24,6 +21,7 @@ import { PaymentModule } from './payment/payment.module';
 import { ReservationModule } from './reservation/reservation.module';
 import { ServiceModule } from './service/service.module';
 import { TenantModule } from './tenant/tenant.module';
+import { TenantService } from './tenant/tenant.service';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
 import { VisitModule } from './visit/visit.module';
@@ -39,7 +37,7 @@ import { VisitModule } from './visit/visit.module';
     }),
     JwtModule,
     EventEmitterModule.forRoot(),
-    PrismaModule,
+    TenantModule,
     VisitModule,
     VisitPartModule,
     UserModule,
@@ -50,19 +48,10 @@ import { VisitModule } from './visit/visit.module';
     NotificationModule,
     PaymentModule,
     AdminModule,
-    AdminApiModule,
-    TenantModule
+    AdminApiModule
   ],
   controllers: [SkeletonController],
-  providers: [
-    // {
-    //   provide: APP_INTERCEPTOR,
-    //   useClass: DatabaseInfoInterceptor,
-    //   scope: Scope.REQUEST
-    // },
-    SkeletonService,
-    PrismaService
-  ]
+  providers: [TenantService, SkeletonService]
 })
 export class SkeletonModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

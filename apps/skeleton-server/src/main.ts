@@ -1,8 +1,9 @@
-import { NestFactory } from '@nestjs/core';
+import { ContextIdFactory, NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 
 import { SkeletonModule } from './app.module';
+import { AggregateByTenantContextIdStrategy } from './tenant/strategies/aggregate-by-tenant-context-id.strategy';
 
 async function bootstrap() {
   const app = await NestFactory.create(SkeletonModule, {
@@ -44,6 +45,8 @@ async function bootstrap() {
     .setDescription("The API of the Timeslotter's Skeleton App")
     .setVersion('1.0')
     .build();
+
+  ContextIdFactory.apply(new AggregateByTenantContextIdStrategy());
 
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);

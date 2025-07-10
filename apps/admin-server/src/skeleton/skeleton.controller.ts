@@ -7,12 +7,12 @@ import {
 } from '@nestjs/common';
 import { Company, DatabaseConfig } from '@prisma/admin-client';
 
-import { CompanyGuard } from './guards/company.guard';
+import { TenantGuard } from './guards/tenant.guard';
 import { SkeletonCompanyService } from './skeleton-company.service';
 import { SkeletonStripeService } from './stripe.service';
 
 @Controller('skeleton')
-@UseGuards(CompanyGuard)
+@UseGuards(TenantGuard)
 export class SkeletonController {
   constructor(
     private readonly skeletonCompanyService: SkeletonCompanyService,
@@ -21,7 +21,7 @@ export class SkeletonController {
 
   @Get('companies/:id')
   async getCompanyById(@Param('id', ParseIntPipe) id: Company['id']) {
-    return await this.skeletonCompanyService.getCompanyByUserId(id);
+    return await this.skeletonCompanyService.getCompanyById(id);
   }
 
   @Get('companies/subdomain/:subdomain')
