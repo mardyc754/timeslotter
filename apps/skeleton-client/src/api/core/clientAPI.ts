@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { type AxiosRequestConfig } from 'axios';
 
 import { API } from './API';
 
@@ -17,6 +17,9 @@ const csrClient = axios.create({
  * It sets the base URL to `/api` and uses the default axios client
  * to proxy requests through the Next.js `middleware.ts` that are sent to the backend from there.
  */
-export function clientAPI(headers: Record<string, string | null> = {}): API {
-  return new API(headers, csrClient);
+export function clientAPI(
+  headers: Record<string, string | null> = {},
+  options: AxiosRequestConfig = {}
+) {
+  return new API(headers, options, csrClient);
 }

@@ -1,12 +1,10 @@
-import { headers } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { fetcher } from '@/lib/axios';
+import { login } from '@/api/auth';
+import { ssrApi } from '@/api/core/ssrAPI';
 
-import { LoginSuccessData } from '@/schemas/api/auth';
+import type { LoginSuccessData } from '@/schemas/api/auth';
 import type { LoginData } from '@/schemas/forms/auth';
-
-import { extractSubdomain } from '@/utils/api';
 
 // Proxied login route to handle cookies correctly for subdomains
 // Next js does not support cookies from main domain to subdomain
@@ -15,19 +13,11 @@ export async function POST(req: NextRequest) {
   const body = (await req.json()) as LoginData;
 
   try {
-    const backendRes = await fetcher.post<LoginSuccessData>(
-      '/auth/login',
-      body,
-      {
-        withCredentials: true,
-        maxRedirects: 0, // not to lose cookies on redirect
-        headers: {
-          'x-tenant-id':
-            extractSubdomain((await headers()).get('host') ?? '') ?? ''
-        }
-      }
-    );
+    const api = await ssrApi(undefined, {
+      maxRedirects: 0 // not to lose cookies on redirect
+    });
 
+    const backendRes = await api.handleRequestWithFullDetails(login(body));
     const setCookie = backendRes.headers['set-cookie'];
 
     const res = new NextResponse<LoginSuccessData>(

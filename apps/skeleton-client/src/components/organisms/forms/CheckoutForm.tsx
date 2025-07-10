@@ -18,8 +18,13 @@ type CheckoutFormProps = {
 };
 
 const stripePromise = (async function handleStripeLoading() {
-  // this is not ssr exactly, but it helps to mark
-  // the request that cannot be proxied
+  // after refreshing page, Next.js will try to load stripe on the server side,
+  // but we need to load it only on the client side.
+  // The check below ensures that the code runs only in the browser environment.
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
   return clientAPI()
     .handleRequest(getPublishableKey())
     .then(async (data) => {

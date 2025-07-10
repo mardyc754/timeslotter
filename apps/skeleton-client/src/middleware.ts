@@ -11,14 +11,12 @@ export async function middleware(request: NextRequest) {
     request.headers.get('host') ?? ''
   );
 
-  // attach authToken to client side requests if available
+  // attach tenantId and authToken to client side requests if available
   if (pathname.startsWith('/api')) {
     console.log('Middleware: API request detected', pathname);
     // if sending a request to /api/...
     const newResponse = NextResponse.next(); // prepare a new response
 
-    // modify your response if needed
-    // const authCookie = request.cookies.get('authToken');
     const authToken = await getCookie('authToken', {
       req: request
     });
@@ -29,7 +27,6 @@ export async function middleware(request: NextRequest) {
       });
     }
 
-    console.log('Middleware: x-tenant-id set to', subdomain);
     newResponse.headers.set('x-tenant-id', subdomain ?? ''); // set the subdomain as a header
 
     return newResponse; // return the modified response
@@ -50,7 +47,6 @@ export const config = {
   matcher: [
     /*
      * Match all paths except for:
-    //  * 1. /api routes
      * 1. /_next (Next.js internals)
      * 2. all root files inside /public (e.g. /favicon.ico)
      */
