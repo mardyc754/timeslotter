@@ -1,4 +1,5 @@
 import { VisitDataContext } from '@/providers/VisitDataProvider';
+import { useRouter } from 'next/navigation';
 import { use } from 'react';
 
 import type { BasicServiceData } from '@/schemas/api/services';
@@ -13,6 +14,7 @@ type PayForVisitDialogProps = Omit<
 >;
 
 const PayForVisitDialog = (props: PayForVisitDialogProps) => {
+  const router = useRouter();
   const { visitData, services } = use(VisitDataContext);
 
   return (
@@ -41,6 +43,9 @@ const PayForVisitDialog = (props: PayForVisitDialogProps) => {
               }))
             }
           ]}
+          onPaymentProcessComplete={() => {
+            router.refresh();
+          }}
         />
       )}
     </DialogTriggerButton>

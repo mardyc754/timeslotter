@@ -39,9 +39,9 @@ export const usePaymentGatewayFormSubmit = ({
     PaymentGatewayConfigData
   >({
     mutationFn: (data: PaymentGatewayConfigData) =>
-      clientRequestHandler().handle(
-        changeStripeGatewayConfig(companyData.id, data)
-      ),
+      clientRequestHandler({
+        'x-tenant-id': companyData.subdomain // needed for connecting services to Stripe
+      }).handle(changeStripeGatewayConfig(companyData.id, data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

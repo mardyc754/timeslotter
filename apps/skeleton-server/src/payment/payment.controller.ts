@@ -49,14 +49,14 @@ export class PaymentController {
     return await this.paymentService.getPublishableKey(headers);
   }
 
-  @Post('webhook/:subdomain')
+  @Post('webhook')
   async handleWebhook(
-    @Param('subdomain') companySubdomain: Company['subdomain'],
+    @Query('tenantId') tenantId: string,
     @RawBody() body: string | Buffer,
     @Headers('stripe-signature') stripeSignature: string
   ) {
     return await this.paymentService.handleWebhook(
-      companySubdomain,
+      tenantId,
       stripeSignature,
       body
     );

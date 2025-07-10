@@ -1,6 +1,7 @@
 import { StripeProductService } from '@/admin/stripe-product.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { REQUEST } from '@nestjs/core';
 import { PrismaClient, type Service } from '@prisma/client';
 
 import {
@@ -26,12 +27,12 @@ export type AllServicesQueryOptions = {
   includeEmployees: boolean;
 };
 
-// @Injectable({ scope: Scope.REQUEST })
 @Injectable()
 export class AdminServiceService {
   constructor(
     private readonly stripeProductService: StripeProductService,
-    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
+    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
   ) {}
 
   public async getServiceById(id: Service['id']) {
@@ -98,7 +99,10 @@ export class AdminServiceService {
 
     // update payment info for the created service if the payment gateway is configured
     const createdServicePaymentInfo =
-      await this.stripeProductService.createService(createdService, 1);
+      await this.stripeProductService.createService(
+        createdService,
+        this.req.tenantId
+      );
 
     if (createdServicePaymentInfo) {
       createdService = await this.stripeProductService.updateStripeProductId(
@@ -171,7 +175,7 @@ export class AdminServiceService {
     // update payment info for the created service if the payment gateway is configured
     const servicePaymentInfo = await this.stripeProductService.updateService(
       service,
-      1
+      this.req.tenantId
     );
 
     if (servicePaymentInfo) {

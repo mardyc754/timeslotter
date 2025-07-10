@@ -27,7 +27,9 @@ export const usePaymentGatewayFormReset = ({
     ResponseError<BackendBasicErrorData>
   >({
     mutationFn: () =>
-      clientRequestHandler().handle(deleteStripeGatewayConfig(companyData.id)),
+      clientRequestHandler({
+        'x-tenant-id': companyData.subdomain // needed for connecting services to Stripe
+      }).handle(deleteStripeGatewayConfig(companyData.id)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

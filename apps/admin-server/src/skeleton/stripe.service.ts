@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -7,10 +6,12 @@ import { PrismaService } from '@/common/prisma.service';
 export class SkeletonStripeService {
   constructor(private prisma: PrismaService) {}
 
-  public async getStripeGatewayConfig(id: Company['id']) {
+  public async getStripeGatewayConfig(tenantId: string) {
     const gatewayConfig = await this.prisma.stripeGatewayConfig.findFirst({
       where: {
-        companyId: id
+        company: {
+          subdomain: tenantId
+        }
       }
     });
 

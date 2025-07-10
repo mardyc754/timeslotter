@@ -1,17 +1,15 @@
 import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { TenantService } from '@/tenant/tenant.service';
 import {
   BadRequestException,
-  Inject,
   Injectable,
   Logger,
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PaymentStatus, PrismaClient } from '@prisma/client';
-import { decrypt } from '@timeslotter/cryptography';
+import { PaymentStatus } from '@prisma/client';
 import stripeModule, { Stripe } from 'stripe';
 
 import {
@@ -26,17 +24,17 @@ export class PaymentService {
   private logger = new Logger(PaymentService.name);
   constructor(
     private readonly companyService: CompanyService,
-    private eventEmitter: EventEmitter2,
-    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
+    private readonly eventEmitter: EventEmitter2,
+    private readonly tenantService: TenantService
   ) {}
 
-  private async getStripeGatewayConfig(subdomain: string) {
+  private async getStripeGatewayConfig(tenantId: string) {
     const companyData =
-      await this.companyService.getFullCompanyDataFromTenantId(subdomain);
+      await this.companyService.getFullCompanyDataFromTenantId(tenantId);
 
     if (!companyData.stripeGatewayConfig) {
       this.logger.warn(
-        `Stripe gateway config not found for company ${subdomain}`
+        `Stripe gateway config not found for company ${tenantId}`
       );
       return null;
     }
@@ -50,12 +48,12 @@ export class PaymentService {
     };
   }
 
-  private async getStripe(subdomain: string) {
-    const stripeGatewayConfig = await this.getStripeGatewayConfig(subdomain);
+  private async getStripe(tenantId: string) {
+    const stripeGatewayConfig = await this.getStripeGatewayConfig(tenantId);
 
     if (!stripeGatewayConfig) {
       this.logger.warn(
-        `Stripe gateway config not found for company ${subdomain}`
+        `Stripe gateway config not found for company ${tenantId}`
       );
       return null;
     }
@@ -173,7 +171,7 @@ export class PaymentService {
     body: string | Buffer
   ) {
     if (!stripeSignature || !body) {
-      this.logger.warn(
+      this.logger.error(
         `Stripe webhook signature or body is missing for company ${subdomain}`
       );
       throw new BadRequestException(
@@ -181,10 +179,19 @@ export class PaymentService {
       );
     }
 
+    const prisma = await this.tenantService.getPrismaClient(subdomain);
+
+    if (!prisma) {
+      this.logger.error(`Prisma client not found for company ${subdomain}`);
+      throw new BadRequestException(
+        `Prisma client not found for company ${subdomain}`
+      );
+    }
+
     const stripeGatewayConfig = await this.getStripeGatewayConfig(subdomain);
 
     if (!stripeGatewayConfig) {
-      this.logger.warn(
+      this.logger.error(
         `Stripe gateway config not found for company ${subdomain}`
       );
       return null;
@@ -204,11 +211,11 @@ export class PaymentService {
       event = stripe.webhooks.constructEvent(
         body,
         stripeSignature,
-        decrypt(stripeGatewayConfig.stripeWebhookSecret)
+        stripeGatewayConfig.stripeWebhookSecret
       );
     } catch (err) {
       if (err instanceof Error) {
-        this.logger.warn(
+        this.logger.error(
           `Error constructing Stripe webhook event for company ${subdomain}: ${err.message}`
         );
         throw new BadRequestException(
@@ -236,7 +243,7 @@ export class PaymentService {
 
         const visitIds = visitIdsString.split(',').map(Number);
 
-        await this.prisma.payment.updateMany({
+        await prisma.payment.updateMany({
           where: {
             visit: {
               id: { in: visitIds }
@@ -248,7 +255,7 @@ export class PaymentService {
           }
         });
 
-        const paidVisits = await this.prisma.visit.findMany({
+        const paidVisits = await prisma.visit.findMany({
           where: {
             id: { in: visitIds }
           },

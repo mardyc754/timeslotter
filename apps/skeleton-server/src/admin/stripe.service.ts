@@ -3,8 +3,6 @@ import { Injectable, Logger } from '@nestjs/common';
 import { decrypt } from '@timeslotter/cryptography';
 import stripeModule from 'stripe';
 
-import { Company } from '@/schemas/company';
-
 @Injectable()
 export class StripeService {
   private logger = new Logger(StripeService.name);
@@ -13,13 +11,16 @@ export class StripeService {
 
   // stripe config may come from admin app
   // or different service
-  async getStripe(companyId: Company['id'], headers?: Record<string, string>) {
+  async getStripe(tenantId: string, headers?: Record<string, string>) {
     const { data: stripeGatewayConfig } = await this.adminApiService.get<{
       stripeSecretKey: string | null;
-    }>(`stripe-gateway-config/${companyId}`, undefined, headers);
+    }>(`stripe-gateway-config?tenantId=${tenantId}`, undefined, {
+      ...headers,
+      'x-tenant-id': tenantId
+    });
 
     if (!stripeGatewayConfig.stripeSecretKey) {
-      this.logger.warn(`No Stripe secret key found for company ${companyId}.`);
+      this.logger.warn(`No Stripe secret key found for company ${tenantId}.`);
       return null;
     }
 

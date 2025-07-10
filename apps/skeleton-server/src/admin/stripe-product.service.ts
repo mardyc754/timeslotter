@@ -6,8 +6,6 @@ import stripeModule, { Stripe } from 'stripe';
 
 import { serviceWithUnit } from '@/common/prismaQuery';
 
-import { Company } from '@/schemas/company';
-
 import { ServiceWithUnit } from '@/utils/services';
 
 @Injectable()
@@ -20,10 +18,10 @@ export class StripeProductService {
   ) {}
 
   private async handleStripeTransaction<T>(
-    companyId: Company['id'],
+    tenantId: string,
     callback: (stripe: stripeModule) => Promise<T>
   ) {
-    const stripe = await this.stripeService.getStripe(companyId);
+    const stripe = await this.stripeService.getStripe(tenantId);
     if (!stripe) {
       return null;
     }
@@ -31,8 +29,8 @@ export class StripeProductService {
     return await callback(stripe);
   }
 
-  async createService(payload: ServiceWithUnit, companyId: Company['id']) {
-    return await this.handleStripeTransaction(companyId, async (stripe) => {
+  async createService(payload: ServiceWithUnit, tenantId: string) {
+    return await this.handleStripeTransaction(tenantId, async (stripe) => {
       const { name } = payload;
 
       try {
@@ -70,8 +68,8 @@ export class StripeProductService {
     });
   }
 
-  async updateService(payload: ServiceWithUnit, companyId: Company['id']) {
-    return await this.handleStripeTransaction(companyId, async (stripe) => {
+  async updateService(payload: ServiceWithUnit, tenantId: string) {
+    return await this.handleStripeTransaction(tenantId, async (stripe) => {
       const { id, name, stripeProductId, unit } = payload;
 
       if (!stripeProductId) {
@@ -79,7 +77,7 @@ export class StripeProductService {
           `Service ${id} does not have a Stripe product ID, creating service instead.`
         );
 
-        return await this.createService(payload, companyId);
+        return await this.createService(payload, tenantId);
       }
 
       try {

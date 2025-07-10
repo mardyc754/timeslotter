@@ -133,31 +133,32 @@ export class AdminController {
 
   @Put('stripe-service-connection')
   async updateServicesToGatewayConfig(
-    @Param('companyId', ParseIntPipe) companyId: number,
+    @Headers('x-tenant-id') tenantId: string,
     @Body(new ZodValidationPipe(updateStripeServicesForNewGatewayConfigSchema))
     payload: UpdateStripeServicesForNewGatewayConfigData
   ) {
     return await this.stripeProductService.updateServicesToGatewayConfig(
-      companyId,
+      tenantId,
       payload
     );
   }
 
   @Put('stripe-service-connection/connect')
   async connectAllServicesToGatewayConfig(
-    @Param('companyId', ParseIntPipe) companyId: number
+    @Headers('x-tenant-id') tenantId: string
   ) {
+    console.log(`Connecting all services to Stripe for tenant: ${tenantId}`);
     return await this.stripeProductService.connectAllServicesToGatewayConfig(
-      companyId
+      tenantId
     );
   }
 
   @Put('stripe-service-connection/disconnect')
   async disconnectAllServicesFromGatewayConfig(
-    @Param('companyId', ParseIntPipe) companyId: number
+    @Headers('x-tenant-id') tenantId: string
   ) {
     return await this.stripeProductService.disconnectAllServicesFromGatewayConfig(
-      companyId
+      tenantId
     );
   }
 

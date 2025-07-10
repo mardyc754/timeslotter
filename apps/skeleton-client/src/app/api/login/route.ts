@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   const body = (await req.json()) as LoginData;
 
   try {
-    const api = await ssrRequestHandler(undefined, {
+    const requestHandler = await ssrRequestHandler(undefined, {
       maxRedirects: 0 // not to lose cookies on redirect
     });
 

@@ -51,7 +51,6 @@ export const PaymentGatewayConfigForm = ({
       }
     >
       <Textfield
-        type="password"
         label="Stripe Publishable Key"
         name="stripePublishableKey"
         autoComplete="off"

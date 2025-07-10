@@ -3,6 +3,7 @@ import {
   Get,
   Param,
   ParseIntPipe,
+  Query,
   UseGuards
 } from '@nestjs/common';
 import { Company, DatabaseConfig } from '@prisma/admin-client';
@@ -49,8 +50,8 @@ export class SkeletonController {
     return databaseUrl;
   }
 
-  @Get('stripe-gateway-config/:id')
-  async getStripeGatewayConfig(@Param('id', ParseIntPipe) id: Company['id']) {
-    return await this.skeletonStripeService.getStripeGatewayConfig(id);
+  @Get('stripe-gateway-config')
+  async getStripeGatewayConfig(@Query('tenantId') tenantId: string) {
+    return await this.skeletonStripeService.getStripeGatewayConfig(tenantId);
   }
 }

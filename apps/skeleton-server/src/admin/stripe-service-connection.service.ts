@@ -9,7 +9,6 @@ import {
 import { PrismaClient } from '@prisma/client';
 import stripeModule from 'stripe';
 
-import { Company } from '@/schemas/company';
 import { UpdateStripeServicesForNewGatewayConfigData } from '@/schemas/payment';
 
 @Injectable()
@@ -22,10 +21,10 @@ export class StripeServiceConnectionService {
   ) {}
 
   private async handleStripeTransaction<T>(
-    companyId: Company['id'],
+    tenantId: string,
     callback: (stripe: stripeModule) => Promise<T>
   ) {
-    const stripe = await this.stripeService.getStripe(companyId);
+    const stripe = await this.stripeService.getStripe(tenantId);
     if (!stripe) {
       return null;
     }
@@ -33,8 +32,8 @@ export class StripeServiceConnectionService {
     return await callback(stripe);
   }
 
-  async connectAllServicesToGatewayConfig(companyId: Company['id']) {
-    return await this.handleStripeTransaction(companyId, async (stripe) => {
+  async connectAllServicesToGatewayConfig(tenantId: string) {
+    return await this.handleStripeTransaction(tenantId, async (stripe) => {
       const companyServices = await this.prisma.service.findMany({
         select: {
           id: true,
@@ -79,8 +78,8 @@ export class StripeServiceConnectionService {
     });
   }
 
-  async disconnectAllServicesFromGatewayConfig(companyId: Company['id']) {
-    return await this.handleStripeTransaction(companyId, async (stripe) => {
+  async disconnectAllServicesFromGatewayConfig(tenantId: string) {
+    return await this.handleStripeTransaction(tenantId, async (stripe) => {
       const companyServices = await this.prisma.service.findMany({
         select: {
           id: true,
@@ -136,21 +135,21 @@ export class StripeServiceConnectionService {
   }
 
   async updateServicesToGatewayConfig(
-    companyId: Company['id'],
+    tenantId: string,
     data: UpdateStripeServicesForNewGatewayConfigData
   ) {
     const newStripe = new stripeModule(data.stripeSecretKey);
 
     if (!newStripe) {
       throw new BadRequestException(
-        `Wrong Stripe credentials for company ${companyId}`
+        `Wrong Stripe credentials for company ${tenantId}`
       );
     }
 
-    const oldStripe = await this.stripeService.getStripe(companyId);
+    const oldStripe = await this.stripeService.getStripe(tenantId);
     if (!oldStripe) {
       throw new BadRequestException(
-        `Old Stripe credentials not found for company ${companyId}`
+        `Old Stripe credentials not found for company ${tenantId}`
       );
     }
 

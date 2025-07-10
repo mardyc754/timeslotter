@@ -32,7 +32,9 @@ export class ApiService {
             this.logger.error(
               `Error fetching data from ${url}: ${error.message}`
             );
-            throw new BadRequestException(`Failed to fetch data from ${url}`);
+            throw new BadRequestException(
+              `Failed to fetch data from ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
           })
         )
     );
@@ -57,7 +59,9 @@ export class ApiService {
         })
         .pipe(
           catchError((error) => {
-            this.logger.error(`Error posting data to ${url}: ${error.message}`);
+            this.logger.error(
+              `Error posting data to ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
             throw new BadRequestException(`Failed to post data to ${url}`);
           })
         )
@@ -83,7 +87,9 @@ export class ApiService {
         })
         .pipe(
           catchError((error) => {
-            this.logger.error(`Error putting data to ${url}: ${error.message}`);
+            this.logger.error(
+              `Error putting data to ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
             throw new BadRequestException(`Failed to put data to ${url}`);
           })
         )
@@ -108,7 +114,9 @@ export class ApiService {
             this.logger.error(
               `Error deleting data from ${url}: ${error.message}`
             );
-            throw new BadRequestException(`Failed to delete data from ${url}`);
+            throw new BadRequestException(
+              `Failed to delete data from ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
           })
         )
     );
