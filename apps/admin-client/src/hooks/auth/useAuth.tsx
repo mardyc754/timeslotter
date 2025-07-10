@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { user as userQueryKey } from '@/constants/queryKeys';
 
 import { getCurrentUser } from '@/api/auth';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 
 import { isAuthenticated } from '@/utils/userUtils';
 
@@ -18,7 +19,7 @@ export const useAuth = (redirectIfUnauthenticated = false) => {
     isSuccess
   } = useQuery({
     queryKey: userQueryKey,
-    queryFn: () => getCurrentUser()
+    queryFn: () => clientRequestHandler().handle(getCurrentUser())
   });
 
   const hasAccess = isAuthenticated(user);

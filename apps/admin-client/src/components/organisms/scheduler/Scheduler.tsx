@@ -31,7 +31,10 @@ export interface VisitEvent extends CalendarEvent {
   };
 }
 
-export type SchedulerProps = Omit<CalendarProps<VisitEvent>, 'localizer'> & {
+export type SchedulerProps = Omit<
+  CalendarProps<VisitEvent>,
+  'localizer' | 'ref'
+> & {
   actionsSlot?: React.ReactNode;
   events: VisitEvent[];
   onClickDownloadIcs?: () => Promise<void>;

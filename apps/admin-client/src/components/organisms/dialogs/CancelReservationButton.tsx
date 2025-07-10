@@ -1,12 +1,11 @@
 'use client';
 
-import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useContext } from 'react';
 import toast from 'react-hot-toast';
 
 import { reservation } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelReservation } from '@/api/reservation';
 
 import type { Reservation } from '@/schemas/api/reservation';
@@ -29,7 +28,8 @@ const CancelReservationButton = ({
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: cancelReservation,
+    mutationFn: (name: string) =>
+      clientRequestHandler().handle(cancelReservation(name)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

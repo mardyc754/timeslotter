@@ -7,9 +7,12 @@ import { useMemo } from 'react';
 
 import { visit } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getVisitById } from '@/api/visit';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
+
+import { useAuth } from '@/hooks/auth/useAuth';
 
 import { Spinner } from '@/components/molecules/status-indicators';
 import {
@@ -41,9 +44,14 @@ const VisitDetailsDialog = ({
   reservationName,
   children
 }: VisitDetailsDialogProps) => {
+  const { currentUser } = useAuth();
+
   const { data, isLoading, refetch } = useQuery({
     queryKey: visit.detail(visitId, { includeEmployee: true }),
-    queryFn: () => getVisitById(visitId),
+    queryFn: () =>
+      clientRequestHandler({
+        'x-tenant-id': currentUser?.company?.subdomain ?? null
+      }).handle(getVisitById(visitId)),
     enabled: false
   });
 

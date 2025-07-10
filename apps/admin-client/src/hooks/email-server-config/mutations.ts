@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 
 import { company } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeEmailServerConfig } from '@/api/emailNotification';
 import { ResponseError } from '@/api/errors/ResponseError';
 
@@ -42,7 +43,9 @@ export const useChangeEmailServerConfig = ({
     EmailServerData
   >({
     mutationFn: (data: EmailServerData) =>
-      changeEmailServerConfig(companyData.id, data),
+      clientRequestHandler().handle(
+        changeEmailServerConfig(companyData.id, data)
+      ),
     onSuccess: () => {
       return toast.promise(
         (async () => {

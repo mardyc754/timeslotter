@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 
 import { company } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { deleteStripeGatewayConfig } from '@/api/payment';
 
@@ -25,7 +26,8 @@ export const usePaymentGatewayFormReset = ({
     DeletePaymentGatewayConfigData,
     ResponseError<BackendBasicErrorData>
   >({
-    mutationFn: () => deleteStripeGatewayConfig(companyData.id),
+    mutationFn: () =>
+      clientRequestHandler().handle(deleteStripeGatewayConfig(companyData.id)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

@@ -11,49 +11,41 @@ import {
   smsGatewaySchema
 } from '@/schemas/forms/sms';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const changeSmsGatewayConfig = async (
+export const changeSmsGatewayConfig = (
   companyId: FullCompany['id'],
   data: SmsGatewayData
 ) => {
-  return await handleFetchingData({
+  return {
     path: `sms-gateway-config/${companyId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: smsGatewaySchema,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const changeSmsNotificationConfig = async (
-  tenantId: string,
+export const changeSmsNotificationConfig = (
   notificationEventId: NotificationEvent['id'],
   data: SmsNotificationData
 ) => {
-  return await handleFetchingData({
+  return {
     path: `sms-notifications/config/${notificationEventId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: smsNotificationConfigSchema,
     errorSchema: basicError,
-    data,
-    headers: {
-      'x-tenant-id': tenantId
-    }
-  });
+    data
+  };
 };
 
-export const getSmsNotificationConfigByTenantAndEventId = async (
-  tenantId: string,
+export const getSmsNotificationConfigByTenantAndEventId = (
   notificationEventId: NotificationEvent['id']
 ) => {
-  return await handleFetchingData({
+  return {
     path: `sms-notifications/config/${notificationEventId}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: nullableSmsNotificationConfigSchema,
-    errorSchema: basicError,
-    headers: {
-      'x-tenant-id': tenantId
-    }
-  });
+    errorSchema: basicError
+  };
 };

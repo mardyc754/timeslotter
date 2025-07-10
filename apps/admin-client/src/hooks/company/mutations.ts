@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { company } from '@/constants/queryKeys';
 
 import { changeCompanyData, createCompany } from '@/api/company';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 
 import { Company } from '@/schemas/api/company';
@@ -48,7 +49,9 @@ export const useChangeCompanyData = ({
     CompanyChangeData
   >({
     mutationFn: (data: CompanyChangeData) =>
-      changeCompanyData(initialCompanyData.id, data),
+      clientRequestHandler().handle(
+        changeCompanyData(initialCompanyData.id, data)
+      ),
     onSuccess: () => {
       return toast.promise(
         (async () => {
@@ -103,7 +106,8 @@ export const useCreateCompany = ({ onSuccess }: UseCreateCompanyDataProps) => {
     ResponseError<BackendBasicErrorData>,
     CreateCompanyData
   >({
-    mutationFn: (data: CreateCompanyData) => createCompany(data),
+    mutationFn: (data: CreateCompanyData) =>
+      clientRequestHandler().handle(createCompany(data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

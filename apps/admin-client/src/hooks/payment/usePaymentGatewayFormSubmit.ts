@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 
 import { company } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeStripeGatewayConfig } from '@/api/payment';
 
@@ -38,7 +39,9 @@ export const usePaymentGatewayFormSubmit = ({
     PaymentGatewayConfigData
   >({
     mutationFn: (data: PaymentGatewayConfigData) =>
-      changeStripeGatewayConfig(companyData.id, data),
+      clientRequestHandler().handle(
+        changeStripeGatewayConfig(companyData.id, data)
+      ),
     onSuccess: () => {
       return toast.promise(
         (async () => {

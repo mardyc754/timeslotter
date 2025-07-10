@@ -1,8 +1,8 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
-import { headers } from 'next/headers';
 
 import { employee } from '@/constants/queryKeys';
 
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllEmployees, getEmployeeWithServices } from '@/api/employee';
 
 import type { Employee, EmployeeWithServices } from '@/schemas/api/employee';
@@ -27,7 +27,13 @@ export const fetchEmployeeData = async (
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: employee.findServices(parseInt(employeeId)),
       queryFn: async () => {
-        const res = await getEmployeeWithServices(tenantId, employeeId);
+        const requestHandler = await ssrRequestHandler({
+          'x-tenant-id': tenantId
+        });
+
+        const res = await requestHandler.handle(
+          getEmployeeWithServices(employeeId)
+        );
 
         return res;
       }
@@ -62,9 +68,13 @@ export const prefetchEmployeeDataForPage = async (
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: employee.findServices(parseInt(employeeId)),
       queryFn: async () => {
-        const res = await getEmployeeWithServices(tenantId, employeeId, {
-          Cookie: (await headers()).get('cookie') || ''
+        const requestHandler = await ssrRequestHandler({
+          'x-tenant-id': tenantId
         });
+
+        const res = await requestHandler.handle(
+          getEmployeeWithServices(employeeId)
+        );
 
         return res;
       }
@@ -77,9 +87,10 @@ export const prefetchEmployeeDataForPage = async (
     allEmployeesData = await queryClient.fetchQuery({
       queryKey: employee.all,
       queryFn: async () => {
-        const res = await getAllEmployees(tenantId, {
-          Cookie: (await headers()).get('cookie') || ''
+        const requestHandler = await ssrRequestHandler({
+          'x-tenant-id': tenantId
         });
+        const res = await requestHandler.handle(getAllEmployees());
 
         return res;
       }

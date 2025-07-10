@@ -2,9 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 
 import { emailNotificationEvent } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getSmsNotificationConfigByTenantAndEventId } from '@/api/smsNotification';
 
-import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 
 export const useSmsNotificationEvent = (
@@ -14,7 +14,9 @@ export const useSmsNotificationEvent = (
   const query = useQuery({
     queryKey: emailNotificationEvent.find(tenantId, notificationEventId),
     queryFn: () =>
-      getSmsNotificationConfigByTenantAndEventId(tenantId, notificationEventId)
+      clientRequestHandler({
+        'x-tenant-id': tenantId
+      }).handle(getSmsNotificationConfigByTenantAndEventId(notificationEventId))
   });
 
   return query;

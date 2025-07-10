@@ -29,10 +29,10 @@ const prismaClientProvider = {
 
     if (!tenantId) {
       logger.error(
-        `Prisma client connection provider: x-tenant-id not found in request headers`
+        `x-tenant-id not found in request headers for request: ${req.url}`
       );
       throw new BadRequestException(
-        'Prisma client connection provider: x-tenant-id not found in request headers'
+        `x-tenant-id not found in request headers for request: ${req.url}`
       );
     }
 

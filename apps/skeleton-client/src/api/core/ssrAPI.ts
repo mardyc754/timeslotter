@@ -21,7 +21,7 @@ export const ssrClient = axios.create({
  */
 export async function ssrApi(
   headers: Record<string, string | number | null> = {},
-  options: AxiosRequestConfig = {}
+  axiosOptions: AxiosRequestConfig = {}
 ) {
   const headersWithSsr = {
     ...headers,
@@ -29,5 +29,5 @@ export async function ssrApi(
       extractSubdomain((await nextHeaders()).get('host') ?? '') ?? '',
     cookie: (await nextHeaders()).get('cookie') ?? ''
   };
-  return new API(headersWithSsr, options, ssrClient);
+  return new API(headersWithSsr, axiosOptions, ssrClient);
 }

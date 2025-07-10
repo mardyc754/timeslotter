@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { on } from 'events';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
 import { frequencyValues } from '@/constants/mappings';
 import { service } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeServiceData, createService } from '@/api/services';
 
@@ -75,9 +75,11 @@ export const useChangeServiceData = ({
     ResponseError<CreateServiceError>,
     ChangeServiceData
   >({
-    mutationFn: () =>
+    mutationFn: (changedService: ChangeServiceData) =>
       // at this point tenantId should be defined
-      changeServiceData(tenantId!, data.id, methods.getValues()),
+      clientRequestHandler({
+        'x-tenant-id': tenantId ?? null
+      }).handle(changeServiceData(data.id, changedService)),
     onSuccess: () => {
       return toast.promise(
         (async () => {
@@ -154,7 +156,10 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
     ResponseError<CreateServiceError>,
     CreateServiceData
   >({
-    mutationFn: () => createService(tenantId!, getValues()),
+    mutationFn: (data: CreateServiceData) =>
+      clientRequestHandler({
+        'x-tenant-id': tenantId ?? null
+      }).handle(createService(data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

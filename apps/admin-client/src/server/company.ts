@@ -1,9 +1,9 @@
 import { QueryClient, dehydrate, skipToken } from '@tanstack/react-query';
-import { headers } from 'next/headers';
 
 import { company } from '@/constants/queryKeys';
 
 import { getCompanyById, getCompanyByTenantId } from '@/api/company';
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 
 import { Company } from '@/schemas/api/company';
 
@@ -18,11 +18,12 @@ export const prefetchCompanyData = async (
     queryKey: company.find(initialCompanyData?.subdomain),
     initialData: initialCompanyData,
     queryFn: initialCompanyData?.subdomain
-      ? async () =>
-          await getCompanyByTenantId(initialCompanyData.subdomain, {
-            Cookie: (await headers()).get('cookie') ?? '',
-            'x-is-ssr': 'true' // Custom header to indicate SSR request
-          })
+      ? async () => {
+          const requestHandler = await ssrRequestHandler({
+            'x-tenant-id': initialCompanyData.subdomain
+          });
+          return requestHandler.handle(getCompanyByTenantId());
+        }
       : skipToken
   });
 
@@ -32,10 +33,9 @@ export const prefetchCompanyData = async (
 };
 
 export async function getCompanyByIdSsr(companyId: Company['id']) {
-  return await getCompanyById(companyId, {
-    Cookie: (await headers()).get('cookie') ?? '',
-    'x-is-ssr': 'true' // Custom header to indicate SSR request
-  });
+  const requestHandler = await ssrRequestHandler();
+
+  return await requestHandler.handle(getCompanyById(companyId));
 }
 
 export async function getCurrentUserAndCompanySsr() {

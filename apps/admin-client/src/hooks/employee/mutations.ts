@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 
 import { employee } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeEmployeeData, createEmployee } from '@/api/employee';
 import { ResponseError } from '@/api/errors/ResponseError';
 
@@ -70,7 +71,9 @@ export const useChangeEmployeeData = ({
     EmployeeChangeData
   >({
     mutationFn: (data: EmployeeChangeData) =>
-      changeEmployeeData(tenantId!, employeeData.id, data),
+      clientRequestHandler({
+        'x-tenant-id': tenantId ?? null
+      }).handle(changeEmployeeData(employeeData.id, data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {
@@ -133,7 +136,10 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
     ResponseError<CreateEmployeeError>,
     CreateEmployeeData
   >({
-    mutationFn: () => createEmployee(tenantId!, methods.getValues()),
+    mutationFn: (data: CreateEmployeeData) =>
+      clientRequestHandler({
+        'x-tenant-id': tenantId ?? null
+      }).handle(createEmployee(data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

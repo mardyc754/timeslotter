@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { company } from '@/constants/queryKeys';
 
 import { changeBookingRules } from '@/api/company';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
 import { Company } from '@/schemas/api/company';
@@ -50,7 +51,7 @@ export const useChangeBookingRules = ({
     ChangeBookingRules
   >({
     mutationFn: (data: ChangeBookingRules) =>
-      changeBookingRules(companyData.id, data),
+      clientRequestHandler().handle(changeBookingRules(companyData.id, data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

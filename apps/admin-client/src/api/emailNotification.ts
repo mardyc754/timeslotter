@@ -11,49 +11,41 @@ import {
   EmailServerData
 } from '@/schemas/forms/email';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const changeEmailServerConfig = async (
+export const changeEmailServerConfig = (
   companyId: FullCompany['id'],
   data: EmailServerData
 ) => {
-  return await handleFetchingData({
+  return {
     path: `/email-server-config/${companyId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: emailServerConfigSchema,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const changeEmailNotificationConfig = async (
-  tenantId: string,
+export const changeEmailNotificationConfig = (
   notificationEventId: NotificationEvent['id'],
   data: EmailNotificationEventData
 ) => {
-  return await handleFetchingData({
+  return {
     path: `email-notifications/config/${notificationEventId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: emailNotificationConfigSchema,
     errorSchema: basicError,
-    data,
-    headers: {
-      'x-tenant-id': tenantId
-    }
-  });
+    data
+  };
 };
 
-export const getEmailNotificationConfigByTenantAndEventId = async (
-  tenantId: string,
+export const getEmailNotificationConfigByTenantAndEventId = (
   notificationEventId: NotificationEvent['id']
 ) => {
-  return await handleFetchingData({
+  return {
     path: `email-notifications/config/${notificationEventId}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: nullableEmailNotificationConfigSchema,
-    errorSchema: basicError,
-    headers: {
-      'x-tenant-id': tenantId
-    }
-  });
+    errorSchema: basicError
+  };
 };

@@ -2,9 +2,9 @@ import { skipToken, useQuery } from '@tanstack/react-query';
 
 import { emailNotificationEvent } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getEmailNotificationConfigByTenantAndEventId } from '@/api/emailNotification';
 
-import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 
 export const useEmailNotificationEvent = (
@@ -15,9 +15,10 @@ export const useEmailNotificationEvent = (
     queryKey: emailNotificationEvent.find(tenantId, notificationEventId),
     queryFn: tenantId
       ? () =>
-          getEmailNotificationConfigByTenantAndEventId(
-            tenantId,
-            notificationEventId
+          clientRequestHandler({
+            'x-tenant-id': tenantId
+          }).handle(
+            getEmailNotificationConfigByTenantAndEventId(notificationEventId)
           )
       : skipToken,
     enabled: !!tenantId && !!notificationEventId

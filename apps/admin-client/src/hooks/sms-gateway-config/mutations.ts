@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 
 import { company } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsGatewayConfig } from '@/api/smsNotification';
 
@@ -38,7 +39,9 @@ export const useChangeSmsGatewayConfig = ({
     SmsGatewayData
   >({
     mutationFn: (data: SmsGatewayData) =>
-      changeSmsGatewayConfig(companyData.id, data),
+      clientRequestHandler().handle(
+        changeSmsGatewayConfig(companyData.id, data)
+      ),
     onSuccess: () => {
       return toast.promise(
         (async () => {

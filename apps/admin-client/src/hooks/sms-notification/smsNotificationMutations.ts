@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 
 import { smsNotificationEvent } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsNotificationConfig } from '@/api/smsNotification';
 
@@ -27,7 +28,9 @@ export const useChangeSmsNotificationMutation = ({
     SmsNotificationData
   >({
     mutationFn: (data: SmsNotificationData) =>
-      changeSmsNotificationConfig(tenantId, notificationEventId, data),
+      clientRequestHandler({
+        'x-tenant-id': tenantId
+      }).handle(changeSmsNotificationConfig(notificationEventId, data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

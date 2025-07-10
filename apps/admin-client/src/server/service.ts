@@ -1,8 +1,8 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
-import { headers } from 'next/headers';
 
 import { service } from '@/constants/queryKeys';
 
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllServices, getServiceById } from '@/api/services';
 
 import { Service } from '@/schemas/api/services';
@@ -15,9 +15,10 @@ export const prefetchServiceQuery = async (
   const ServiceData = await queryClient.prefetchQuery({
     queryKey: service.find(serviceId),
     queryFn: async () => {
-      const res = await getServiceById(tenantId, serviceId, {
-        Cookie: (await headers()).get('cookie')
+      const requestHandler = await ssrRequestHandler({
+        'x-tenant-id': tenantId
       });
+      const res = await requestHandler.handle(getServiceById(serviceId));
 
       return res;
     }
@@ -33,9 +34,11 @@ export const fetchServiceQuery = async (
   const serviceData = await queryClient.fetchQuery({
     queryKey: service.find(serviceId),
     queryFn: async () => {
-      const res = await getServiceById(tenantId, serviceId, {
-        Cookie: (await headers()).get('cookie')
+      const requestHandler = await ssrRequestHandler({
+        'x-tenant-id': tenantId
       });
+
+      const res = await requestHandler.handle(getServiceById(serviceId));
 
       return res;
     }
@@ -83,9 +86,11 @@ export const fetchAllServicesQuery = async (
   const serviceData = await queryClient.fetchQuery({
     queryKey: service.all,
     queryFn: async () => {
-      const res = await getAllServices(tenantId, undefined, {
-        Cookie: (await headers()).get('cookie')
+      const requestHandler = await ssrRequestHandler({
+        'x-tenant-id': tenantId
       });
+
+      const res = await requestHandler.handle(getAllServices());
 
       return res;
     }

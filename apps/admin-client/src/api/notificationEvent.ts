@@ -1,20 +1,13 @@
 import { notificationEventSchema } from '@/schemas/api/emailNotification';
 import { basicError } from '@/schemas/common';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const getAllNotificationEvents = async (
-  tenantId: string,
-  headers?: Record<string, string | null>
-) => {
-  return await handleFetchingData({
+export const getAllNotificationEvents = () => {
+  return {
     path: `lookup-tables/notification-events`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: notificationEventSchema.array(),
-    errorSchema: basicError,
-    headers: {
-      ...headers,
-      'x-tenant-id': tenantId
-    }
-  });
+    errorSchema: basicError
+  };
 };

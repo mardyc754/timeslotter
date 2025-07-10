@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 
 import { employee, reservation, visit } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import {
   getAllEmployeesWithVisits,
   getEmployeeReservations,
@@ -23,7 +24,12 @@ export function useEmployeeListWithVisits() {
 
   const { data: employeeList, isLoading } = useQuery({
     queryKey: employee.filters({ includeVisits: true }),
-    queryFn: tenantId ? () => getAllEmployeesWithVisits(tenantId) : skipToken
+    queryFn: tenantId
+      ? () =>
+          clientRequestHandler({
+            'x-tenant-id': tenantId
+          }).handle(getAllEmployeesWithVisits())
+      : skipToken
   });
 
   return {
@@ -39,7 +45,10 @@ export function useEmployeeVisits({ employeeId }: useEmployeeVisitsOptions) {
   const { data: visitList, isLoading } = useQuery({
     queryKey: visit.employee(employeeId),
     queryFn: tenantId
-      ? () => getEmployeeVisits(tenantId, employeeId)
+      ? () =>
+          clientRequestHandler({
+            'x-tenant-id': tenantId
+          }).handle(getEmployeeVisits(employeeId))
       : skipToken,
     enabled: !!tenantId
   });
@@ -47,7 +56,10 @@ export function useEmployeeVisits({ employeeId }: useEmployeeVisitsOptions) {
   const { data: reservationList } = useQuery({
     queryKey: reservation.employee(employeeId),
     queryFn: tenantId
-      ? () => getEmployeeReservations(tenantId, employeeId)
+      ? () =>
+          clientRequestHandler({
+            'x-tenant-id': tenantId
+          }).handle(getEmployeeReservations(employeeId))
       : skipToken,
     enabled: !!tenantId
   });

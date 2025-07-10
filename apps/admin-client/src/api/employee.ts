@@ -25,7 +25,7 @@ import { busyHoursData } from '@/schemas/forms/orderService';
 
 import type { ReservationStatus } from '@/types/enums';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 import type { EmployeeBusyHoursQueryOptions } from './types';
 
 type EmployeeReservationQueryOptions = {
@@ -36,76 +36,55 @@ export type AllEmployeesQueryOptions = RequireAtLeastOne<{
   includeVisits: boolean;
 }>;
 
-export const getEmployeeVisits = async (
-  tenantId: string,
-  employeeId: number
-) => {
-  return await handleFetchingData({
+export const getEmployeeVisits = (employeeId: number) => {
+  return {
     path: `/employees/${employeeId}/visits`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema:
       visitPartWithServiceAndReservation.array() as unknown as ZodType<
         VisitPartWithServiceAndReservation[]
       >,
-    errorSchema: basicError,
-    headers: {
-      'x-tenant-id': tenantId
-    }
-  });
+    errorSchema: basicError
+  };
 };
 
-export const getEmployeeReservations = async (
-  tenantId: string,
+export const getEmployeeReservations = (
   employeeId: number,
   params?: EmployeeReservationQueryOptions
 ) => {
-  return await handleFetchingData({
+  return {
     path: `/employees/${employeeId}/reservations`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: employeeReservationsSchema.array() as unknown as ZodType<
       EmployeeReservation[]
     >,
     errorSchema: basicError,
-    params,
-    headers: {
-      'x-tenant-id': tenantId
-    }
-  });
+    params
+  };
 };
 
-export const getAllEmployees = async (
-  tenantId: string,
-  headers?: Record<string, string | null>
-) => {
-  return await handleFetchingData({
+export const getAllEmployees = () => {
+  return {
     path: '/employees',
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: employeeSchema.array(),
-    errorSchema: basicError,
-    headers: {
-      ...headers,
-      'x-tenant-id': tenantId
-    }
-  });
+    errorSchema: basicError
+  };
 };
 
-export const getAllEmployeesWithVisits = async (tenantId: string) => {
-  return await handleFetchingData({
+export const getAllEmployeesWithVisits = () => {
+  return {
     path: '/employees',
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: employeeWithVisitsSchema.array() as unknown as ZodType<
       EmployeeWithVisits[]
     >,
     errorSchema: basicError,
-    params: { includeVisits: true },
-    headers: {
-      'x-tenant-id': tenantId
-    }
-  });
+    params: { includeVisits: true }
+  };
 };
 
-export const changeEmployeeData = async (
-  tenantId: string,
+export const changeEmployeeData = (
   employeeId: Employee['id'],
   data: Partial<EmployeeChangeData>
 ) => {
@@ -116,19 +95,16 @@ export const changeEmployeeData = async (
       ...(data.services?.secondaryServices ?? [])
     ]
   };
-  return await handleFetchingData({
+  return {
     path: `/employees/${employeeId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: employeeSchema,
     errorSchema: basicError,
-    data: changeData,
-    headers: {
-      'x-tenant-id': tenantId
-    }
-  });
+    data: changeData
+  };
 };
 
-export const getEmployeesBusyHours = async (
+export const getEmployeesBusyHours = (
   params?: EmployeeBusyHoursQueryOptions
 ) => {
   let parsedParams: Stringified<EmployeeBusyHoursQueryOptions> | undefined =
@@ -142,22 +118,19 @@ export const getEmployeesBusyHours = async (
     };
   }
 
-  return await handleFetchingData({
+  return {
     path: `/employees/busy-hours`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: busyHoursData,
     errorSchema: basicError,
     params: parsedParams
-  });
+  };
 };
 
-export const createEmployee = async (
-  tenantId: string,
-  data: CreateEmployeeData
-) => {
-  return await handleFetchingData({
+export const createEmployee = (data: CreateEmployeeData) => {
+  return {
     path: '/employees',
-    method: 'post',
+    method: RequestMethod.POST,
     successSchema: employeeSchema,
     errorSchema: createEmployeeErrorSchema,
     data: {
@@ -169,37 +142,26 @@ export const createEmployee = async (
         ...(data.services?.primaryServices ?? []),
         ...(data.services?.secondaryServices ?? [])
       ]
-    },
-    headers: {
-      'x-tenant-id': tenantId
     }
-  });
+  };
 };
 
-export const getEmployeeById = async (id: string) => {
-  return await handleFetchingData({
+export const getEmployeeById = (id: string) => {
+  return {
     path: `/employees/${id}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: employeeSchema,
     errorSchema: basicError
-  });
+  };
 };
 
-export const getEmployeeWithServices = async (
-  tenantId: string,
-  id: string,
-  headers?: Record<string, string | null>
-) => {
-  return await handleFetchingData({
+export const getEmployeeWithServices = (id: string) => {
+  return {
     path: `/employees/${id}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema:
       employeeWithServicesSchema as unknown as ZodType<EmployeeWithServices>,
     errorSchema: basicError,
-    params: { includeServices: true },
-    headers: {
-      ...headers,
-      'x-tenant-id': tenantId
-    }
-  });
+    params: { includeServices: true }
+  };
 };

@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 
 import { emailNotificationEvent } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeEmailNotificationConfig } from '@/api/emailNotification';
 import { ResponseError } from '@/api/errors/ResponseError';
 
@@ -27,7 +28,9 @@ export const useChangeEmailNotificationMutation = ({
     EmailNotificationEventData
   >({
     mutationFn: (data: EmailNotificationEventData) =>
-      changeEmailNotificationConfig(tenantId, notificationEventId, data),
+      clientRequestHandler({
+        'x-tenant-id': tenantId
+      }).handle(changeEmailNotificationConfig(notificationEventId, data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

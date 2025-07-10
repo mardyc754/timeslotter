@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { user as userQueryKey } from '@/constants/queryKeys';
 
 import { changeCurrentUserData } from '@/api/auth';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 
 import {
   type ChangeUserData,
@@ -36,7 +37,7 @@ export const useChangeUserData = () => {
       if (!currentUser) {
         throw new Error('User not found');
       }
-      return changeCurrentUserData(data);
+      return clientRequestHandler().handle(changeCurrentUserData(data));
     },
     onSuccess: () => {
       return toast.promise(

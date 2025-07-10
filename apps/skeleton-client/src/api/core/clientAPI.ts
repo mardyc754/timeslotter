@@ -19,7 +19,7 @@ const csrClient = axios.create({
  */
 export function clientAPI(
   headers: Record<string, string | null> = {},
-  options: AxiosRequestConfig = {}
+  axiosOptions: AxiosRequestConfig = {}
 ) {
-  return new API(headers, options, csrClient);
+  return new API(headers, axiosOptions, csrClient);
 }
