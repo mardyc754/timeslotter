@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 
 import { visit, visitPart } from '@/constants/queryKeys';
 
-import { clientAPI } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { cancelVisitPart, getVisitPartById } from '@/api/visit';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
@@ -41,12 +41,12 @@ const VisitPartDetailsDialog = ({
 
   const { data, isLoading, refetch } = useQuery({
     queryKey: visitPart.detail(visitId, { includeEmployee: true }),
-    queryFn: () => clientAPI().handleRequest(getVisitPartById(visitId)),
+    queryFn: () => clientRequestHandler().handle(getVisitPartById(visitId)),
     enabled: false
   });
 
   const cancelVisitPartMutation = useMutation({
-    mutationFn: () => clientAPI().handleRequest(cancelVisitPart(visitId)),
+    mutationFn: () => clientRequestHandler().handle(cancelVisitPart(visitId)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

@@ -1,23 +1,23 @@
 import { getCurrentCompany } from '@/api/company';
-import { ssrApi } from '@/api/core/ssrAPI';
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllServices, getServiceById } from '@/api/services';
 
 import type { Service } from '@/schemas/api/services';
 
 export const getCurrentCompanySsr = async () => {
-  const api = await ssrApi();
-  return await api.handleRequest(getCurrentCompany());
+  const requestHandler = await ssrRequestHandler();
+  return await requestHandler.handle(getCurrentCompany());
 };
 
 export const getAllServicesSsr = async () => {
   // I couldn't resist because two awaits next to each other look sooo ugly
   // This is due to Next.js async headers() function used under the hood :P
-  const api = await ssrApi();
+  const requestHandler = await ssrRequestHandler();
 
-  return await api.handleRequest(getAllServices());
+  return await requestHandler.handle(getAllServices());
 };
 
 export const getServiceByIdSsr = async (serviceId: Service['id']) => {
-  const api = await ssrApi();
-  return await api.handleRequest(getServiceById(serviceId));
+  const requestHandler = await ssrRequestHandler();
+  return await requestHandler.handle(getServiceById(serviceId));
 };

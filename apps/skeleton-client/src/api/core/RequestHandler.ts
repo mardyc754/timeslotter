@@ -53,7 +53,7 @@ type FetchingData<
   headers?: Record<string, string | null>;
 };
 
-export class API {
+export class RequestHandler {
   private readonly client: AxiosInstance;
   private readonly baseURL: string;
   private readonly headers: Record<string, string | null> = {};
@@ -137,7 +137,7 @@ export class API {
     });
   }
 
-  async handleRequest<
+  async handle<
     SuccessData extends ResponseData,
     ErrorData extends ErrorResponseData,
     InputData = Record<string, unknown>
@@ -187,7 +187,7 @@ export class API {
       });
   }
 
-  async handleRequestWithFullDetails<
+  async handleWithFullDetails<
     SuccessData extends ResponseData,
     ErrorData extends ErrorResponseData,
     InputData = Record<string, unknown>

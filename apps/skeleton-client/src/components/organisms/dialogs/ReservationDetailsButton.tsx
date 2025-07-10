@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 import { reservation } from '@/constants/queryKeys';
 
-import { clientAPI } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { confirmReservation } from '@/api/reservation';
 
 import type { Reservation } from '@/schemas/api/reservation';
@@ -39,7 +39,9 @@ const ReservationDetailsButton = ({
 
   const mutation = useMutation({
     mutationFn: (userId: number) =>
-      clientAPI().handleRequest(confirmReservation(reservationName, userId)),
+      clientRequestHandler().handle(
+        confirmReservation(reservationName, userId)
+      ),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: reservation.all });
     },

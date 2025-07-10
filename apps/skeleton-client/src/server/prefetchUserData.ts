@@ -3,7 +3,7 @@ import { QueryClient, dehydrate } from '@tanstack/react-query';
 import { user } from '@/constants/queryKeys';
 
 import { getCurrentUser } from '@/api/auth';
-import { ssrApi } from '@/api/core/ssrAPI';
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 
 import type { User } from '@/schemas/api/auth';
 
@@ -12,8 +12,8 @@ export const prefetchUserQuery = async (queryClient: QueryClient) => {
     // eslint-disable-next-line @tanstack/query/exhaustive-deps
     queryKey: user,
     queryFn: async () => {
-      const api = await ssrApi();
-      const res = await api.handleRequest(getCurrentUser());
+      const requestHandler = await ssrRequestHandler();
+      const res = await requestHandler.handle(getCurrentUser());
       return res;
     }
   });
@@ -26,8 +26,8 @@ export const fetchUserQuery = async (queryClient: QueryClient) => {
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: user,
       queryFn: async () => {
-        const api = await ssrApi();
-        const res = await api.handleRequest(getCurrentUser());
+        const requestHandler = await ssrRequestHandler();
+        const res = await requestHandler.handle(getCurrentUser());
         return res;
       }
     });

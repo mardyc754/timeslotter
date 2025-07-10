@@ -12,7 +12,7 @@ export const csrClient = axios.create({
   baseURL: BACKEND_BASE_URL
 });
 /**
- * Creates an instance of the API class
+ * Creates an instance of the RequestHandler class
  * that is used for client side rendering (CSR) requests.
  * It sets the base URL to `/api` and uses the default axios client
  * to proxy requests through the Next.js `middleware.ts` that are sent to the backend from there.

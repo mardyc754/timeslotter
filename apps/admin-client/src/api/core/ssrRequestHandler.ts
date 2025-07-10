@@ -10,7 +10,7 @@ export const ssrClient = axios.create({
 });
 
 /**
- * Creates an instance of the API class
+ * Creates an instance of the RequestHandler class
  * that is used for server-side rendering (SSR) requests.
  * It uses the axios with the backend base URL, since the SSR requests
  * unlike client-side requests, do not go through the Next.js middleware.

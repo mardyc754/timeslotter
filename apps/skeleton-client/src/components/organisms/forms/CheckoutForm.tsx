@@ -7,7 +7,7 @@ import {
 import { loadStripe } from '@stripe/stripe-js';
 import { useMemo } from 'react';
 
-import { clientAPI } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { createCheckoutSession, getPublishableKey } from '@/api/payment';
 
 import type { CreatedVisit } from '@/schemas/api/reservation';
@@ -25,8 +25,8 @@ const stripePromise = (async function handleStripeLoading() {
     return null;
   }
 
-  return clientAPI()
-    .handleRequest(getPublishableKey())
+  return clientRequestHandler()
+    .handle(getPublishableKey())
     .then(async (data) => {
       if (data.publishableKey) {
         return await loadStripe(data.publishableKey);
@@ -47,8 +47,8 @@ const CheckoutForm = ({
     if (!visits) {
       return Promise.resolve('');
     }
-    return clientAPI()
-      .handleRequest(createCheckoutSession(visits))
+    return clientRequestHandler()
+      .handle(createCheckoutSession(visits))
       .then((json) => {
         return json.clientSecret ?? '';
       });

@@ -8,7 +8,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { reservation } from '@/constants/queryKeys';
 
-import { clientAPI } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { createReservation } from '@/api/reservation';
 
 import type { ReservationCreationData } from '@/schemas/forms/orderService';
@@ -56,7 +56,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
 
   const mutation = useMutation({
     mutationFn: (data: ReservationCreationData) =>
-      clientAPI().handleRequest(createReservation(data)),
+      clientRequestHandler().handle(createReservation(data)),
     onSuccess: async (data) => {
       setReservation(data);
 

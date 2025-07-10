@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 import { reservation } from '@/constants/queryKeys';
 
-import { clientAPI } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { cancelReservation } from '@/api/reservation';
 
 import type { Reservation } from '@/schemas/api/reservation';
@@ -29,7 +29,7 @@ const CancelReservationButton = ({
 
   const mutation = useMutation({
     mutationFn: (reservationName: Reservation['name']) =>
-      clientAPI().handleRequest(cancelReservation(reservationName)),
+      clientRequestHandler().handle(cancelReservation(reservationName)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

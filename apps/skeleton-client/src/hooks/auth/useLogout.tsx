@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import { user } from '@/constants/queryKeys';
 
 import { logout } from '@/api/auth';
-import { clientAPI } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
 import type { LogoutSuccessData } from '@/schemas/api/auth';
@@ -24,7 +24,7 @@ export const useLogout = () => {
     LogoutSuccessData,
     ResponseError<BackendBasicErrorData>
   >({
-    mutationFn: () => clientAPI().handleRequest(logout()),
+    mutationFn: () => clientRequestHandler().handle(logout()),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: user });
 

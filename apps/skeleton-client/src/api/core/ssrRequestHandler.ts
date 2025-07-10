@@ -1,9 +1,9 @@
-import axios, { AxiosRequestConfig } from 'axios';
+import axios, { type AxiosRequestConfig } from 'axios';
 import { headers as nextHeaders } from 'next/headers';
 
 import { extractSubdomain } from '@/utils/api';
 
-import { API } from './API';
+import { RequestHandler } from './RequestHandler';
 
 const BACKEND_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 
@@ -12,14 +12,14 @@ export const ssrClient = axios.create({
 });
 
 /**
- * Creates an instance of the API class
+ * Creates an instance of the RequestHandler class
  * that is used for server-side rendering (SSR) requests.
  * It uses the axios with the backend base URL, since the SSR requests
  * unlike client-side requests, do not go through the Next.js middleware.
  * For each request, it sets the `x-tenant-id` header based on the subdomain
  * extracted from the request headers.
  */
-export async function ssrApi(
+export async function ssrRequestHandler(
   headers: Record<string, string | number | null> = {},
   axiosOptions: AxiosRequestConfig = {}
 ) {
@@ -29,5 +29,5 @@ export async function ssrApi(
       extractSubdomain((await nextHeaders()).get('host') ?? '') ?? '',
     cookie: (await nextHeaders()).get('cookie') ?? ''
   };
-  return new API(headersWithSsr, axiosOptions, ssrClient);
+  return new RequestHandler(headersWithSsr, axiosOptions, ssrClient);
 }

@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
-import { clientAPI } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { cancelVisit } from '@/api/visit';
 
 import type { Visit } from '@/schemas/api/reservation';
@@ -38,7 +38,7 @@ const CancelVisitButton = (
 
   const mutation = useMutation({
     mutationFn: (visitId: Visit['id']) =>
-      clientAPI().handleRequest(cancelVisit(visitId)),
+      clientRequestHandler().handle(cancelVisit(visitId)),
     onSuccess: () => {
       if (!visitData) {
         return null;

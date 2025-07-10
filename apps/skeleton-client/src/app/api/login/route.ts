@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
 import { login } from '@/api/auth';
-import { ssrApi } from '@/api/core/ssrAPI';
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 
 import type { LoginSuccessData } from '@/schemas/api/auth';
 import type { LoginData } from '@/schemas/forms/auth';
@@ -13,11 +13,11 @@ export async function POST(req: NextRequest) {
   const body = (await req.json()) as LoginData;
 
   try {
-    const api = await ssrApi(undefined, {
+    const api = await ssrRequestHandler(undefined, {
       maxRedirects: 0 // not to lose cookies on redirect
     });
 
-    const backendRes = await api.handleRequestWithFullDetails(login(body));
+    const backendRes = await requestHandler.handleWithFullDetails(login(body));
     const setCookie = backendRes.headers['set-cookie'];
 
     const res = new NextResponse<LoginSuccessData>(

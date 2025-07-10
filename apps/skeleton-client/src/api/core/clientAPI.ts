@@ -1,6 +1,6 @@
 import axios, { type AxiosRequestConfig } from 'axios';
 
-import { API } from './API';
+import { RequestHandler } from './RequestHandler';
 
 /**
  * this is an axios client that proxies requests through the Next.js `middleware.ts`
@@ -12,14 +12,14 @@ const csrClient = axios.create({
 });
 
 /**
- * Creates an instance of the API class
+ * Creates an instance of the RequestHandler class
  * that is used for client side rendering (CSR) requests.
  * It sets the base URL to `/api` and uses the default axios client
  * to proxy requests through the Next.js `middleware.ts` that are sent to the backend from there.
  */
-export function clientAPI(
+export function clientRequestHandler(
   headers: Record<string, string | null> = {},
   axiosOptions: AxiosRequestConfig = {}
 ) {
-  return new API(headers, axiosOptions, csrClient);
+  return new RequestHandler(headers, axiosOptions, csrClient);
 }
