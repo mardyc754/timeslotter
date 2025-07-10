@@ -10,7 +10,7 @@ import { Cache } from 'cache-manager';
 
 import type { DatabaseInfo } from '@/common/types';
 
-import { Company, FullCompany } from '@/schemas/company';
+import { Company, CompanyWithManagers, FullCompany } from '@/schemas/company';
 
 import { getEssentialCompanyData, parseCompanyData } from './utils';
 
@@ -44,6 +44,20 @@ export class CompanyService {
     );
 
     return getEssentialCompanyData(company);
+  }
+
+  async getCompanyByIdWithManagers(
+    id: Company['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data: company } =
+      await this.adminApiService.get<CompanyWithManagers>(
+        `companies/${id}`,
+        { includeManagers: 'true' },
+        headers
+      );
+
+    return { ...getEssentialCompanyData(company), managers: company.managers };
   }
 
   async getCompanyFromHeaders(headers: Record<string, string>) {

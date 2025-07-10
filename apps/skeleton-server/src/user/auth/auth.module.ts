@@ -1,3 +1,4 @@
+import { CompanyModule } from '@/company/company.module';
 import { Module } from '@nestjs/common';
 
 import { ClientModule } from '../client/client.module';
@@ -11,7 +12,13 @@ import { GoogleStrategy } from './strategies/google.strategy';
 import { SkeletonJwtStrategy } from './strategies/skeleton-jwt.strategy';
 
 @Module({
-  imports: [ClientModule, EmployeeModule, SkeletonJwtModule, AdminJwtModule],
+  imports: [
+    ClientModule,
+    EmployeeModule,
+    SkeletonJwtModule,
+    AdminJwtModule,
+    CompanyModule
+  ],
   exports: [AuthService],
   controllers: [AuthController],
   providers: [

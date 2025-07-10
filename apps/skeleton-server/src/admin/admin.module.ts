@@ -6,7 +6,6 @@ import { TenantModule } from '@/tenant/tenant.module';
 import { AdminJwtModule } from '@/user/auth/admin-jwt/admin-jwt.module';
 import { Module } from '@nestjs/common';
 
-import { AdminDatabaseInterceptor } from './admin-database-info.interceptor';
 import { AdminEmployeeService } from './admin-employee.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
@@ -26,7 +25,6 @@ import { StripeService } from './stripe.service';
     AdminApiModule
   ],
   providers: [
-    AdminDatabaseInterceptor,
     EmailNotificationConfigService,
     LookupTableService,
     SmsNotificationConfigService,

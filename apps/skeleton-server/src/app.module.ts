@@ -14,14 +14,12 @@ import { AdminModule } from './admin/admin.module';
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
 import { CompanyModule } from './company/company.module';
-import { DatabaseInfoModule } from './database-info/database-info.module';
 import { CheckIfUserExistsMiddleware } from './middlewares/CheckIfUserExists.middleware';
 import { NotificationModule } from './notification/notification.module';
 import { PaymentModule } from './payment/payment.module';
 import { ReservationModule } from './reservation/reservation.module';
 import { ServiceModule } from './service/service.module';
 import { TenantModule } from './tenant/tenant.module';
-import { TenantService } from './tenant/tenant.service';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
 import { VisitModule } from './visit/visit.module';
@@ -35,6 +33,7 @@ import { VisitModule } from './visit/visit.module';
       ttl: 60000, // 60 seconds cache time
       isGlobal: true // Make cache available globally
     }),
+
     JwtModule,
     EventEmitterModule.forRoot(),
     TenantModule,
@@ -43,7 +42,7 @@ import { VisitModule } from './visit/visit.module';
     UserModule,
     ReservationModule,
     CompanyModule,
-    DatabaseInfoModule,
+
     ServiceModule,
     NotificationModule,
     PaymentModule,
@@ -51,16 +50,16 @@ import { VisitModule } from './visit/visit.module';
     AdminApiModule
   ],
   controllers: [SkeletonController],
-  providers: [TenantService, SkeletonService]
+  providers: [
+    // TenantService,
+    SkeletonService
+  ]
 })
 export class SkeletonModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(CheckIfUserExistsMiddleware)
-      .forRoutes(
-        { path: 'clients', method: RequestMethod.POST },
-        { path: 'employees', method: RequestMethod.POST }
-      );
+      .forRoutes({ path: 'clients', method: RequestMethod.POST });
     // .apply(AdminDatabaseMiddleware)
     // .forRoutes({
     //   path: 'admin/*',

@@ -1,3 +1,6 @@
+import { Roles } from '@/user/auth/decorators/roles.decorator';
+import { RolesGuard } from '@/user/auth/guards/roles.guard';
+import { SkeletonJwtGuard } from '@/user/auth/guards/skeleton-jwt.guard';
 import {
   Body,
   Controller,
@@ -5,10 +8,12 @@ import {
   Headers,
   Param,
   ParseIntPipe,
-  Put
+  Put,
+  UseGuards
 } from '@nestjs/common';
 import { Visit } from '@prisma/client';
 
+import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { ChangeVisitData, changeVisitDataSchema } from '@/schemas/visit';
@@ -25,6 +30,8 @@ export class VisitController {
   }
 
   @Put(':id')
+  @UseGuards(SkeletonJwtGuard, RolesGuard)
+  @Roles(UserRole.CLIENT)
   async changeVisitData(
     @Param('id', ParseIntPipe) id: Visit['id'],
     @Body(new ZodValidationPipe(changeVisitDataSchema)) body: ChangeVisitData,
@@ -40,6 +47,8 @@ export class VisitController {
   }
 
   @Put(':id/cancel')
+  @UseGuards(SkeletonJwtGuard, RolesGuard)
+  @Roles(UserRole.CLIENT)
   async cancelVisit(
     @Param('id', ParseIntPipe) id: Visit['id'],
     @Headers() headers: Record<string, string>

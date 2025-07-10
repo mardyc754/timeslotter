@@ -58,6 +58,17 @@ export const fullCompanySchema = companySchema.extend({
 
 export type FullCompany = z.infer<typeof fullCompanySchema>;
 
+export const companyWithManagersSchema = fullCompanySchema.extend({
+  managers: z.array(
+    z.object({
+      id: z.number().int(),
+      email: z.string().email()
+    })
+  )
+});
+
+export type CompanyWithManagers = z.infer<typeof companyWithManagersSchema>;
+
 export const emailNotificationUpsertSchema = z.object({
   enabledForClient: z.boolean(),
   enabledForEmployee: z.boolean(),

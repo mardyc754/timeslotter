@@ -1,4 +1,5 @@
 import { Roles } from '@/user/auth/decorators/roles.decorator';
+import { RolesGuard } from '@/user/auth/guards/roles.guard';
 import { SkeletonJwtGuard } from '@/user/auth/guards/skeleton-jwt.guard';
 import {
   Body,
@@ -50,7 +51,7 @@ export class ReservationController {
   }
 
   @Put(':name/confirm')
-  @UseGuards(SkeletonJwtGuard)
+  @UseGuards(SkeletonJwtGuard, RolesGuard)
   @Roles(UserRole.EMPLOYEE)
   async confirmReservation(
     @Param('name') name: string,
@@ -66,7 +67,7 @@ export class ReservationController {
   }
 
   @Put(':name/cancel')
-  @UseGuards(SkeletonJwtGuard)
+  @UseGuards(SkeletonJwtGuard, RolesGuard)
   @Roles(UserRole.EMPLOYEE, UserRole.CLIENT)
   async cancelReservation(
     @Param('name') name: string,

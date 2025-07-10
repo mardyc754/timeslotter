@@ -60,7 +60,6 @@ import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
 import { StripeServiceConnectionService } from './stripe-service-connection.service';
 
-// @Controller({ path: 'admin', scope: Scope.REQUEST })
 @Controller('admin')
 @UseGuards(AdminJwtGuard)
 export class AdminController {
@@ -147,7 +146,6 @@ export class AdminController {
   async connectAllServicesToGatewayConfig(
     @Headers('x-tenant-id') tenantId: string
   ) {
-    console.log(`Connecting all services to Stripe for tenant: ${tenantId}`);
     return await this.stripeProductService.connectAllServicesToGatewayConfig(
       tenantId
     );

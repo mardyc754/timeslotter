@@ -25,6 +25,7 @@ import { UserUpdateData, userUpdateDataSchema } from '@/schemas/common';
 
 import { AuthService } from './auth.service';
 import { GoogleOAuthGuard } from './guards/google.guard';
+import { SkeletonJwtGuard } from './guards/skeleton-jwt.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -67,6 +68,7 @@ export class AuthController {
   }
 
   @Get('user')
+  @UseGuards(SkeletonJwtGuard)
   async getCurrentUser(@Req() req: Request) {
     try {
       const currentUser = await this.authService.getCurrentUser(req);
@@ -78,6 +80,7 @@ export class AuthController {
   }
 
   @Put('user')
+  @UseGuards(SkeletonJwtGuard)
   @UsePipes(new ZodValidationPipe(userUpdateDataSchema))
   async changeCurrentUserData(
     @Req() req: Request,

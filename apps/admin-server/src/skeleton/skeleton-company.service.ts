@@ -13,7 +13,25 @@ import { includeFullCompanyDetails } from '@/queries/serviceQuery';
 export class SkeletonCompanyService {
   constructor(private prisma: PrismaService) {}
 
-  public async getCompanyById(id: Company['id']) {
+  public async getCompanyById(id: Company['id'], includeManagers = false) {
+    if (includeManagers) {
+      return await this.prisma.company.findUnique({
+        where: { id },
+        include: {
+          emailServerConfig: true,
+          smsGatewayConfig: true,
+          bookingRules: true,
+          stripeGatewayConfig: true,
+          managers: {
+            select: {
+              id: true,
+              email: true
+            }
+          }
+        }
+      });
+    }
+
     return await this.prisma.company.findUnique({
       where: { id },
       ...includeFullCompanyDetails

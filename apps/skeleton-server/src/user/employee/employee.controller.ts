@@ -20,6 +20,7 @@ import {
   employeeBusyHoursQuerySchema
 } from '@/schemas/employee';
 
+import { RolesGuard } from '../auth/guards/roles.guard';
 import { SkeletonJwtGuard } from '../auth/guards/skeleton-jwt.guard';
 import { EmployeeService } from './employee.service';
 
@@ -67,7 +68,7 @@ export class EmployeeController {
   }
 
   @Get(':id/reservations')
-  @UseGuards(SkeletonJwtGuard)
+  @UseGuards(SkeletonJwtGuard, RolesGuard)
   @Roles(UserRole.EMPLOYEE)
   async getEmployeeReservations(
     @Param('id', ParseIntPipe) id: Employee['id'],
@@ -79,7 +80,7 @@ export class EmployeeController {
   }
 
   @Get(':id/visits')
-  @UseGuards(SkeletonJwtGuard)
+  @UseGuards(SkeletonJwtGuard, RolesGuard)
   @Roles(UserRole.EMPLOYEE)
   async getEmployeeVisitParts(
     @Param('id', ParseIntPipe) id: Employee['id'],

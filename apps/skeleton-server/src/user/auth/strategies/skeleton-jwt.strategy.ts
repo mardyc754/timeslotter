@@ -1,15 +1,20 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { ContextIdFactory, ModuleRef } from '@nestjs/core';
 import { PassportStrategy } from '@nestjs/passport';
+import { Request } from 'express';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
-import { GoogleUser } from '@/schemas/auth';
+import { AuthService } from '../auth.service';
+import { SkeletonJwtPayload } from '../types';
 
+@Injectable()
 export class SkeletonJwtStrategy extends PassportStrategy(
   Strategy,
   'skeleton-jwt'
 ) {
-  constructor() {
+  constructor(private moduleRef: ModuleRef) {
     super({
+      passReqToCallback: true,
       jwtFromRequest: ExtractJwt.fromExtractors([
         (req) => {
           return req?.cookies?.authToken || null;
@@ -20,14 +25,22 @@ export class SkeletonJwtStrategy extends PassportStrategy(
     });
   }
 
-  async validate(
-    payload: Pick<GoogleUser, 'email' | 'firstName' | 'lastName'> & {
-      role: string;
-    } // the payload of the JWT token, which should contain the user's email, first name, last name, and role
-  ) {
-    if (!payload || !payload.role) {
+  async validate(request: Request, payload: SkeletonJwtPayload) {
+    if (!payload || !payload.role || !payload.email || !payload.userId) {
       throw new UnauthorizedException('Invalid token payload');
     }
-    return payload; // any other validation on the payload if needed
+
+    const contextId = ContextIdFactory.getByRequest(request);
+
+    const authService = await this.moduleRef.resolve(AuthService, contextId);
+    const userExists = await authService.checkIfUserExists(payload.email);
+
+    if (!userExists) {
+      throw new UnauthorizedException(
+        'User with the provided email does not exist'
+      );
+    }
+
+    return payload;
   }
 }

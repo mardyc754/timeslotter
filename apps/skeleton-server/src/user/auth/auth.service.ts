@@ -235,4 +235,12 @@ export class AuthService {
       role
     };
   }
+
+  async checkIfUserExists(email: string) {
+    const userExists =
+      Boolean(await this.clientService.getClientByEmail(email)) ||
+      Boolean(await this.employeeService.getEmployeeByEmail(email));
+
+    return userExists;
+  }
 }

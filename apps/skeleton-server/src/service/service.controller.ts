@@ -22,8 +22,6 @@ import {
 import { ServiceService } from './service.service';
 
 @Controller('services')
-// @Controller({ path: 'services', scope: Scope.REQUEST })
-// @UseInterceptors(DatabaseInfoInterceptor)
 export class ServiceController {
   constructor(private serviceService: ServiceService) {}
 

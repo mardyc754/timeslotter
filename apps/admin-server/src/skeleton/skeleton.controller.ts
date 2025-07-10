@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Param,
+  ParseBoolPipe,
   ParseIntPipe,
   Query,
   UseGuards
@@ -21,8 +22,14 @@ export class SkeletonController {
   ) {}
 
   @Get('companies/:id')
-  async getCompanyById(@Param('id', ParseIntPipe) id: Company['id']) {
-    return await this.skeletonCompanyService.getCompanyById(id);
+  async getCompanyById(
+    @Param('id', ParseIntPipe) id: Company['id'],
+    @Query('includeManagers', ParseBoolPipe) includeManagers?: boolean
+  ) {
+    return await this.skeletonCompanyService.getCompanyById(
+      id,
+      includeManagers
+    );
   }
 
   @Get('companies/subdomain/:subdomain')
