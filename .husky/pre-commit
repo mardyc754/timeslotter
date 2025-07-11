@@ -1,1 +1,2 @@
-pnpm turbo check-types
+pnpm check-types
+lint-staged
