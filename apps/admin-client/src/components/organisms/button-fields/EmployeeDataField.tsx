@@ -1,12 +1,12 @@
 import type { Employee } from '@/schemas/api/employee';
 
-import SectionWithButton from './SectionWithButton';
+import { SectionWithButton } from './SectionWithButton';
 
 interface EmployeeDataFieldProps {
   data: Employee;
 }
 
-const EmployeeDataField = ({ data }: EmployeeDataFieldProps) => {
+export const EmployeeDataField = ({ data }: EmployeeDataFieldProps) => {
   return (
     <SectionWithButton
       label={`${data.firstName} ${data.lastName}`}
@@ -14,5 +14,3 @@ const EmployeeDataField = ({ data }: EmployeeDataFieldProps) => {
     />
   );
 };
-
-export default EmployeeDataField;

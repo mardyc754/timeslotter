@@ -13,7 +13,7 @@ import {
 import { AdminUser } from '@/schemas/api/auth';
 import { Company } from '@/schemas/api/company';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
 import { Separator } from '@/components/ui/separator';
 import {

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import Select, { GroupBase } from 'react-select';
+import React from 'react';
+import Select from 'react-select';
 
 type OptionType<T> = {
   value: T;

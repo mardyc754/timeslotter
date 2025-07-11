@@ -11,8 +11,8 @@ import {
 
 import { useChangeSmsNotificationMutation } from '@/hooks/sms-notification/smsNotificationMutations';
 
-import { Button } from '@/components/atoms/buttons';
-import { FormCheckbox } from '@/components/atoms/forms';
+import { Button } from '@/components/atoms/buttons/Button';
+import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
 import { SMSBodyTextArea } from '@/components/molecules/form-fields/SMSBodyTextArea';
 
 import { filterSmsParametersByNotificationEventType } from '@/utils/smsUtils';

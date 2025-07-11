@@ -4,10 +4,8 @@ import { FullCompany } from '@/schemas/api/company';
 
 import { useChangeSmsGatewayConfig } from '@/hooks/sms-gateway-config/mutations';
 
-import {
-  PhoneNumberInput,
-  Textfield
-} from '@/components/molecules/form-fields';
+import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 import { FormCard } from '../layout/FormCard';
 

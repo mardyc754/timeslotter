@@ -4,7 +4,7 @@ import { FullCompany } from '@/schemas/api/company';
 
 import { useSmsNotificationEvent } from '@/hooks/sms-notification/smsNotificationQueries';
 
-import { Spinner } from '@/components/molecules/status-indicators';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 
 import { SMSNotificationEventForm } from '../forms/SMSNotificationEventForm';
 import { Accordion } from './Accordion';

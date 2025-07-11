@@ -5,8 +5,8 @@ import { FullCompany } from '@/schemas/api/company';
 import { usePaymentGatewayFormReset } from '@/hooks/payment/usePaymentGatewayFormReset';
 import { usePaymentGatewayFormSubmit } from '@/hooks/payment/usePaymentGatewayFormSubmit';
 
-import { Button } from '@/components/atoms/buttons';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 import { FormCard } from '../layout/FormCard';
 

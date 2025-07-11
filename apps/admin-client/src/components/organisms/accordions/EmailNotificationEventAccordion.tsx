@@ -4,7 +4,7 @@ import { FullCompany } from '@/schemas/api/company';
 
 import { useEmailNotificationEvent } from '@/hooks/email-notifcation/emailNotificationQueries';
 
-import { Spinner } from '@/components/molecules/status-indicators';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 
 import { EmailNotificationEventForm } from '../forms/EmailNotificationEventForm';
 import { Accordion } from './Accordion';

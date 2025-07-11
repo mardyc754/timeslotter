@@ -1,7 +1,5 @@
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
-import { Button } from '@/components/atoms/buttons';
-
 import CancelReservationButton from '../dialogs/CancelReservationButton';
 import { ListWrapper } from '../wrappers';
 
@@ -9,7 +7,7 @@ interface ReservationActionsProps {
   data: ReservationWithExtendedVisits;
 }
 
-const ReservationActions = ({ data }: ReservationActionsProps) => {
+export const ReservationActions = ({ data }: ReservationActionsProps) => {
   return (
     <ListWrapper title="Actions">
       <div className="flex space-x-4 pt-4">
@@ -20,5 +18,3 @@ const ReservationActions = ({ data }: ReservationActionsProps) => {
     </ListWrapper>
   );
 };
-
-export default ReservationActions;

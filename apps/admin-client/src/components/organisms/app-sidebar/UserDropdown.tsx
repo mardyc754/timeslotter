@@ -5,7 +5,6 @@ import { useMemo } from 'react';
 
 import { AdminUser } from '@/schemas/api/auth';
 
-import { useAuth } from '@/hooks/auth/useAuth';
 import { useLogout } from '@/hooks/auth/useLogout';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';

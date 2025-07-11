@@ -12,13 +12,13 @@ import { getUserLabel } from '@/utils/userUtils';
 
 import { UserRole } from '@/types/enums';
 
-import ButtonWithDropdown from './ButtonWithDropdown';
+import { ButtonWithDropdown } from './ButtonWithDropdown';
 
 interface UserOptionsButtonProps {
   userData: AuthenticatedUser;
 }
 
-const UserOptionsDropdown = ({ userData }: UserOptionsButtonProps) => {
+export const UserOptionsButton = ({ userData }: UserOptionsButtonProps) => {
   const { logout } = useLogout();
 
   let profileHref = '/';
@@ -53,5 +53,3 @@ const UserOptionsDropdown = ({ userData }: UserOptionsButtonProps) => {
     />
   );
 };
-
-export default UserOptionsDropdown;

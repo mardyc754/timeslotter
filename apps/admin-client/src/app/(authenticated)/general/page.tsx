@@ -1,4 +1,3 @@
-import { HydrationBoundary } from '@tanstack/react-query';
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 

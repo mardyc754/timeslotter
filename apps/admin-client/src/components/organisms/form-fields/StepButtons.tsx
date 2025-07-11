@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 
-import { Button } from '@/components/atoms/buttons';
-import { ErrorLabel } from '@/components/atoms/forms';
+import { Button } from '@/components/atoms/buttons/Button';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
 
 type StepButtonsProps = {
   cancelHref?: string;
@@ -11,7 +11,7 @@ type StepButtonsProps = {
   onDecreaseStep: VoidFunction;
 };
 
-const StepButtons = ({
+export const StepButtons = ({
   cancelHref = '/',
   currentStep,
   submitErrorLabel,
@@ -52,5 +52,3 @@ const StepButtons = ({
     </div>
   );
 };
-
-export default StepButtons;

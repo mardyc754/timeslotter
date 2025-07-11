@@ -8,7 +8,7 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   ref: React.Ref<HTMLInputElement>;
 };
 
-const Input = ({ className = '', ref, ...props }: InputProps) => {
+export const Input = ({ className = '', ref, ...props }: InputProps) => {
   return (
     // <ShadcnInput
     <ShadcnInput
@@ -18,5 +18,3 @@ const Input = ({ className = '', ref, ...props }: InputProps) => {
     />
   );
 };
-
-export default Input;

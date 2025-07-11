@@ -4,7 +4,7 @@ import {
 } from '@timeslotter/date-utils';
 import { useState } from 'react';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import { ReservationManagementDialog } from '@/components/organisms/dialogs';
 
 import type { SingleVisitData } from '@/types/user';
@@ -13,7 +13,7 @@ type BookingPreviewProps = {
   data: SingleVisitData;
 };
 
-const BookingPreview = ({ data }: BookingPreviewProps) => {
+export const BookingPreview = ({ data }: BookingPreviewProps) => {
   const [open, setOpen] = useState(false);
 
   const { name, duration, date, id } = data;
@@ -43,5 +43,3 @@ const BookingPreview = ({ data }: BookingPreviewProps) => {
     </>
   );
 };
-
-export default BookingPreview;

@@ -9,8 +9,8 @@ import { frequencyToDescriptionMap } from '@/constants/mappings';
 
 import type { ReservationWithVisits } from '@/schemas/api/reservation';
 
-import { Button } from '@/components/atoms/buttons';
-import { StatusIndicator } from '@/components/atoms/typography';
+import { Button } from '@/components/atoms/buttons/Button';
+import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
 import {
   getMainServiceForReservation,
@@ -21,7 +21,7 @@ import { getVisitStartEndDates } from '@/utils/visitUtils';
 
 import { ReservationStatus } from '@/types/enums';
 
-import DataTable from './DataTable';
+import { DataTable } from './DataTable';
 
 function createReservationRows(data: ReservationWithVisits[]) {
   const statusWeightMap = new Map([
@@ -82,7 +82,7 @@ interface ReservationTableProps {
   data: ReservationWithVisits[];
 }
 
-const ReservationTable = ({ data }: ReservationTableProps) => {
+export const ReservationTable = ({ data }: ReservationTableProps) => {
   const columns = [
     'Id',
     'Reservation name',
@@ -101,5 +101,3 @@ const ReservationTable = ({ data }: ReservationTableProps) => {
     />
   );
 };
-
-export default ReservationTable;

@@ -9,7 +9,7 @@ import { ReservationStatus } from '@/types/enums';
 
 import { CancelVisitButton, ChangeVisitDateButton } from '../dialogs';
 
-const VisitActions = () => {
+export const VisitActions = () => {
   const { visitData } = useContext(VisitDataContext);
 
   const visitStatus = getStatusFromVisitParts(visitData?.visitParts ?? []);
@@ -30,5 +30,3 @@ const VisitActions = () => {
     </>
   );
 };
-
-export default VisitActions;

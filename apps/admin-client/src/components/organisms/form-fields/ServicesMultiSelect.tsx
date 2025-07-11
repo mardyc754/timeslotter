@@ -12,7 +12,7 @@ interface ChangeEmployeeDataFormProps {
   name?: string;
 }
 
-const ServicesMultiSelect = ({
+export const ServicesMultiSelect = ({
   serviceData,
   showHeader = false,
   name = 'employeeServices'
@@ -78,5 +78,3 @@ const ServicesMultiSelect = ({
     </div>
   );
 };
-
-export default ServicesMultiSelect;

@@ -1,5 +1,5 @@
-import { Heading2 } from '@/components/atoms/typography/headings';
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 
 import type { SummaryData } from '@/types/forms';
 
@@ -7,7 +7,7 @@ type ChangeDataSummaryProps = {
   data: SummaryData;
 };
 
-const ChangeDataSummary = ({ data }: ChangeDataSummaryProps) => {
+export const ChangeDataSummary = ({ data }: ChangeDataSummaryProps) => {
   return (
     <div className="sticky top-8 rounded-lg bg-secondary px-16 py-8 shadow-md">
       <div className="pb-4">
@@ -26,5 +26,3 @@ const ChangeDataSummary = ({ data }: ChangeDataSummaryProps) => {
     </div>
   );
 };
-
-export default ChangeDataSummary;

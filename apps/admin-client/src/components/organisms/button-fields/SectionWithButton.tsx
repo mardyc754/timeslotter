@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 
-import Button, { type ButtonProps } from '@/components/atoms/buttons/Button';
+import { Button, type ButtonProps } from '@/components/atoms/buttons/Button';
 
 interface SectionWithButtonProps {
   wrapperClasses?: string;
@@ -8,7 +8,7 @@ interface SectionWithButtonProps {
   buttonProps: ButtonProps & { content: string };
 }
 
-const SectionWithButton = ({
+export const SectionWithButton = ({
   wrapperClasses,
   label,
   buttonProps
@@ -29,5 +29,3 @@ const SectionWithButton = ({
     </div>
   );
 };
-
-export default SectionWithButton;

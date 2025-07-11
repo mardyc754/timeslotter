@@ -1,9 +1,10 @@
 import { Placement, useFloating } from '@floating-ui/react-dom';
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Popover, Portal, Transition } from '@headlessui/react';
-import clsx from 'clsx';
-import { Fragment } from 'react';
+import {
+  Popover,
+  PopoverButton,
+  PopoverPanel,
+  Portal
+} from '@headlessui/react';
 
 interface BasicPopoverProps {
   buttonComponent: React.ReactNode;
@@ -12,7 +13,7 @@ interface BasicPopoverProps {
   placement?: Placement;
 }
 
-export default function BasicPopover({
+export function BasicPopover({
   children,
   buttonComponent,
   buttonClasses = '',
@@ -25,7 +26,7 @@ export default function BasicPopover({
   });
   return (
     <Popover className="relative">
-      <Popover.Button
+      <PopoverButton
         className={buttonClasses}
         ref={refs.setReference}
         // className={clsx(
@@ -43,7 +44,7 @@ export default function BasicPopover({
           )}
           aria-hidden="true"
         /> */}
-      </Popover.Button>
+      </PopoverButton>
       {/* <Portal> */}
       {/* <Transition
           as={Fragment}
@@ -56,7 +57,7 @@ export default function BasicPopover({
         > */}
       {/* <Popover.Panel className="absolute z-10 mt-3 w-96 max-w-sm -translate-x-1/2 transform px-4 sm:px-0 lg:max-w-3xl"> */}
       <Portal>
-        <Popover.Panel
+        <PopoverPanel
           ref={refs.setFloating}
           style={floatingStyles}
           className="z-10"
@@ -66,7 +67,7 @@ export default function BasicPopover({
             {children}
           </div>
           {/* </div> */}
-        </Popover.Panel>
+        </PopoverPanel>
         {/* </Transition> */}
         {/* </Portal> */}
       </Portal>

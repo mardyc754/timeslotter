@@ -5,12 +5,10 @@ type NavbarButtonProps = {
   href?: string;
 };
 
-const NavbarButton = ({ href = '', children }: NavbarButtonProps) => {
+export const NavbarButton = ({ href = '', children }: NavbarButtonProps) => {
   return (
     <Link href={href}>
       <button className={'py-2 font-link text-base'}>{children}</button>
     </Link>
   );
 };
-
-export default NavbarButton;

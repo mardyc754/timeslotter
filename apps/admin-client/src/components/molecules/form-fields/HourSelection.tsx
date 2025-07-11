@@ -6,7 +6,8 @@ import { useFormContext, useWatch } from 'react-hook-form';
 
 import { cn } from '@/lib/shadcn';
 
-import { ErrorLabel, HourTile } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
+import { HourTile } from '@/components/atoms/forms/HourTile';
 
 import type { ValidDate } from '@/types/forms';
 import type { HourAvailability } from '@/types/service';
@@ -23,7 +24,7 @@ type HourSelectionProps = {
   selectedDuration?: number;
 };
 
-const HourSelection = ({
+export const HourSelection = ({
   name,
   className = '',
   direction = 'column',
@@ -78,5 +79,3 @@ const HourSelection = ({
     </div>
   );
 };
-
-export default HourSelection;

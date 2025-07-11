@@ -3,11 +3,7 @@ import { DotsHorizontalIcon } from '@radix-ui/react-icons';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 
@@ -15,7 +11,7 @@ interface TableRowDropdownProps {
   children: React.ReactNode;
 }
 
-const TableRowDropdown = ({ children }: TableRowDropdownProps) => {
+export const TableRowDropdown = ({ children }: TableRowDropdownProps) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -28,5 +24,3 @@ const TableRowDropdown = ({ children }: TableRowDropdownProps) => {
     </DropdownMenu>
   );
 };
-
-export default TableRowDropdown;

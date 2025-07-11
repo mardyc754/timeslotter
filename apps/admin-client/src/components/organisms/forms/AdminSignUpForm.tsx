@@ -4,9 +4,9 @@ import { FormProvider } from 'react-hook-form';
 
 import { useRegister } from '@/hooks/auth/useRegister';
 
-import { Button } from '@/components/atoms/buttons';
-import { RegularLink } from '@/components/atoms/links';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { RegularLink } from '@/components/atoms/links/RegularLink';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import {
   Card,
   CardContent,

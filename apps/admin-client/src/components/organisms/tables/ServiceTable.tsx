@@ -7,11 +7,11 @@ import type { Service } from '@/schemas/api/services';
 
 import { useServices } from '@/hooks/service/queries';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 
 import { getLabelForServiceUnit } from '@/utils/serviceUtils';
 
-import DataTable from './DataTable';
+import { DataTable } from './DataTable';
 
 function createServiceRows(data: Service[]) {
   return data.map((service) => {
@@ -27,7 +27,7 @@ function createServiceRows(data: Service[]) {
   });
 }
 
-const ServiceTable = () => {
+export const ServiceTable = () => {
   const columns = ['Id', 'Name', 'Price/unit', 'Is primary', 'Actions'];
 
   const { services } = useServices();
@@ -49,5 +49,3 @@ const ServiceTable = () => {
     />
   );
 };
-
-export default ServiceTable;

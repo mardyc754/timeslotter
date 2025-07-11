@@ -8,7 +8,7 @@ type RadioFieldProps<T extends RadioFieldOption> = {
   data: T;
 };
 
-const RadioField = <T extends RadioFieldOption>({
+export const RadioField = <T extends RadioFieldOption>({
   data
 }: RadioFieldProps<T>) => {
   return (
@@ -48,5 +48,3 @@ const RadioField = <T extends RadioFieldOption>({
     </HeadlessRadioGroup.Option>
   );
 };
-
-export default RadioField;

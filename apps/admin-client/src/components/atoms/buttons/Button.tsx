@@ -10,7 +10,7 @@ export type ButtonProps = {
   anchorProps?: React.AnchorHTMLAttributes<HTMLAnchorElement>;
 } & ShadcnButtonProps;
 
-const Button = ({
+export const Button = ({
   children,
   href,
   ref,
@@ -26,5 +26,3 @@ const Button = ({
     </OptionalLink>
   );
 };
-
-export default Button;

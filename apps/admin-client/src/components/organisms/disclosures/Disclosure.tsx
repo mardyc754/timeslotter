@@ -12,7 +12,7 @@ interface DisclosureProps {
   children: React.ReactNode;
 }
 
-const Disclosure = ({
+export const Disclosure = ({
   titleComponent,
   children,
   defaultOpen = false
@@ -44,5 +44,3 @@ const Disclosure = ({
     </HDisclosure>
   );
 };
-
-export default Disclosure;

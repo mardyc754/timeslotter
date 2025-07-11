@@ -2,9 +2,9 @@
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-import { NavbarButton } from '@/components/atoms/buttons';
+import { NavbarButton } from '@/components/atoms/buttons/NavbarButton';
 
-const FooterButtons = () => {
+export const FooterButtons = () => {
   const { currentUser } = useAuth();
 
   return (
@@ -17,5 +17,3 @@ const FooterButtons = () => {
     </div>
   );
 };
-
-export default FooterButtons;

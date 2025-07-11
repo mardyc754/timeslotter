@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { getCurrentUserSsr } from '@/server/user';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
-import { ServiceTable } from '@/components/organisms/tables';
+import { ServiceTable } from '@/components/organisms/tables/ServiceTable';
 
 import { isAdminUser } from '@/utils/userUtils';
 

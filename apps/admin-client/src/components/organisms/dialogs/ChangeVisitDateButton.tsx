@@ -1,8 +1,7 @@
 import { DialogTriggerButton } from '.';
-// import { ChangeVisitDateForm } from '../forms';
 import type { DialogTriggerButtonProps } from './DialogTriggerButton';
 
-const ChangeVisitDateButton = (
+export const ChangeVisitDateButton = (
   props: Omit<DialogTriggerButtonProps, 'buttonLabel' | 'children'>
 ) => {
   return (
@@ -23,5 +22,3 @@ const ChangeVisitDateButton = (
     </DialogTriggerButton>
   );
 };
-
-export default ChangeVisitDateButton;

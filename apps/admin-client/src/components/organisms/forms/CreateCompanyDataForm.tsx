@@ -5,9 +5,9 @@ import { FormProvider } from 'react-hook-form';
 
 import { useCreateCompany } from '@/hooks/company/mutations';
 
-import { Button } from '@/components/atoms/buttons';
-import { PhoneNumberInput } from '@/components/molecules/form-fields';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export const CreateCompanyDataForm = () => {

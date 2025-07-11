@@ -2,16 +2,15 @@
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-import { Button, NavbarButton } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
+import { NavbarButton } from '@/components/atoms/buttons/NavbarButton';
 
 import { isEmployeeUser } from '@/utils/userUtils';
 
-import { UserOptionsButton } from './buttons';
+import { UserOptionsButton } from './buttons/UserOptionsButton';
 
-const NavbarButtons = () => {
-  const { currentUser, isPending } = useAuth();
-
-  // if (isPending) return null;
+export const NavbarButtons = () => {
+  const { currentUser } = useAuth();
 
   return (
     <div className="flex w-full items-center justify-evenly">
@@ -32,5 +31,3 @@ const NavbarButtons = () => {
     </div>
   );
 };
-
-export default NavbarButtons;

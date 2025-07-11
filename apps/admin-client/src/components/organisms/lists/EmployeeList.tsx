@@ -1,6 +1,6 @@
 import type { Employee } from '@/schemas/api/employee';
 
-import { EmployeeDataField } from '@/components/organisms/button-fields';
+import { EmployeeDataField } from '@/components/organisms/button-fields/EmployeeDataField';
 
 import ListWrapper from '../wrappers/ListWrapper';
 
@@ -8,7 +8,7 @@ interface EmployeeListProps {
   data: Employee[];
 }
 
-const EmployeeList = ({ data }: EmployeeListProps) => {
+export const EmployeeList = ({ data }: EmployeeListProps) => {
   return (
     <ListWrapper
       component="h2"
@@ -21,5 +21,3 @@ const EmployeeList = ({ data }: EmployeeListProps) => {
     </ListWrapper>
   );
 };
-
-export default EmployeeList;

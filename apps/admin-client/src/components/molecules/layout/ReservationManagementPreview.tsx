@@ -3,7 +3,7 @@ import {
   getDateAfter
 } from '@timeslotter/date-utils';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 
 import type { SingleVisitData } from '@/types/user';
 
@@ -11,7 +11,7 @@ type ReservationManagementPreviewProps = {
   data: SingleVisitData;
 };
 
-const ReservationManagementPreview = ({
+export const ReservationManagementPreview = ({
   data
 }: ReservationManagementPreviewProps) => {
   const { name, duration, date, id } = data;
@@ -35,5 +35,3 @@ const ReservationManagementPreview = ({
     </div>
   );
 };
-
-export default ReservationManagementPreview;

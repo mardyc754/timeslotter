@@ -3,10 +3,12 @@ import { useWatch } from 'react-hook-form';
 
 import type { TimeInterval } from '@/schemas/api/services';
 
-import { MediumTypography } from '@/components/atoms/typography/regular-text';
-import { Calendar } from '@/components/molecules/calendar';
-import type { CalendarProps } from '@/components/molecules/calendar/Calendar';
-import { HourSelection } from '@/components/molecules/form-fields';
+import { MediumTypography } from '@/components/atoms/typography/regular-text/MediumTypography';
+import {
+  Calendar,
+  type CalendarProps
+} from '@/components/molecules/calendar/Calendar';
+import { HourSelection } from '@/components/molecules/form-fields/HourSelection';
 
 import { getHourAvailabilityData } from '@/utils/serviceUtils';
 
@@ -26,7 +28,7 @@ type CalendarWithLabelProps = {
   hourErrorLabel?: string;
 } & Omit<CalendarProps, 'name'>;
 
-const CalendarWithHours = ({
+export const CalendarWithHours = ({
   label,
   direction = 'row',
   calendarInputName,
@@ -74,5 +76,3 @@ const CalendarWithHours = ({
     </div>
   );
 };
-
-export default CalendarWithHours;

@@ -1,6 +1,6 @@
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
-import { StatusIndicator } from '@/components/atoms/typography';
+import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { getVisitEmployeesWithStatuses } from '@/utils/visitUtils';
@@ -11,7 +11,7 @@ interface EmployeeListProps {
   data: VisitWithEmployees;
 }
 
-const EmployeeList = ({ data }: EmployeeListProps) => {
+export const EmployeeList = ({ data }: EmployeeListProps) => {
   const employeesWithStatuses = getVisitEmployeesWithStatuses(data);
 
   return (
@@ -35,5 +35,3 @@ const EmployeeList = ({ data }: EmployeeListProps) => {
     </SecondaryListWrapper>
   );
 };
-
-export default EmployeeList;

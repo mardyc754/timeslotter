@@ -6,7 +6,11 @@ interface SpinnerProps {
   className?: string;
 }
 
-const Spinner = ({ size = 'medium', caption, className }: SpinnerProps) => {
+export const Spinner = ({
+  size = 'medium',
+  caption,
+  className
+}: SpinnerProps) => {
   const sizeClasses = {
     small: 'h-12 w-12 border-4',
     medium: 'h-24 w-24 border-8',
@@ -31,5 +35,3 @@ const Spinner = ({ size = 'medium', caption, className }: SpinnerProps) => {
     </div>
   );
 };
-
-export default Spinner;

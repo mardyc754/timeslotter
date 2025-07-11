@@ -6,7 +6,8 @@ import type { SetRequired } from 'type-fest';
 
 import { cn } from '@/lib/shadcn';
 
-import { ErrorLabel, Input } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
+import { Input } from '@/components/atoms/forms/Input';
 import { Label } from '@/components/ui/label';
 
 type TextfieldProps = {
@@ -20,7 +21,7 @@ type TextfieldProps = {
   'name'
 >;
 
-const Textfield = ({
+export const Textfield = ({
   name,
   label,
   wrapperProps = '',
@@ -69,5 +70,3 @@ const Textfield = ({
     </div>
   );
 };
-
-export default Textfield;

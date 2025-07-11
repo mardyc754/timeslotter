@@ -1,12 +1,11 @@
 import clsx from 'clsx';
 
-import Button, { type ButtonProps } from '@/components/atoms/buttons/Button';
+import { Button, type ButtonProps } from '@/components/atoms/buttons/Button';
 // import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger as DialogTriggerBase
@@ -21,7 +20,7 @@ export interface DialogTriggerButtonProps extends ButtonProps {
   actions?: ButtonProps[];
 }
 
-const DialogTriggerButton = ({
+export const DialogTriggerButton = ({
   buttonLabel,
   dialogTitle,
   dialogDescription,
@@ -47,5 +46,3 @@ DialogTriggerButtonProps) => {
     </Dialog>
   );
 };
-
-export default DialogTriggerButton;

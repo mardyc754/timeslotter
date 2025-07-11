@@ -8,9 +8,9 @@ import type { Employee } from '@/schemas/api/employee';
 
 import { useEmployeeListWithVisits } from '@/hooks/employee/queries';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 
-import DataTable from './DataTable';
+import { DataTable } from './DataTable';
 
 function createEmployeeRows(data: Employee[]) {
   return data.map((employee) => {
@@ -26,7 +26,7 @@ function createEmployeeRows(data: Employee[]) {
   });
 }
 
-const EmployeeTable = () => {
+export const EmployeeTable = () => {
   const columns = ['Id', 'Employee', 'Email', 'Phone', 'Is admin', 'Actions'];
 
   const { employeeList } = useEmployeeListWithVisits();
@@ -48,5 +48,3 @@ const EmployeeTable = () => {
     />
   );
 };
-
-export default EmployeeTable;

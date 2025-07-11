@@ -4,7 +4,7 @@ type AddressDataFieldProps = {
   data: Address & ContactDetails;
 };
 
-const AddressDataField = ({ data }: AddressDataFieldProps) => {
+export const AddressDataField = ({ data }: AddressDataFieldProps) => {
   const { firstName, lastName, street, houseNumber, postCode, phone } = data;
 
   return (
@@ -21,5 +21,3 @@ const AddressDataField = ({ data }: AddressDataFieldProps) => {
     </>
   );
 };
-
-export default AddressDataField;

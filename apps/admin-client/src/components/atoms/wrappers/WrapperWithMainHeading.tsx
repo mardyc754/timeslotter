@@ -1,6 +1,6 @@
 import { PropsWithChildren } from 'react';
 
-import { Heading1 } from '@/components/atoms/typography/headings';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 
 interface WrapperWithHeadingProps {
   title: string;

@@ -3,8 +3,8 @@ import React from 'react';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
-import { VisitDetailsList } from '../lists';
-import BasicPopover from './BasicPopover';
+import { VisitDetailsList } from '../lists/VisitDetailsList';
+import { BasicPopover } from './BasicPopover';
 
 interface VisitEventPopoverProps {
   name: React.ReactNode;
@@ -12,7 +12,7 @@ interface VisitEventPopoverProps {
   placement?: Placement;
 }
 
-const VisitEventPopover = ({
+export const VisitEventPopover = ({
   name,
   data,
   placement = 'right'
@@ -27,5 +27,3 @@ const VisitEventPopover = ({
     </BasicPopover>
   );
 };
-
-export default VisitEventPopover;
