@@ -19,17 +19,17 @@ export const reservationCancelled = (payload: ReservationCancelledEvent) => {
 };
 
 export const visitStatusChanged = (payload: VisitStatusChangedEvent) => {
-  return `The status of the visit from ${payload.visit.visitParts[0].startDate} was changed to ${getVisitStatusDescription(payload.visit.visitParts)}.`;
+  return `The status of the visit from ${payload.visit.visitParts[0]?.startDate} was changed to ${getVisitStatusDescription(payload.visit.visitParts)}.`;
 };
 
 export const visitDataChanged = (payload: VisitDataChangedEvent) => {
-  return `The data of the visit from ${payload.oldVisit.visitParts[0].startDate} was changed.`;
+  return `The data of the visit from ${payload.oldVisit.visitParts[0]?.startDate} was changed.`;
 };
 
 export const visitCancelled = (payload: VisitDataChangedEvent) => {
-  return `The visit from ${payload.oldVisit.visitParts[0].startDate} was cancelled.`;
+  return `The visit from ${payload.oldVisit.visitParts[0]?.startDate} was cancelled.`;
 };
 
 export const visitPartCancelled = (payload: VisitDataChangedEvent) => {
-  return `The visit part from ${payload.oldVisit.visitParts[0].startDate} was cancelled.`;
+  return `The visit part from ${payload.oldVisit.visitParts[0]?.startDate} was cancelled.`;
 };

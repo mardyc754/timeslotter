@@ -35,7 +35,7 @@ export function extractSubdomainFromAuthHeader(
   const parts = authHeader.split(' ');
   if (parts.length !== 2 || parts[0] !== 'Bearer') return undefined;
 
-  const token = parts[1];
+  const token = parts[1] as string;
   // Decode the token to extract the subdomain (this is a placeholder, actual decoding logic may vary)
   const decodedToken = Buffer.from(token, 'base64').toString('utf-8');
 

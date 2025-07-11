@@ -60,10 +60,10 @@ export class SmsNotificationContentService {
       {
         reservationCode: payload.reservationName,
         reservationStartDate: displayDateWithHours(
-          payload.visits[0].visitParts[0].startDate
+          payload.visits[0]?.visitParts[0]?.startDate
         ),
         reservationEndDate: displayDateWithHours(
-          payload.visits[0].visitParts[0].endDate
+          payload.visits[0]?.visitParts[0]?.endDate
         )
       }
     );
@@ -73,10 +73,10 @@ export class SmsNotificationContentService {
     return await this.getSmsData(payload, NotificationType.RESERVATION_PAID, {
       reservationCode: payload.reservationName,
       reservationStartDate: displayDateWithHours(
-        payload.visits[0].visitParts[0].startDate
+        payload.visits[0]?.visitParts[0]?.startDate
       ),
       reservationEndDate: displayDateWithHours(
-        payload.visits[0].visitParts[0].endDate
+        payload.visits[0]?.visitParts[0]?.endDate
       )
     });
   };
@@ -88,10 +88,10 @@ export class SmsNotificationContentService {
       {
         reservationCode: payload.reservation.name,
         reservationStartDate: displayDateWithHours(
-          payload.reservation.visits[0].visitParts[0].startDate
+          payload.reservation.visits[0]?.visitParts[0]?.startDate
         ),
         reservationEndDate: displayDateWithHours(
-          payload.reservation.visits[0].visitParts[0].endDate
+          payload.reservation.visits[0]?.visitParts[0]?.endDate
         )
       }
     );
@@ -104,10 +104,10 @@ export class SmsNotificationContentService {
       {
         reservationCode: payload.reservation.name,
         reservationStartDate: displayDateWithHours(
-          payload.reservation.visits[0].visitParts[0].startDate
+          payload.reservation.visits[0]?.visitParts[0]?.startDate
         ),
         reservationEndDate: displayDateWithHours(
-          payload.reservation.visits[0].visitParts[0].endDate
+          payload.reservation.visits[0]?.visitParts[0]?.endDate
         )
       }
     );
@@ -120,9 +120,11 @@ export class SmsNotificationContentService {
       {
         reservationCode: payload.reservationName,
         visitStartDate: displayDateWithHours(
-          payload.visit.visitParts[0].startDate
+          payload.visit.visitParts[0]?.startDate
         ),
-        visitEndDate: displayDateWithHours(payload.visit.visitParts[0].endDate),
+        visitEndDate: displayDateWithHours(
+          payload.visit.visitParts[0]?.endDate
+        ),
         visitStatus: payload.newStatus
       }
     );
@@ -132,9 +134,9 @@ export class SmsNotificationContentService {
     return await this.getSmsData(payload, NotificationType.VISIT_PAID, {
       reservationCode: payload.reservationName,
       visitStartDate: displayDateWithHours(
-        payload.visit.visitParts[0].startDate
+        payload.visit.visitParts[0]?.startDate
       ),
-      visitEndDate: displayDateWithHours(payload.visit.visitParts[0].endDate)
+      visitEndDate: displayDateWithHours(payload.visit.visitParts[0]?.endDate)
     });
   };
 
@@ -142,18 +144,18 @@ export class SmsNotificationContentService {
     return await this.getSmsData(payload, NotificationType.VISIT_DATA_CHANGED, {
       reservationCode: payload.reservationName,
       oldVisitStartDate: displayDateWithHours(
-        payload.oldVisit.visitParts[0].startDate
+        payload.oldVisit.visitParts[0]?.startDate
       ),
       oldVisitEndDate: displayDateWithHours(
-        payload.oldVisit.visitParts[0].endDate
+        payload.oldVisit.visitParts[0]?.endDate
       ),
       visitStartDate: displayDateWithHours(
-        payload.newVisit.visitParts[0].startDate
+        payload.newVisit.visitParts[0]?.startDate
       ),
       visitEndDate: displayDateWithHours(
-        payload.newVisit.visitParts[0].endDate
+        payload.newVisit.visitParts[0]?.endDate
       ),
-      visitStatus: payload.newVisit.visitParts[0].status
+      visitStatus: payload.newVisit.visitParts[0]?.status
     });
   };
 
@@ -161,9 +163,9 @@ export class SmsNotificationContentService {
     return await this.getSmsData(payload, NotificationType.VISIT_CANCELLED, {
       reservationCode: payload.reservationName,
       visitStartDate: displayDateWithHours(
-        payload.visit.visitParts[0].startDate
+        payload.visit.visitParts[0]?.startDate
       ),
-      visitEndDate: displayDateWithHours(payload.visit.visitParts[0].endDate)
+      visitEndDate: displayDateWithHours(payload.visit.visitParts[0]?.endDate)
     });
   };
 
