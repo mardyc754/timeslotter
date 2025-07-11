@@ -14,7 +14,8 @@
     }
   },
   "scripts": {
-    "build": "tsc -b -v"
+    "build": "tsc -b -v",
+    "check-types": "tsc --noEmit"
   },
   "devDependencies": {
     "@timeslotter/eslint-config": "workspace:*",

@@ -19,7 +19,8 @@
   "scripts": {
     "dev": "email dev -p 3003",
     "export": "email export",
-    "build": "tsc -b -v"
+    "build": "tsc -b -v",
+    "check-types": "tsc --noEmit"
   },
   "devDependencies": {
     "@timeslotter/eslint-config": "workspace:*",

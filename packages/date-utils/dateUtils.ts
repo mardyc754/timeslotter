@@ -1,7 +1,7 @@
 import { ConfigType, ManipulateType } from "dayjs";
 
 import dayjs from "./dayjs";
-import { CleaningFrequency } from "./enums";
+import { Frequency } from "./enums";
 import { frequencyToDescriptionMap, frequencyToPrefixMap } from "./constants";
 
 export function now() {
@@ -211,7 +211,7 @@ export function getWeekDayName(date: ConfigType) {
 
 export function getWeekDayNameWithFrequency(
   date: ConfigType,
-  frequency: CleaningFrequency
+  frequency: Frequency
 ) {
   const prefix = frequencyToPrefixMap.get(frequency);
 
@@ -220,7 +220,7 @@ export function getWeekDayNameWithFrequency(
 
 export function getWeekDayNameWithFrequencyAndDate(
   date: ConfigType,
-  frequency: CleaningFrequency
+  frequency: Frequency
 ) {
   const frequencyDescription = frequencyToDescriptionMap.get(frequency);
   return `${frequencyDescription}, from ${displayDateWithHours(date)}`;
