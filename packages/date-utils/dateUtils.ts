@@ -10,7 +10,7 @@ export function now() {
 
 export function isNewStartDateValid(
   startDate: ConfigType,
-  oldStartDate: ConfigType
+  oldStartDate: ConfigType,
 ) {
   return (
     // dayjs(startDate).diff(now(), 'day') > 2 &&
@@ -33,21 +33,21 @@ export function advanceDateByOneYear(date: ConfigType) {
 
 export function numberOfDaysBetween(
   endDate: ConfigType,
-  startDate: ConfigType
+  startDate: ConfigType,
 ) {
   return dayjs(endDate).diff(dayjs(startDate), "day");
 }
 
 export function numberOfWeeksBetween(
   endDate: ConfigType,
-  startDate: ConfigType
+  startDate: ConfigType,
 ) {
   return dayjs(endDate).diff(dayjs(startDate), "week");
 }
 
 export function numberOfMonthsBetween(
   endDate: ConfigType,
-  startDate: ConfigType
+  startDate: ConfigType,
 ) {
   return dayjs(endDate).diff(dayjs(startDate), "month");
 }
@@ -94,10 +94,10 @@ export function extractDateStringFromDate(date: ConfigType) {
 
 export function displayDatesAsTimeslotWithDate(
   startDate: ConfigType,
-  endDate: ConfigType
+  endDate: ConfigType,
 ) {
   return `${extractDateStringFromDate(startDate)} ${extractHourStringFromDate(
-    startDate
+    startDate,
   )} - ${extractHourStringFromDate(endDate)}`;
 }
 
@@ -131,28 +131,28 @@ export function create(date: ConfigType, hour: number) {
 
 export function mergeDayDateAndHourDate(
   dayDate: ConfigType,
-  hourDate: ConfigType
+  hourDate: ConfigType,
 ) {
   return dateWithHour(
     dayDate,
     dayjs(hourDate).hour(),
-    dayjs(hourDate).minute()
+    dayjs(hourDate).minute(),
   );
 }
 
 export function displayDayDateAndHourDate(
   dayDate: ConfigType,
-  hourDate: ConfigType
+  hourDate: ConfigType,
 ) {
   return `${extractDateStringFromDate(dayDate)} ${extractHourStringFromDate(
-    hourDate
+    hourDate,
   )}`;
 }
 
 export function getDateAfter(
   date: ConfigType,
   duration: number,
-  unit?: ManipulateType
+  unit?: ManipulateType,
 ) {
   return dayjs(date).add(duration, unit).toDate();
 }
@@ -181,19 +181,19 @@ export function advanceByMinutes(date: ConfigType, minutes: number) {
 
 export function displayDatesAsTimeslot(
   startDate: ConfigType,
-  endDate: ConfigType
+  endDate: ConfigType,
 ) {
   return `${extractHourStringFromDate(startDate)} - ${extractHourStringFromDate(
-    endDate
+    endDate,
   )}`;
 }
 
 export function displayDatesAsFullTimeslot(
   startDate: ConfigType,
-  endDate: ConfigType
+  endDate: ConfigType,
 ) {
   return `${displayDateWithHours(startDate)} - ${extractHourStringFromDate(
-    endDate
+    endDate,
   )}`;
 }
 
@@ -211,7 +211,7 @@ export function getWeekDayName(date: ConfigType) {
 
 export function getWeekDayNameWithFrequency(
   date: ConfigType,
-  frequency: Frequency
+  frequency: Frequency,
 ) {
   const prefix = frequencyToPrefixMap.get(frequency);
 
@@ -220,7 +220,7 @@ export function getWeekDayNameWithFrequency(
 
 export function getWeekDayNameWithFrequencyAndDate(
   date: ConfigType,
-  frequency: Frequency
+  frequency: Frequency,
 ) {
   const frequencyDescription = frequencyToDescriptionMap.get(frequency);
   return `${frequencyDescription}, from ${displayDateWithHours(date)}`;

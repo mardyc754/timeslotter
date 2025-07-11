@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { SmsGatewayConfigController } from './sms-gateway-config.controller';
 
 describe('SmsGatewayConfigController', () => {
@@ -6,10 +7,12 @@ describe('SmsGatewayConfigController', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [SmsGatewayConfigController],
+      controllers: [SmsGatewayConfigController]
     }).compile();
 
-    controller = module.get<SmsGatewayConfigController>(SmsGatewayConfigController);
+    controller = module.get<SmsGatewayConfigController>(
+      SmsGatewayConfigController
+    );
   });
 
   it('should be defined', () => {

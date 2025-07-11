@@ -8,7 +8,7 @@ export const prisma =
   globalForPrisma.prisma || new PrismaClient().$extends(withAccelerate());
 
 export function createPrismaClient(
-  options: Pick<PrismaClientOptions, "datasources">
+  options: Pick<PrismaClientOptions, "datasources">,
 ) {
   return new PrismaClient({
     datasources: options.datasources,

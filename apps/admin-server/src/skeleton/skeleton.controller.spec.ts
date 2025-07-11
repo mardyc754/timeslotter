@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { SkeletonController } from './skeleton.controller';
 
 describe('SkeletonController', () => {
@@ -6,7 +7,7 @@ describe('SkeletonController', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [SkeletonController],
+      controllers: [SkeletonController]
     }).compile();
 
     controller = module.get<SkeletonController>(SkeletonController);

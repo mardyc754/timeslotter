@@ -6,7 +6,7 @@ export function encrypt(text: string) {
   const cipher = crypto.createCipheriv(
     process.env.ENCRYPTION_ALGORITHM!,
     crypto.scryptSync(process.env.ENCRYPTION_KEY!, "GfG", 32),
-    iv
+    iv,
   );
   let encrypted = cipher.update(text, "utf8", "hex");
   encrypted += cipher.final("hex");
@@ -18,7 +18,7 @@ export function decrypt(text: string) {
   const decipher = crypto.createDecipheriv(
     process.env.ENCRYPTION_ALGORITHM!,
     crypto.scryptSync(process.env.ENCRYPTION_KEY!, "GfG", 32),
-    iv
+    iv,
   );
   let decrypted = decipher.update(text, "hex", "utf8");
   decrypted += decipher.final("utf8");

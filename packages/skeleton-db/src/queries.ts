@@ -20,7 +20,7 @@ export const selectEmployee = Prisma.validator<Prisma.EmployeeDefaultArgs>()({
 });
 
 export const employeeData = Prisma.validator<Prisma.EmployeeSelect>()(
-  prismaExclude("Employee", ["password"])
+  prismaExclude("Employee", ["password"]),
 );
 
 export const serviceEmployees = Prisma.validator<
@@ -124,7 +124,7 @@ export const includeServiceVisitPartsAndReservation =
 export const visitPartTimeframe = (
   cyclicRanges: Timeslot[] | null,
   excludeFrom?: string,
-  excludeTo?: string
+  excludeTo?: string,
 ) => {
   return Prisma.validator<
     Prisma.VisitPartAggregateArgs & Prisma.VisitPartDefaultArgs
