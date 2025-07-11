@@ -1,6 +1,6 @@
 import { type InputHTMLAttributes } from 'react';
 
-import { Label } from '@/components/atoms/forms';
+import { Label } from '@/components/atoms/forms/Label';
 import { Checkbox as ShadcnCheckbox } from '@/components/shadcn/ui/checkbox';
 
 interface CheckboxProps

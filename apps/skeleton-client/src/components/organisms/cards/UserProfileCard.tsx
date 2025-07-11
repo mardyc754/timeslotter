@@ -16,7 +16,7 @@ import {
 
 import { getUserFullName } from '@/utils/userUtils';
 
-import { ChangeUserDataForm } from '../forms';
+import { ChangeUserDataForm } from '../forms/ChangeUserDataForm';
 
 export const UserProfileCard = () => {
   const { currentUser } = useAuth();

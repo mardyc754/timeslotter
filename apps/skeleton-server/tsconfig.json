@@ -7,6 +7,6 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "types": ["google.accounts"]
+    "types": ["google.accounts", "jest"]
   }
 }

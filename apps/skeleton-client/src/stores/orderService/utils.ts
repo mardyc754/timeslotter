@@ -1,3 +1,5 @@
+import type { ConfigType } from 'dayjs';
+
 import type { VisitPart, VisitWithEmployees } from '@/schemas/api/reservation';
 import type {
   BasicServiceData,
@@ -10,7 +12,6 @@ import type { EmployeeAvailabilityData } from '@/schemas/forms/orderService';
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 
 import {
-  type ValidDayjsDate,
   advanceByMinutes,
   endOfDay,
   isAfter,
@@ -405,7 +406,7 @@ export const isEmployeeAvailableInAGivenDay = (
   employeeId: number,
   employees: EmployeeAvailabilityData[],
   orderedServices: (OrderedService | undefined)[],
-  day: ValidDayjsDate
+  day: ConfigType
 ) => {
   const employee = employees.find((employee) => employee.id === employeeId);
 
@@ -446,7 +447,7 @@ export const isEmployeeAvailableForTheVisit = (
   employeeId: number,
   employees: EmployeeAvailabilityData[],
   visit: VisitWithEmployees,
-  day: ValidDayjsDate
+  day: ConfigType
 ) => {
   const employee = employees.find((employee) => employee.id === employeeId);
 

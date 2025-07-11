@@ -91,7 +91,7 @@ interface ReservationTableProps {
   data: ReservationWithVisits[];
 }
 
-const ReservationTable = ({ data }: ReservationTableProps) => {
+export const ReservationTable = ({ data }: ReservationTableProps) => {
   const columns = [
     'Id',
     'Reservation name',
@@ -110,5 +110,3 @@ const ReservationTable = ({ data }: ReservationTableProps) => {
     />
   );
 };
-
-export default ReservationTable;

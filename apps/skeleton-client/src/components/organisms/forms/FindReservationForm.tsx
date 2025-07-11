@@ -10,7 +10,7 @@ import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import { IconIndicator } from '@/components/molecules/status-indicators/IconIndicator';
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
-import { ReservationDetails } from '@/components/organisms/tables';
+import { ReservationDetails } from '@/components/organisms/tables/ReservationDetails';
 
 export const metadata: Metadata = {
   title: 'Check Reservation | Reservation App',

@@ -6,10 +6,8 @@ import { useSummaryData } from '@/hooks/useSummaryData';
 
 import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { SummaryTypography } from '@/components/atoms/typography/labeled-text/SummaryTypography';
-import {
-  AddressDataField,
-  LabeledTypographyList
-} from '@/components/organisms/layout';
+import { AddressDataField } from '@/components/organisms/layout/AddressDataField';
+import { LabeledTypographyList } from '@/components/organisms/layout/LabeledTypographyList';
 
 import { StepButtons } from '../form-fields/StepButtons';
 

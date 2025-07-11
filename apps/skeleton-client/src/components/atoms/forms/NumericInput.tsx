@@ -7,7 +7,7 @@ import type { SetRequired } from 'type-fest';
 import { ErrorLabel } from './ErrorLabel';
 import { Input } from './Input';
 import { Label } from './Label';
-import NumericInputControl from './NumericInputControl';
+import { NumericInputControl } from './NumericInputControl';
 
 export type NumericInputProps = {
   max?: number;

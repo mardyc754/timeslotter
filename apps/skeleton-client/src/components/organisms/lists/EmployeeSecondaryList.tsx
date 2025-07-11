@@ -13,7 +13,7 @@ interface EmployeeListProps {
   data: VisitWithEmployees;
 }
 
-export const EmployeeList = ({ data }: EmployeeListProps) => {
+export const EmployeeSecondaryList = ({ data }: EmployeeListProps) => {
   const employeesWithStatuses = getVisitEmployeesWithStatuses(data);
 
   return (

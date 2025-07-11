@@ -4,7 +4,7 @@ import { use } from 'react';
 
 import type { BasicServiceData } from '@/schemas/api/services';
 
-import { CheckoutForm } from '../forms';
+import { CheckoutForm } from '../forms/CheckoutForm';
 import {
   DialogTriggerButton,
   type DialogTriggerButtonProps

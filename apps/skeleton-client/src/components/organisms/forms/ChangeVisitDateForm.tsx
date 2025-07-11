@@ -34,7 +34,7 @@ import {
   mergeDayDateAndHourDate
 } from '@timeslotter/date-utils';
 
-import { CalendarWithHours } from '../form-fields';
+import { CalendarWithHours } from '../form-fields/CalendarWithHours';
 
 export const ChangeVisitDateForm = () => {
   const { visitData, reservationName } = useContext(VisitDataContext);
