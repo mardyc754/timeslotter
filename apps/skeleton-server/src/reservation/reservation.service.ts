@@ -3,18 +3,24 @@ import { reservationEvent } from '@/notification/base/constants';
 import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
 import { ReservationConfirmedEvent } from '@/notification/events/reservation-confirmed.event';
 import { ReservationCreatedEvent } from '@/notification/events/reservation-created.event';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import {
   BadRequestException,
   ConflictException,
+  Inject,
   Injectable,
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Employee, type Reservation, Status } from '@prisma/client';
+import {
+  Employee,
+  PrismaClient,
+  type Reservation,
+  Status
+} from '@prisma/client';
 import { isAfter, isAtLeastOneDayBetween } from '@timeslotter/date-utils';
 import type { RequireAtLeastOne } from 'type-fest';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   includeFullReservationDetails,
   reservationWithGivenStatuses,
@@ -45,9 +51,9 @@ export type ReservationQueryOptions = RequireAtLeastOne<{
 @Injectable()
 export class ReservationService {
   constructor(
-    private prisma: PrismaService,
     private companyService: CompanyService,
-    private eventEmitter: EventEmitter2
+    private eventEmitter: EventEmitter2,
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   public async getAllReservations(statuses: Status[] = []) {
@@ -180,7 +186,10 @@ export class ReservationService {
    * @param data
    * @returns
    */
-  public async createReservation(data: ReservationCreationData) {
+  public async createReservation(
+    data: ReservationCreationData,
+    headers: Record<string, string>
+  ) {
     const allPendingVisits = (
       await this.getAllPendingReservations(data)
     ).flatMap((reservation) => reservation.visits);
@@ -290,7 +299,7 @@ export class ReservationService {
       ...createdReservationData
     } = createdReservation;
 
-    const company = await this.companyService.getCompanyById(1);
+    const company = await this.companyService.getCompanyFromHeaders(headers);
 
     this.eventEmitter.emit(
       reservationEvent.created,
@@ -315,7 +324,10 @@ export class ReservationService {
     };
   }
 
-  public async cancelReservation(name: Reservation['name']) {
+  public async cancelReservation(
+    name: Reservation['name'],
+    headers: Record<string, string>
+  ) {
     // return await this.prisma.$transaction(async (tx) => {
     const oldReservation = await this.getReservationByName(name);
     if (!oldReservation) {
@@ -380,7 +392,8 @@ export class ReservationService {
     const { client: clientData, ...canceledReservationData } =
       canceledReservation;
 
-    const companyData = await this.companyService.getCompanyById(1);
+    const companyData =
+      await this.companyService.getCompanyFromHeaders(headers);
 
     this.eventEmitter.emit(
       reservationEvent.cancelled,
@@ -391,12 +404,17 @@ export class ReservationService {
       )
     );
 
-    return canceledReservation;
+    return {
+      ...canceledReservationData,
+      visits: canceledReservation.visits,
+      services: flattenNestedReservationServices(canceledReservation.services)
+    };
   }
 
   public async confirmReservation(
     reservationName: Reservation['name'],
-    employeeId: Employee['id']
+    employeeId: Employee['id'],
+    headers: Record<string, string>
   ) {
     await this.prisma.visitPart.updateMany({
       where: {
@@ -418,7 +436,8 @@ export class ReservationService {
 
     const { client: clientData, ...reservationData } = reservation;
 
-    const companyData = await this.companyService.getCompanyById(1);
+    const companyData =
+      await this.companyService.getCompanyFromHeaders(headers);
 
     this.eventEmitter.emit(
       reservationEvent.confirmed,

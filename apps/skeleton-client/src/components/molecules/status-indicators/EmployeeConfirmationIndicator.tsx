@@ -1,4 +1,7 @@
+import { cva } from 'class-variance-authority';
 import { Circle, CircleCheck, CircleX } from 'lucide-react';
+
+import { cn } from '@/lib/shadcn';
 
 import {
   Tooltip,
@@ -15,50 +18,57 @@ type EmployeeConfirmationIndicatorProps = {
 
 const iconIndicatorVariantData = {
   [ReservationStatus.TO_BE_CONFIRMED]: {
-    color: 'text-yellow-500',
     icon: Circle,
     tooltip: 'Needs to confirm'
   },
   [ReservationStatus.ACTIVE]: {
-    color: 'text-green-500',
     icon: CircleCheck,
     tooltip: 'Active'
   },
   [ReservationStatus.CLOSED]: {
-    color: 'text-gray-500',
     icon: Circle,
     tooltip: 'Closed'
   },
   [ReservationStatus.TO_BE_CANCELLED]: {
-    color: 'text-orange-500',
     icon: CircleCheck,
     tooltip: 'Needs to confirm cancelation'
   },
   [ReservationStatus.CANCELLED]: {
-    color: 'text-stone-500',
     icon: CircleX,
     tooltip: 'Cancelled'
   },
   [ReservationStatus.UNKNOWN]: {
-    color: 'text-gray-500',
     icon: Circle,
     tooltip: 'Unknown'
   }
 };
 
+const statusIndicatorVariants = cva('h-6 w-6', {
+  variants: {
+    status: {
+      [ReservationStatus.TO_BE_CONFIRMED]: 'text-yellow-500',
+      [ReservationStatus.ACTIVE]: 'text-green-500',
+      [ReservationStatus.CLOSED]: 'text-gray-500',
+      [ReservationStatus.TO_BE_CANCELLED]: 'text-orange-500',
+      [ReservationStatus.CANCELLED]: 'text-stone-500',
+      [ReservationStatus.UNKNOWN]: 'text-gray-500'
+    }
+  },
+  defaultVariants: {
+    status: ReservationStatus.UNKNOWN
+  }
+});
+
 export const EmployeeConfirmationIndicator = ({
   status
 }: EmployeeConfirmationIndicatorProps) => {
-  const { color, icon: Icon } = iconIndicatorVariantData[status] ?? {
-    color: 'text-gray-500',
-    icon: Circle
-  };
+  const Icon = iconIndicatorVariantData[status].icon;
 
   return (
     <TooltipProvider delayDuration={300}>
       <Tooltip>
         <TooltipTrigger>
-          <Icon className={`h-6 w-6 ${color}`} />
+          <Icon className={cn(statusIndicatorVariants({ status }))} />
         </TooltipTrigger>
         <TooltipContent>
           {iconIndicatorVariantData[status]?.tooltip || 'Unknown status'}

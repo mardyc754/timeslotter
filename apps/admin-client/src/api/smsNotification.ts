@@ -1,4 +1,4 @@
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import {
   nullableSmsNotificationConfigSchema,
@@ -11,43 +11,41 @@ import {
   smsGatewaySchema
 } from '@/schemas/forms/sms';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const changeSmsGatewayConfig = async (
-  companyId: Company['id'],
+export const changeSmsGatewayConfig = (
+  companyId: FullCompany['id'],
   data: SmsGatewayData
 ) => {
-  return await handleFetchingData({
+  return {
     path: `sms-gateway-config/${companyId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: smsGatewaySchema,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const changeSmsNotificationConfig = async (
-  companyId: Company['id'],
+export const changeSmsNotificationConfig = (
   notificationEventId: NotificationEvent['id'],
   data: SmsNotificationData
 ) => {
-  return await handleFetchingData({
-    path: `sms-notifications/config/${companyId}/${notificationEventId}`,
-    method: 'put',
+  return {
+    path: `sms-notifications/config/${notificationEventId}`,
+    method: RequestMethod.PUT,
     successSchema: smsNotificationConfigSchema,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const getSmsNotificationConfigByCompanyAndEventId = async (
-  companyId: Company['id'],
+export const getSmsNotificationConfigByTenantAndEventId = (
   notificationEventId: NotificationEvent['id']
 ) => {
-  return await handleFetchingData({
-    path: `sms-notifications/config/${companyId}/${notificationEventId}`,
-    method: 'get',
+  return {
+    path: `sms-notifications/config/${notificationEventId}`,
+    method: RequestMethod.GET,
     successSchema: nullableSmsNotificationConfigSchema,
     errorSchema: basicError
-  });
+  };
 };

@@ -7,7 +7,8 @@ import toast from 'react-hot-toast';
 
 import { user } from '@/constants/queryKeys';
 
-import { register } from '@/api/auth';
+import { RegistrationWithoutConfirmPassword, register } from '@/api/auth';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
 import type {
@@ -36,9 +37,10 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
   const mutation = useMutation<
     RegistrationSuccessData,
     ResponseError<RegistrationErrorData>,
-    Omit<RegistrationData, 'confirmPassword'>
+    RegistrationWithoutConfirmPassword
   >({
-    mutationFn: register,
+    mutationFn: (data: RegistrationWithoutConfirmPassword) =>
+      clientRequestHandler().handle(register(data)),
     onSuccess: () =>
       toast.promise(
         (async () => {

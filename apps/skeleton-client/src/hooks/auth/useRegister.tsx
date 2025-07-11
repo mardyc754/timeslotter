@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import { user } from '@/constants/queryKeys';
 
 import { register } from '@/api/auth';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
 import type {
@@ -38,7 +39,8 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
     ResponseError<RegistrationErrorData>,
     Omit<RegistrationData, 'confirmPassword'>
   >({
-    mutationFn: register,
+    mutationFn: () =>
+      clientRequestHandler().handle(register(methods.getValues())),
     onSuccess: () =>
       toast.promise(
         (async () => {

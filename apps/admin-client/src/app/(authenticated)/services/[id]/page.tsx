@@ -1,11 +1,14 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
-import { fetchDataForServicePage } from '@/server/prefetchServiceData';
+import { fetchDataForServicePage } from '@/server/service';
+import { getCurrentUserSsr } from '@/server/user';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ChangeServiceDataForm } from '@/components/organisms/forms/ChangeServiceDataForm';
+
+import { isAdminUser } from '@/utils/userUtils';
 
 import { PageProps } from '@/types/general';
 
@@ -17,11 +20,23 @@ export const metadata: Metadata = {
 const ChangeServiceDataPage = async ({
   params
 }: PageProps<{ id: string }, { currentStep: string }>) => {
+  const userData = await getCurrentUserSsr();
+
+  if (!isAdminUser(userData)) {
+    return redirect('/sign-in');
+  }
+
+  const tenantId = userData.company?.subdomain;
+
+  if (!tenantId) {
+    return redirect('/');
+  }
+
   const {
     dehydratedState,
     singleServiceData: data,
     allServiceData
-  } = await fetchDataForServicePage(parseInt(await params.id));
+  } = await fetchDataForServicePage(tenantId, parseInt((await params).id));
 
   if (!data) {
     return notFound();

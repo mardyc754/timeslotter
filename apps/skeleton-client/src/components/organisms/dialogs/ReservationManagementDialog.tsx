@@ -45,7 +45,7 @@ const ReservationManagementDialog = ({
       <div className="grow-1 overflow-y-auto">
         <p className="font-link text-2xl">{name}</p>
         <LabeledTypography
-          label="Cleaning date"
+          label="Date"
           contentDistribution="stretch"
           value={`${date.toLocaleDateString()}`}
         />

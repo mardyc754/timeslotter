@@ -2,13 +2,15 @@ import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitCancelledEvent } from '@/notification/events/visit-cancelled.event';
 import { VisitDataChangedEvent } from '@/notification/events/visit-data-changed.event';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import {
   BadRequestException,
+  Inject,
   Injectable,
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Status, type Visit, VisitPart } from '@prisma/client';
+import { PrismaClient, Status, type Visit, VisitPart } from '@prisma/client';
 import {
   advanceDateByMinutes,
   isAtLeastOneDayBetween,
@@ -16,7 +18,6 @@ import {
   minutesBetween
 } from '@timeslotter/date-utils';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   selectClientWithCompany,
   visitPartWithEmployee,
@@ -28,9 +29,9 @@ import { ChangeVisitData } from '@/schemas/visit';
 @Injectable()
 export class VisitService {
   constructor(
-    private prisma: PrismaService,
     private companyService: CompanyService,
-    private eventEmitter: EventEmitter2
+    private eventEmitter: EventEmitter2,
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   public async getAllVisits() {
@@ -59,7 +60,10 @@ export class VisitService {
     return visit;
   }
 
-  public async changeVisitData(data: ChangeVisitData & { id: Visit['id'] }) {
+  public async changeVisitData(
+    data: ChangeVisitData & { id: Visit['id'] },
+    headers: Record<string, string>
+  ) {
     const { id, startDate } = data;
 
     const { oldVisit, newVisit, clientData, companyData } =
@@ -141,7 +145,8 @@ export class VisitService {
         });
 
         const { client: clientData } = visit.reservation;
-        const company = await this.companyService.getCompanyById(1);
+        const company =
+          await this.companyService.getCompanyFromHeaders(headers);
 
         return { oldVisit, newVisit: visit, companyData: company, clientData };
       });
@@ -160,7 +165,7 @@ export class VisitService {
     return newVisit;
   }
 
-  public async cancelVisit(id: Visit['id']) {
+  public async cancelVisit(id: Visit['id'], headers: Record<string, string>) {
     const oldVisit = await this.prisma.visit.findUnique({
       where: { id },
       include: {
@@ -219,7 +224,7 @@ export class VisitService {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { reservation, ...cancelledVisitData } = cancelledVisit;
 
-    const company = await this.companyService.getCompanyById(1);
+    const company = await this.companyService.getCompanyFromHeaders(headers);
 
     this.eventEmitter.emit(
       visitEvent.cancelled,

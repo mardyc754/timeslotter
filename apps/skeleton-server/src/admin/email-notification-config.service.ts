@@ -1,13 +1,12 @@
-import { Injectable } from '@nestjs/common';
-import { NotificationEvent } from '@prisma/client';
-
-import { PrismaService } from '@/common/prisma.service';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { Inject, Injectable } from '@nestjs/common';
+import { NotificationEvent, PrismaClient } from '@prisma/client';
 
 import { EmailNotificationUpsertData } from '@/schemas/company';
 
 @Injectable()
 export class EmailNotificationConfigService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
   public async getEmailNotificationConfig(
     notificationEventId: NotificationEvent['id']

@@ -1,8 +1,9 @@
-import { StripeProductService } from '@/service/stripe-product.service';
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { type Service } from '@prisma/client';
+import { StripeProductService } from '@/admin/stripe-product.service';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { REQUEST } from '@nestjs/core';
+import { PrismaClient, type Service } from '@prisma/client';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   employeeData,
   getSingleServiceData,
@@ -12,11 +13,7 @@ import {
 } from '@/common/prismaQuery';
 
 import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-import {
-  ChangeServiceData,
-  CreateServiceData,
-  GetAllServicesQueryType
-} from '@/schemas/service';
+import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
 
 import { getResponseServiceData } from '@/utils/services';
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
@@ -33,8 +30,9 @@ export type AllServicesQueryOptions = {
 @Injectable()
 export class AdminServiceService {
   constructor(
-    private prisma: PrismaService,
-    private readonly stripeProductService: StripeProductService
+    private readonly stripeProductService: StripeProductService,
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
+    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
   ) {}
 
   public async getServiceById(id: Service['id']) {
@@ -101,7 +99,10 @@ export class AdminServiceService {
 
     // update payment info for the created service if the payment gateway is configured
     const createdServicePaymentInfo =
-      await this.stripeProductService.createService(createdService, 1);
+      await this.stripeProductService.createService(
+        createdService,
+        this.req.tenantId
+      );
 
     if (createdServicePaymentInfo) {
       createdService = await this.stripeProductService.updateStripeProductId(
@@ -174,7 +175,7 @@ export class AdminServiceService {
     // update payment info for the created service if the payment gateway is configured
     const servicePaymentInfo = await this.stripeProductService.updateService(
       service,
-      1
+      this.req.tenantId
     );
 
     if (servicePaymentInfo) {

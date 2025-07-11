@@ -1,7 +1,7 @@
 import Link, { type LinkProps } from 'next/link';
 import React from 'react';
 
-type OptionalLinkProps = Partial<LinkProps> & {
+export type OptionalLinkProps = Partial<LinkProps> & {
   children?: React.ReactNode;
 };
 

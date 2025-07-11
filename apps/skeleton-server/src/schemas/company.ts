@@ -42,6 +42,7 @@ export const companySchema = z.object({
   name: z.string(),
   phone: z.string(),
   email: z.string().email(),
+  subdomain: z.string().min(1, { message: 'Subdomain is required' }),
   bookingRules: bookingRulesSchema.nullable(),
   homepageMainTitle: z.string().nullable(),
   homepageSubTitle: z.string().nullable()
@@ -56,6 +57,17 @@ export const fullCompanySchema = companySchema.extend({
 });
 
 export type FullCompany = z.infer<typeof fullCompanySchema>;
+
+export const companyWithManagersSchema = fullCompanySchema.extend({
+  managers: z.array(
+    z.object({
+      id: z.number().int(),
+      email: z.string().email()
+    })
+  )
+});
+
+export type CompanyWithManagers = z.infer<typeof companyWithManagersSchema>;
 
 export const emailNotificationUpsertSchema = z.object({
   enabledForClient: z.boolean(),
@@ -77,3 +89,12 @@ export const smsNotificationUpsertSchema = z.object({
 export type SmsNotificationUpsertData = z.infer<
   typeof smsNotificationUpsertSchema
 >;
+
+export const createLookupTableSchema = z.object({
+  databaseConfigId: z.number().int().min(1, {
+    message: 'Database config ID is required'
+  }),
+  subdomain: z.string().min(1, { message: 'Subdomain is required' })
+});
+
+export type CreateLookupTableData = z.infer<typeof createLookupTableSchema>;

@@ -3,7 +3,7 @@
 import { EmailPreview, getEmailPreview } from '@timeslotter/email-templates';
 import { useForm } from 'react-hook-form';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import {
   EmailNotificationEventData,
@@ -19,7 +19,7 @@ import { Textfield } from '@/components/molecules/form-fields';
 import { FormWrapper } from '../wrappers/FormWrapper';
 
 type EmailNotificationEventProps = {
-  companyData: Company;
+  companyData: FullCompany;
   notificationEventName: NotificationEvent['name'];
   emailNotificationData?: EmailNotificationEventData;
   notificationEventId: NotificationEvent['id'];
@@ -42,7 +42,7 @@ export const EmailNotificationEventForm = ({
   } = methods;
 
   const mutation = useChangeEmailNotificationMutation({
-    companyId: companyData.id,
+    tenantId: companyData.subdomain,
     notificationEventId: notificationEventId
   });
 

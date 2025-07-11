@@ -1,4 +1,6 @@
-import { Company } from '@/schemas/api/company';
+'use client';
+
+import { FullCompany } from '@/schemas/api/company';
 
 import { useEmailNotificationEvent } from '@/hooks/email-notifcation/emailNotificationQueries';
 
@@ -8,7 +10,7 @@ import { EmailNotificationEventForm } from '../forms/EmailNotificationEventForm'
 import { Accordion } from './Accordion';
 
 type EmailNotificationAccordionProps = {
-  companyData: Company;
+  companyData: FullCompany;
   name: string;
   notificationEventId: number;
 };
@@ -19,7 +21,7 @@ export const EmailNotificationAccordion = ({
   notificationEventId
 }: EmailNotificationAccordionProps) => {
   const { data: emailNotificationEventsData, isLoading } =
-    useEmailNotificationEvent(companyData.id, notificationEventId);
+    useEmailNotificationEvent(companyData.subdomain, notificationEventId);
 
   return (
     <Accordion key={name} title={name}>

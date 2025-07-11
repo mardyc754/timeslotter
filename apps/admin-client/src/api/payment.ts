@@ -1,4 +1,4 @@
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { basicError } from '@/schemas/common';
 import {
   PaymentGatewayConfigData,
@@ -6,26 +6,26 @@ import {
   paymentGatewayConfigSchema
 } from '@/schemas/forms/payment';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const changeStripeGatewayConfig = async (
-  companyId: Company['id'],
+export const changeStripeGatewayConfig = (
+  companyId: FullCompany['id'],
   data: PaymentGatewayConfigData
 ) => {
-  return await handleFetchingData({
+  return {
     path: `stripe-gateway-config/${companyId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: paymentGatewayConfigSchema,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const deleteStripeGatewayConfig = async (companyId: Company['id']) => {
-  return await handleFetchingData({
+export const deleteStripeGatewayConfig = (companyId: FullCompany['id']) => {
+  return {
     path: `stripe-gateway-config/${companyId}`,
-    method: 'delete',
+    method: RequestMethod.DELETE,
     successSchema: deletePaymentGatewayConfigSchema,
     errorSchema: basicError
-  });
+  };
 };

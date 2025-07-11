@@ -3,6 +3,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   HttpCode,
   Param,
   ParseBoolPipe,
@@ -26,7 +27,6 @@ import { omit } from 'lodash';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  Company,
   EmailNotificationUpsertData,
   SmsNotificationUpsertData,
   emailNotificationUpsertSchema,
@@ -51,11 +51,12 @@ import {
   getAllServicesQuerySchema
 } from '@/schemas/service';
 
+// import { AdminDatabaseInterceptor } from './admin-database-info.interceptor';
 import { AdminEmployeeService } from './admin-employee.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
 import { EmailNotificationConfigService } from './email-notification-config.service';
-import { NotificationEventService } from './notification-event.service';
+import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
 import { StripeServiceConnectionService } from './stripe-service-connection.service';
 
@@ -64,7 +65,7 @@ import { StripeServiceConnectionService } from './stripe-service-connection.serv
 export class AdminController {
   constructor(
     private emailNotificationConfigService: EmailNotificationConfigService,
-    private notificationEventService: NotificationEventService,
+    private lookupTableService: LookupTableService,
     private smsNotificationConfigService: SmsNotificationConfigService,
     private stripeProductService: StripeServiceConnectionService,
     private adminServiceService: AdminServiceService,
@@ -72,7 +73,7 @@ export class AdminController {
     private adminVisitPartService: AdminVisitPartService
   ) {}
 
-  @Get('email-notification-config/:companyId/:notificationEventId')
+  @Get('email-notification-config/:notificationEventId')
   async getEmailNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id']
@@ -82,9 +83,8 @@ export class AdminController {
     );
   }
 
-  @Put('email-notification-config/:companyId/:notificationEventId')
+  @Put('email-notification-config/:notificationEventId')
   async createOrUpdateEmailNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id'],
     @Body(new ZodValidationPipe(emailNotificationUpsertSchema))
@@ -96,65 +96,67 @@ export class AdminController {
     );
   }
 
-  @Get('notification-events')
-  async getAllNotificationEvents() {
-    return await this.notificationEventService.getAllNotificationEvents();
+  @Post('lookup-tables')
+  @HttpCode(201)
+  async fillLookupTablesWithData() {
+    return await this.lookupTableService.fillLookupTablesWithData();
   }
 
-  @Get('sms-notification-config/:companyId/:notificationEventId')
+  @Get('lookup-tables/notification-events')
+  async getAllNotificationEvents() {
+    return await this.lookupTableService.getAllNotificationEvents();
+  }
+
+  @Get('sms-notification-config/:notificationEventId')
   async getSmsNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: NotificationEvent['id']
   ) {
     return await this.smsNotificationConfigService.getSmsNotificationConfig(
-      companyId,
       notificationEventId
     );
   }
 
-  @Put('sms-notification-config/:companyId/:notificationEventId')
+  @Put('sms-notification-config/:notificationEventId')
   async createOrUpdateSmsNotificationConfig(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: Company['id'],
+    notificationEventId: NotificationEvent['id'],
     @Body(new ZodValidationPipe(smsNotificationUpsertSchema))
     body: SmsNotificationUpsertData
   ) {
     return await this.smsNotificationConfigService.createOrUpdateSmsNotificationConfig(
-      companyId,
       notificationEventId,
       body
     );
   }
 
-  @Put('stripe-service-connection/:companyId')
+  @Put('stripe-service-connection')
   async updateServicesToGatewayConfig(
-    @Param('companyId', ParseIntPipe) companyId: number,
+    @Headers('x-tenant-id') tenantId: string,
     @Body(new ZodValidationPipe(updateStripeServicesForNewGatewayConfigSchema))
     payload: UpdateStripeServicesForNewGatewayConfigData
   ) {
     return await this.stripeProductService.updateServicesToGatewayConfig(
-      companyId,
+      tenantId,
       payload
     );
   }
 
-  @Put('stripe-service-connection/:companyId/connect')
+  @Put('stripe-service-connection/connect')
   async connectAllServicesToGatewayConfig(
-    @Param('companyId', ParseIntPipe) companyId: number
+    @Headers('x-tenant-id') tenantId: string
   ) {
     return await this.stripeProductService.connectAllServicesToGatewayConfig(
-      companyId
+      tenantId
     );
   }
 
-  @Put('stripe-service-connection/:companyId/disconnect')
+  @Put('stripe-service-connection/disconnect')
   async disconnectAllServicesFromGatewayConfig(
-    @Param('companyId', ParseIntPipe) companyId: number
+    @Headers('x-tenant-id') tenantId: string
   ) {
     return await this.stripeProductService.disconnectAllServicesFromGatewayConfig(
-      companyId
+      tenantId
     );
   }
 
@@ -250,7 +252,10 @@ export class AdminController {
   }
 
   @Put('visit-parts/:id/cancel')
-  async cancelVisitPart(@Param('id', ParseIntPipe) id: VisitPart['id']) {
-    return await this.adminVisitPartService.cancelVisitPart(id);
+  async cancelVisitPart(
+    @Param('id', ParseIntPipe) id: VisitPart['id'],
+    @Headers() headers: Record<string, string>
+  ) {
+    return await this.adminVisitPartService.cancelVisitPart(id, headers);
   }
 }

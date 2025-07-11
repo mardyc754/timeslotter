@@ -7,6 +7,7 @@ import {
 import { loadStripe } from '@stripe/stripe-js';
 import { useMemo } from 'react';
 
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { createCheckoutSession, getPublishableKey } from '@/api/payment';
 
 import type { CreatedVisit } from '@/schemas/api/reservation';
@@ -17,7 +18,15 @@ type CheckoutFormProps = {
 };
 
 const stripePromise = (async function handleStripeLoading() {
-  return getPublishableKey(1)
+  // after refreshing page, Next.js will try to load stripe on the server side,
+  // but we need to load it only on the client side.
+  // The check below ensures that the code runs only in the browser environment.
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  return clientRequestHandler()
+    .handle(getPublishableKey())
     .then(async (data) => {
       if (data.publishableKey) {
         return await loadStripe(data.publishableKey);
@@ -38,9 +47,11 @@ const CheckoutForm = ({
     if (!visits) {
       return Promise.resolve('');
     }
-    return createCheckoutSession(visits, 1).then((json) => {
-      return json.clientSecret;
-    });
+    return clientRequestHandler()
+      .handle(createCheckoutSession(visits))
+      .then((json) => {
+        return json.clientSecret ?? '';
+      });
   }, [visits]);
 
   return (

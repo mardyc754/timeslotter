@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation';
 
-import { fetchUserData } from '@/server/prefetchUserData';
+import { getCurrentUserSsr } from '@/server/user';
 
 import { isAdminUser } from '@/utils/userUtils';
 
 export const redirectIfUnauthenticated = async () => {
-  const { userData } = await fetchUserData();
+  const userData = await getCurrentUserSsr();
 
   if (!isAdminUser(userData)) {
     return redirect('/sign-in');

@@ -1,13 +1,13 @@
 import { ISOString, basicError } from '@/schemas/common';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const getHolidayDates = async (year: number) => {
-  return await handleFetchingData({
-    path: `dates/holidays`,
-    method: 'get',
+export const getHolidayDates = (year: number) => {
+  return {
+    path: `/dates/holidays`,
+    method: RequestMethod.GET,
     successSchema: ISOString.array(),
     errorSchema: basicError,
     params: { year }
-  });
+  };
 };

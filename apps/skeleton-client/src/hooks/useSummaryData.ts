@@ -16,7 +16,7 @@ export const useSummaryData = (serviceName: string) => {
     totalCost: visitCost,
     // detergentsCost,
     totalDuration,
-    cleaningFrequency,
+    frequency,
     startDate,
     hourDate,
     clientData,
@@ -27,7 +27,7 @@ export const useSummaryData = (serviceName: string) => {
     useShallow((state) => ({
       totalCost: state.totalCost,
       totalDuration: state.durationInMinutes,
-      cleaningFrequency: state.cleaningFrequencyDisplayData,
+      frequency: state.frequencyDisplayData,
       startDate: state.startDate,
       hourDate: state.hourDate,
       clientData: state.clientData,
@@ -40,7 +40,7 @@ export const useSummaryData = (serviceName: string) => {
 
   const summaryData = new Map([
     ['Selected service', `${serviceName}`],
-    ['Visit frequency', `${cleaningFrequency?.name ?? EMPTY_DATA_PLACEHOLDER}`],
+    ['Visit frequency', `${frequency?.name ?? EMPTY_DATA_PLACEHOLDER}`],
     ['Visit duration', `${displayTimeInHours(totalDuration)}`],
     [
       'First visit date',

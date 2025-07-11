@@ -10,8 +10,7 @@ import {
   ParseIntPipe,
   Post,
   Query,
-  UseGuards,
-  UsePipes
+  UseGuards
 } from '@nestjs/common';
 import { Status } from '@prisma/client';
 
@@ -23,6 +22,7 @@ import {
   createAnonymousClientSchema
 } from '@/schemas/client';
 
+import { RolesGuard } from '../auth/guards/roles.guard';
 import { SkeletonJwtGuard } from '../auth/guards/skeleton-jwt.guard';
 import { ClientService } from './client.service';
 
@@ -32,8 +32,10 @@ export class ClientController {
 
   @Post()
   @HttpCode(201)
-  @UsePipes(new ZodValidationPipe(createAnonymousClientSchema))
-  async createAnonymousClient(@Body() body: CreateAnonymousClientData) {
+  async createAnonymousClient(
+    @Body(new ZodValidationPipe(createAnonymousClientSchema))
+    body: CreateAnonymousClientData
+  ) {
     try {
       const { email } = body;
 
@@ -61,7 +63,7 @@ export class ClientController {
   }
 
   @Get(':id/reservations')
-  @UseGuards(SkeletonJwtGuard)
+  @UseGuards(SkeletonJwtGuard, RolesGuard)
   @Roles(UserRole.CLIENT)
   async getClientReservations(
     @Param('id', ParseIntPipe) id: number,

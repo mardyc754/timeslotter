@@ -40,6 +40,7 @@
     "axios": "^1.7.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "cookies-next": "^6.0.0",
     "dayjs": "^1.11.12",
     "ics": "^3.7.6",
     "lodash": "^4.17.21",

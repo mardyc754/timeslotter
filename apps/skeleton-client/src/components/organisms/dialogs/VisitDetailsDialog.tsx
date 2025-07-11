@@ -7,6 +7,7 @@ import { useMemo } from 'react';
 
 import { visit } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { getVisitById } from '@/api/visit';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
@@ -43,7 +44,7 @@ const VisitDetailsDialog = ({
 }: VisitDetailsDialogProps) => {
   const { data, isLoading, refetch } = useQuery({
     queryKey: visit.detail(visitId, { includeEmployee: true }),
-    queryFn: () => getVisitById(visitId),
+    queryFn: () => clientRequestHandler().handle(getVisitById(visitId)),
     enabled: false
   });
 

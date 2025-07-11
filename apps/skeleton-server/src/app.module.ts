@@ -1,3 +1,4 @@
+import { CacheModule } from '@nestjs/cache-manager';
 import {
   MiddlewareConsumer,
   Module,
@@ -6,10 +7,9 @@ import {
 } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { JwtModule } from '@nestjs/jwt';
 
-import { PrismaModule } from '@/common/prisma.module';
-import { PrismaService } from '@/common/prisma.service';
-
+import { AdminApiModule } from './admin-api/admin-api.module';
 import { AdminModule } from './admin/admin.module';
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
@@ -19,6 +19,7 @@ import { NotificationModule } from './notification/notification.module';
 import { PaymentModule } from './payment/payment.module';
 import { ReservationModule } from './reservation/reservation.module';
 import { ServiceModule } from './service/service.module';
+import { TenantModule } from './tenant/tenant.module';
 import { UserModule } from './user/user.module';
 import { VisitPartModule } from './visit-part/visit-part.module';
 import { VisitModule } from './visit/visit.module';
@@ -28,28 +29,41 @@ import { VisitModule } from './visit/visit.module';
     ConfigModule.forRoot({
       isGlobal: true
     }),
+    CacheModule.register({
+      ttl: 60000, // 60 seconds cache time
+      isGlobal: true // Make cache available globally
+    }),
+
+    JwtModule,
     EventEmitterModule.forRoot(),
-    PrismaModule,
-    ServiceModule,
+    TenantModule,
     VisitModule,
     VisitPartModule,
     UserModule,
     ReservationModule,
     CompanyModule,
+
+    ServiceModule,
     NotificationModule,
     PaymentModule,
-    AdminModule
+    AdminModule,
+    AdminApiModule
   ],
   controllers: [SkeletonController],
-  providers: [SkeletonService, PrismaService]
+  providers: [
+    // TenantService,
+    SkeletonService
+  ]
 })
 export class SkeletonModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(CheckIfUserExistsMiddleware)
-      .forRoutes(
-        { path: 'clients', method: RequestMethod.POST },
-        { path: 'employees', method: RequestMethod.POST }
-      );
+      .forRoutes({ path: 'clients', method: RequestMethod.POST });
+    // .apply(AdminDatabaseMiddleware)
+    // .forRoutes({
+    //   path: 'admin/*',
+    //   method: RequestMethod.ALL
+    // });
   }
 }

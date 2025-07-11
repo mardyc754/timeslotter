@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { changeVisitData } from '@/api/visit';
 
 import { changeVisitDataResolver } from '@/schemas/forms/reservationManagement';
@@ -72,7 +73,8 @@ const ChangeVisitDateForm = () => {
   };
 
   const mutation = useMutation({
-    mutationFn: (newDate: string) => changeVisitData(visitData!.id, newDate),
+    mutationFn: (newDate: string) =>
+      clientRequestHandler().handle(changeVisitData(visitData!.id, newDate)),
     onSuccess: () => {
       if (!visitData) {
         return null;
@@ -160,7 +162,7 @@ const ChangeVisitDateForm = () => {
         <CalendarWithHours
           calendarInputName="startDate"
           hourInputName="hourDate"
-          label="New cleaning start date"
+          label="New visit start date"
           startMonth={
             new Date(
               visitData?.visitParts[visitData.visitParts.length - 1]!.endDate ??

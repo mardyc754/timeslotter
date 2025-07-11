@@ -5,24 +5,23 @@ import * as React from 'react';
 
 import type { Service } from '@/schemas/api/services';
 
-import { useServices } from '@/hooks/adminForms/useServices';
+import { useServices } from '@/hooks/service/queries';
 
 import { Button } from '@/components/atoms/buttons';
 
 import { getLabelForServiceUnit } from '@/utils/serviceUtils';
 
-import { ManageServiceButton } from '../dialogs';
 import DataTable from './DataTable';
 
 function createServiceRows(data: Service[]) {
   return data.map((service) => {
-    const { id, name, unit, isPrimary } = service;
+    const { id, name, isPrimary } = service;
     return {
       id,
       name,
       pricePerUnit: getLabelForServiceUnit(service),
       isPrimary: isPrimary ? 'Yes' : 'No',
-      // actions: unit ? <ManageServiceButton serviceData={service} /> : <></>
+
       actions: <Button href={`/services/${id}`}>Edit</Button>
     };
   });

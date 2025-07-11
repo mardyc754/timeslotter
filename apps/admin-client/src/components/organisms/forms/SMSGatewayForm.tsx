@@ -1,17 +1,8 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
+import { FullCompany } from '@/schemas/api/company';
 
-import { company } from '@/constants/queryKeys';
-
-import { ResponseError } from '@/api/errors/ResponseError';
-import { changeSmsGatewayConfig } from '@/api/smsNotification';
-
-import { Company } from '@/schemas/api/company';
-import { BackendBasicErrorData } from '@/schemas/common';
-import { SmsGatewayData, smsGatewayDataResolver } from '@/schemas/forms/sms';
+import { useChangeSmsGatewayConfig } from '@/hooks/sms-gateway-config/mutations';
 
 import {
   PhoneNumberInput,
@@ -21,49 +12,12 @@ import {
 import { FormCard } from '../layout/FormCard';
 
 type SMSGatewayFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 export const SMSGatewayForm = ({ companyData }: SMSGatewayFormProps) => {
-  const queryClient = useQueryClient();
-
-  const methods = useForm<SmsGatewayData>({
-    defaultValues: {
-      ...companyData.smsGatewayConfig
-    },
-    resolver: smsGatewayDataResolver
-  });
-
-  const {
-    handleSubmit,
-    formState: { errors }
-  } = methods;
-
-  const mutation = useMutation<
-    SmsGatewayData,
-    ResponseError<BackendBasicErrorData>,
-    SmsGatewayData
-  >({
-    mutationFn: (data: SmsGatewayData) =>
-      changeSmsGatewayConfig(companyData.id, data),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: company.all
-          });
-          // router.refresh();
-        })(),
-        {
-          loading: 'Changing SMS Gateway settings...',
-          success: 'SMS Gateway settings changed successfully',
-          error: 'Failed to change SMS Gateway settings'
-        }
-      );
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    }
+  const { methods, onSubmit, errors } = useChangeSmsGatewayConfig({
+    companyData
   });
 
   return (
@@ -71,11 +25,7 @@ export const SMSGatewayForm = ({ companyData }: SMSGatewayFormProps) => {
       formId="smsGatewayForm"
       cardTitle="Configure SMS Gateway"
       methods={methods}
-      onSubmit={handleSubmit((data, e) => {
-        e?.preventDefault();
-
-        mutation.mutate(data);
-      })}
+      onSubmit={onSubmit}
     >
       <Textfield
         type="password"

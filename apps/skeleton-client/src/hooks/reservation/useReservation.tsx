@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { reservation } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { getReservationByName } from '@/api/reservation';
 
 export const useReservation = (
@@ -10,7 +11,7 @@ export const useReservation = (
 ) => {
   const { data, status, error, refetch, isLoading } = useQuery({
     queryKey: reservation.byName(name),
-    queryFn: () => getReservationByName(name),
+    queryFn: () => clientRequestHandler().handle(getReservationByName(name)),
     ...options
   });
 

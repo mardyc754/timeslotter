@@ -1,15 +1,13 @@
-import { ZodType } from 'zod';
-
 import { ISOString, basicError } from '@/schemas/common';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const getHolidayDates = async (year: number) => {
-  return await handleFetchingData({
+export const getHolidayDates = (year: number) => {
+  return {
     path: `dates/holidays`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: ISOString.array(),
     errorSchema: basicError,
     params: { year }
-  });
+  };
 };

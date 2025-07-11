@@ -1,10 +1,10 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import { redirect } from 'next/navigation';
 
-import { fetchUserData } from '@/server/app-router/prefetchUserData';
+import { getAllServicesSsr, getCurrentCompanySsr } from '@/server/api';
+import { fetchUserData } from '@/server/user';
 
-import { getAllServices } from '@/api/services';
-
+import type { Company } from '@/schemas/api/company';
 import type { Service } from '@/schemas/api/services';
 
 import { HeroSection } from '@/components/organisms/layout';
@@ -12,26 +12,33 @@ import { HeroSection } from '@/components/organisms/layout';
 import { isClientUser, isEmployeeUser } from '@/utils/userUtils';
 
 const Home = async () => {
-  const fetchedData = await fetchUserData();
+  const { dehydratedState, userData } = await fetchUserData();
 
-  if (isClientUser(fetchedData.userData)) {
+  if (isClientUser(userData)) {
     return redirect('/client/profile');
   }
 
-  if (isEmployeeUser(fetchedData.userData)) {
+  if (isEmployeeUser(userData)) {
     return redirect('/employee/profile');
   }
 
-  let data: Service[] = [];
+  let serviceData: Service[] = [];
+  let companyData: Company | null = null;
   try {
-    data = await getAllServices({ primaryOnly: true });
+    [serviceData, companyData] = await Promise.all([
+      getAllServicesSsr(),
+      getCurrentCompanySsr()
+    ]);
   } catch (error) {
-    data = [];
+    serviceData = [];
+    companyData = null;
   }
 
   return (
-    <HydrationBoundary state={fetchedData.dehydratedState}>
-      <HeroSection services={data} />
+    <HydrationBoundary state={dehydratedState}>
+      {companyData && (
+        <HeroSection services={serviceData} companyData={companyData} />
+      )}
     </HydrationBoundary>
   );
 };

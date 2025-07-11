@@ -1,6 +1,6 @@
 'use client';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 
 import { usePaymentGatewayFormReset } from '@/hooks/payment/usePaymentGatewayFormReset';
 import { usePaymentGatewayFormSubmit } from '@/hooks/payment/usePaymentGatewayFormSubmit';
@@ -11,7 +11,7 @@ import { Textfield } from '@/components/molecules/form-fields';
 import { FormCard } from '../layout/FormCard';
 
 type StripeGatewayFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 const PAYMENT_GATEWAY_FORM_ID = 'payment-gateway-form';
@@ -51,7 +51,6 @@ export const PaymentGatewayConfigForm = ({
       }
     >
       <Textfield
-        type="password"
         label="Stripe Publishable Key"
         name="stripePublishableKey"
         autoComplete="off"

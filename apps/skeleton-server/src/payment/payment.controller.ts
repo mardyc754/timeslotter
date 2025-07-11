@@ -4,7 +4,6 @@ import {
   Get,
   Headers,
   Param,
-  ParseIntPipe,
   Post,
   Query,
   RawBody
@@ -24,41 +23,40 @@ import { PaymentService } from './payment.service';
 export class PaymentController {
   constructor(private paymentService: PaymentService) {}
 
-  @Post('create-checkout-session/:companyId')
+  @Post('create-checkout-session')
   async createCheckoutSession(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
     @Body(new ZodValidationPipe(createCheckoutSessionSchema))
-    createCheckoutSessionData: CreateCheckoutSessionData
+    createCheckoutSessionData: CreateCheckoutSessionData,
+    @Headers() headers: Record<string, string>
   ) {
     return await this.paymentService.createCheckoutSession(
-      companyId,
-      createCheckoutSessionData
+      createCheckoutSessionData,
+      headers
     );
   }
 
-  @Get('session-status/:companyId')
+  @Get('session-status')
   async getSessionStatus(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
-    @Query('sessionId') sessionId: string
+    @Query('sessionId') sessionId: string,
+    @Headers() headers: Record<string, string>
   ) {
-    return await this.paymentService.getSessionStatus(companyId, sessionId);
+    return await this.paymentService.getSessionStatus(sessionId, headers);
   }
 
-  @Get('publishable-key/:companyId')
-  async getPublishableKey(
-    @Param('companyId', ParseIntPipe) companyId: Company['id']
-  ) {
-    return await this.paymentService.getPublishableKey(companyId);
+  @Get('publishable-key')
+  async getPublishableKey(@Headers() headers: Record<string, string>) {
+    // @Param('companyId', ParseIntPipe) companyId: Company['id']
+    return await this.paymentService.getPublishableKey(headers);
   }
 
-  @Post('webhook/:companyId')
+  @Post('webhook')
   async handleWebhook(
-    @Param('companyId', ParseIntPipe) companyId: Company['id'],
+    @Query('tenantId') tenantId: string,
     @RawBody() body: string | Buffer,
     @Headers('stripe-signature') stripeSignature: string
   ) {
     return await this.paymentService.handleWebhook(
-      companyId,
+      tenantId,
       stripeSignature,
       body
     );

@@ -1,7 +1,6 @@
 import type { RequireAtLeastOne, Stringified } from 'type-fest';
 import type { ZodType } from 'zod';
 
-import { employeeSchema } from '@/schemas/api/employee';
 import {
   type EmployeeReservation,
   type VisitPartWithServiceAndReservation,
@@ -13,7 +12,7 @@ import { busyHoursData } from '@/schemas/forms/orderService';
 
 import type { ReservationStatus } from '@/types/enums';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 import type { EmployeeBusyHoursQueryOptions } from './types';
 
 type EmployeeReservationQueryOptions = {
@@ -24,34 +23,34 @@ export type AllEmployeesQueryOptions = RequireAtLeastOne<{
   includeVisits: boolean;
 }>;
 
-export const getEmployeeVisits = async (employeeId: number) => {
-  return await handleFetchingData({
+export const getEmployeeVisits = (employeeId: number) => {
+  return {
     path: `/employees/${employeeId}/visits`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema:
       visitPartWithServiceAndReservation.array() as unknown as ZodType<
         VisitPartWithServiceAndReservation[]
       >,
     errorSchema: basicError
-  });
+  };
 };
 
-export const getEmployeeReservations = async (
+export const getEmployeeReservations = (
   employeeId: number,
   params?: EmployeeReservationQueryOptions
 ) => {
-  return await handleFetchingData({
+  return {
     path: `/employees/${employeeId}/reservations`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: employeeReservationsSchema.array() as unknown as ZodType<
       EmployeeReservation[]
     >,
     errorSchema: basicError,
     params
-  });
+  };
 };
 
-export const getEmployeesBusyHours = async (
+export const getEmployeesBusyHours = (
   params?: EmployeeBusyHoursQueryOptions
 ) => {
   let parsedParams: Stringified<EmployeeBusyHoursQueryOptions> | undefined =
@@ -65,20 +64,11 @@ export const getEmployeesBusyHours = async (
     };
   }
 
-  return await handleFetchingData({
+  return {
     path: `/employees/busy-hours`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: busyHoursData,
     errorSchema: basicError,
     params: parsedParams
-  });
-};
-
-export const getEmployeeById = async (id: string) => {
-  return await handleFetchingData({
-    path: `/employees/${id}`,
-    method: 'get',
-    successSchema: employeeSchema,
-    errorSchema: basicError
-  });
+  };
 };

@@ -11,23 +11,23 @@ import {
 import { basicError } from '@/schemas/common';
 import type { ReservationCreationData } from '@/schemas/forms/orderService';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const createReservation = async (data: ReservationCreationData) => {
-  return await handleFetchingData({
+export const createReservation = (data: ReservationCreationData) => {
+  return {
     path: '/reservations',
-    method: 'post',
+    method: RequestMethod.POST,
     successSchema:
       createdReservationSchema as unknown as ZodType<CreatedReservation>,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const getReservationByName = async (name: string) => {
-  return await handleFetchingData({
+export const getReservationByName = (name: string) => {
+  return {
     path: `/reservations/${name}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema:
       reservationWithExtendedVisitsSchema as unknown as ZodType<ReservationWithExtendedVisits>,
     errorSchema: basicError,
@@ -36,37 +36,37 @@ export const getReservationByName = async (name: string) => {
       includeServices: true,
       includeAddress: true
     }
-  });
+  };
 };
 
-export const getAllReservations = async () => {
-  return await handleFetchingData({
+export const getAllReservations = () => {
+  return {
     path: '/reservations',
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: reservationSchema.array() as ZodType<Reservation[]>,
     errorSchema: basicError
-  });
+  };
 };
 
-export const confirmReservation = async (
+export const confirmReservation = (
   reservationName: string,
   employeeId: number
 ) => {
-  return await handleFetchingData({
+  return {
     path: `/reservations/${reservationName}/confirm`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: reservationSchema as unknown as ZodType<Reservation>,
     errorSchema: basicError,
     data: { employeeId }
-  });
+  };
 };
 
-export const cancelReservation = async (reservationName: string) => {
-  return await handleFetchingData({
+export const cancelReservation = (reservationName: string) => {
+  return {
     path: `/reservations/${reservationName}/cancel`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema:
       reservationWithExtendedVisitsSchema as unknown as ZodType<ReservationWithExtendedVisits>,
     errorSchema: basicError
-  });
+  };
 };

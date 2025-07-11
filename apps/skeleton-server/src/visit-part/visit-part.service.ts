@@ -1,11 +1,17 @@
 import { CompanyService } from '@/company/company.service';
 import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancelled.event';
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Reservation, Status, type Visit, VisitPart } from '@prisma/client';
+import {
+  PrismaClient,
+  Reservation,
+  Status,
+  type Visit,
+  VisitPart
+} from '@prisma/client';
 import { omit } from 'lodash';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   selectClientWithCompany,
   selectEmployee,
@@ -15,9 +21,9 @@ import {
 @Injectable()
 export class VisitPartService {
   constructor(
-    private prisma: PrismaService,
     private companyService: CompanyService,
-    private eventEmitter: EventEmitter2
+    private eventEmitter: EventEmitter2,
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
   public async getVisitPartById(id: VisitPart['id']) {
@@ -46,7 +52,10 @@ export class VisitPartService {
     };
   }
 
-  public async cancelVisitPart(id: VisitPart['id']) {
+  public async cancelVisitPart(
+    id: VisitPart['id'],
+    headers: Record<string, string>
+  ) {
     const canceledVisitPart = await this.prisma.visitPart.update({
       where: { id },
       data: {
@@ -76,7 +85,8 @@ export class VisitPartService {
       });
     }
 
-    const companyData = await this.companyService.getCompanyById(1);
+    const companyData =
+      await this.companyService.getCompanyFromHeaders(headers);
 
     const { client: clientData, name: reservationName } =
       canceledVisitPart.visit.reservation;

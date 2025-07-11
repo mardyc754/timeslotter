@@ -1,23 +1,9 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { FormProvider, useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
+import { FormProvider } from 'react-hook-form';
 
-import { employee } from '@/constants/queryKeys';
-
-import { createEmployee } from '@/api/employee';
-import type { ResponseError } from '@/api/errors/ResponseError';
-
-import type { Employee } from '@/schemas/api/employee';
-import {
-  type CreateEmployeeData,
-  type CreateEmployeeError,
-  createEmployeeResolver
-} from '@/schemas/forms/admin';
-
-import { useServices } from '@/hooks/adminForms/useServices';
+import { useCreateEmployee } from '@/hooks/employee/mutations';
 
 import { Button } from '@/components/atoms/buttons';
 import { ErrorLabel } from '@/components/atoms/forms';
@@ -36,66 +22,17 @@ import {
 import { ServicesMultiSelect } from '../form-fields';
 
 export const CreateEmployeeForm = () => {
-  const queryClient = useQueryClient();
   const router = useRouter();
 
-  const { services } = useServices();
-
-  const methods = useForm<CreateEmployeeData>({
-    defaultValues: {
-      services: Object.fromEntries(
-        (services ?? []).map((service) => [`${service.id}`, false])
-      )
-    },
-
-    resolver: createEmployeeResolver
-  });
-
-  const {
-    formState: { errors },
-    handleSubmit,
-    setError
-  } = methods;
-
-  const mutation = useMutation<
-    Employee,
-    ResponseError<CreateEmployeeError>,
-    CreateEmployeeData
-  >({
-    mutationFn: createEmployee,
+  const { services, methods, errors, onSubmit } = useCreateEmployee({
     onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: employee.filters({ includeVisits: true })
-          });
-          router.push('/employees');
-        })(),
-        {
-          loading: 'Creating employee',
-          success: 'Employee created',
-          error: 'Failed to create employee'
-        }
-      );
-    },
-    onError: (error) => {
-      // need to throw an error or at least reject the promise
-      if (error.data.affectedField) {
-        setError(error.data.affectedField, { message: error.message });
-        return;
-      }
+      router.push('/employees');
     }
   });
 
   return (
     <FormProvider {...methods}>
-      <form
-        className="flex flex-col"
-        onSubmit={handleSubmit((data, e) => {
-          e?.preventDefault();
-          mutation.mutate(data);
-        })}
-      >
+      <form className="flex flex-col" onSubmit={onSubmit}>
         <div className="grid grid-cols-1 space-y-4">
           <Card className="space-y-1 px-4">
             <CardHeader>

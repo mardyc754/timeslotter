@@ -1,8 +1,8 @@
 import { ExecutionContext, createParamDecorator } from '@nestjs/common';
 
 export const Cookies = createParamDecorator(
-  (data: string, ctx: ExecutionContext) => {
-    const request = ctx.switchToHttp().getRequest();
+  (data?: string, ctx?: ExecutionContext) => {
+    const request = ctx?.switchToHttp().getRequest();
     return data ? request.cookies?.[data] : request.cookies;
   }
 );

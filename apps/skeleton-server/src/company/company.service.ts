@@ -1,63 +1,177 @@
-import { HttpService } from '@nestjs/axios';
-import { BadRequestException, Injectable } from '@nestjs/common';
-import { catchError, firstValueFrom } from 'rxjs';
+import { AdminApiService } from '@/admin-api/admin-api.service';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  Logger
+} from '@nestjs/common';
+import { Cache } from 'cache-manager';
 
-import { ADMIN_BACKEND_BASE_URL } from '@/common/constants';
+import type { DatabaseInfo } from '@/common/types';
 
-import { Company, FullCompany } from '@/schemas/company';
+import { Company, CompanyWithManagers, FullCompany } from '@/schemas/company';
 
-import { parseCompanyData } from './utils';
+import { getEssentialCompanyData, parseCompanyData } from './utils';
 
 @Injectable()
 export class CompanyService {
-  constructor(private readonly httpService: HttpService) {}
+  private readonly logger = new Logger(CompanyService.name);
 
-  async getFullCompanyDataById(id: Company['id']) {
-    const { data: company } = await firstValueFrom(
-      this.httpService
-        .get<FullCompany>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching company with ID ${id}:`,
-              error.message
-            );
-            throw new BadRequestException(
-              `Could not fetch company with ID ${id}`
-            );
-          })
-        )
+  constructor(
+    private readonly adminApiService: AdminApiService,
+    @Inject(CACHE_MANAGER) private readonly cacheManager: Cache
+  ) {}
+
+  async getFullCompanyDataById(
+    id: Company['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/${id}`,
+      undefined,
+      headers
     );
 
     return parseCompanyData(company);
   }
 
-  async getCompanyById(id: Company['id']) {
-    const { data: company } = await firstValueFrom(
-      this.httpService
-        .get<FullCompany>(`${ADMIN_BACKEND_BASE_URL}/companies/${id}`)
-        .pipe(
-          catchError((error) => {
-            console.error(
-              `Error fetching company with ID ${id}:`,
-              error.message
-            );
-            throw new BadRequestException(
-              `Could not fetch company with ID ${id}`
-            );
-          })
-        )
+  async getCompanyById(id: Company['id'], headers?: Record<string, string>) {
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/${id}`,
+      undefined,
+      headers
     );
 
-    return {
-      id: company.id,
-      name: company.name,
-      phone: company.phone,
-      email: company.email,
-      bookingRules: company.bookingRules,
-      homepageMainTitle: company.homepageMainTitle,
-      homepageSubTitle: company.homepageSubTitle,
-      hasPaymentGateway: !!company.stripeGatewayConfig
-    };
+    return getEssentialCompanyData(company);
+  }
+
+  async getCompanyByIdWithManagers(
+    id: Company['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data: company } =
+      await this.adminApiService.get<CompanyWithManagers>(
+        `companies/${id}`,
+        { includeManagers: 'true' },
+        headers
+      );
+
+    return { ...getEssentialCompanyData(company), managers: company.managers };
+  }
+
+  async getCompanyFromHeaders(headers: Record<string, string>) {
+    const tenantId = headers['x-tenant-id'];
+    if (!tenantId) {
+      throw new BadRequestException(
+        'getCompanyFromHeaders: Tenant id not found in headers'
+      );
+    }
+
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/subdomain/${tenantId}`,
+      undefined,
+      headers
+    );
+
+    return getEssentialCompanyData(company);
+  }
+
+  async getFullCompanyDataFromHeaders(
+    headers: Record<string, string>
+  ): Promise<FullCompany> {
+    const tenantId = headers['x-tenant-id'];
+    if (!tenantId) {
+      throw new BadRequestException(
+        'getFullCompanyDataFromHeaders: Tenant id not found in headers'
+      );
+    }
+
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/subdomain/${tenantId}`,
+      undefined,
+      headers
+    );
+
+    return parseCompanyData(company);
+  }
+
+  async getCompanyFromTenantId(tenantId: string) {
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/subdomain/${tenantId}`,
+      undefined,
+      {
+        'x-tenant-id': tenantId
+      }
+    );
+
+    return getEssentialCompanyData(company);
+  }
+
+  async getFullCompanyDataFromTenantId(tenantId: string): Promise<FullCompany> {
+    const { data: company } = await this.adminApiService.get<FullCompany>(
+      `companies/subdomain/${tenantId}`,
+      undefined,
+      {
+        'x-tenant-id': tenantId
+      }
+    );
+
+    return parseCompanyData(company);
+  }
+
+  async getDatabaseUrl(tenantId: string) {
+    const cacheKey = `database-url:${tenantId}`;
+
+    const cachedUrl = await this.cacheManager.get<DatabaseInfo>(cacheKey);
+
+    if (cachedUrl) {
+      return {
+        ...cachedUrl
+      };
+    }
+
+    const { data } = await this.adminApiService.get<DatabaseInfo>(
+      `companies/database-url/${tenantId}`,
+      undefined,
+      {
+        'x-tenant-id': tenantId
+      }
+    );
+
+    this.logger.verbose(`Caching database URL for tenant ID: ${tenantId}`);
+    await this.cacheManager.set(cacheKey, data, 60 * 1000 * 1000); // Cache for 1 hour
+
+    return data;
+  }
+
+  async getDatabaseUrlById(id: number, tenantId: string) {
+    const cacheKey = `database-url:${tenantId}`;
+
+    const cachedUrl = await this.cacheManager.get<DatabaseInfo>(cacheKey);
+
+    if (cachedUrl) {
+      return {
+        ...cachedUrl
+      };
+    }
+
+    this.logger.verbose(
+      `Fetching database URL for ID: ${id} and tenant ID: ${tenantId}`
+    );
+
+    const { data } = await this.adminApiService.get<DatabaseInfo>(
+      `companies/database-url/id/${id}`,
+      undefined,
+      {
+        'x-tenant-id': tenantId
+      }
+    );
+
+    this.logger.verbose(`Caching database URL for tenant ID: ${tenantId}`);
+
+    await this.cacheManager.set(cacheKey, data, 60 * 1000 * 1000); // Cache for 1 hour
+
+    return data;
   }
 }

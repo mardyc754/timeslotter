@@ -12,20 +12,36 @@ export const bookingRulesSchema = z.object({
   hoursWithoutFreeCancellation: z.number().int(),
   percentageToPayOnCancellation: z.number().int(),
   addressRequired: z.boolean(),
-  maximumBookingDaysAhead: z.number().int()
+  maximumBookingDaysAhead: z.number().int(),
+  changed: z.boolean()
 });
 
 export const companySchema = z.object({
   id: z.number().int(),
+  subdomain: z.string(),
   name: z.string(),
   phone: z.string(),
   email: z.string().email(),
-  bookingRules: bookingRulesSchema.nullable(),
-  homepageMainTitle: z.string().nullable(),
-  homepageSubTitle: z.string().nullable(),
+  homepageMainTitle: z.string(),
+  homepageSubTitle: z.string(),
+  bookingRules: bookingRulesSchema.nullable()
+});
+
+export const fullCompanySchema = companySchema.extend({
   emailServerConfig: emailServerDataSchema.nullable(),
   smsGatewayConfig: smsGatewaySchema.nullable(),
   stripeGatewayConfig: paymentGatewayConfigSchema.nullable()
 });
 
+export const emptyCompanySchema = fullCompanySchema.extend({
+  id: z.literal(0),
+  name: z.literal(''),
+  phone: z.literal(''),
+  email: z.literal(''),
+  homepageMainTitle: z.literal(''),
+  homepageSubTitle: z.literal('')
+});
+
 export type Company = z.infer<typeof companySchema>;
+
+export type FullCompany = z.infer<typeof fullCompanySchema>;

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const createCheckoutSessionSchema = z.object({
-  clientSecret: z.string()
+  clientSecret: z.string().nullable()
 });
 
 export type CreateCheckoutSessionResponse = z.infer<
@@ -17,5 +17,5 @@ export const sessionStatusSchema = z.object({
 export type SessionStatusResponse = z.infer<typeof sessionStatusSchema>;
 
 export const publishableKeySchema = z.object({
-  publishableKey: z.string()
+  publishableKey: z.string().nullable()
 });

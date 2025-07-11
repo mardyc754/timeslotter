@@ -27,7 +27,14 @@ model Manager {
   phone                         String?                       @db.VarChar(15)
   authType                      AuthType                      @default(LOCAL)
   oauthId                       String?                       @db.VarChar(100) @unique
-  companyId                     Int                           
+  companyId                     Int?                           
+  company                       Company?                      @relation(fields: [companyId], references: [id])
+}
+
+model DatabaseConfig {
+  id                            Int                           @id @default(autoincrement())
+  databaseUrl                   String                        @db.VarChar(500)
+  companyId                     Int                           @unique
   company                       Company                       @relation(fields: [companyId], references: [id])
 }
 
@@ -36,8 +43,11 @@ model Company {
   name                          String                        @db.VarChar(100)
   phone                         String                        @db.VarChar(15)
   email                         String                        @db.VarChar(40)
-  homepageMainTitle             String?                       @db.VarChar(100)
-  homepageSubTitle              String?                       @db.VarChar(100)
+  homepageMainTitle             String                        @db.VarChar(100)
+  homepageSubTitle              String                        @db.VarChar(100)
+  subdomain                     String                        @db.VarChar(50) @unique
+  databaseConfigId              Int?                          @unique
+  databaseConfig                DatabaseConfig?
   managers                      Manager[]
   bookingRules                  BookingRules?
   emailServerConfig             EmailServerConfig?
@@ -47,6 +57,7 @@ model Company {
 
 model BookingRules {
   id                              Int                           @id @default(autoincrement())
+  changed                         Boolean                       @default(false) 
   availableSlotOffset             Int                           @default(0)
   workingFrom                     String                        
   workingTo                       String                        

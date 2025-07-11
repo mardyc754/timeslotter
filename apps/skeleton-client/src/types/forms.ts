@@ -29,7 +29,7 @@ export type AddressData = {
 
 export type ChangeDataMode = 'once' | 'permanently';
 
-export type CleaningFrequencyData = {
+export type FrequencyData = {
   name: string;
   value: Frequency;
 };

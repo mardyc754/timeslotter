@@ -7,8 +7,16 @@ import { basicError, price, validPriceString } from '../common';
 import { loginDataValidator } from './auth';
 
 const primarySecondaryServiceChangeSchema = z.object({
-  primaryServices: z.number().int().array(),
-  secondaryServices: z.number().int().array()
+  primaryServices: z
+    .number()
+    .int()
+    .array()
+    .default(() => []),
+  secondaryServices: z
+    .number()
+    .int()
+    .array()
+    .default(() => [])
 });
 
 export const createEmployeeSchema = z

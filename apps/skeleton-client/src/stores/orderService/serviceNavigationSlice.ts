@@ -3,9 +3,9 @@ import { type StateCreator } from 'zustand';
 import type { Service } from '@/schemas/api/services';
 
 import {
-  type CleaningDetailsSlice,
-  initialCleaningDetailsState
-} from './cleaningDetailsSlice';
+  type ServiceDetailsSlice,
+  initialServiceDetailsState
+} from './serviceDetailsSlice';
 
 export interface ServiceNavigationSlice {
   currentServiceId: Service['id'] | null;
@@ -13,7 +13,7 @@ export interface ServiceNavigationSlice {
 }
 
 export const createServiceNavigationSlice: StateCreator<
-  ServiceNavigationSlice & CleaningDetailsSlice,
+  ServiceNavigationSlice & ServiceDetailsSlice,
   [],
   [],
   ServiceNavigationSlice
@@ -24,7 +24,7 @@ export const createServiceNavigationSlice: StateCreator<
 
     set(() => ({
       currentServiceId: id,
-      ...initialCleaningDetailsState
+      ...initialServiceDetailsState
     }));
   }
 });

@@ -1,11 +1,13 @@
 import { CompanyService } from '@/company/company.service';
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import twilio from 'twilio';
 
 import type { Company } from '@/schemas/company';
 
 @Injectable()
 export class SmsConfigService {
+  private readonly logger = new Logger(SmsConfigService.name);
+
   constructor(private companyService: CompanyService) {}
 
   async sendSms(sendTo: string, body: string, companyId: Company['id']) {
@@ -44,10 +46,10 @@ export class SmsConfigService {
         from // From a valid Twilio number
       })
       .then((message) => {
-        console.log('Message sent successfully:', message.body);
+        this.logger.log('Message sent successfully:', message.body);
       })
       .catch((error) => {
-        console.error('Error sending message:', error);
+        this.logger.error('Error sending message:', error);
       });
   }
 }

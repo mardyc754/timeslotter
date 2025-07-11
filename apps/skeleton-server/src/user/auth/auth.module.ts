@@ -1,6 +1,5 @@
+import { CompanyModule } from '@/company/company.module';
 import { Module } from '@nestjs/common';
-
-import { PrismaModule } from '@/common/prisma.module';
 
 import { ClientModule } from '../client/client.module';
 import { EmployeeModule } from '../employee/employee.module';
@@ -16,9 +15,9 @@ import { SkeletonJwtStrategy } from './strategies/skeleton-jwt.strategy';
   imports: [
     ClientModule,
     EmployeeModule,
-    PrismaModule,
     SkeletonJwtModule,
-    AdminJwtModule
+    AdminJwtModule,
+    CompanyModule
   ],
   exports: [AuthService],
   controllers: [AuthController],

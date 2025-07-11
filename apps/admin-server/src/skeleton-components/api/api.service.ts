@@ -21,7 +21,8 @@ export class ApiService {
         .get<T>(`${SKELETON_BACKEND_BASE_URL}/${url}`, {
           params,
           headers: {
-            authorization: createAuthorizationHeaderFromCookie(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers),
+            'x-tenant-id': headers?.['x-tenant-id']
             // ...headers,
             // cookie: extractCookies(headers)
           }
@@ -31,7 +32,9 @@ export class ApiService {
             this.logger.error(
               `Error fetching data from ${url}: ${error.message}`
             );
-            throw new BadRequestException(`Failed to fetch data from ${url}`);
+            throw new BadRequestException(
+              `Failed to fetch data from ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
           })
         )
     );
@@ -50,12 +53,15 @@ export class ApiService {
           headers: {
             // ...headers,
             // cookie: extractCookies(headers)
-            authorization: createAuthorizationHeaderFromCookie(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers),
+            'x-tenant-id': headers?.['x-tenant-id']
           }
         })
         .pipe(
           catchError((error) => {
-            this.logger.error(`Error posting data to ${url}: ${error.message}`);
+            this.logger.error(
+              `Error posting data to ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
             throw new BadRequestException(`Failed to post data to ${url}`);
           })
         )
@@ -75,12 +81,15 @@ export class ApiService {
           headers: {
             // ...headers, // for some reason including all headers will break the put request
             // cookie: extractCookies(headers)
-            authorization: createAuthorizationHeaderFromCookie(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers),
+            'x-tenant-id': headers?.['x-tenant-id']
           }
         })
         .pipe(
           catchError((error) => {
-            this.logger.error(`Error putting data to ${url}: ${error.message}`);
+            this.logger.error(
+              `Error putting data to ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
             throw new BadRequestException(`Failed to put data to ${url}`);
           })
         )
@@ -96,7 +105,8 @@ export class ApiService {
           headers: {
             // ...headers,
             // cookie: extractCookies(headers)
-            authorization: createAuthorizationHeaderFromCookie(headers)
+            authorization: createAuthorizationHeaderFromCookie(headers),
+            'x-tenant-id': headers?.['x-tenant-id']
           }
         })
         .pipe(
@@ -104,7 +114,9 @@ export class ApiService {
             this.logger.error(
               `Error deleting data from ${url}: ${error.message}`
             );
-            throw new BadRequestException(`Failed to delete data from ${url}`);
+            throw new BadRequestException(
+              `Failed to delete data from ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
           })
         )
     );

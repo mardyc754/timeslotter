@@ -1,4 +1,4 @@
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import {
   NotificationEvent,
   emailNotificationConfigSchema,
@@ -11,43 +11,41 @@ import {
   EmailServerData
 } from '@/schemas/forms/email';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const changeEmailServerConfig = async (
-  companyId: Company['id'],
+export const changeEmailServerConfig = (
+  companyId: FullCompany['id'],
   data: EmailServerData
 ) => {
-  return await handleFetchingData({
+  return {
     path: `/email-server-config/${companyId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: emailServerConfigSchema,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const changeEmailNotificationConfig = async (
-  companyId: Company['id'],
+export const changeEmailNotificationConfig = (
   notificationEventId: NotificationEvent['id'],
   data: EmailNotificationEventData
 ) => {
-  return await handleFetchingData({
-    path: `email-notifications/config/${companyId}/${notificationEventId}`,
-    method: 'put',
+  return {
+    path: `email-notifications/config/${notificationEventId}`,
+    method: RequestMethod.PUT,
     successSchema: emailNotificationConfigSchema,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const getEmailNotificationConfigByCompanyAndEventId = async (
-  companyId: Company['id'],
+export const getEmailNotificationConfigByTenantAndEventId = (
   notificationEventId: NotificationEvent['id']
 ) => {
-  return await handleFetchingData({
-    path: `email-notifications/config/${companyId}/${notificationEventId}`,
-    method: 'get',
+  return {
+    path: `email-notifications/config/${notificationEventId}`,
+    method: RequestMethod.GET,
     successSchema: nullableEmailNotificationConfigSchema,
     errorSchema: basicError
-  });
+  };
 };

@@ -11,6 +11,7 @@ import { NotificationModule } from './notification/notification.module';
 import { PaymentModule } from './payment/payment.module';
 import { SkeletonComponentsModule } from './skeleton-components/skeleton-components.module';
 import { SkeletonModule } from './skeleton/skeleton.module';
+import { DatabaseModule } from './database/database.module';
 
 @Module({
   imports: [
@@ -21,7 +22,8 @@ import { SkeletonModule } from './skeleton/skeleton.module';
     PaymentModule,
     NotificationModule,
     SkeletonComponentsModule,
-    SkeletonModule
+    SkeletonModule,
+    DatabaseModule
   ],
   controllers: [AppController],
   providers: [AppService]

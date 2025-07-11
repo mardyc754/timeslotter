@@ -2,14 +2,13 @@ import { useQuery } from '@tanstack/react-query';
 
 import { company } from '@/constants/queryKeys';
 
-import { getCompanyById } from '@/api/company';
+import { getCurrentCompany } from '@/api/company';
+import { clientRequestHandler } from '@/api/core/clientAPI';
 
-import type { Company } from '@/schemas/api/company';
-
-export const useCompany = (id: Company['id']) => {
+export const useCompany = () => {
   const query = useQuery({
-    queryKey: company.find(id),
-    queryFn: () => getCompanyById(id)
+    queryKey: company.current(),
+    queryFn: () => clientRequestHandler().handle(getCurrentCompany())
   });
 
   return query;

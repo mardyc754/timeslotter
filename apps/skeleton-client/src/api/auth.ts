@@ -10,54 +10,66 @@ import { basicError } from '@/schemas/common';
 import type { LoginData, RegistrationData } from '@/schemas/forms/auth';
 import type { ChangeUserData } from '@/schemas/forms/userProfile';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const register = async (
-  data: Omit<RegistrationData, 'confirmPassword'>
-) => {
-  return await handleFetchingData({
+export const register = (data: Omit<RegistrationData, 'confirmPassword'>) => {
+  return {
     path: '/auth/register',
-    method: 'post',
+    method: RequestMethod.POST,
     successSchema: registrationSuccess,
     errorSchema: registrationError,
     data
-  });
+  };
 };
 
-export const login = async (data: LoginData) => {
-  return await handleFetchingData({
+// login path is handled by proxy (app/api/login/route.ts)
+// that's why it is different from the other paths in this file
+export const loginCSR = (data: LoginData) => {
+  return {
+    path: '/login',
+    method: RequestMethod.POST,
+    // successSchema: loginSuccess,
+    // errorSchema: loginError,
+    data
+  };
+};
+
+export const login = (data: LoginData) => {
+  return {
     path: '/auth/login',
-    method: 'post',
+    method: RequestMethod.POST,
     successSchema: loginSuccess,
     errorSchema: loginError,
     data
-  });
+  };
 };
 
-export const getCurrentUser = async () => {
-  return await handleFetchingData({
+export const getCurrentUser = () => {
+  return {
     path: '/auth/user',
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: userSchema,
     errorSchema: basicError
-  });
+  };
 };
 
-export const logout = async () => {
-  return await handleFetchingData({
-    path: '/auth/logout',
-    method: 'post',
-    successSchema: logoutSuccess,
-    errorSchema: basicError
-  });
+// similar to login, logout path is handled by proxy (app/api/logout/route.ts)
+// that's why it is different from the other paths in this file
+export const logout = () => {
+  return {
+    path: '/logout',
+    method: RequestMethod.POST
+    // successSchema: logoutSuccess,
+    // errorSchema: basicError
+  };
 };
 
-export const changeCurrentUserData = async (data: ChangeUserData) => {
-  return await handleFetchingData({
+export const changeCurrentUserData = (data: ChangeUserData) => {
+  return {
     path: '/auth/user',
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: userSchema,
     errorSchema: basicError,
     data
-  });
+  };
 };

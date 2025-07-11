@@ -6,7 +6,7 @@ import * as React from 'react';
 
 import type { Employee } from '@/schemas/api/employee';
 
-import { useEmployeeListWithVisits } from '@/hooks/employee/useEmployeeList';
+import { useEmployeeListWithVisits } from '@/hooks/employee/queries';
 
 import { Button } from '@/components/atoms/buttons';
 

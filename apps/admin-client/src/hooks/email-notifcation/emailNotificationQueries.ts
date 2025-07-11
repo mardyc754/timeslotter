@@ -1,23 +1,27 @@
-import { useQuery } from '@tanstack/react-query';
+import { skipToken, useQuery } from '@tanstack/react-query';
 
 import { emailNotificationEvent } from '@/constants/queryKeys';
 
-import { getEmailNotificationConfigByCompanyAndEventId } from '@/api/emailNotification';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
+import { getEmailNotificationConfigByTenantAndEventId } from '@/api/emailNotification';
 
-import { Company } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 
 export const useEmailNotificationEvent = (
-  companyId: Company['id'],
+  tenantId: string,
   notificationEventId: NotificationEvent['id']
 ) => {
   const query = useQuery({
-    queryKey: emailNotificationEvent.find(companyId, notificationEventId),
-    queryFn: () =>
-      getEmailNotificationConfigByCompanyAndEventId(
-        companyId,
-        notificationEventId
-      )
+    queryKey: emailNotificationEvent.find(tenantId, notificationEventId),
+    queryFn: tenantId
+      ? () =>
+          clientRequestHandler({
+            'x-tenant-id': tenantId
+          }).handle(
+            getEmailNotificationConfigByTenantAndEventId(notificationEventId)
+          )
+      : skipToken,
+    enabled: !!tenantId && !!notificationEventId
   });
 
   return query;

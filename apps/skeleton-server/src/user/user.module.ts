@@ -7,7 +7,7 @@ import { EmployeeModule } from './employee/employee.module';
 
 @Module({
   imports: [ClientModule, EmployeeModule, AuthModule],
-  exports: [ClientModule, EmployeeModule],
+  exports: [ClientModule, EmployeeModule, AuthModule],
   controllers: [AuthController]
 })
 export class UserModule {}

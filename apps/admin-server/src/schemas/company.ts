@@ -11,13 +11,21 @@ export const companySchema = z.object({
 
 export type Company = z.infer<typeof companySchema>;
 
-export const companyChangeDataSchema = z.object({
+export const createCompanySchema = z.object({
   name: z.string().min(1, { message: 'Company name is required' }),
   phone: z
     .string()
     .min(9, { message: 'Phone number must have at least 9 digits' })
     .max(15, { message: 'Phone number is too long' }),
   email: z.string().email(),
+  subdomain: z
+    .string()
+    .min(5, { message: 'Subdomain name is required' })
+    .max(50, { message: 'Subdomain name is too long' })
+    .refine((value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value), {
+      message:
+        'Subdomain can only contain lowercase letters, numbers, and hyphens'
+    }),
   homepageMainTitle: z
     .string()
     .min(1, { message: 'Homepage main title is required' })
@@ -25,6 +33,12 @@ export const companyChangeDataSchema = z.object({
   homepageSubTitle: z
     .string()
     .max(100, { message: 'Homepage sub title is too long' })
+});
+
+export type CreateCompanyData = z.infer<typeof createCompanySchema>;
+
+export const companyChangeDataSchema = createCompanySchema.omit({
+  subdomain: true
 });
 
 export type CompanyChangeData = z.infer<typeof companyChangeDataSchema>;

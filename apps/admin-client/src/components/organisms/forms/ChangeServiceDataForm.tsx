@@ -1,23 +1,13 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { register } from 'module';
 import { useRouter } from 'next/navigation';
-import { FormProvider, useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
+import { FormProvider } from 'react-hook-form';
 
 import { frequencyValues } from '@/constants/mappings';
-import { service } from '@/constants/queryKeys';
-
-import type { ResponseError } from '@/api/errors/ResponseError';
-import { changeServiceData } from '@/api/services';
 
 import type { Service } from '@/schemas/api/services';
-import {
-  type ChangeServiceData,
-  type CreateServiceError,
-  changeServiceDataResolver
-} from '@/schemas/forms/admin';
+
+import { useChangeServiceData } from '@/hooks/service/mutations';
 
 import { Button } from '@/components/atoms/buttons';
 import { ErrorLabel, FormCheckbox } from '@/components/atoms/forms';
@@ -42,80 +32,18 @@ export const ChangeServiceDataForm = ({
   data,
   allServices: services
 }: ChangeServiceDataFormProps) => {
-  const queryClient = useQueryClient();
   const router = useRouter();
 
-  const methods = useForm<ChangeServiceData>({
-    defaultValues: {
-      name: data.name,
-      isPrimary: data.isPrimary,
-      // detergentsCost: `${data.detergentsCost ?? 0}`,
-      unit: {
-        fullName: data.unit?.fullName ?? '',
-        shortName: data.unit?.shortName ?? '',
-        price: `${data.unit?.price ?? 0}`,
-        duration: data.unit?.duration ?? 0
-      },
-
-      secondaryServices: {
-        primaryServices: data.primaryServices
-          .filter((service) => service.isPrimary)
-          .map((service) => service.id),
-        secondaryServices: data.secondaryServices
-          .filter((service) => !service.isPrimary)
-          .map((service) => service.id)
-      },
-      frequencies: frequencyValues.map((frequency) => frequency.value)
-    },
-    resolver: changeServiceDataResolver
-  });
-
-  const {
-    formState: { errors },
-    handleSubmit,
-    setError,
-    watch
-  } = methods;
-
-  const mutation = useMutation<
-    Service,
-    ResponseError<CreateServiceError>,
-    ChangeServiceData
-  >({
-    mutationFn: () => changeServiceData(data.id, methods.getValues()),
+  const { methods, errors, onSubmit } = useChangeServiceData({
+    data,
     onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: service.all
-          });
-          router.push('/services');
-        })(),
-        {
-          loading: 'Changing service data...',
-          success: 'Service data changed successfully',
-          error: 'Failed to change service data'
-        }
-      );
-    },
-    onError: (error) => {
-      // need to throw an error or at least reject the promise
-      if (error.data.affectedField) {
-        setError(error.data.affectedField, { message: error.message });
-        return;
-      }
+      router.push('/services');
     }
   });
 
   return (
     <FormProvider {...methods}>
-      <form
-        className="flex flex-col"
-        onSubmit={handleSubmit((data, e) => {
-          e?.preventDefault();
-          mutation.mutate(data);
-        })}
-      >
+      <form className="flex flex-col" onSubmit={onSubmit}>
         <div className="grid grid-cols-1 space-y-4 pt-12">
           <Card className="grid-rows-7 items-start space-y-1 px-4">
             <CardHeader>

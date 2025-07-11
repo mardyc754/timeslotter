@@ -42,6 +42,11 @@ export class AuthService {
 
     const cookieOptions: CookieOptions = {
       httpOnly: true,
+      path: '/',
+      sameSite: 'none',
+      secure: true, // set to true in production
+      // sameSite: 'lax', // for local development
+      // secure: false,
       expires: new Date(expirationDateInMilliseconds)
     };
 
@@ -175,7 +180,6 @@ export class AuthService {
     const decoded = this.jwtService.decode(req.cookies.authToken) as JwtPayload;
 
     const { userId, role } = decoded;
-
     let user: Client | Omit<Employee, 'password'> | null = null;
 
     if (role === UserRole.CLIENT) {
@@ -230,5 +234,13 @@ export class AuthService {
       ...omit(user, ['password', 'username']),
       role
     };
+  }
+
+  async checkIfUserExists(email: string) {
+    const userExists =
+      Boolean(await this.clientService.getClientByEmail(email)) ||
+      Boolean(await this.employeeService.getEmployeeByEmail(email));
+
+    return userExists;
   }
 }

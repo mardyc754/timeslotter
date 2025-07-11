@@ -8,7 +8,10 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { reservation } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientAPI';
 import { createReservation } from '@/api/reservation';
+
+import type { ReservationCreationData } from '@/schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 import { prepareVisitParts } from '@/stores/orderService/utils';
@@ -35,7 +38,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     setReservation
   } = useOrderServiceFormStore(
     useShallow((state) => ({
-      frequency: state.cleaningFrequencyDisplayData?.value,
+      frequency: state.frequencyDisplayData?.value,
       // detergentsCost: state.detergentsCost,
       address: state.addressData,
       clientData: state.clientData,
@@ -52,7 +55,8 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
   const router = useRouter();
 
   const mutation = useMutation({
-    mutationFn: createReservation,
+    mutationFn: (data: ReservationCreationData) =>
+      clientRequestHandler().handle(createReservation(data)),
     onSuccess: async (data) => {
       setReservation(data);
 

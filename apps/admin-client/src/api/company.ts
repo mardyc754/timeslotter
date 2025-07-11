@@ -1,45 +1,67 @@
-import { Company, companySchema } from '@/schemas/api/company';
+import {
+  Company,
+  FullCompany,
+  companySchema,
+  emptyCompanySchema,
+  fullCompanySchema
+} from '@/schemas/api/company';
 import { basicError } from '@/schemas/common';
 import { ChangeBookingRules } from '@/schemas/forms/bookingRules';
-import { CompanyChangeData } from '@/schemas/forms/company';
+import { CompanyChangeData, CreateCompanyData } from '@/schemas/forms/company';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const getCompanyById = async (
-  companyId: Company['id'],
-  headers?: Record<string, string | null>
-) => {
-  return await handleFetchingData({
+export const getCompanyById = (companyId: FullCompany['id']) => {
+  return {
     path: `/companies/${companyId}`,
-    method: 'get',
-    successSchema: companySchema,
-    errorSchema: basicError,
-    headers
-  });
+    method: RequestMethod.GET,
+    successSchema: fullCompanySchema.or(emptyCompanySchema),
+    errorSchema: basicError
+  };
 };
 
-export const changeCompanyData = async (
-  companyId: Company['id'],
-  data: Partial<CompanyChangeData>
-) => {
-  return await handleFetchingData({
-    path: `/companies/${companyId}`,
-    method: 'put',
+// tenantId is passed in x-tenant-id header
+export const getCompanyByTenantId = () => {
+  return {
+    path: `/companies/current`,
+    method: RequestMethod.GET,
+    successSchema: fullCompanySchema.or(emptyCompanySchema),
+    errorSchema: basicError
+  };
+};
+
+export const createCompany = (data: CreateCompanyData) => {
+  return {
+    path: '/companies',
+    method: RequestMethod.POST,
     successSchema: companySchema,
     errorSchema: basicError,
     data
-  });
+  };
 };
 
-export const changeBookingRules = async (
+export const changeCompanyData = (
+  companyId: FullCompany['id'],
+  data: Partial<CompanyChangeData>
+) => {
+  return {
+    path: `/companies/${companyId}`,
+    method: RequestMethod.PUT,
+    successSchema: fullCompanySchema,
+    errorSchema: basicError,
+    data
+  };
+};
+
+export const changeBookingRules = (
   companyId: Company['id'],
   data: ChangeBookingRules
 ) => {
-  return await handleFetchingData({
+  return {
     path: `/companies/${companyId}/booking-rules`,
-    method: 'put',
-    successSchema: companySchema,
+    method: RequestMethod.PUT,
+    successSchema: fullCompanySchema,
     errorSchema: basicError,
     data
-  });
+  };
 };

@@ -6,16 +6,16 @@ import {
 } from '@/schemas/api/reservation';
 import { basicError } from '@/schemas/common';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const getClientReservations = async (clientId: number) => {
-  return await handleFetchingData({
+export const getClientReservations = (clientId: number) => {
+  return {
     path: `/clients/${clientId}/reservations`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema:
       reservationWithExtendedVisitsSchema.array() as unknown as ZodType<
         ReservationWithExtendedVisits[]
       >,
     errorSchema: basicError
-  });
+  };
 };

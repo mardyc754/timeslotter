@@ -1,8 +1,7 @@
-import { StripeProductService } from '@/service/stripe-product.service';
-import { Injectable } from '@nestjs/common';
-import { type Service } from '@prisma/client';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { Inject, Injectable } from '@nestjs/common';
+import { PrismaClient, type Service } from '@prisma/client';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   employeeData,
   getSingleServiceData,
@@ -27,10 +26,7 @@ export type AllServicesQueryOptions = {
 
 @Injectable()
 export class ServiceService {
-  constructor(
-    private prisma: PrismaService,
-    private readonly stripeServiceService: StripeProductService
-  ) {}
+  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
   public async getServiceById(id: Service['id']) {
     const service = await this.prisma.service.findUnique(
@@ -54,18 +50,14 @@ export class ServiceService {
             ...serviceUnit
           }
         });
-
     return services.map((service) => getResponseServiceData(service));
   }
 
   public async getAllServicesBusyHours(options?: ServicesWorkingHoursOptions) {
     const periodParams = options?.period?.split('-');
-
     const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
     const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
-
     const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
-
     const employees = await this.prisma.employee.findMany({
       where: {
         services: { some: { id: { in: options?.serviceIds } } }
@@ -81,10 +73,8 @@ export class ServiceService {
         }
       }
     });
-
     const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
       getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
-
     return {
       employees: employeesWithWorkingHours,
       busyHours: timeslotsIntersection(flattenedEmployeeVisitParts)

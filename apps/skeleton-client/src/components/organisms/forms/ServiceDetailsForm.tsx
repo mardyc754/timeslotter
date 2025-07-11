@@ -1,0 +1,195 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { FormProvider } from 'react-hook-form';
+import { useShallow } from 'zustand/react/shallow';
+
+import { type Service } from '@/schemas/api/services';
+
+import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
+
+import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
+import { useServiceDetailsForm } from '@/hooks/orderServiceForm/useServiceDetailsForm';
+import { useServicesBusyHours } from '@/hooks/orderServiceForm/useServicesBusyHours';
+
+import { Textfield } from '@/components/molecules/form-fields';
+
+import { extractYearAndMonthFromDateToString } from '@timeslotter/date-utils';
+
+import {
+  CalendarWithHours,
+  NumericInputMultiSelect,
+  RadioGroup,
+  StepButtons
+} from '../form-fields';
+
+interface ServiceDetailsFormProps {
+  data: Service;
+}
+
+const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
+  const {
+    unit,
+    id,
+    name
+    // detergentsCost
+  } = data;
+  const { onChangeStep, returnToHomePage } = useOrderServiceFormNavigation();
+
+  const [period, setPeriod] = useState<string | undefined>(undefined);
+
+  const {
+    methods,
+    errors,
+    frequencyData,
+    secondaryServicesWithUnit,
+    orderedServicesIds,
+    onSubmit
+  } = useServiceDetailsForm({
+    data,
+    submitHandler: () => onChangeStep(2)
+  });
+
+  const {
+    // onChangeDetergentsCost,
+    onChangeServiceNumberOfUnits,
+    onChangeFrequency,
+    onChangeStartDate,
+    onChangeHourDate,
+    setAvailableEmployees,
+    getAvailableEmployeesForService,
+    isReservationAvailable,
+    frequencyDisplayData,
+    duration,
+    startDate
+  } = useOrderServiceFormStore(
+    useShallow((state) => ({
+      // onChangeDetergentsCost: state.onChangeDetergentsCost,
+      onChangeServiceNumberOfUnits: state.onChangeServiceNumberOfUnits,
+      onChangeFrequency: state.onChangeFrequency,
+      onChangeStartDate: state.onChangeStartDate,
+      onChangeHourDate: state.onChangeHourDate,
+      setAvailableEmployees: state.setAvailableEmployees,
+      getAvailableEmployeesForService: state.getAvailableEmployeesForService,
+      frequencyDisplayData: state.frequencyDisplayData,
+      duration: state.durationInMinutes,
+      startDate: state.startDate,
+      isReservationAvailable: state.isReservationAvailable
+    }))
+  );
+
+  useEffect(() => {
+    if (startDate) {
+      setPeriod(extractYearAndMonthFromDateToString(startDate));
+    }
+  }, [startDate]);
+
+  // in order to call the query more frequently,
+  // we can either disable cache for this query
+  // or provide a "day" query param
+  const { busyHoursData } = useServicesBusyHours({
+    serviceIds:
+      orderedServicesIds.length > 0
+        ? Array.from(new Set([id, ...orderedServicesIds]))
+        : [id],
+    period,
+    frequency: frequencyDisplayData?.value
+  });
+
+  useEffect(() => {
+    if (busyHoursData) {
+      setAvailableEmployees([...busyHoursData?.employees]);
+    }
+  }, [busyHoursData, setAvailableEmployees]);
+
+  const mainSlot = unit ? (
+    <Textfield
+      type="number"
+      min={0}
+      max={500}
+      step={1}
+      name="numberOfUnits"
+      label={unit.fullName}
+      errorLabel={errors.numberOfUnits?.message}
+      onChange={(value: string) =>
+        onChangeServiceNumberOfUnits(
+          parseInt(value),
+          true,
+          { id, name, unit },
+          secondaryServicesWithUnit.length
+        )
+      }
+    />
+  ) : secondaryServicesWithUnit.length > 0 ? (
+    <NumericInputMultiSelect
+      title="Select services"
+      defaultValues={methods.watch('extraServices')}
+      name="extraServices"
+      data={secondaryServicesWithUnit}
+      onChangeNumberOfUnits={onChangeServiceNumberOfUnits}
+    />
+  ) : null;
+
+  return (
+    <FormProvider {...methods}>
+      <form onSubmit={onSubmit}>
+        <div className="flex flex-col items-stretch space-y-4 py-16">
+          {mainSlot}
+          {frequencyData.length > 1 && (
+            <RadioGroup
+              name="frequency"
+              label="Visit frequency"
+              defaultValue={methods.watch('frequency')}
+              optionList={frequencyData}
+              onChange={onChangeFrequency}
+              errorLabel={errors.frequency?.message}
+            />
+          )}
+          {/* {detergentsCost && detergentsCost > 0 && (
+            <FormCheckbox
+              name="includeDetergents"
+              label="Detergents"
+              caption={`Include detergents (+${detergentsCost} PLN)`}
+              onChange={(newValue: boolean) =>
+                onChangeDetergentsCost(
+                  newValue ? detergentsCost : -detergentsCost
+                )
+              }
+            />
+          )} */}
+          <CalendarWithHours
+            calendarInputName="startDate"
+            hourInputName="hourDate"
+            label="Visit start date"
+            onChangeDate={onChangeStartDate}
+            onChangeHour={onChangeHourDate}
+            dateErrorLabel={errors.startDate?.message}
+            hourErrorLabel={errors.hourDate?.message}
+            busyHours={busyHoursData?.busyHours ?? []}
+            currentDuration={duration}
+            direction="column"
+            disableHourSelection={!busyHoursData?.employees.length}
+          />
+          {secondaryServicesWithUnit.length > 0 && unit && (
+            <NumericInputMultiSelect
+              title="Extra services"
+              defaultValues={methods.watch('extraServices')}
+              name="extraServices"
+              data={secondaryServicesWithUnit}
+              onChangeNumberOfUnits={onChangeServiceNumberOfUnits}
+              serviceAvailabilityGetter={getAvailableEmployeesForService}
+            />
+          )}
+        </div>
+        <StepButtons
+          submitErrorLabel={errors.totalCost?.message}
+          currentStep={1}
+          onDecreaseStep={returnToHomePage}
+          submitButtonDisabled={!isReservationAvailable}
+        />
+      </form>
+    </FormProvider>
+  );
+};
+
+export default ServiceDetailsForm;

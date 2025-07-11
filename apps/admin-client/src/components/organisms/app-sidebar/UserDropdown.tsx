@@ -3,6 +3,8 @@
 import { BadgeCheck, ChevronsUpDown, LogOut } from 'lucide-react';
 import { useMemo } from 'react';
 
+import { AdminUser } from '@/schemas/api/auth';
+
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useLogout } from '@/hooks/auth/useLogout';
 
@@ -25,17 +27,20 @@ import {
 
 import { getUserFullName } from '@/utils/userUtils';
 
-export function UserDropdown() {
+type UserDropdownProps = {
+  userData: AdminUser;
+};
+
+export function UserDropdown({ userData }: UserDropdownProps) {
   const { isMobile } = useSidebar();
-  const { currentUser } = useAuth();
   const { logout } = useLogout();
 
   // TODO: temporary - when avatar is implemented, remove the useMemo below
   const user = useMemo(() => {
-    return currentUser
+    return userData
       ? {
-          fullName: getUserFullName(currentUser) ?? '',
-          email: currentUser.email,
+          fullName: getUserFullName(userData) ?? '',
+          email: userData.email,
           avatar: ''
         }
       : {
@@ -43,7 +48,7 @@ export function UserDropdown() {
           email: '',
           avatar: ''
         };
-  }, [currentUser]);
+  }, [userData]);
 
   return (
     <SidebarMenu>

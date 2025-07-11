@@ -5,15 +5,16 @@ import toast from 'react-hot-toast';
 
 import { company } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { deleteStripeGatewayConfig } from '@/api/payment';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { BackendBasicErrorData } from '@/schemas/common';
 import { DeletePaymentGatewayConfigData } from '@/schemas/forms/payment';
 
 type StripeGatewayFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 export const usePaymentGatewayFormReset = ({
@@ -25,7 +26,10 @@ export const usePaymentGatewayFormReset = ({
     DeletePaymentGatewayConfigData,
     ResponseError<BackendBasicErrorData>
   >({
-    mutationFn: () => deleteStripeGatewayConfig(companyData.id),
+    mutationFn: () =>
+      clientRequestHandler({
+        'x-tenant-id': companyData.subdomain // needed for connecting services to Stripe
+      }).handle(deleteStripeGatewayConfig(companyData.id)),
     onSuccess: () => {
       return toast.promise(
         (async () => {

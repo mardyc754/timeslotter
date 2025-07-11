@@ -6,10 +6,11 @@ import toast from 'react-hot-toast';
 
 import { company } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeStripeGatewayConfig } from '@/api/payment';
 
-import { Company } from '@/schemas/api/company';
+import { FullCompany } from '@/schemas/api/company';
 import { BackendBasicErrorData } from '@/schemas/common';
 import {
   PaymentGatewayConfigData,
@@ -17,7 +18,7 @@ import {
 } from '@/schemas/forms/payment';
 
 type StripeGatewayFormProps = {
-  companyData: Company;
+  companyData: FullCompany;
 };
 
 export const usePaymentGatewayFormSubmit = ({
@@ -32,15 +33,15 @@ export const usePaymentGatewayFormSubmit = ({
     resolver: paymentGatewayConfigResolver
   });
 
-  const { handleSubmit } = methods;
-
   const mutation = useMutation<
     PaymentGatewayConfigData,
     ResponseError<BackendBasicErrorData>,
     PaymentGatewayConfigData
   >({
     mutationFn: (data: PaymentGatewayConfigData) =>
-      changeStripeGatewayConfig(companyData.id, data),
+      clientRequestHandler({
+        'x-tenant-id': companyData.subdomain // needed for connecting services to Stripe
+      }).handle(changeStripeGatewayConfig(companyData.id, data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {
@@ -62,7 +63,7 @@ export const usePaymentGatewayFormSubmit = ({
 
   return {
     methods,
-    onSubmit: handleSubmit((data, e) => {
+    onSubmit: methods.handleSubmit((data, e) => {
       e?.preventDefault();
       mutation.mutate(data);
     })

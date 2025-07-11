@@ -1,9 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { type Employee, Status, VisitPart } from '@prisma/client';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import { omit, without } from 'lodash';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   employeeData,
   includeServiceVisitPartsAndReservation,
@@ -32,7 +32,7 @@ type EmployeeReservationQueryOptions = {
 
 @Injectable()
 export class AdminEmployeeService {
-  constructor(private prisma: PrismaService) {}
+  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
   public async getEmployeeById(id: Employee['id']) {
     const employee = await this.prisma.employee.findUnique({

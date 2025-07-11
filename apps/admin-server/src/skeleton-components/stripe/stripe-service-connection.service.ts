@@ -17,12 +17,9 @@ export class StripeServiceConnectionService {
     private readonly apiService: ApiService
   ) {}
 
-  async connectAllServicesToGatewayConfig(
-    companyId: Company['id'],
-    headers?: Record<string, string>
-  ) {
+  async connectAllServicesToGatewayConfig(headers?: Record<string, string>) {
     const { data: services } = await this.apiService.put(
-      `stripe-service-connection/${companyId}/connect`,
+      `stripe-service-connection/connect`,
       undefined,
       headers
     );
@@ -30,11 +27,10 @@ export class StripeServiceConnectionService {
   }
 
   async disconnectAllServicesFromGatewayConfig(
-    companyId: Company['id'],
     headers?: Record<string, string>
   ) {
     const { data: services } = await this.apiService.put(
-      `stripe-service-connection/${companyId}/disconnect`,
+      `stripe-service-connection/disconnect`,
       undefined,
       headers
     );
@@ -50,7 +46,7 @@ export class StripeServiceConnectionService {
       async (tx) => {
         await this.apiService
           .put(
-            `stripe-service-connection/${companyId}`,
+            `stripe-service-connection`,
             {
               data: {
                 stripeSecretKey: data.stripeSecretKey

@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule, JwtService } from '@nestjs/jwt';
 
+export const ADMIN_JWT = 'ADMIN_JWT';
+
 @Module({
   imports: [
     JwtModule.registerAsync({
@@ -14,10 +16,10 @@ import { JwtModule, JwtService } from '@nestjs/jwt';
   ],
   providers: [
     {
-      provide: 'ADMIN_JWT',
+      provide: ADMIN_JWT,
       useExisting: JwtService
     }
   ],
-  exports: ['ADMIN_JWT']
+  exports: [ADMIN_JWT]
 })
 export class AdminJwtModule {}

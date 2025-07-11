@@ -3,21 +3,21 @@ import toast from 'react-hot-toast';
 
 import { smsNotificationEvent } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsNotificationConfig } from '@/api/smsNotification';
 
-import { Company } from '@/schemas/api/company';
 import { NotificationEvent } from '@/schemas/api/emailNotification';
 import { BackendBasicErrorData } from '@/schemas/common';
 import { SmsNotificationData } from '@/schemas/forms/sms';
 
 type ChangeSmsNotificationMutationOptions = {
-  companyId: Company['id'];
+  tenantId: string;
   notificationEventId: NotificationEvent['id'];
 };
 
 export const useChangeSmsNotificationMutation = ({
-  companyId,
+  tenantId,
   notificationEventId
 }: ChangeSmsNotificationMutationOptions) => {
   const queryClient = useQueryClient();
@@ -28,12 +28,14 @@ export const useChangeSmsNotificationMutation = ({
     SmsNotificationData
   >({
     mutationFn: (data: SmsNotificationData) =>
-      changeSmsNotificationConfig(companyId, notificationEventId, data),
+      clientRequestHandler({
+        'x-tenant-id': tenantId
+      }).handle(changeSmsNotificationConfig(notificationEventId, data)),
     onSuccess: () => {
       return toast.promise(
         (async () => {
           await queryClient.invalidateQueries({
-            queryKey: smsNotificationEvent.find(companyId, notificationEventId)
+            queryKey: smsNotificationEvent.find(tenantId, notificationEventId)
           });
           // router.refresh();
         })(),

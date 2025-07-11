@@ -11,42 +11,40 @@ import {
 import { basicError } from '@/schemas/common';
 import { busyHoursData } from '@/schemas/forms/orderService';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 import type {
   AllServicesQueryOptions,
   ServiceBusyHoursQueryOptions
 } from './types';
 
-export const getAllServices = async (options?: AllServicesQueryOptions) => {
+export const getAllServices = (options?: AllServicesQueryOptions) => {
   const primaryOnly = options?.primaryOnly ?? false;
 
-  return await handleFetchingData({
+  return {
     path: `/services`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: primaryOnly
       ? (primaryServices as ZodType<PrimaryService[]>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
     params: options
-  });
+  };
 };
 
-export const getServiceById = async (id: string) => {
-  return await handleFetchingData({
+export const getServiceById = (id: Service['id']) => {
+  return {
     path: `/services/${id}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: service as ZodType<Service>,
     errorSchema: basicError,
     params: {
       includeSecondaryServices: true,
       includefrequencies: true
     }
-  });
+  };
 };
 
-export const getServicesBusyHours = async (
-  params?: ServiceBusyHoursQueryOptions
-) => {
+export const getServicesBusyHours = (params?: ServiceBusyHoursQueryOptions) => {
   let parsedParams: Stringified<ServiceBusyHoursQueryOptions> | undefined =
     undefined;
 
@@ -58,11 +56,11 @@ export const getServicesBusyHours = async (
     };
   }
 
-  return await handleFetchingData({
+  return {
     path: `/services/busy-hours`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: busyHoursData,
     errorSchema: basicError,
     params: parsedParams
-  });
+  };
 };

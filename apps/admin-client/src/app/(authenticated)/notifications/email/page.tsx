@@ -1,13 +1,15 @@
-import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-import { fetchCompanyData } from '@/server/prefetchCompanyData';
-
-import { redirectIfUnauthenticated } from '@/hooks/auth/redirectIfUnauthenticated';
+import { getCurrentUserAndCompanySsr } from '@/server/company';
+import { getAllNotificationEventsSsr } from '@/server/notificationEvent';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
-import { EmailNotificationEventsCard } from '@/components/organisms/forms/EmailNotificationEventsCard';
+import { EmailNotificationAccordion } from '@/components/organisms/accordions/EmailNotificationEventAccordion';
 import { EmailServerForm } from '@/components/organisms/forms/EmailServerForm';
+import { NotificationEventsCard } from '@/components/organisms/forms/NotificationEventsCard';
+
+import { isAdminUser } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Configure Email Notifications | Timeslotter',
@@ -15,22 +17,30 @@ export const metadata: Metadata = {
 };
 
 const EmailSettingsForm = async () => {
-  const { dehydratedState, companyData } = await fetchCompanyData(1); // TODO: Hardcoded ID for now, make it dynamic
+  const { userData, companyData } = await getCurrentUserAndCompanySsr();
 
-  // eslint-disable-next-line no-undef
-  await redirectIfUnauthenticated();
+  if (!isAdminUser(userData)) {
+    return redirect('/sign-in');
+  }
 
-  // if (!isAdminUser(userData)) {
-  //   return redirect('/sign-in');
-  // }
+  const tenantId = companyData?.subdomain;
+
+  if (!tenantId) {
+    return redirect('/');
+  }
+
+  const notificationEvents = await getAllNotificationEventsSsr(tenantId);
 
   return (
-    <HydrationBoundary state={dehydratedState}>
-      <WrapperWithHeading title="Email notifications">
-        <EmailServerForm companyData={companyData} />
-        <EmailNotificationEventsCard />
-      </WrapperWithHeading>
-    </HydrationBoundary>
+    <WrapperWithHeading title="Email notifications">
+      <EmailServerForm companyData={companyData} />
+      <NotificationEventsCard
+        title="Configure Email Notification Events"
+        accordionComponent={EmailNotificationAccordion}
+        data={notificationEvents ?? []}
+        companyData={companyData}
+      />
+    </WrapperWithHeading>
   );
 };
 

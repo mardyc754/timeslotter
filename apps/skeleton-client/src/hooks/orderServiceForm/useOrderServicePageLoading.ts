@@ -16,11 +16,11 @@ export const useOrderServicePageLoading = ({
 }: UseOrderServicePageLoadingProps) => {
   const [serviceIdChecked, setServiceIdChecked] = useState(false);
 
-  const { initializeWithNewServiceId, onChangeCleaningFrequency } =
+  const { initializeWithNewServiceId, onChangeFrequency } =
     useOrderServiceFormStore(
       useShallow((state) => ({
         initializeWithNewServiceId: state.initializeWithNewServiceId,
-        onChangeCleaningFrequency: state.onChangeCleaningFrequency
+        onChangeFrequency: state.onChangeFrequency
       }))
     );
 
@@ -33,9 +33,9 @@ export const useOrderServicePageLoading = ({
 
   useEffect(() => {
     if (data?.frequencies?.length == 1 && currentStep === 1) {
-      onChangeCleaningFrequency(data.frequencies[0]!.value, data.frequencies);
+      onChangeFrequency(data.frequencies[0]!.value, data.frequencies);
     }
-  }, [data?.frequencies, onChangeCleaningFrequency, currentStep]);
+  }, [data?.frequencies, onChangeFrequency, currentStep]);
 
   return { serviceIdChecked };
 };

@@ -10,60 +10,57 @@ import {
 } from '@/schemas/api/reservation';
 import { basicError } from '@/schemas/common';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 
-export const getVisitById = async (id: VisitPart['id']) => {
-  return await handleFetchingData({
+export const getVisitById = (id: VisitPart['id']) => {
+  return {
     path: `/visits/${id}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema:
       visitSchemaWithEmployees as unknown as ZodType<VisitWithEmployees>,
     errorSchema: basicError,
     params: { includeEmployee: true }
-  });
+  };
 };
 
-export const changeVisitData = async (
-  visitId: Visit['id'],
-  newStartDate: string
-) => {
-  return await handleFetchingData({
+export const changeVisitData = (visitId: Visit['id'], newStartDate: string) => {
+  return {
     path: `/visits/${visitId}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema:
       visitSchemaWithEmployees as unknown as ZodType<VisitWithEmployees>,
     errorSchema: basicError,
     data: { startDate: newStartDate }
-  });
+  };
 };
 
-export const cancelVisit = async (visitId: Visit['id']) => {
-  return await handleFetchingData({
+export const cancelVisit = (visitId: Visit['id']) => {
+  return {
     path: `/visits/${visitId}/cancel`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema:
       visitSchemaWithEmployees as unknown as ZodType<VisitWithEmployees>,
     errorSchema: basicError
-  });
+  };
 };
 
-export const getVisitPartById = async (id: VisitPart['id']) => {
-  return await handleFetchingData({
+export const getVisitPartById = (id: VisitPart['id']) => {
+  return {
     path: `/visit-parts/${id}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema:
       visitPartWithVisitData as unknown as ZodType<VisitPartWithVisitData>,
     errorSchema: basicError,
     params: { includeEmployee: true }
-  });
+  };
 };
 
-export const cancelVisitPart = async (visitId: VisitPart['id']) => {
-  return await handleFetchingData({
+export const cancelVisitPart = (visitId: VisitPart['id']) => {
+  return {
     path: `/visit-parts/${visitId}/cancel`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema:
       visitPartWithVisitData as unknown as ZodType<VisitPartWithVisitData>,
     errorSchema: basicError
-  });
+  };
 };

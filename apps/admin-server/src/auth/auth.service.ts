@@ -5,7 +5,7 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { Manager } from '@prisma/admin-client';
+import { Company, Manager } from '@prisma/admin-client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
 import * as bcrypt from 'bcrypt';
 import { CookieOptions, Request, Response } from 'express';
@@ -24,7 +24,11 @@ export class AuthService {
     private prismaService: PrismaService
   ) {}
 
-  private signToken(user: Manager, role: UserRole, res: Response) {
+  private signToken(
+    user: Manager & { company: Company },
+    role: UserRole,
+    res: Response
+  ) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { password, ...userData } = user;
     const encodedUser = this.jwtService.sign({ ...userData, role });
@@ -40,10 +44,11 @@ export class AuthService {
     res.cookie(
       'adminAuthToken',
       this.jwtService.sign({
-        userId: user.id,
+        id: user.id,
         email: user.email,
         role,
-        companyId: user.companyId
+        companyId: user.companyId,
+        subdomain: user.company?.subdomain
       }),
       cookieOptions
     );
@@ -72,7 +77,7 @@ export class AuthService {
 
     role = UserRole.ADMIN;
 
-    return this.signToken(user as Manager, role, res);
+    return this.signToken(user as Manager & { company: Company }, role, res);
   }
 
   async localSignIn(data: LoginData, res: Response) {
@@ -80,7 +85,10 @@ export class AuthService {
     const role = UserRole.ADMIN;
 
     const user = await this.prismaService.manager.findUnique({
-      where: { email }
+      where: { email },
+      include: {
+        company: true
+      }
     });
 
     if (!user || !user.password) {
@@ -99,7 +107,7 @@ export class AuthService {
       });
     }
 
-    this.signToken(user, role, res);
+    this.signToken(user as Manager & { company: Company }, role, res);
 
     return {
       message: 'Logged in successfully',
@@ -136,7 +144,6 @@ export class AuthService {
         email,
         firstName,
         lastName,
-        companyId: 1, // TODO: remove hardcoded companyId
         password: hashedPassword
       }
     });
@@ -164,10 +171,17 @@ export class AuthService {
       req.cookies.adminAuthToken
     ) as JwtPayload;
 
-    const { userId, role } = decoded;
+    const { id: userId, role } = decoded;
 
     const user = await this.prismaService.manager.findUnique({
-      where: { id: userId }
+      where: { id: userId },
+      include: {
+        company: {
+          include: {
+            bookingRules: true
+          }
+        }
+      }
     });
 
     if (!user) {
@@ -176,7 +190,7 @@ export class AuthService {
       });
     }
 
-    const { id, email, firstName, lastName, phone } = user;
+    const { id, email, firstName, lastName, phone, company } = user;
 
     return {
       id,
@@ -184,7 +198,17 @@ export class AuthService {
       firstName,
       lastName,
       phone,
-      role
+      role,
+      // company: {
+      //   id: company?.id || 0,
+      //   name: company?.name || '',
+      //   phone: company?.phone || '',
+      //   email: company?.email || '',
+      //   homepageMainTitle: company?.homepageMainTitle || '',
+      //   homepageSubTitle: company?.homepageSubTitle || '',
+      //   bookingRules: company?.bookingRules || null
+      // }
+      company
     };
   }
 
@@ -193,12 +217,12 @@ export class AuthService {
       req.cookies.adminAuthToken
     ) as JwtPayload;
 
-    const { userId, role } = decoded;
+    const { id, role } = decoded;
 
     const { firstName, lastName, phone } = data;
 
     const user = await this.prismaService.manager.update({
-      where: { id: userId },
+      where: { id },
       data: {
         firstName,
         lastName,

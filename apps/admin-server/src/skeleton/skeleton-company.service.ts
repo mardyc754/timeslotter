@@ -1,5 +1,9 @@
-import { Injectable } from '@nestjs/common';
-import { Company, Manager } from '@prisma/admin-client';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
+import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
 
@@ -9,7 +13,25 @@ import { includeFullCompanyDetails } from '@/queries/serviceQuery';
 export class SkeletonCompanyService {
   constructor(private prisma: PrismaService) {}
 
-  public async getCompanyById(id: Company['id']) {
+  public async getCompanyById(id: Company['id'], includeManagers = false) {
+    if (includeManagers) {
+      return await this.prisma.company.findUnique({
+        where: { id },
+        include: {
+          emailServerConfig: true,
+          smsGatewayConfig: true,
+          bookingRules: true,
+          stripeGatewayConfig: true,
+          managers: {
+            select: {
+              id: true,
+              email: true
+            }
+          }
+        }
+      });
+    }
+
     return await this.prisma.company.findUnique({
       where: { id },
       ...includeFullCompanyDetails
@@ -21,5 +43,49 @@ export class SkeletonCompanyService {
       where: { managers: { some: { id: userId } } },
       ...includeFullCompanyDetails
     });
+  }
+
+  public async getCompanyBySubdomain(subdomain: Company['subdomain']) {
+    return await this.prisma.company.findUnique({
+      where: { subdomain },
+      ...includeFullCompanyDetails
+    });
+  }
+
+  public async getDatabaseUrl(subdomain: Company['subdomain']) {
+    const result = await this.prisma.company.findFirst({
+      where: { subdomain },
+      select: { id: true, databaseConfig: { select: { databaseUrl: true } } }
+    });
+
+    if (!result) {
+      throw new NotFoundException(
+        `Company with subdomain ${subdomain} not found`
+      );
+    }
+
+    if (!result.databaseConfig?.databaseUrl) {
+      throw new BadRequestException(
+        `Database URL for company with subdomain ${subdomain} not found`
+      );
+    }
+
+    return {
+      id: result.id,
+      databaseUrl: result.databaseConfig.databaseUrl
+    };
+  }
+
+  public async getDatabaseUrlById(id: DatabaseConfig['id']) {
+    const result = await this.prisma.databaseConfig.findUnique({
+      where: { id },
+      select: { id: true, databaseUrl: true }
+    });
+
+    if (!result) {
+      throw new NotFoundException(`DatabaseConfig with id ${id} not found`);
+    }
+
+    return result;
   }
 }

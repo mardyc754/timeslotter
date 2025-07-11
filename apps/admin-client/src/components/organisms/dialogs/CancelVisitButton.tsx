@@ -11,7 +11,10 @@ import toast from 'react-hot-toast';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelVisit } from '@/api/visit';
+
+import { Visit } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
@@ -33,7 +36,10 @@ const CancelVisitButton = (
   const visitStartDate = visitData?.visitParts[0]!.startDate;
 
   const mutation = useMutation({
-    mutationFn: cancelVisit,
+    mutationFn: (visitId: Visit['id']) =>
+      clientRequestHandler({
+        'x-tenant-id': currentUser?.company?.subdomain ?? null
+      }).handle(cancelVisit(visitId)),
     onSuccess: () => {
       if (!visitData) {
         return null;

@@ -21,24 +21,28 @@ export const basicService = z.object({
   detergentsCost: decimalToFloat.nullish()
 });
 
-export const service = basicService.merge(
-  z.object({
-    frequencies: z
-      .array(z.object({ value: z.nativeEnum(Frequency), name: z.string() }))
-      .optional(),
-    isPrimary: z.boolean(),
-    secondaryServices: z.array(basicService).optional(),
-    primaryServices: z.array(basicService).optional()
-  })
-);
+export const primaryBasicService = basicService.extend({
+  isPrimary: z.literal(true)
+});
+
+export const secondaryBasicService = basicService.extend({
+  isPrimary: z.literal(false)
+});
+
+export const service = basicService.extend({
+  frequencies: z
+    .array(z.object({ value: z.nativeEnum(Frequency), name: z.string() }))
+    .optional(),
+  isPrimary: z.boolean(),
+  secondaryServices: z.array(primaryBasicService).optional(),
+  primaryServices: z.array(secondaryBasicService).optional()
+});
+
+export const primaryService = service.extend({
+  isPrimary: z.literal(true)
+});
 
 export const services = z.array(service);
-
-export const primaryService = service.merge(
-  z.object({
-    isPrimary: z.literal(true)
-  })
-);
 
 export const orderedVisitPart = z.object({
   employeeId: z.number().int().optional(),
@@ -62,7 +66,7 @@ export const serviceForVisitPart = z
   })
   .merge(basicService);
 
-export const primaryServices = z.array(primaryService);
+export const primaryServices = z.array(primaryBasicService);
 
 export const timeInterval = z.object({
   startDate: z.string().datetime(),

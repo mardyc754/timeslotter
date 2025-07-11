@@ -32,3 +32,17 @@ export function parseCompanyData(company: FullCompany) {
       : null
   };
 }
+
+export function getEssentialCompanyData(company: FullCompany) {
+  return {
+    id: company.id,
+    name: company.name,
+    phone: company.phone,
+    subdomain: company.subdomain,
+    email: company.email,
+    bookingRules: company.bookingRules,
+    homepageMainTitle: company.homepageMainTitle,
+    homepageSubTitle: company.homepageSubTitle,
+    hasPaymentGateway: !!company.stripeGatewayConfig
+  };
+}

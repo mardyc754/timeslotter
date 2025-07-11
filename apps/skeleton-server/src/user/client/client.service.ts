@@ -1,10 +1,10 @@
-import { Injectable } from '@nestjs/common';
-import { AuthType, Client, Status } from '@prisma/client';
+import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { Inject, Injectable } from '@nestjs/common';
+import { AuthType, Client, PrismaClient, Status } from '@prisma/client';
 import type { SetOptional } from 'type-fest';
 
 import { prismaExclude } from '@/lib/prismaExclude';
 
-import { PrismaService } from '@/common/prisma.service';
 import {
   reservationWithGivenStatuses,
   serviceInclude,
@@ -19,7 +19,7 @@ import { flattenNestedReservationServices } from '@/utils/visits';
 
 @Injectable()
 export class ClientService {
-  constructor(private prisma: PrismaService) {}
+  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
   public async createClient(data: SetOptional<RegisterData, 'password'>) {
     {
@@ -117,6 +117,7 @@ export class ClientService {
       });
 
       return updatedClient;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (err) {
       return null;
     }

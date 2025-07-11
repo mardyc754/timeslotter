@@ -53,7 +53,6 @@ export class PaymentGatewayService {
 
     // connect all company services to the stripe gateway config
     await this.stripeServiceConnectionService.connectAllServicesToGatewayConfig(
-      id,
       headers
     );
 
@@ -102,6 +101,7 @@ export class PaymentGatewayService {
         companyId: id
       }
     });
+
     if (!gatewayConfig) {
       return {
         stripePublishableKey: null,
@@ -112,7 +112,6 @@ export class PaymentGatewayService {
 
     // disconnect all company services from the stripe gateway config
     await this.stripeServiceConnectionService.disconnectAllServicesFromGatewayConfig(
-      id,
       headers
     );
 

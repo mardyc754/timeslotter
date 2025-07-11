@@ -16,50 +16,40 @@ import {
 } from '@/schemas/forms/admin';
 import { busyHoursData } from '@/schemas/forms/orderService';
 
-import { handleFetchingData } from './handleFetchingData';
+import { RequestMethod } from './core/constants';
 import type {
   AllServicesQueryOptions,
   ServiceBusyHoursQueryOptions
 } from './types';
 
-export const getAllServices = async (
-  options?: AllServicesQueryOptions,
-  headers?: Record<string, string | null>
-) => {
+export const getAllServices = (options?: AllServicesQueryOptions) => {
   const primaryOnly = options?.primaryOnly ?? false;
 
-  return await handleFetchingData({
+  return {
     path: `/services`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: primaryOnly
       ? (primaryServices as ZodType<PrimaryService[]>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
-    params: options,
-    headers
-  });
+    params: options
+  };
 };
 
-export const getServiceById = async (
-  id: Service['id'],
-  headers?: Record<string, string | null>
-) => {
-  return await handleFetchingData({
+export const getServiceById = (id: Service['id']) => {
+  return {
     path: `/services/${id}`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: service as ZodType<Service>,
     errorSchema: basicError,
     params: {
       includeSecondaryServices: true,
       includeCleaningFrequencies: true
-    },
-    headers
-  });
+    }
+  };
 };
 
-export const getServicesBusyHours = async (
-  params?: ServiceBusyHoursQueryOptions
-) => {
+export const getServicesBusyHours = (params?: ServiceBusyHoursQueryOptions) => {
   let parsedParams: Stringified<ServiceBusyHoursQueryOptions> | undefined =
     undefined;
 
@@ -71,16 +61,16 @@ export const getServicesBusyHours = async (
     };
   }
 
-  return await handleFetchingData({
+  return {
     path: `/services/busy-hours`,
-    method: 'get',
+    method: RequestMethod.GET,
     successSchema: busyHoursData,
     errorSchema: basicError,
     params: parsedParams
-  });
+  };
 };
 
-export const changeServiceData = async (
+export const changeServiceData = (
   id: Service['id'],
   data: ChangeServiceData
 ) => {
@@ -88,9 +78,9 @@ export const changeServiceData = async (
     ...(data.secondaryServices?.primaryServices ?? []),
     ...(data.secondaryServices?.secondaryServices ?? [])
   ];
-  return await handleFetchingData({
+  return {
     path: `/services/${id}`,
-    method: 'put',
+    method: RequestMethod.PUT,
     successSchema: service as ZodType<Service>,
     errorSchema: createServiceErrorSchema,
     data: {
@@ -107,17 +97,17 @@ export const changeServiceData = async (
           ? secondaryServices
           : undefined
     }
-  });
+  };
 };
 
-export const createService = async (data: CreateServiceData) => {
+export const createService = (data: CreateServiceData) => {
   const secondaryServices = Object.entries(data.secondaryServices).filter(
     ([_, value]) => value
   );
 
-  return await handleFetchingData({
+  return {
     path: '/services',
-    method: 'post',
+    method: RequestMethod.POST,
     successSchema: service as ZodType<Service>,
     errorSchema: createServiceErrorSchema,
     data: {
@@ -127,5 +117,5 @@ export const createService = async (data: CreateServiceData) => {
           ? secondaryServices.map(([key]) => parseInt(key))
           : undefined
     }
-  });
+  };
 };

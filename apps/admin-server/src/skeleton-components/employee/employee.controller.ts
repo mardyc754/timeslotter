@@ -29,8 +29,11 @@ export class EmployeeController {
   constructor(private employeeService: EmployeeService) {}
 
   @Get()
-  async getAllEmployees(@Headers() headers: Record<string, string>) {
-    return await this.employeeService.getAllEmployees(headers);
+  async getAllEmployees(
+    @Param() params: Record<string, string>,
+    @Headers() headers: Record<string, string>
+  ) {
+    return await this.employeeService.getAllEmployees(params, headers);
   }
 
   @Post()

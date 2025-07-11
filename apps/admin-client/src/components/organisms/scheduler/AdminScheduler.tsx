@@ -7,8 +7,8 @@ import { AuthenticatedUser, User } from '@/schemas/api/auth';
 import type { EmployeeWithVisits } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
-import { useEmployeeListWithVisits } from '@/hooks/employee/useEmployeeList';
-import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
+import { useEmployeeListWithVisits } from '@/hooks/employee/queries';
+import { useEmployeeVisits } from '@/hooks/employee/queries';
 
 import { LabeledDropdown } from '@/components/molecules/form-fields';
 import {

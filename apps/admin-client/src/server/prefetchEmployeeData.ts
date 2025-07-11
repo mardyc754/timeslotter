@@ -1,13 +1,16 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
-import { headers } from 'next/headers';
 
 import { employee } from '@/constants/queryKeys';
 
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllEmployees, getEmployeeWithServices } from '@/api/employee';
 
 import type { Employee, EmployeeWithServices } from '@/schemas/api/employee';
 
-export const fetchEmployeeData = async (employeeId: string) => {
+export const fetchEmployeeData = async (
+  tenantId: string,
+  employeeId: string
+) => {
   const queryClient = new QueryClient();
 
   if (!employeeId || isNaN(parseInt(employeeId))) {
@@ -24,7 +27,13 @@ export const fetchEmployeeData = async (employeeId: string) => {
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: employee.findServices(parseInt(employeeId)),
       queryFn: async () => {
-        const res = await getEmployeeWithServices(employeeId);
+        const requestHandler = await ssrRequestHandler({
+          'x-tenant-id': tenantId
+        });
+
+        const res = await requestHandler.handle(
+          getEmployeeWithServices(employeeId)
+        );
 
         return res;
       }
@@ -39,7 +48,10 @@ export const fetchEmployeeData = async (employeeId: string) => {
   };
 };
 
-export const prefetchEmployeeDataForPage = async (employeeId: string) => {
+export const prefetchEmployeeDataForPage = async (
+  tenantId: string,
+  employeeId: string
+) => {
   const queryClient = new QueryClient();
   let employeeData: EmployeeWithServices | undefined;
   let allEmployeesData: Employee[] = [];
@@ -56,9 +68,13 @@ export const prefetchEmployeeDataForPage = async (employeeId: string) => {
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: employee.findServices(parseInt(employeeId)),
       queryFn: async () => {
-        const res = await getEmployeeWithServices(employeeId, {
-          Cookie: (await headers()).get('cookie') || ''
+        const requestHandler = await ssrRequestHandler({
+          'x-tenant-id': tenantId
         });
+
+        const res = await requestHandler.handle(
+          getEmployeeWithServices(employeeId)
+        );
 
         return res;
       }
@@ -71,9 +87,10 @@ export const prefetchEmployeeDataForPage = async (employeeId: string) => {
     allEmployeesData = await queryClient.fetchQuery({
       queryKey: employee.all,
       queryFn: async () => {
-        const res = await getAllEmployees({
-          Cookie: (await headers()).get('cookie') || ''
+        const requestHandler = await ssrRequestHandler({
+          'x-tenant-id': tenantId
         });
+        const res = await requestHandler.handle(getAllEmployees());
 
         return res;
       }

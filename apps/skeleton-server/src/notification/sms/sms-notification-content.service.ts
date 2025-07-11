@@ -1,8 +1,7 @@
+import { TenantService } from '@/tenant/tenant.service';
 import { Injectable } from '@nestjs/common';
 import { displayDateWithHours } from '@timeslotter/date-utils';
 import { ValueOf } from 'type-fest';
-
-import { PrismaService } from '@/common/prisma.service';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from '../events/notification.event';
@@ -20,28 +19,30 @@ import { parseSmsBody } from './notifiers/utils';
 
 @Injectable()
 export class SmsNotificationContentService {
-  constructor(private prismaService: PrismaService) {}
+  constructor(private readonly tenantService: TenantService) {}
 
   private async getSmsData<T extends NotificationEvent>(
     payload: T,
     notificationType: ValueOf<typeof NotificationType>,
     smsParameters?: SmsParameters
   ) {
-    const notificationEvent =
-      await this.prismaService.notificationEvent.findFirst({
-        where: {
-          name: notificationType
-        }
-      });
+    const prisma = await this.tenantService.getPrismaClient(
+      payload.companyData.subdomain
+    );
+
+    const notificationEvent = await prisma.notificationEvent.findFirst({
+      where: {
+        name: notificationType
+      }
+    });
 
     if (!notificationEvent) return null;
 
-    const smsNotificationConfig =
-      await this.prismaService.smsNotification.findUnique({
-        where: {
-          notificationEventId: notificationEvent.id
-        }
-      });
+    const smsNotificationConfig = await prisma.smsNotification.findUnique({
+      where: {
+        notificationEventId: notificationEvent.id
+      }
+    });
 
     if (!smsNotificationConfig) return null;
 

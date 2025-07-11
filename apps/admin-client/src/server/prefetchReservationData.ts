@@ -2,6 +2,7 @@ import { QueryClient, dehydrate } from '@tanstack/react-query';
 
 import { reservation } from '@/constants/queryKeys';
 
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getReservationByName } from '@/api/reservation';
 
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
@@ -23,7 +24,12 @@ export const fetchReservationDetails = async (reservationName: string) => {
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
       queryKey: reservation.byName(reservationName),
       queryFn: async () => {
-        const res = await getReservationByName(reservationName);
+        const requestHandler = await ssrRequestHandler({
+          'x-tenant-id': null // This will be set by the server-side context
+        });
+        const res = await requestHandler.handle(
+          getReservationByName(reservationName)
+        );
 
         return res;
       }

@@ -1,6 +1,16 @@
 /** @type {import("next").NextConfig} */
 const config = {
-  reactStrictMode: true
+  reactStrictMode: true,
+  // your other config...
+  // eslint-disable-next-line @typescript-eslint/require-await
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*', // get everything after /api/
+        destination: `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/:path*` // send it to your API
+      }
+    ];
+  }
 
   /**
    * If you have `experimental: { appDir: true }` set, then you must comment the below `i18n` config
