@@ -5,7 +5,7 @@ import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useReservation } from '@/hooks/reservation/useReservation';
 
-import ReservationDetails from './ReservationDetails';
+import { ReservationDetails } from './ReservationDetails';
 
 type AuthenticatedReservationDetailsProps = {
   reservationData: ReservationWithExtendedVisits;

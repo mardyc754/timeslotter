@@ -1,4 +1,4 @@
-import { RegularLink } from '@/components/atoms/links';
+import { RegularLink } from '@/components/atoms/links/RegularLink';
 import { FormPageTemplate } from '@/components/template/FormPageTemplate';
 
 const SignInLayout = ({ children }: { children: React.ReactNode }) => {

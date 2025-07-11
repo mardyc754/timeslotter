@@ -1,8 +1,8 @@
-import React, { type ButtonHTMLAttributes } from 'react';
+import React from 'react';
 
-import Button, { type ButtonProps } from '@/components/atoms/buttons/Button';
+import { Button, type ButtonProps } from '@/components/atoms/buttons/Button';
 
-const SubmitButton = ({ name, ...props }: ButtonProps) => {
+export const SubmitButton = ({ name, ...props }: ButtonProps) => {
   return (
     <Button
       {...props}
@@ -13,5 +13,3 @@ const SubmitButton = ({ name, ...props }: ButtonProps) => {
     </Button>
   );
 };
-
-export default SubmitButton;

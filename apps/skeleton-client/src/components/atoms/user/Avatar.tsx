@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 type AvatarProps = {
   size?: 'small' | 'medium' | 'large';
 };
-const Avatar = ({ size = 'small' }: AvatarProps) => {
+export const Avatar = ({ size = 'small' }: AvatarProps) => {
   const sizeMap = new Map([
     ['small', { wrapperClasses: 'h-12 w-12', iconClasses: 'text-2xl' }],
     ['medium', { wrapperClasses: 'h-24 w-24', iconClasses: 'text-5xl' }],
@@ -24,5 +24,3 @@ const Avatar = ({ size = 'small' }: AvatarProps) => {
     </div>
   );
 };
-
-export default Avatar;

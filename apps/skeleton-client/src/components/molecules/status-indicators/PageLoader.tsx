@@ -1,4 +1,4 @@
-import { Spinner } from '@/components/molecules/status-indicators';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 
 type QueryLoaderProps = {
   isSuccess: boolean;
@@ -6,7 +6,7 @@ type QueryLoaderProps = {
 };
 
 // TODO: maybe the content of this file can be moved to app/loading.tsx?
-const PageLoader = ({ isSuccess, children }: QueryLoaderProps) => {
+export const PageLoader = ({ isSuccess, children }: QueryLoaderProps) => {
   return isSuccess ? (
     children()
   ) : (
@@ -17,5 +17,3 @@ const PageLoader = ({ isSuccess, children }: QueryLoaderProps) => {
     />
   );
 };
-
-export default PageLoader;

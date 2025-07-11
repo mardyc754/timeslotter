@@ -4,7 +4,7 @@ import { getAllServicesSsr } from '@/server/api';
 
 import type { Service } from '@/schemas/api/services';
 
-import { Heading1 } from '@/components/atoms/typography/headings';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 
 const OrderServicePage = async () => {
   let data: Service[] = [];

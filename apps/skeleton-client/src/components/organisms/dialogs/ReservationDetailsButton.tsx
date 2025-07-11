@@ -13,19 +13,19 @@ import type { Reservation } from '@/schemas/api/reservation';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useReservation } from '@/hooks/reservation/useReservation';
 
-import { Button } from '@/components/atoms/buttons';
-import { Spinner } from '@/components/molecules/status-indicators';
+import { Button } from '@/components/atoms/buttons/Button';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
 import { ReservationDetails } from '../tables';
-import DialogTriggerButton from './DialogTriggerButton';
+import { DialogTriggerButton } from './DialogTriggerButton';
 
 type ReservationDetailsButtonProps = {
   reservationName: Reservation['name'];
   disabled?: boolean;
 };
 
-const ReservationDetailsButton = ({
+export const ReservationDetailsButton = ({
   reservationName,
   disabled = false
 }: ReservationDetailsButtonProps) => {
@@ -76,5 +76,3 @@ const ReservationDetailsButton = ({
     </DialogTriggerButton>
   );
 };
-
-export default ReservationDetailsButton;

@@ -1,7 +1,7 @@
 import { type InputHTMLAttributes } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
-import Checkbox from './Checkbox';
+import { Checkbox } from './Checkbox';
 
 interface CheckboxProps
   extends Omit<
@@ -14,7 +14,7 @@ interface CheckboxProps
   onChange?: (value: boolean) => void;
 }
 
-const FormCheckbox = ({ name, onChange, ...props }: CheckboxProps) => {
+export const FormCheckbox = ({ name, onChange, ...props }: CheckboxProps) => {
   const { register, setValue } = useFormContext();
 
   const checked = useWatch({ name }) as boolean;
@@ -32,5 +32,3 @@ const FormCheckbox = ({ name, onChange, ...props }: CheckboxProps) => {
     />
   );
 };
-
-export default FormCheckbox;

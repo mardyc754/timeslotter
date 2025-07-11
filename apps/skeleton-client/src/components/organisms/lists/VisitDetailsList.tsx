@@ -2,7 +2,7 @@ import clsx from 'clsx';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 import {
@@ -15,7 +15,7 @@ interface VisitDetailsListProps {
   data: VisitWithEmployees;
 }
 
-const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
+export const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
   const status = getVisitStatusDescription(data);
   const paymentStatus = getPaymentStatusDescription(data);
 
@@ -49,5 +49,3 @@ const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
     </>
   );
 };
-
-export default VisitDetailsList;

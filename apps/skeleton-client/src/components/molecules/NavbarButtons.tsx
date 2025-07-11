@@ -2,13 +2,14 @@
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-import { Button, NavbarButton } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
+import { NavbarButton } from '@/components/atoms/buttons/NavbarButton';
 
 import { isEmployeeUser } from '@/utils/userUtils';
 
-import { UserOptionsButton } from './buttons';
+import { UserOptionsButton } from './buttons/UserOptionsButton';
 
-const NavbarButtons = () => {
+export const NavbarButtons = () => {
   const { currentUser, isPending } = useAuth();
 
   // if (isPending) return null;
@@ -32,5 +33,3 @@ const NavbarButtons = () => {
     </div>
   );
 };
-
-export default NavbarButtons;

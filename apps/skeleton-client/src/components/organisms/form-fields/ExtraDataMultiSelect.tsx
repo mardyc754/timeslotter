@@ -6,7 +6,7 @@ import type {
 
 import type { ServiceDetailsSlice } from '@/stores/orderService/serviceDetailsSlice';
 
-import { ExtraDataField } from '@/components/molecules/form-fields';
+import { ExtraDataField } from '@/components/molecules/form-fields/ExtraDataField';
 
 type ExtraDataMultiSelectProps = {
   title: string;
@@ -20,7 +20,7 @@ type ExtraDataMultiSelectProps = {
   ) => EmployeeAvailabilityData[];
 };
 
-const NumericInputMultiSelect = ({
+export const ExtraDataMultiSelect = ({
   title,
   name,
   data,
@@ -49,5 +49,3 @@ const NumericInputMultiSelect = ({
     </div>
   );
 };
-
-export default NumericInputMultiSelect;

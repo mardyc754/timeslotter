@@ -7,13 +7,11 @@ import { getPaymentStatus, getStatusFromVisitParts } from '@/utils/visitUtils';
 
 import { PaymentStatus, ReservationStatus } from '@/types/enums';
 
-import {
-  CancelVisitButton,
-  ChangeVisitDateButton,
-  PayForVisitDialog
-} from '../dialogs';
+import { CancelVisitButton } from '../dialogs/CancelVisitButton';
+import { ChangeVisitDateButton } from '../dialogs/ChangeVisitDateButton';
+import { PayForVisitDialog } from '../dialogs/PayForVisitDialog';
 
-const VisitActions = () => {
+export const VisitActions = () => {
   const { visitData } = useContext(VisitDataContext);
 
   const visitStatus = getStatusFromVisitParts(visitData?.visitParts ?? []);
@@ -39,5 +37,3 @@ const VisitActions = () => {
     </>
   );
 };
-
-export default VisitActions;

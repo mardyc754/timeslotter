@@ -1,6 +1,6 @@
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Dialog, Portal } from '@headlessui/react';
+import { Dialog, DialogPanel, DialogTitle, Portal } from '@headlessui/react';
 import clsx from 'clsx';
 
 type DialogBaseProps = {
@@ -8,12 +8,12 @@ type DialogBaseProps = {
   onClose: VoidFunction;
   showDescription?: boolean;
   children: React.ReactNode;
-  buttonRenderer: () => JSX.Element;
+  buttonRenderer: () => React.JSX.Element;
   title: string;
   className?: string;
 };
 
-const DialogBase = ({
+export const DialogBase = ({
   isOpen,
   onClose,
   buttonRenderer,
@@ -27,7 +27,7 @@ const DialogBase = ({
         {/* grey out the area outside the dialog */}
         <div className="pointer-events-none fixed top-0 h-full w-full bg-black opacity-70" />
         {/* dialog wrapper */}
-        <Dialog.Panel
+        <DialogPanel
           className={clsx(
             'fixed left-1/2 top-1/2 z-10 flex max-h-[90vh] min-w-[40vw] translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden rounded-xl bg-secondary p-0',
             className
@@ -35,9 +35,9 @@ const DialogBase = ({
         >
           {/* dialog title */}
           <div className="flex items-center justify-between border-b-2 px-8 py-4">
-            <Dialog.Title className="font-emphasize text-2xl">
+            <DialogTitle className="font-emphasize text-2xl">
               {title}
-            </Dialog.Title>
+            </DialogTitle>
             <FontAwesomeIcon
               className="cursor-pointer text-xl"
               onClick={onClose}
@@ -56,10 +56,8 @@ const DialogBase = ({
           <div className="flex flex-col justify-end space-y-2 p-8">
             {buttonRenderer()}
           </div>
-        </Dialog.Panel>
+        </DialogPanel>
       </Dialog>
     </Portal>
   );
 };
-
-export default DialogBase;

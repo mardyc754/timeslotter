@@ -12,7 +12,7 @@ import type { EmployeeReservation } from '@/schemas/api/reservation';
 
 import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
 
-import { StatusIndicator } from '@/components/atoms/typography';
+import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
 import {
   getMainServiceForReservation,
@@ -27,8 +27,8 @@ import {
   getClosestDateFromNow
 } from '@timeslotter/date-utils';
 
-import { ReservationDetailsButton } from '../dialogs';
-import DataTable from './DataTable';
+import { ReservationDetailsButton } from '../dialogs/ReservationDetailsButton';
+import { DataTable } from './DataTable';
 
 function createReservationRows(data: EmployeeReservation[]) {
   const statusWeightMap = new Map([

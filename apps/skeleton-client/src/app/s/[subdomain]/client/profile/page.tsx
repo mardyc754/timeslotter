@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 
 import { fetchUserData } from '@/server/user';
 
-import { ClientScheduler } from '@/components/organisms/scheduler';
+import { ClientScheduler } from '@/components/organisms/scheduler/ClientScheduler';
 import { ClientReservationTable } from '@/components/organisms/tables/ClientReservationTable';
 import { ProfilePageTemplate } from '@/components/template/ProfilePageTemplate';
 

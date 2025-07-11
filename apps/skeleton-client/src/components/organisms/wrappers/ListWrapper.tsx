@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
-import { Heading2, Heading3 } from '@/components/atoms/typography/headings';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
+import { Heading3 } from '@/components/atoms/typography/headings/Heading3';
 
 export interface ListWrapperProps {
   title: string;
@@ -9,7 +10,7 @@ export interface ListWrapperProps {
   contentWrapperClasses?: string;
 }
 
-const ListWrapper = ({
+export const ListWrapper = ({
   title,
   component = 'h3',
   contentWrapperClasses = '',
@@ -23,5 +24,3 @@ const ListWrapper = ({
     </div>
   );
 };
-
-export default ListWrapper;

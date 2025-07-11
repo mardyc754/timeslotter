@@ -16,7 +16,7 @@ import { changeVisitDataResolver } from '@/schemas/forms/reservationManagement';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeesBusyHours } from '@/hooks/orderServiceForm/useEmployeesBusyHours';
 
-import Button from '@/components/atoms/buttons/Button';
+import { Button } from '@/components/atoms/buttons/Button';
 import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
@@ -36,7 +36,7 @@ import {
 
 import { CalendarWithHours } from '../form-fields';
 
-const ChangeVisitDateForm = () => {
+export const ChangeVisitDateForm = () => {
   const { visitData, reservationName } = useContext(VisitDataContext);
   const { currentUser } = useAuth();
   const queryClient = useQueryClient();
@@ -185,5 +185,3 @@ const ChangeVisitDateForm = () => {
     </FormProvider>
   );
 };
-
-export default ChangeVisitDateForm;

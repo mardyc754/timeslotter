@@ -8,7 +8,8 @@ import type { SetRequired } from 'type-fest';
 
 import { cn } from '@/lib/shadcn';
 
-import { ErrorLabel, Label } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
+import { Label } from '@/components/atoms/forms/Label';
 
 type TextfieldProps = {
   label: string;
@@ -21,7 +22,7 @@ type TextfieldProps = {
   'name'
 >;
 
-const PhoneNumberInput = ({
+export const PhoneNumberInput = ({
   name,
   label,
   wrapperProps = '',
@@ -71,5 +72,3 @@ const PhoneNumberInput = ({
     </div>
   );
 };
-
-export default PhoneNumberInput;

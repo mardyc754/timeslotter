@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 
 import { prefetchCompanyAndUserData } from '@/server/user';
 
-import { Heading1 } from '@/components/atoms/typography/headings';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 import { FindReservationForm } from '@/components/organisms/forms/FindReservationForm';
 
 export const metadata: Metadata = {

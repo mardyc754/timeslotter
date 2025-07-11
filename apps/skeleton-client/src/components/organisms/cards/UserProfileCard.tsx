@@ -6,7 +6,7 @@ import * as React from 'react';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-import { IconIndicator } from '@/components/molecules/status-indicators';
+import { IconIndicator } from '@/components/molecules/status-indicators/IconIndicator';
 import {
   Card,
   CardContent,
@@ -18,7 +18,7 @@ import { getUserFullName } from '@/utils/userUtils';
 
 import { ChangeUserDataForm } from '../forms';
 
-const UserProfileCard = () => {
+export const UserProfileCard = () => {
   const { currentUser } = useAuth();
 
   if (!currentUser) {
@@ -65,5 +65,3 @@ const UserProfileCard = () => {
     </div>
   );
 };
-
-export default UserProfileCard;

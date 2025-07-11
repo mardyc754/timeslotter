@@ -39,7 +39,7 @@ const stripePromise = (async function handleStripeLoading() {
     });
 })();
 
-const CheckoutForm = ({
+export const CheckoutForm = ({
   visits,
   onPaymentProcessComplete
 }: CheckoutFormProps) => {
@@ -66,5 +66,3 @@ const CheckoutForm = ({
     </EmbeddedCheckoutProvider>
   );
 };
-
-export default CheckoutForm;

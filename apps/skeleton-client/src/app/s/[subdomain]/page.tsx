@@ -7,7 +7,7 @@ import { fetchUserData } from '@/server/user';
 import type { Company } from '@/schemas/api/company';
 import type { Service } from '@/schemas/api/services';
 
-import { HeroSection } from '@/components/organisms/layout';
+import { HeroSection } from '@/components/organisms/layout/HeroSection';
 
 import { isClientUser, isEmployeeUser } from '@/utils/userUtils';
 

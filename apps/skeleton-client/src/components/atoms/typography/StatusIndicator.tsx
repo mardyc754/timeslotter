@@ -3,13 +3,11 @@ import clsx from 'clsx';
 type StatusIndicatorProps<T extends string> = {
   status: T;
   statusSource: Map<T, { label: string; style: string }>;
-  component?: 'div' | 'span' | 'p';
 };
 
-const StatusIndicator = <T extends string>({
+export const StatusIndicator = <T extends string>({
   status,
-  statusSource,
-  component = 'span'
+  statusSource
 }: StatusIndicatorProps<T>) => {
   const statusData = statusSource.get(status);
 

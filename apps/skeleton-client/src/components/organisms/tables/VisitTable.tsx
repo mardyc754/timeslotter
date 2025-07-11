@@ -5,7 +5,7 @@ import { paymentStatusMap, reservationStatusMap } from '@/constants/mappings';
 
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
-import { StatusIndicator } from '@/components/atoms/typography';
+import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
 import {
   getStatusFromVisitParts,
@@ -19,10 +19,10 @@ import {
   extractDateStringFromDate
 } from '@timeslotter/date-utils';
 
-import { PayForVisitDialog } from '../dialogs';
+import { PayForVisitDialog } from '../dialogs/PayForVisitDialog';
 import { VisitActionsDropdown } from '../dropdowns/VisitActionsDropdown';
 import { AssignedEmployeesList } from '../mixed/AssignedEmployeesList';
-import DataTable from './DataTable';
+import { DataTable } from './DataTable';
 
 function createVisitRows(
   data: ReservationWithExtendedVisits,
@@ -99,7 +99,7 @@ interface VisitTableProps {
   withPayments?: boolean;
 }
 
-const VisitTable = ({
+export const VisitTable = ({
   data,
   manageable = false,
   withPayments = false
@@ -131,5 +131,3 @@ const VisitTable = ({
     />
   );
 };
-
-export default VisitTable;

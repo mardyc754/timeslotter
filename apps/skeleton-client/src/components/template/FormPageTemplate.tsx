@@ -1,7 +1,7 @@
 // import Image from 'next/image';
 import React from 'react';
 
-import { Heading1 } from '@/components/atoms/typography/headings';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 
 type FormPageTemplateProps = {
   headingTitle: string;

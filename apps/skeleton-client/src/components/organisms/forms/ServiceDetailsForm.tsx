@@ -12,22 +12,20 @@ import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrder
 import { useServiceDetailsForm } from '@/hooks/orderServiceForm/useServiceDetailsForm';
 import { useServicesBusyHours } from '@/hooks/orderServiceForm/useServicesBusyHours';
 
-import { Textfield } from '@/components/molecules/form-fields';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 import { extractYearAndMonthFromDateToString } from '@timeslotter/date-utils';
 
-import {
-  CalendarWithHours,
-  NumericInputMultiSelect,
-  RadioGroup,
-  StepButtons
-} from '../form-fields';
+import { CalendarWithHours } from '../form-fields/CalendarWithHours';
+import { ExtraDataMultiSelect } from '../form-fields/ExtraDataMultiSelect';
+import { RadioGroup } from '../form-fields/RadioGroup';
+import { StepButtons } from '../form-fields/StepButtons';
 
 interface ServiceDetailsFormProps {
   data: Service;
 }
 
-const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
+export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
   const {
     unit,
     id,
@@ -121,7 +119,7 @@ const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
       }
     />
   ) : secondaryServicesWithUnit.length > 0 ? (
-    <NumericInputMultiSelect
+    <ExtraDataMultiSelect
       title="Select services"
       defaultValues={methods.watch('extraServices')}
       name="extraServices"
@@ -171,7 +169,7 @@ const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
             disableHourSelection={!busyHoursData?.employees.length}
           />
           {secondaryServicesWithUnit.length > 0 && unit && (
-            <NumericInputMultiSelect
+            <ExtraDataMultiSelect
               title="Extra services"
               defaultValues={methods.watch('extraServices')}
               name="extraServices"
@@ -191,5 +189,3 @@ const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
     </FormProvider>
   );
 };
-
-export default ServiceDetailsForm;

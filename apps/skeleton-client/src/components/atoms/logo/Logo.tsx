@@ -8,12 +8,10 @@ type LogoProps = {
   data?: Company;
 };
 
-const Logo = ({ data }: LogoProps) => {
+export const Logo = ({ data }: LogoProps) => {
   return (
     <p className={`${robotoBold.className}`}>
       <Link href="/">{data?.name ?? ''}</Link>
     </p>
   );
 };
-
-export default Logo;

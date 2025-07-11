@@ -14,7 +14,7 @@ import type { Visit } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
 import {
@@ -22,11 +22,12 @@ import {
   isAtLeastOneDayBetween
 } from '@timeslotter/date-utils';
 
-import DialogTriggerButton, {
+import {
+  DialogTriggerButton,
   type DialogTriggerButtonProps
 } from './DialogTriggerButton';
 
-const CancelVisitButton = (
+export const CancelVisitButton = (
   props: Omit<DialogTriggerButtonProps, 'buttonLabel' | 'children'>
 ) => {
   const queryClient = useQueryClient();
@@ -112,5 +113,3 @@ const CancelVisitButton = (
     </DialogTriggerButton>
   );
 };
-
-export default CancelVisitButton;

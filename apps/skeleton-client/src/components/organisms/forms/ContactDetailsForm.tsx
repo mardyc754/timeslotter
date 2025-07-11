@@ -9,17 +9,18 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useContactDetailsFormSubmit } from '@/hooks/orderServiceForm/useContactDetailsFormSubmit';
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
 
-import { Heading3 } from '@/components/atoms/typography/headings';
-import { TextArea, Textfield } from '@/components/molecules/form-fields';
-import PhoneNumberInput from '@/components/molecules/form-fields/PhoneNumberInput';
+import { Heading3 } from '@/components/atoms/typography/headings/Heading3';
+import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
+import { TextArea } from '@/components/molecules/form-fields/TextArea';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
-import { StepButtons } from '../form-fields';
+import { StepButtons } from '../form-fields/StepButtons';
 
 type ContactDetailsFormProps = {
   createReservationOnSubmit?: boolean;
 };
 
-const ContactDetailsForm = ({
+export const ContactDetailsForm = ({
   createReservationOnSubmit = false
 }: ContactDetailsFormProps) => {
   const { currentUser } = useAuth();
@@ -147,5 +148,3 @@ const ContactDetailsForm = ({
     </FormProvider>
   );
 };
-
-export default ContactDetailsForm;

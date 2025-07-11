@@ -1,7 +1,7 @@
 import type { DialogProps } from '@radix-ui/react-dialog';
 import clsx from 'clsx';
 
-import Button, { type ButtonProps } from '@/components/atoms/buttons/Button';
+import { Button, type ButtonProps } from '@/components/atoms/buttons/Button';
 // import { Button } from '@/components/shadcn/ui/button';
 import {
   Dialog,
@@ -25,7 +25,7 @@ export interface DialogTriggerButtonProps extends ButtonProps {
   component?: React.ElementType;
 }
 
-const DialogTriggerButton = ({
+export const DialogTriggerButton = ({
   buttonLabel,
   dialogTitle,
   dialogDescription,
@@ -55,5 +55,3 @@ const DialogTriggerButton = ({
     </Dialog>
   );
 };
-
-export default DialogTriggerButton;

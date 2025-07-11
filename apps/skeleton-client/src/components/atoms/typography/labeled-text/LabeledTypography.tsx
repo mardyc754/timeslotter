@@ -8,7 +8,7 @@ type LabeledTypographyProps = {
   valueClasses?: string;
 };
 
-const LabeledTypography = ({
+export const LabeledTypography = ({
   label,
   value,
   contentDistribution = 'vertical',
@@ -34,5 +34,3 @@ const LabeledTypography = ({
     </div>
   );
 };
-
-export default LabeledTypography;

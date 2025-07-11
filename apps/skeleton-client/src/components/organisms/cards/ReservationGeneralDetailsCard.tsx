@@ -4,7 +4,7 @@ import { cn } from '@/lib/shadcn';
 
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 import {
   Card,
   CardContent,
@@ -18,7 +18,7 @@ import { generateAddressAsString } from '@/utils/userUtils';
 
 import { displayDateWithHours } from '@timeslotter/date-utils';
 
-import { ReservationActions } from '../button-fields';
+import { ReservationActions } from '../button-fields/ReservationActions';
 
 interface ReservationDetailsCardProps {
   data: ReservationWithExtendedVisits; // TODO: maybe use simplified version of Reservation,

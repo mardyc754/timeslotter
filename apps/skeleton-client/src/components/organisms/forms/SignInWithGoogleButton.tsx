@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/shadcn';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 
 type SignInWithGoogleButtonProps = {
   label?: string;

@@ -1,8 +1,8 @@
-import { SummaryTypography } from '@/components/atoms/typography/labeled-text';
+import { SummaryTypography } from '@/components/atoms/typography/labeled-text/SummaryTypography';
 
 import type { SummaryData } from '@/types/forms';
 
-import LabeledTypographyList from './LabeledTypographyList';
+import { LabeledTypographyList } from './LabeledTypographyList';
 
 type SummarySectionProps = {
   data: SummaryData;
@@ -13,7 +13,7 @@ type SummarySectionProps = {
   summaryTypographySize?: 'medium' | 'large';
 };
 
-const SummaryView = ({
+export const SummaryView = ({
   data,
   totalCost,
   labelClasses = 'text-xs',
@@ -39,5 +39,3 @@ const SummaryView = ({
     </div>
   );
 };
-
-export default SummaryView;

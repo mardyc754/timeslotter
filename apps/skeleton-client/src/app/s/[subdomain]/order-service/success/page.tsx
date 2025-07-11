@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import { ResultPageWrapper } from '@/components/template/ResultPageWrapper';
 
 import type { PaymentStatus } from '@/types/enums';

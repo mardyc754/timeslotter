@@ -1,11 +1,11 @@
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import { type NavigationButtonProps } from '@/components/atoms/buttons/NavigationButton';
 
 type ButtonNavigationProps = {
   buttonData: NavigationButtonProps[];
 };
 
-const ButtonNavigation = ({ buttonData }: ButtonNavigationProps) => {
+export const ButtonNavigation = ({ buttonData }: ButtonNavigationProps) => {
   return (
     <div className="m-0 flex w-full justify-between">
       {buttonData.map(({ name, navigateOnClickTo }) => (
@@ -21,5 +21,3 @@ const ButtonNavigation = ({ buttonData }: ButtonNavigationProps) => {
     </div>
   );
 };
-
-export default ButtonNavigation;

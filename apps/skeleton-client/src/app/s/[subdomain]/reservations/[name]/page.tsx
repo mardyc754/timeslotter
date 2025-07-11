@@ -10,7 +10,7 @@ import { getAllReservations } from '@/api/reservation';
 
 import type { Reservation } from '@/schemas/api/reservation';
 
-import { Heading1 } from '@/components/atoms/typography/headings';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 import { AuthenticatedReservationDetails } from '@/components/organisms/tables/AuthenticatedReservationDetails';
 
 import type { PageProps } from '@/types/general';

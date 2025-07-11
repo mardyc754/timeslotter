@@ -4,8 +4,8 @@ import { FormProvider } from 'react-hook-form';
 
 import { useRegister } from '@/hooks/auth/useRegister';
 
-import { Button } from '@/components/atoms/buttons';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 interface RegistrationFormProps {
   redirectOnSuccessTo?: string;

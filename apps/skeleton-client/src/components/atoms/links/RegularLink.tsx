@@ -5,7 +5,7 @@ type RegularLinkProps = {
   children: string;
 };
 
-const RegularLink = ({ href, children }: RegularLinkProps) => {
+export const RegularLink = ({ href, children }: RegularLinkProps) => {
   return (
     <Link href={href}>
       <span className="text-primary-foreground400 font-link underline">
@@ -14,5 +14,3 @@ const RegularLink = ({ href, children }: RegularLinkProps) => {
     </Link>
   );
 };
-
-export default RegularLink;

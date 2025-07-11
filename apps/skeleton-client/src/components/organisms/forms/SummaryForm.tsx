@@ -4,20 +4,20 @@ import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrder
 import { useOrderServiceFormSubmit } from '@/hooks/orderServiceForm/useOrderServiceFormSubmit';
 import { useSummaryData } from '@/hooks/useSummaryData';
 
-import { Heading2 } from '@/components/atoms/typography/headings';
-import { SummaryTypography } from '@/components/atoms/typography/labeled-text';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
+import { SummaryTypography } from '@/components/atoms/typography/labeled-text/SummaryTypography';
 import {
   AddressDataField,
   LabeledTypographyList
 } from '@/components/organisms/layout';
 
-import { StepButtons } from '../form-fields';
+import { StepButtons } from '../form-fields/StepButtons';
 
 interface SummaryFormProps {
   serviceName: string;
 }
 
-const SummaryForm = ({ serviceName }: SummaryFormProps) => {
+export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
   const { onChangeStep } = useOrderServiceFormNavigation();
   const { onSubmit } = useOrderServiceFormSubmit({
     redirectOnSubmit: true,
@@ -61,5 +61,3 @@ const SummaryForm = ({ serviceName }: SummaryFormProps) => {
     </form>
   );
 };
-
-export default SummaryForm;

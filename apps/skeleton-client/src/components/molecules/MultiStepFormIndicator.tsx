@@ -1,12 +1,12 @@
 import type { StepIndicator } from '@/types/forms';
 
-import { FormStepIndicator } from '../atoms/layout';
+import { FormStepIndicator } from '../atoms/layout/FormStepIndicator';
 
 type ThreeStepIndicatorProps = {
   stepIndicatorData: StepIndicator[];
 };
 
-const MultiStepFormIndicator = ({
+export const MultiStepFormIndicator = ({
   stepIndicatorData
 }: ThreeStepIndicatorProps) => {
   return (
@@ -21,5 +21,3 @@ const MultiStepFormIndicator = ({
     </div>
   );
 };
-
-export default MultiStepFormIndicator;

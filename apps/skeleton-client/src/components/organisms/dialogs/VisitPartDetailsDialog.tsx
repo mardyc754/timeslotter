@@ -13,8 +13,8 @@ import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-import { Button } from '@/components/atoms/buttons';
-import { Spinner } from '@/components/molecules/status-indicators';
+import { Button } from '@/components/atoms/buttons/Button';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 import {
   Dialog,
   DialogContent,
@@ -22,7 +22,7 @@ import {
   DialogTitle
 } from '@/components/shadcn/ui/dialog';
 
-import { VisitPartDetailsList } from '../lists';
+import { VisitPartDetailsList } from '../lists/VisitPartDetailsList';
 
 type VisitPartDetailsDialogProps = {
   visitId: VisitWithEmployees['id'];
@@ -30,7 +30,7 @@ type VisitPartDetailsDialogProps = {
   title: string;
 };
 
-const VisitPartDetailsDialog = ({
+export const VisitPartDetailsDialog = ({
   visitId,
   children,
   title
@@ -103,5 +103,3 @@ const VisitPartDetailsDialog = ({
     </Dialog>
   );
 };
-
-export default VisitPartDetailsDialog;

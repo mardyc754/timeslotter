@@ -1,13 +1,14 @@
 import type { Company } from '@/schemas/api/company';
 
-import { Logo } from '@/components/atoms/logo';
-import { SmallTypography } from '@/components/atoms/typography/regular-text';
-import { FooterButtons } from '@/components/molecules';
+import { Logo } from '@/components/atoms/logo/Logo';
+import { SmallTypography } from '@/components/atoms/typography/regular-text/SmallTypography';
+import { FooterButtons } from '@/components/molecules/FooterButtons';
 
 type FooterProps = {
   companyData?: Company;
 };
-const Footer = ({ companyData }: FooterProps) => {
+
+export const Footer = ({ companyData }: FooterProps) => {
   return (
     <footer className="flex flex-col bg-slate-900 p-0 text-white shadow-md">
       <div className="flex flex-col items-center px-16 py-10">
@@ -20,5 +21,3 @@ const Footer = ({ companyData }: FooterProps) => {
     </footer>
   );
 };
-
-export default Footer;

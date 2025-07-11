@@ -7,8 +7,8 @@ import {
 
 import type { ReservationWithVisits } from '@/schemas/api/reservation';
 
-import { Button } from '@/components/atoms/buttons';
-import { StatusIndicator } from '@/components/atoms/typography';
+import { Button } from '@/components/atoms/buttons/Button';
+import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
 import {
   getMainServiceForReservation,
@@ -25,7 +25,7 @@ import {
   isAfter
 } from '@timeslotter/date-utils';
 
-import DataTable from './DataTable';
+import { DataTable } from './DataTable';
 
 function createReservationRows(data: ReservationWithVisits[]) {
   const statusWeightMap = new Map([

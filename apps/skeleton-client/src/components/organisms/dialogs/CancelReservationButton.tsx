@@ -10,10 +10,11 @@ import { cancelReservation } from '@/api/reservation';
 
 import type { Reservation } from '@/schemas/api/reservation';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
-import DialogTriggerButton, {
+import {
+  DialogTriggerButton,
   type DialogTriggerButtonProps
 } from './DialogTriggerButton';
 
@@ -21,7 +22,7 @@ type CancelReservationButtonProps = {
   reservationName: Reservation['name'];
 } & Omit<DialogTriggerButtonProps, 'buttonLabel' | 'children'>;
 
-const CancelReservationButton = ({
+export const CancelReservationButton = ({
   reservationName,
   ...props
 }: CancelReservationButtonProps) => {
@@ -75,5 +76,3 @@ const CancelReservationButton = ({
     </DialogTriggerButton>
   );
 };
-
-export default CancelReservationButton;

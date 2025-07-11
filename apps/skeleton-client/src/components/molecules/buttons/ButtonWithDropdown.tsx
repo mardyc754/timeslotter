@@ -7,7 +7,7 @@ import { Menu, MenuButton, MenuItems } from '@headlessui/react';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 
-import DropdownMenuItem from '../../atoms/buttons/DropdownMenuItem';
+import { DropdownMenuItem } from '../../atoms/buttons/DropdownMenuItem';
 
 interface ButtonWithDropdownProps {
   label: string;
@@ -16,7 +16,8 @@ interface ButtonWithDropdownProps {
     icon?: IconDefinition;
   }>;
 }
-const ButtonWithDropdown = ({
+
+export const ButtonWithDropdown = ({
   label,
   dropdownItemsData
 }: ButtonWithDropdownProps) => {
@@ -49,5 +50,3 @@ const ButtonWithDropdown = ({
     </Menu>
   );
 };
-
-export default ButtonWithDropdown;

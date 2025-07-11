@@ -1,14 +1,14 @@
 import type { ReservationWithVisits } from '@/schemas/api/reservation';
 
-import { ReservationField } from '@/components/organisms/button-fields';
+import { ReservationField } from '@/components/organisms/button-fields/ReservationField';
 
-import ListWrapper from '../wrappers/ListWrapper';
+import { ListWrapper } from '../wrappers/ListWrapper';
 
 interface ReservationListProps {
   data: ReservationWithVisits[];
 }
 
-const ReservationList = ({ data }: ReservationListProps) => {
+export const ReservationList = ({ data }: ReservationListProps) => {
   return (
     <ListWrapper
       component="h2"
@@ -24,5 +24,3 @@ const ReservationList = ({ data }: ReservationListProps) => {
     </ListWrapper>
   );
 };
-
-export default ReservationList;

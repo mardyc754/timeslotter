@@ -2,7 +2,7 @@ import clsx from 'clsx';
 
 import type { Service } from '@/schemas/api/services';
 
-import { FormCheckbox } from '@/components/atoms/forms';
+import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
 
 interface ChangeEmployeeDataFormProps {
   serviceData: Array<Service>;
@@ -11,7 +11,7 @@ interface ChangeEmployeeDataFormProps {
   name?: string;
 }
 
-const ServicesMultiSelect = ({
+export const ServicesMultiSelect = ({
   serviceData,
   showHeader = false,
   name = 'employeeServices'
@@ -51,5 +51,3 @@ const ServicesMultiSelect = ({
     </div>
   );
 };
-
-export default ServicesMultiSelect;

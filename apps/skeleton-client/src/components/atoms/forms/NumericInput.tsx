@@ -4,9 +4,9 @@ import React, { type ChangeEvent, type InputHTMLAttributes } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import type { SetRequired } from 'type-fest';
 
-import ErrorLabel from './ErrorLabel';
-import Input from './Input';
-import Label from './Label';
+import { ErrorLabel } from './ErrorLabel';
+import { Input } from './Input';
+import { Label } from './Label';
 import NumericInputControl from './NumericInputControl';
 
 export type NumericInputProps = {
@@ -28,7 +28,7 @@ export type NumericInputProps = {
   'name'
 >;
 
-const NumericInput = ({
+export const NumericInput = ({
   className = '',
   max = 9999,
   min = -9999,
@@ -119,5 +119,3 @@ const NumericInput = ({
     </div>
   );
 };
-
-export default NumericInput;

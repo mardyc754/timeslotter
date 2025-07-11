@@ -7,10 +7,10 @@ import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceForm
 
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
 
-import { StepButtons } from '../form-fields';
-import CheckoutForm from './CheckoutForm';
+import { StepButtons } from '../form-fields/StepButtons';
+import { CheckoutForm } from './CheckoutForm';
 
-const OrderServiceCheckoutForm = () => {
+export const OrderServiceCheckoutForm = () => {
   const { onChangeStep } = useOrderServiceFormNavigation();
   const router = useRouter();
 
@@ -60,5 +60,3 @@ const OrderServiceCheckoutForm = () => {
     </>
   );
 };
-
-export default OrderServiceCheckoutForm;
