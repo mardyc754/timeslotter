@@ -30,7 +30,12 @@ export const ChangeEmployeeDataForm = ({
 }: ChangeEmployeeDataFormProps) => {
   const router = useRouter();
 
-  const { services, methods, errors, onSubmit } = useChangeEmployeeData({
+  const {
+    services: allServices,
+    methods,
+    errors,
+    onSubmit
+  } = useChangeEmployeeData({
     employeeData,
     onSuccess: () => {
       router.push('/employees');
@@ -71,7 +76,8 @@ export const ChangeEmployeeDataForm = ({
             </CardHeader>
             <CardContent>
               <ServicesMultiSelect
-                serviceData={services ?? []}
+                allServices={allServices ?? []}
+                defaultServices={employeeData.services}
                 name="services"
               />
               <CardFooter className="py-4">

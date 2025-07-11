@@ -83,7 +83,7 @@ export const CreateEmployeeForm = () => {
             </CardHeader>
             <CardContent>
               <ServicesMultiSelect
-                serviceData={services ?? []}
+                allServices={services ?? []}
                 name="services"
               />
               <CardFooter className="py-4">

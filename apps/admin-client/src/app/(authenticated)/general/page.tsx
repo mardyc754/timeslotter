@@ -7,7 +7,7 @@ import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainH
 import { ChangeCompanyDataForm } from '@/components/organisms/forms/ChangeCompanyDataForm';
 import { CreateCompanyDataForm } from '@/components/organisms/forms/CreateCompanyDataForm';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Change General Data | Timeslotter',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default async function GeneralInfo() {
   const userData = await getCurrentUserSsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     return redirect('/sign-in');
   }
 

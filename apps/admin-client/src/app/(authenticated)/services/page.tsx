@@ -6,7 +6,7 @@ import { getCurrentUserSsr } from '@/server/user';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ServiceTable } from '@/components/organisms/tables/ServiceTable';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Change Services Data | Timeslotter',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function Services() {
   const userData = await getCurrentUserSsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     redirect('/sign-in');
   }
 

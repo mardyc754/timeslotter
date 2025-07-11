@@ -4,7 +4,7 @@ import {
   DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu';
 
-import TableRowDropdown from './TableRowDropdown';
+import { TableRowDropdown } from './TableRowDropdown';
 
 export const ManageEmployeeDropdown = () => {
   return (

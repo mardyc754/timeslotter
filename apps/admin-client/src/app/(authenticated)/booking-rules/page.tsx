@@ -6,7 +6,7 @@ import { getCurrentUserSsr } from '@/server/user';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { BookingRulesForm } from '@/components/organisms/forms/BookingRulesForm';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Change Booking Rules | Timeslotter',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function BookingRules() {
   const userData = await getCurrentUserSsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     return redirect('/sign-in');
   }
 

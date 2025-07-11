@@ -1,6 +1,6 @@
 import { extractHourStringFromDate } from '@timeslotter/date-utils';
 
-import { MediumTypography } from '../typography/regular-text';
+import { MediumTypography } from '../typography/regular-text/MediumTypography';
 
 type HourTileProps = {
   value: string;

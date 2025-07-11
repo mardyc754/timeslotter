@@ -104,7 +104,7 @@ export const CreateServiceForm = () => {
             </CardHeader>
             <CardContent>
               <ServicesMultiSelect
-                serviceData={services?.filter((service) => service.unit) ?? []}
+                allServices={services?.filter((service) => service.unit) ?? []}
                 name="secondaryServices"
               />
               <div className="pt-4">

@@ -31,7 +31,7 @@ type ChangeServiceDataFormProps = {
 
 export const ChangeServiceDataForm = ({
   data,
-  allServices: services
+  allServices
 }: ChangeServiceDataFormProps) => {
   const router = useRouter();
 
@@ -113,7 +113,13 @@ export const ChangeServiceDataForm = ({
             </CardHeader>
             <CardContent>
               <ServicesMultiSelect
-                serviceData={services?.filter((service) => service.unit) ?? []}
+                allServices={
+                  allServices?.filter((service) => service.unit) ?? []
+                }
+                defaultServices={[
+                  ...(data.primaryServices ?? []),
+                  ...(data.secondaryServices ?? [])
+                ]}
                 name="secondaryServices"
               />
               <div className="pt-4">

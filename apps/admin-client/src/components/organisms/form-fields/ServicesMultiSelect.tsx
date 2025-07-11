@@ -6,19 +6,21 @@ import type { Service } from '@/schemas/api/services';
 import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 
 interface ChangeEmployeeDataFormProps {
-  serviceData: Array<Service>;
+  allServices: Service[];
+  defaultServices?: Service[];
   checkboxGroupsDirection?: 'row' | 'column';
   showHeader?: boolean;
   name?: string;
 }
 
 export const ServicesMultiSelect = ({
-  serviceData,
+  allServices,
+  defaultServices = [],
   showHeader = false,
   name = 'employeeServices'
 }: ChangeEmployeeDataFormProps) => {
-  const primaryServices = serviceData.filter((service) => service.isPrimary);
-  const secondaryServices = serviceData.filter((service) => !service.isPrimary);
+  const primaryServices = allServices.filter((service) => service.isPrimary);
+  const secondaryServices = allServices.filter((service) => !service.isPrimary);
 
   const { register, setValue } = useFormContext();
 
@@ -42,10 +44,12 @@ export const ServicesMultiSelect = ({
                 label: service.name
               }))}
               defaultValue={
-                serviceData.primaryServices?.map((service) => ({
-                  value: service.id,
-                  label: service.name
-                })) ?? null
+                defaultServices
+                  .filter((service) => service.isPrimary)
+                  ?.map((service) => ({
+                    value: service.id,
+                    label: service.name
+                  })) ?? null
               }
             />
           </div>
@@ -66,10 +70,12 @@ export const ServicesMultiSelect = ({
                 label: service.name
               }))}
               defaultValue={
-                serviceData.secondaryServices?.map((service) => ({
-                  value: service.id,
-                  label: service.name
-                })) ?? null
+                defaultServices
+                  .filter((service) => !service.isPrimary)
+                  ?.map((service) => ({
+                    value: service.id,
+                    label: service.name
+                  })) ?? null
               }
             />
           </div>

@@ -9,7 +9,7 @@ import { SmsNotificationAccordion } from '@/components/organisms/accordions/SmsN
 import { NotificationEventsCard } from '@/components/organisms/forms/NotificationEventsCard';
 import { SMSGatewayForm } from '@/components/organisms/forms/SMSGatewayForm';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Configure SMS notifications | Timeslotter',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const SmSSettingsForm = async () => {
   const { userData, companyData } = await getCurrentUserAndCompanySsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     return redirect('/sign-in');
   }
 

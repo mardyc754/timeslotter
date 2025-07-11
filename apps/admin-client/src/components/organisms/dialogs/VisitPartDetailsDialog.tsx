@@ -22,7 +22,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog';
 
-import { VisitPartDetailsList } from '../lists';
+import { VisitPartDetailsList } from '../lists/VisitPartDetailsList';
 
 type VisitPartDetailsDialogProps = {
   visitId: VisitWithEmployees['id'];

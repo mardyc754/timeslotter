@@ -38,10 +38,10 @@ export function getVisitStartEndDates(visit: Visit) {
 }
 
 export function getVisitCost(visit: VisitWithEmployees) {
-  const detergentsCost = visit.detergentsCost ?? 0;
+  // const detergentsCost = visit.detergentsCost ?? 0;
 
   return (
-    detergentsCost +
+    // detergentsCost +
     visit.visitParts.reduce((acc, visitPart) => acc + visitPart.cost, 0)
   );
 }

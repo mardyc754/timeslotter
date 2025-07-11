@@ -5,7 +5,7 @@ import {
 import { useState } from 'react';
 
 import { Button } from '@/components/atoms/buttons/Button';
-import { ReservationManagementDialog } from '@/components/organisms/dialogs';
+import { ReservationManagementDialog } from '@/components/organisms/dialogs/ReservationManagementDialog';
 
 import type { SingleVisitData } from '@/types/user';
 

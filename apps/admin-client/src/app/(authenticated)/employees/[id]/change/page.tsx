@@ -8,7 +8,7 @@ import { getCurrentUserSsr } from '@/server/user';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ChangeEmployeeDataForm } from '@/components/organisms/forms/ChangeEmployeeDataForm';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 import type { PageProps } from '@/types/general';
 
@@ -26,7 +26,7 @@ export default async function ChangeEmployeeDataPage({
 
   const userData = await getCurrentUserSsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     return redirect('/sign-in');
   }
 

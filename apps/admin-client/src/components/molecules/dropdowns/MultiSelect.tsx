@@ -10,7 +10,7 @@ type MultiSelectProps<T> = {
   onChange: (value: Readonly<Array<OptionType<T>>>) => void;
   options: Array<OptionType<T>>;
   name?: string;
-  defaultValue?: OptionType<T> | null;
+  defaultValue?: OptionType<T> | Array<OptionType<T>> | null;
 };
 
 export const MultiSelect = <T,>({

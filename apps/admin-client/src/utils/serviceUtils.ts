@@ -1,66 +1,61 @@
 import {
   advanceByMinutes,
   dateWithHour,
-  isAfter,
   isAfterOrSame,
   isBeforeOrSame,
   minutesBetween,
   nextDay
 } from '@timeslotter/date-utils';
-import { ConfigType } from 'dayjs';
+import { ConfigType, Dayjs } from 'dayjs';
 import { difference } from 'lodash';
 
-import type { OrderedService, Service } from '@/schemas/api/services';
-import type { Timeslot } from '@/schemas/forms/orderService';
+import type {
+  OrderedService,
+  OrderedVisitPart,
+  Service
+} from '@/schemas/api/services';
+import { Timeslot } from '@/schemas/forms/orderService';
 
-import { calculateServiceCostAndDuration } from '@/stores/orderService/utils';
-
-/**
- * Calculates the busy hours by using intersection on the sets of working hours
- * @param allEmployeeWorkingHours the working hours of all employees
- * @returns the list with time intervals when all employees are busy
- */
-export const timeslotsIntersection = (
-  allEmployeeWorkingHours: Timeslot[][]
+export const calculateServiceCostAndDuration = (
+  orderedService: OrderedService | undefined
 ) => {
-  let busyHours = allEmployeeWorkingHours[0] ?? [];
+  if (!orderedService?.unit) {
+    return { totalCost: 0, durationInMinutes: 0 };
+  }
 
-  allEmployeeWorkingHours.slice(1).forEach((singleEmployeeWorkingHours) => {
-    const newBusyHours: Timeslot[] = [];
+  const { unit, visitParts } = orderedService;
 
-    // check the hour conflicts between employees
-    // by comparing employee working hours with the rest of the employees
-    singleEmployeeWorkingHours.forEach((interval) => {
-      const conflicts = busyHours.filter(
-        (busyInterval) =>
-          // four cases:
-          // - interval starts before and finishes while busy
-          // - interval is contained inside busy interval
-          // - busy interval contains interval
-          // - interval starts while busy and finishes after
-          isAfter(interval.endDate, busyInterval.startDate) &&
-          isAfter(busyInterval.endDate, interval.startDate)
-      );
+  return visitParts.reduce(
+    (acc, visitPart) => {
+      const { totalCost: cost, durationInMinutes: duration } =
+        calculateVisitPartCostAndDuration(visitPart, unit);
 
-      conflicts.forEach((conflict) => {
-        newBusyHours.push({
-          startDate: isAfter(interval.startDate, conflict.startDate)
-            ? interval.startDate
-            : conflict.startDate,
-          endDate: isAfter(interval.endDate, conflict.endDate)
-            ? conflict.endDate
-            : interval.endDate
-        });
-      });
-    });
-
-    busyHours = [...newBusyHours];
-  });
-
-  return busyHours;
+      return {
+        totalCost: acc.totalCost + cost,
+        durationInMinutes: acc.durationInMinutes + duration
+      };
+    },
+    { totalCost: 0, durationInMinutes: 0 }
+  );
 };
 
-export function getDisplayedHours(
+export const calculateVisitPartCostAndDuration = (
+  visitPart: OrderedVisitPart,
+  unit: Service['unit']
+) => {
+  if (!unit) {
+    return { totalCost: 0, durationInMinutes: 0 };
+  }
+
+  const { numberOfUnits } = visitPart;
+
+  return {
+    totalCost: numberOfUnits * unit.price,
+    durationInMinutes: numberOfUnits * unit.duration
+  };
+};
+
+function getDisplayedHours(
   currentDate: ConfigType,
   start: number,
   end: number,

@@ -2,7 +2,7 @@ import type { ReservationWithVisits } from '@/schemas/api/reservation';
 
 import { ReservationField } from '@/components/organisms/button-fields/ReservationField';
 
-import ListWrapper from '../wrappers/ListWrapper';
+import { ListWrapper } from '../wrappers/ListWrapper';
 
 interface ReservationListProps {
   data: ReservationWithVisits[];

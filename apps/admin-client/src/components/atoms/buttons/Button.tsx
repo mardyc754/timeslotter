@@ -3,7 +3,7 @@ import {
   ButtonProps as ShadcnButtonProps
 } from '@/components/ui/button';
 
-import { OptionalLink } from '../links';
+import { OptionalLink } from '../links/OptionalLink';
 
 export type ButtonProps = {
   href?: string;

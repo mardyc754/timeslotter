@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { prefetchCompanyData } from '@/server/company';
 import { getCurrentUserSsr } from '@/server/user';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 export const AuthenticatedPageWrapper = async ({
   children
@@ -13,7 +13,7 @@ export const AuthenticatedPageWrapper = async ({
 }) => {
   const userData = await getCurrentUserSsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     redirect('/sign-in');
   }
 

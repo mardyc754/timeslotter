@@ -1,5 +1,7 @@
-import { DialogTriggerButton } from '.';
-import type { DialogTriggerButtonProps } from './DialogTriggerButton';
+import {
+  DialogTriggerButton,
+  type DialogTriggerButtonProps
+} from './DialogTriggerButton';
 
 export const ChangeVisitDateButton = (
   props: Omit<DialogTriggerButtonProps, 'buttonLabel' | 'children'>

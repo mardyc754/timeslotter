@@ -1,7 +1,7 @@
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
-import CancelReservationButton from '../dialogs/CancelReservationButton';
-import { ListWrapper } from '../wrappers';
+import { CancelReservationButton } from '../dialogs/CancelReservationButton';
+import { ListWrapper } from '../wrappers/ListWrapper';
 
 interface ReservationActionsProps {
   data: ReservationWithExtendedVisits;

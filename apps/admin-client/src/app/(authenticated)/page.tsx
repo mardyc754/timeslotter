@@ -7,12 +7,12 @@ import { getCurrentUserSsr } from '@/server/user';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { TodoList } from '@/components/organisms/lists/TodoList';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 export default async function Home() {
   const userData = await getCurrentUserSsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     redirect('/sign-in');
   }
 

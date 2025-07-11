@@ -25,11 +25,9 @@ import {
 import { getVisitEmployees } from '@/utils/visitUtils';
 
 import { VisitActions } from '../button-fields/VisitActions';
-import {
-  EmployeeSecondaryList,
-  ExtendedVisitDetailsList,
-  VisitDetailsList
-} from '../lists';
+import { EmployeeSecondaryList } from '../lists/EmployeeSecondaryList';
+import { ExtendedVisitDetailsList } from '../lists/ExtendedVisitDetailsList';
+import { VisitDetailsList } from '../lists/VisitDetailsList';
 
 type VisitDetailsDialogProps = {
   visitId: VisitWithEmployees['id'];

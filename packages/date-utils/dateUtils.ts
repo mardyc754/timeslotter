@@ -267,7 +267,7 @@ export const getClosestDateFromNow = (dates: ConfigType[]) => {
   const futureDates = dates.filter((date) => isAfter(date, now));
   futureDates.sort((a, b) => getTime(a) - getTime(b));
 
-  return futureDates[0];
+  return dayjs(futureDates[0]).toDate();
 };
 
 export const extractYearAndMonthFromDateToString = (date: ConfigType) => {

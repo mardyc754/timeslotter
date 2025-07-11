@@ -2,7 +2,7 @@ import type { Employee } from '@/schemas/api/employee';
 
 import { EmployeeDataField } from '@/components/organisms/button-fields/EmployeeDataField';
 
-import ListWrapper from '../wrappers/ListWrapper';
+import { ListWrapper } from '../wrappers/ListWrapper';
 
 interface EmployeeListProps {
   data: Employee[];

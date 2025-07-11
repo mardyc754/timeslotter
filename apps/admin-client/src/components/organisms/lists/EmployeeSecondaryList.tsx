@@ -5,13 +5,13 @@ import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { getVisitEmployeesWithStatuses } from '@/utils/visitUtils';
 
-import SecondaryListWrapper from '../wrappers/SecondaryListWrapper';
+import { SecondaryListWrapper } from '../wrappers/SecondaryListWrapper';
 
 interface EmployeeListProps {
   data: VisitWithEmployees;
 }
 
-export const EmployeeList = ({ data }: EmployeeListProps) => {
+export const EmployeeSecondaryList = ({ data }: EmployeeListProps) => {
   const employeesWithStatuses = getVisitEmployeesWithStatuses(data);
 
   return (

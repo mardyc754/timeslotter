@@ -6,7 +6,7 @@ import { getCurrentUserAndCompanySsr } from '@/server/company';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { PaymentGatewayConfigForm } from '@/components/organisms/forms/PaymentGatewayConfigForm';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Payment Gateway Settings | Timeslotter',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const PaymentSettingsPage = async () => {
   const { companyData, userData } = await getCurrentUserAndCompanySsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     return redirect('/sign-in');
   }
 

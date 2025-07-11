@@ -8,7 +8,7 @@ import { getCurrentUserSsr } from '@/server/user';
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ChangeServiceDataForm } from '@/components/organisms/forms/ChangeServiceDataForm';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 import { PageProps } from '@/types/general';
 
@@ -22,7 +22,7 @@ const ChangeServiceDataPage = async ({
 }: PageProps<{ id: string }, { currentStep: string }>) => {
   const userData = await getCurrentUserSsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     return redirect('/sign-in');
   }
 

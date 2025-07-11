@@ -9,7 +9,7 @@ import { EmailNotificationAccordion } from '@/components/organisms/accordions/Em
 import { EmailServerForm } from '@/components/organisms/forms/EmailServerForm';
 import { NotificationEventsCard } from '@/components/organisms/forms/NotificationEventsCard';
 
-import { isAdminUser } from '@/utils/userUtils';
+import { isAuthenticated } from '@/utils/userUtils';
 
 export const metadata: Metadata = {
   title: 'Configure Email Notifications | Timeslotter',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const EmailSettingsForm = async () => {
   const { userData, companyData } = await getCurrentUserAndCompanySsr();
 
-  if (!isAdminUser(userData)) {
+  if (!isAuthenticated(userData)) {
     return redirect('/sign-in');
   }
 
