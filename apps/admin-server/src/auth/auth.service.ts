@@ -7,7 +7,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { Company, Manager } from '@prisma/admin-client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
-import * as bcrypt from 'bcrypt';
+import * as bcrypt from 'bcryptjs';
 import { CookieOptions, Request, Response } from 'express';
 import { JwtPayload } from 'jsonwebtoken';
 
