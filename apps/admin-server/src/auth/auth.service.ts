@@ -36,9 +36,13 @@ export class AuthService {
     // set jwt token to cookies
     const expirationDate = advanceDateByHours(new Date(), 8).toDate();
 
+    const isProd = process.env.NODE_ENV === 'production';
+
     const cookieOptions: CookieOptions = {
       httpOnly: true,
-      expires: expirationDate
+      expires: expirationDate,
+      sameSite: isProd ? 'none' : 'lax',
+      secure: isProd // set to true in production
     };
 
     res.cookie(

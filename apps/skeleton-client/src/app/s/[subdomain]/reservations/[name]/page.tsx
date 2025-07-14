@@ -5,11 +5,6 @@ import { notFound } from 'next/navigation';
 import { getCurrentCompanySsr } from '@/server/api';
 import { fetchReservationDetails } from '@/server/prefetchReservationData';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
-import { getAllReservations } from '@/api/reservation';
-
-import type { Reservation } from '@/schemas/api/reservation';
-
 import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 import { AuthenticatedReservationDetails } from '@/components/organisms/tables/AuthenticatedReservationDetails';
 
@@ -50,17 +45,3 @@ export default async function ReservationPage({
     </HydrationBoundary>
   );
 }
-
-export const generateStaticParams = async () => {
-  let data: Reservation[] = [];
-  try {
-    data = await clientRequestHandler().handle(getAllReservations());
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (error) {
-    return [];
-  }
-
-  return data.map(({ name }) => ({
-    name
-  }));
-};

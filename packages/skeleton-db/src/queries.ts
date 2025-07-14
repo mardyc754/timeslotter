@@ -1,4 +1,4 @@
-import { Prisma, Service, Status } from "../generated/prisma";
+import { Prisma, Service, Status } from "../prisma/generated/prisma";
 
 import { prismaExclude } from "./prismaExclude";
 

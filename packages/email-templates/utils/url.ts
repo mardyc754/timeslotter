@@ -1,5 +1,4 @@
-// TODO: move to .env file
-const BASE_URL = "http://localhost:3000";
+const BASE_URL = process.env.FRONTEND_BASE_URL || "http://localhost:3000";
 
 export const URLPath = {
   base: BASE_URL,

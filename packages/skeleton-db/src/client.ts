@@ -1,5 +1,5 @@
-import { PrismaClientOptions } from "../generated/prisma/runtime/library";
-import { PrismaClient } from "../generated/prisma";
+import { PrismaClientOptions } from "../prisma/generated/prisma/runtime/library";
+import { PrismaClient } from "../prisma/generated/prisma";
 import { withAccelerate } from "@prisma/extension-accelerate";
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };

@@ -1,12 +1,13 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
+  "globalEnv": [],
   "tasks": {
     "build": {
       "dependsOn": ["^build", "^db:generate"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "inputs": ["$TURBO_DEFAULT$", "**/.env*"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"],
-      "env": ["DATABASE_URL"]
+      "env": ["DATABASE_URL", "SKELETON_DATABASE_URL", "PUBLIC_*"]
     },
     "lint": {
       "dependsOn": ["^lint"]
@@ -18,7 +19,7 @@
     },
     "db:generate": {
       "cache": false,
-      "persistent": true
+      "persistent": false
     },
     "check-types": {
       "dependsOn": []

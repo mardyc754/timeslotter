@@ -4,11 +4,14 @@ import type { BackendBasicErrorData } from '@/schemas/common';
 
 export type ErrorResponseData = BackendBasicErrorData;
 
-export function handleTypeErrors(err: unknown) {
+export function handleTypeErrors(err: unknown, url?: string) {
   if (err instanceof ZodError) {
     // eslint-disable-next-line no-console
-    console.error('Type error of received data', err.message);
-    return { message: 'Type error of received data', hasError: true };
+    console.error(`Type error of received data for ${url}`, err.message);
+    return {
+      message: `Type error of received data for ${url}`,
+      hasError: true
+    };
   } else {
     throw err;
   }

@@ -150,6 +150,8 @@ export class RequestHandler {
     params
     // headers // headers should always be passed with SSR requests
   }: HandleRequestData<SuccessData, ErrorData, InputData>) {
+    let url = `${this.baseURL}${path}`;
+
     return await this.requestWithData<
       SuccessData,
       ErrorResponseData,
@@ -170,7 +172,7 @@ export class RequestHandler {
           throw new ResponseError(responseData.message, responseData);
         }
 
-        const responseData = handleTypeErrors(err) as
+        const responseData = handleTypeErrors(err, url) as
           | SuccessData
           | (ErrorData & { hasError: true });
 
@@ -180,7 +182,7 @@ export class RequestHandler {
         );
       })
       .catch((err) => {
-        const responseData = handleTypeErrors(err) as
+        const responseData = handleTypeErrors(err, url) as
           | SuccessData
           | (ErrorData & { hasError: true });
         throw new ResponseError('Unexpected error occured', responseData);

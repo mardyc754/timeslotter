@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 
 import { PrismaModule } from '@/common/prisma.module';
 
@@ -15,6 +16,9 @@ import { SkeletonModule } from './skeleton/skeleton.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true
+    }),
     PrismaModule,
     CompanyModule,
     AuthModule,

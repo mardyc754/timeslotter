@@ -5,7 +5,7 @@ import { extractSubdomain } from '@/utils/api';
 
 import { RequestHandler } from './RequestHandler';
 
-const BACKEND_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
+const BACKEND_BASE_URL = process.env.SSR_SKELETON_BACKEND_BASE_URL;
 
 export const ssrClient = axios.create({
   baseURL: BACKEND_BASE_URL
