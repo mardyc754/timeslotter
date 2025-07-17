@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
 import { getAddress } from '@/api/address';
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 
 import {

@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { user as userQueryKey } from '@/constants/queryKeys';
 
 import { getCurrentUser } from '@/api/auth';
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 
 import type { AuthenticatedUser } from '@/schemas/api/auth';
 

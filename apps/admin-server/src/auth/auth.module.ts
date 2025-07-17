@@ -6,7 +6,7 @@ import { PrismaModule } from '@/common/prisma.module';
 
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
-import { GoogleStrategy } from './strategies/google.strategy';
+// import { GoogleStrategy } from './strategies/google.strategy';
 import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
@@ -22,6 +22,10 @@ import { JwtStrategy } from './strategies/jwt.strategy';
   ],
   exports: [AuthService, JwtModule],
   controllers: [AuthController],
-  providers: [GoogleStrategy, AuthService, JwtStrategy]
+  providers: [
+    // GoogleStrategy, // TODO: Uncomment when logging in with Google is implemented
+    AuthService,
+    JwtStrategy
+  ]
 })
 export class AuthModule {}

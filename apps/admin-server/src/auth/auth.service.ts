@@ -36,13 +36,11 @@ export class AuthService {
     // set jwt token to cookies
     const expirationDate = advanceDateByHours(new Date(), 8).toDate();
 
-    const isProd = process.env.NODE_ENV === 'production';
-
     const cookieOptions: CookieOptions = {
       httpOnly: true,
       expires: expirationDate,
-      sameSite: isProd ? 'none' : 'lax',
-      secure: isProd // set to true in production
+      sameSite: 'none',
+      secure: true
     };
 
     res.cookie(
@@ -71,13 +69,13 @@ export class AuthService {
     });
 
     // TODO: uncomment when createOAuthClient is implemented
-    // if (!user) {
-    //   user = await this.managerService.createOAuthClient({
-    //     email,
-    //     firstName,
-    //     lastName
-    //   });
-    // }
+    if (!user) {
+      // user = await this.managerService.createOAuthClient({
+      //   email,
+      //   firstName,
+      //   lastName
+      // });
+    }
 
     role = UserRole.ADMIN;
 

@@ -43,6 +43,7 @@
     "axios": "^1.7.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "cookies-next": "^6.0.0",
     "dayjs": "^1.11.12",
     "html-to-image": "^1.11.13",
     "ics": "^3.7.6",
@@ -66,8 +67,8 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
-    "@timeslotter/eslint-config": "workspace:*",
     "@tanstack/eslint-plugin-query": "^5.51.15",
+    "@timeslotter/eslint-config": "workspace:*",
     "@trivago/prettier-plugin-sort-imports": "^4.3.0",
     "@types/eslint": "^8.56.5",
     "@types/node": "^22.1.0",

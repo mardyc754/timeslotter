@@ -45,8 +45,6 @@ export class AuthService {
       path: '/',
       sameSite: 'none',
       secure: true, // set to true in production
-      // sameSite: 'lax', // for local development
-      // secure: false,
       expires: new Date(expirationDateInMilliseconds)
     };
 

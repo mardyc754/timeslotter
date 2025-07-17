@@ -1,13 +1,12 @@
 import axios, { AxiosRequestConfig } from 'axios';
-import { headers as nextHeaders } from 'next/headers';
+import { cookies } from 'next/headers';
 
 import { RequestHandler } from './RequestHandler';
 
 const BACKEND_BASE_URL = process.env.SSR_ADMIN_BACKEND_BASE_URL;
 
 const ssrClient = axios.create({
-  baseURL: BACKEND_BASE_URL,
-  withCredentials: true
+  baseURL: BACKEND_BASE_URL
 });
 
 /**
@@ -22,9 +21,10 @@ export async function ssrRequestHandler(
   headers: Record<string, string | number | null> = {},
   axiosOptions: AxiosRequestConfig = {}
 ) {
+  const cookieStore = await cookies();
   const headersWithSsr = {
     ...headers,
-    cookie: (await nextHeaders()).get('cookie') ?? ''
+    Cookie: cookieStore.toString()
   };
   return new RequestHandler(headersWithSsr, axiosOptions, ssrClient);
 }

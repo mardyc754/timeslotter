@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 
 import { visit, visitPart } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelVisitPart, getVisitPartById } from '@/api/visit';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';

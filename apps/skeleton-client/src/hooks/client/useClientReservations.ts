@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { visit } from '@/constants/queryKeys';
 
 import { getClientReservations } from '@/api/client';
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 
 import type { Client } from '@/schemas/api/client';
 

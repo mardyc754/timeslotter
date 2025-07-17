@@ -27,13 +27,9 @@ COPY --from=builder /app/out/pnpm-workspace.yaml ./pnpm-workspace.yaml
 COPY --from=builder /app/out/full/ .
  
 RUN pnpm install --frozen-lockfile
-# RUN pnpm add -g dotenv-cli
 COPY turbo.json turbo.json
 
-# RUN npx prisma generate --schema apps/admin-server/prisma/schema.prisma
-# RUN npx prisma generate --schema packages/skeleton-db/prisma/schema.prisma
 RUN turbo run db:generate
-# RUN turbo run db:generate --filter=skeleton-db...
 
 RUN turbo run build --filter=admin-server...
  
@@ -53,7 +49,16 @@ COPY --from=installer --chown=nodejs:nodejs /app/apps/admin-server/dist ./apps/a
 COPY --from=installer --chown=nodejs:nodejs /app/apps/admin-server/node_modules ./apps/admin-server/node_modules
 COPY --from=installer --chown=nodejs:nodejs /app/apps/admin-server/prisma ./apps/admin-server/prisma
 COPY --from=installer --chown=nodejs:nodejs /app/packages ./packages
- 
+
+
+RUN echo '#!/bin/sh' > entrypoint.sh && \
+    echo 'if [ -d "/secrets" ] && [ -f "/secrets/.env" ]; then' >> /app/apps/admin-server/entrypoint.sh && \
+    echo '  cp /secrets/.env /app/apps/admin-server/.env' >> /app/apps/admin-server/entrypoint.sh && \
+    echo '  echo "Loaded environment from mounted secret"' >> /app/apps/admin-server/entrypoint.sh && \
+    echo 'fi' >> /app/apps/admin-server/entrypoint.sh && \
+    echo 'exec node dist/main.js' >> /app/apps/admin-server/entrypoint.sh && \
+    chmod +x /app/apps/admin-server/entrypoint.sh
+
 USER nodejs
 
 WORKDIR /app/packages/skeleton-db
@@ -62,4 +67,7 @@ RUN npx prisma generate
 WORKDIR /app/apps/admin-server
 
 RUN npx prisma generate
-CMD node dist/main.js
+# mount secrets if present
+
+# CMD node dist/main.js
+CMD /app/apps/admin-server/entrypoint.sh

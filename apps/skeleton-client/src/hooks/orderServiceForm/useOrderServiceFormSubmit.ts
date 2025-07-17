@@ -8,7 +8,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { reservation } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { createReservation } from '@/api/reservation';
 
 import type { ReservationCreationData } from '@/schemas/forms/orderService';

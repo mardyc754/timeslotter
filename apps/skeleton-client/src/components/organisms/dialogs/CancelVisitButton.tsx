@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelVisit } from '@/api/visit';
 
 import type { Visit } from '@/schemas/api/reservation';

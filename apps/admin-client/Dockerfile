@@ -47,22 +47,25 @@ ENV SSR_ADMIN_BACKEND_BASE_URL=${SSR_ADMIN_BACKEND_BASE_URL}
 ARG NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL
 ENV NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL=${NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL}
 
-RUN pnpm turbo run build
+RUN NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL=${NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL} pnpm turbo run build
  
 FROM base AS runner
 
 WORKDIR /app
- 
+
 # Don't run production as root
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
-USER nextjs
- 
+
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing
 COPY --from=installer --chown=nextjs:nodejs /app/apps/admin-client/.next/standalone ./
 COPY --from=installer --chown=nextjs:nodejs /app/apps/admin-client/.next/static ./apps/admin-client/.next/static
 COPY --from=installer --chown=nextjs:nodejs /app/apps/admin-client/public ./apps/admin-client/public
+
+USER nextjs
+
+WORKDIR /app/apps/admin-client
 
 ARG SSR_ADMIN_BACKEND_BASE_URL
 ENV SSR_ADMIN_BACKEND_BASE_URL=${SSR_ADMIN_BACKEND_BASE_URL}
@@ -70,4 +73,4 @@ ENV SSR_ADMIN_BACKEND_BASE_URL=${SSR_ADMIN_BACKEND_BASE_URL}
 ARG NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL
 ENV NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL=${NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL}
 
-CMD node apps/admin-client/server.js
+CMD node server.js

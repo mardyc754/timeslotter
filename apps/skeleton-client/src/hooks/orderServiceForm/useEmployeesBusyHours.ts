@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { employee } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getEmployeesBusyHours } from '@/api/employee';
 import type { EmployeeBusyHoursQueryOptions } from '@/api/types';
 

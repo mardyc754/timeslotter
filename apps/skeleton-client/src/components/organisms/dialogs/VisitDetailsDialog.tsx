@@ -7,7 +7,7 @@ import { useMemo } from 'react';
 
 import { visit } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getVisitById } from '@/api/visit';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';

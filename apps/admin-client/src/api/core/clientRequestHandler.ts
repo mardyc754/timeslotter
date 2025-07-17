@@ -2,14 +2,15 @@ import axios, { type AxiosRequestConfig } from 'axios';
 
 import { RequestHandler } from './RequestHandler';
 
-const BACKEND_BASE_URL = process.env.NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL;
+// const BACKEND_BASE_URL = process.env.NEXT_PUBLIC_ADMIN_BACKEND_BASE_URL;
 
 /**
  * this is an axios client that proxies requests through the Next.js `middleware.ts`
  * to the backend API.
  */
 export const csrClient = axios.create({
-  baseURL: BACKEND_BASE_URL
+  baseURL: '/api',
+  withCredentials: true
 });
 /**
  * Creates an instance of the RequestHandler class

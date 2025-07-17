@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 import { user } from '@/constants/queryKeys';
 
-import { login } from '@/api/auth';
+import { loginCSR } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
@@ -30,7 +30,8 @@ export const useLogin = ({ redirectOnSuccessTo }: useLoginProps) => {
     ResponseError<LoginErrorData>,
     LoginData
   >({
-    mutationFn: (data: LoginData) => clientRequestHandler().handle(login(data)),
+    mutationFn: (data: LoginData) =>
+      clientRequestHandler().handle(loginCSR(data)),
     onSuccess: () =>
       toast.promise(
         (async () => {

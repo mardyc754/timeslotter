@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getHolidayDates } from '@/api/dates';
 
 export function useHolidays(year: number, enabled = true) {
