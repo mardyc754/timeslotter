@@ -32,19 +32,16 @@ resource "google_secret_manager_secret" "env_secret" {
   }
 }
 
-# # Create the initial version of the secret
 resource "google_secret_manager_secret_version" "env_secret_version" {
   secret      = google_secret_manager_secret.env_secret.id
   secret_data = var.secret_data
 }
-
 
 resource "google_service_account" "cloud_run_sa" {
   account_id   = "cloud-run-service-account"
   display_name = "Service Account for Cloud Run"
 }
 
-# Grant the service account access to the secret
 resource "google_secret_manager_secret_iam_member" "cloud_run_secret_access" {
   secret_id = google_secret_manager_secret.env_secret.id
   role      = "roles/secretmanager.secretAccessor"
@@ -91,7 +88,7 @@ resource "google_cloud_run_v2_service" "admin_server" {
     }
 
     containers {
-      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/timeslotter-admin-server"
+      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/admin-server"
       ports {
         container_port = 8080
       }
@@ -120,9 +117,9 @@ resource "google_cloud_run_v2_service" "admin_server" {
   ]
 }
 
-resource "google_cloud_run_service_iam_binding" "admin_client_binding" {
-  location = google_cloud_run_v2_service.admin_client.location
-  service  = google_cloud_run_v2_service.admin_client.name
+resource "google_cloud_run_service_iam_binding" "admin_server_binding" {
+  location = google_cloud_run_v2_service.admin_server.location
+  service  = google_cloud_run_v2_service.admin_server.name
   role     = "roles/run.invoker"
   members = [
     "allUsers"
@@ -139,7 +136,7 @@ resource "google_cloud_run_v2_service" "admin_client" {
 
   template {
     containers {
-      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/timeslotter-admin-client"
+      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/admin-client"
       ports {
         container_port = 3000
       }
@@ -160,9 +157,68 @@ resource "google_cloud_run_v2_service" "admin_client" {
   ]
 }
 
-resource "google_cloud_run_service_iam_binding" "admin_server_binding" {
-  location = google_cloud_run_v2_service.admin_server.location
-  service  = google_cloud_run_v2_service.admin_server.name
+resource "google_cloud_run_service_iam_binding" "admin_client_binding" {
+  location = google_cloud_run_v2_service.admin_client.location
+  service  = google_cloud_run_v2_service.admin_client.name
+  role     = "roles/run.invoker"
+  members = [
+    "allUsers"
+  ]
+}
+
+resource "google_cloud_run_v2_service" "skeleton_server" {
+  location = var.region
+  name     = "timeslotter-skeleton-server"
+  project  = var.project_id
+
+  deletion_protection = false
+
+  template {
+
+    volumes {
+      name = "env-file"
+      secret {
+        secret = google_secret_manager_secret.env_secret.id
+        items {
+          version = "latest"
+          path    = ".env"
+        }
+      }
+    }
+
+    containers {
+      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/skeleton-server"
+      ports {
+        container_port = 8080
+      }
+      volume_mounts {
+        name       = "env-file"
+        mount_path = "/secrets"
+      }
+
+      resources {
+        limits = {
+          cpu    = "1000m"
+          memory = "512Mi"
+        }
+      }
+
+    }
+
+
+    service_account = google_service_account.cloud_run_sa.email
+
+  }
+
+  depends_on = [
+    google_secret_manager_secret_iam_member.cloud_run_secret_access,
+    google_artifact_registry_repository_iam_member.cloud_run_service_agent_access
+  ]
+}
+
+resource "google_cloud_run_service_iam_binding" "skeleton_server_binding" {
+  location = google_cloud_run_v2_service.skeleton_server.location
+  service  = google_cloud_run_v2_service.skeleton_server.name
   role     = "roles/run.invoker"
   members = [
     "allUsers"
