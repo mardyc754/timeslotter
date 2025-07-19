@@ -8,7 +8,7 @@ import { fetchReservationDetails } from '@/server/prefetchReservationData';
 import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 import { AuthenticatedReservationDetails } from '@/components/organisms/tables/AuthenticatedReservationDetails';
 
-import type { PageProps } from '@/types/general';
+import type { PagePropsWithSubdomain } from '@/types/general';
 
 export const metadata: Metadata = {
   title: 'Reservation details | Reservation App',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default async function ReservationPage({
   params
-}: PageProps<{ name: string }>) {
+}: PagePropsWithSubdomain<{ name: string }>) {
   const awaitedParams = await params;
   // If params are not awaited, it will be an empty object
 
@@ -27,11 +27,11 @@ export default async function ReservationPage({
     awaitedParams.name
   );
 
-  const companyData = await getCurrentCompanySsr();
-
   if (!reservationData || Object.keys(reservationData).length === 0) {
     return notFound();
   }
+
+  const companyData = await getCurrentCompanySsr();
 
   return (
     <HydrationBoundary state={dehydratedState}>

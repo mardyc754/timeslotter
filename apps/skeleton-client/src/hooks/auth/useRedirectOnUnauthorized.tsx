@@ -5,18 +5,19 @@ import { useEffect } from 'react';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-type Options = {
-  redirectPath?: string;
-};
+import { useSubdomainBase } from '../routes/useSubdomain';
 
 export const useRedirectOnUnauthorized = () => {
   const router = useRouter();
+  const { basePath } = useSubdomainBase();
+
   const { currentUser, isPending } = useAuth();
 
   useEffect(() => {
     if (!isPending && !currentUser) {
-      void router.push('/sign-in');
+      router.push(`${basePath}/sign-in`);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser, isPending, router]);
 
   return {

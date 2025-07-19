@@ -2,16 +2,21 @@ import type { Metadata } from 'next';
 
 import { ResultPageWrapper } from '@/components/template/ResultPageWrapper';
 
-import type { PageProps } from '@/types/general';
+import type { PagePropsWithSubdomain } from '@/types/general';
 
-type OrderErrorPageProps = PageProps<unknown, { message: string }>;
+type OrderErrorPageProps = PagePropsWithSubdomain<unknown, { message: string }>;
 
 export const metadata: Metadata = {
   title: 'Something went wrong | Reservation App',
   description: 'Professional services'
 };
 
-const OrderErrorPage = async ({ searchParams }: OrderErrorPageProps) => {
+const OrderErrorPage = async ({
+  params,
+  searchParams
+}: OrderErrorPageProps) => {
+  const { subdomain } = await params;
+
   return (
     <ResultPageWrapper
       heading="Something went wrong..."
@@ -19,10 +24,13 @@ const OrderErrorPage = async ({ searchParams }: OrderErrorPageProps) => {
       buttonData={[
         {
           name: 'Try Again',
-          navigateOnClickTo: '/order/configure-details'
+          href: `s/${subdomain}/order/configure-details`
         },
-        { name: 'Your Orders', navigateOnClickTo: '/user/profile' },
-        { name: 'Return to Home Page', navigateOnClickTo: '/' }
+        {
+          name: 'Your Orders',
+          href: `s/${subdomain}/user/profile`
+        },
+        { name: 'Return to Home Page', href: `s/${subdomain}/` }
       ]}
     >
       <p>Error when adding a new order service:</p>

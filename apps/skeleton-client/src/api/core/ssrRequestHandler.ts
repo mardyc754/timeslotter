@@ -1,7 +1,6 @@
 import axios, { type AxiosRequestConfig } from 'axios';
-import { headers as nextHeaders } from 'next/headers';
 
-import { extractSubdomain } from '@/utils/api';
+import { ssrHeaders } from '@/utils/api';
 
 import { RequestHandler } from './RequestHandler';
 
@@ -25,9 +24,8 @@ export async function ssrRequestHandler(
 ) {
   const headersWithSsr = {
     ...headers,
-    'x-tenant-id':
-      extractSubdomain((await nextHeaders()).get('host') ?? '') ?? '',
-    cookie: (await nextHeaders()).get('cookie') ?? ''
+    ...(await ssrHeaders())
   };
+
   return new RequestHandler(headersWithSsr, axiosOptions, ssrClient);
 }

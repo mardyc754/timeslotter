@@ -7,6 +7,8 @@ import {
 
 import type { ReservationWithVisits } from '@/schemas/api/reservation';
 
+import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
+
 import { Button } from '@/components/atoms/buttons/Button';
 import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
@@ -27,7 +29,10 @@ import {
 
 import { DataTable } from './DataTable';
 
-function createReservationRows(data: ReservationWithVisits[]) {
+function createReservationRows(
+  data: ReservationWithVisits[],
+  basePath: string
+) {
   const statusWeightMap = new Map([
     [ReservationStatus.ACTIVE, 0],
     [ReservationStatus.TO_BE_CONFIRMED, 0],
@@ -49,7 +54,7 @@ function createReservationRows(data: ReservationWithVisits[]) {
       status: getReservationStatus(reservation),
       action: (
         <Button
-          href={`/reservations/${reservation.name}`}
+          href={`${basePath}/reservations/${reservation.name}`}
           disabled={isAfter(new Date(), getReservationEndDate(reservation))}
         >
           Manage
@@ -92,6 +97,8 @@ interface ReservationTableProps {
 }
 
 export const ReservationTable = ({ data }: ReservationTableProps) => {
+  const { basePath } = useSubdomainBase();
+
   const columns = [
     'Id',
     'Reservation name',
@@ -106,7 +113,7 @@ export const ReservationTable = ({ data }: ReservationTableProps) => {
     <DataTable
       name="reservationTable"
       columns={columns}
-      rows={createReservationRows(data)}
+      rows={createReservationRows(data, basePath)}
     />
   );
 };

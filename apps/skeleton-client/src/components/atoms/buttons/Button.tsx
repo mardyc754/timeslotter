@@ -8,6 +8,7 @@ import {
 import { OptionalLink } from '../links/OptionalLink';
 
 export type ButtonProps = ShadcnButtonProps & {
+  // href?: string | UrlObject;
   href?: string;
   ref?: React.Ref<HTMLButtonElement>;
 };

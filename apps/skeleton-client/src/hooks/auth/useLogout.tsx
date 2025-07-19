@@ -13,8 +13,11 @@ import type { BackendBasicErrorData } from '@/schemas/common';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
+import { useSubdomainBase } from '../routes/useSubdomain';
+
 export const useLogout = () => {
   const router = useRouter();
+  const { basePath } = useSubdomainBase();
 
   const queryClient = useQueryClient();
 
@@ -31,7 +34,7 @@ export const useLogout = () => {
       resetOrderServiceForm();
       useOrderServiceFormStore.persist.clearStorage();
 
-      router.push('/');
+      router.push(`${basePath}/`);
     }
   });
 

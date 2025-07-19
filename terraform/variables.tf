@@ -26,13 +26,21 @@ variable "repository_name" {
 variable "admin_backend_base_url" {
   description = "The base URL for the admin backend"
   type        = string
-  default     = "https://timeslotter-admin-server-654620757453.europe-west1.run.app"
 }
 
 variable "admin_frontend_base_url" {
   description = "The base URL for the admin frontend"
   type        = string
-  default     = "https://timeslotter-admin-client-654620757453.europe-west1.run.app"
+}
+
+variable "skeleton_backend_base_url" {
+  description = "The base URL for the skeleton backend"
+  type        = string
+}
+
+variable "skeleton_frontend_base_url" {
+  description = "The base URL for the skeleton frontend"
+  type        = string
 }
 
 variable "secret_data" {

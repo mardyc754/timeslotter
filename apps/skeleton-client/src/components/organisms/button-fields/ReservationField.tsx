@@ -1,5 +1,7 @@
 import type { ReservationWithVisits } from '@/schemas/api/reservation';
 
+import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
+
 import { createReservationTitle } from '@/utils/reservationUtils';
 
 import { SectionWithButton } from './SectionWithButton';
@@ -9,10 +11,15 @@ interface ReservationDetailsProps {
 }
 
 export const ReservationField = ({ data }: ReservationDetailsProps) => {
+  const { basePath } = useSubdomainBase();
+
   return (
     <SectionWithButton
       label={createReservationTitle(data)}
-      buttonProps={{ href: `/reservations/${data.name}`, content: 'Manage' }}
+      buttonProps={{
+        href: `${basePath}/reservations/${data.name}`,
+        content: 'Manage'
+      }}
     />
   );
 };

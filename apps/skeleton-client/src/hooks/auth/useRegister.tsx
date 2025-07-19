@@ -20,12 +20,16 @@ import {
   registrationDataResolver
 } from '@/schemas/forms/auth';
 
+import { useSubdomainBase } from '../routes/useSubdomain';
+
 interface useRegisterProps {
   redirectOnSuccessTo?: string;
 }
 
 export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
   const router = useRouter();
+  const { basePath } = useSubdomainBase();
+
   const queryClient = useQueryClient();
 
   const methods = useForm<RegistrationData>({
@@ -45,7 +49,7 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
       toast.promise(
         (async () => {
           await queryClient.invalidateQueries({ queryKey: user });
-          router.push(redirectOnSuccessTo ?? '/');
+          router.push(redirectOnSuccessTo ?? `${basePath}/`);
         })(),
         {
           loading: 'Loading...',

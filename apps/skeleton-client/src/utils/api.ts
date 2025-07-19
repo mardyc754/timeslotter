@@ -41,8 +41,12 @@ export function extractSubdomain(url: string, host = url) {
 }
 
 export const ssrHeaders = async () => {
+  const headerStore = await headers();
+  // tenant id is received from the Next.js middleware
+  const tenantId = headerStore.get('x-tenant-id') ?? '';
+
   return {
-    'x-tenant-id': extractSubdomain((await headers()).get('host') ?? '') ?? '',
-    'x-is-ssr': 'true'
+    'x-tenant-id': tenantId,
+    cookie: headerStore.get('cookie') ?? ''
   };
 };

@@ -16,12 +16,11 @@ export const getCompanyById = (
   };
 };
 
-export const getCurrentCompany = (headers?: Record<string, string | null>) => {
+export const getCurrentCompany = () => {
   return {
     path: `/companies/current`,
     method: RequestMethod.GET,
     successSchema: companySchema,
-    errorSchema: basicError,
-    headers
+    errorSchema: basicError
   };
 };

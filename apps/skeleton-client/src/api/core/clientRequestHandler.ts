@@ -2,6 +2,9 @@ import axios, { type AxiosRequestConfig } from 'axios';
 
 import { RequestHandler } from './RequestHandler';
 
+const rootDomain =
+  process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? 'http://localhost:3000';
+
 /**
  * this is an axios client that proxies requests through the Next.js `middleware.ts`
  * to the backend API.
@@ -21,5 +24,20 @@ export function clientRequestHandler(
   headers: Record<string, string | null> = {},
   axiosOptions: AxiosRequestConfig = {}
 ) {
-  return new RequestHandler(headers, axiosOptions, csrClient);
+  let tenantId = headers['x-tenant-id'] ?? '';
+  const hrefWithoutOrigin = window.location.href?.replace(rootDomain, '');
+
+  if (
+    !tenantId &&
+    hrefWithoutOrigin?.startsWith('/s/') &&
+    hrefWithoutOrigin.split('/').length > 2
+  ) {
+    tenantId = hrefWithoutOrigin.split('/')[2] ?? '';
+  }
+
+  const headersWithCsr = {
+    ...headers,
+    'x-tenant-id': tenantId
+  };
+  return new RequestHandler(headersWithCsr, axiosOptions, csrClient);
 }

@@ -1,3 +1,5 @@
+import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
+
 import { Button } from '@/components/atoms/buttons/Button';
 import { NavigationButton } from '@/components/atoms/buttons/NavigationButton';
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
@@ -24,6 +26,7 @@ export const ReservationManagementDialog = ({
 }: ReservationManagementDialogProps) => {
   const { name, duration, date, id } = data;
 
+  const { basePath } = useSubdomainBase();
   const startHour = extractHourStringFromDate(date);
   const endHour = extractHourStringFromDate(getDateAfter(date, duration, 'h'));
 
@@ -35,7 +38,7 @@ export const ReservationManagementDialog = ({
       buttonRenderer={() => (
         <div className="flex items-center justify-between space-x-6">
           <NavigationButton
-            navigateOnClickTo={`/user/reservations/${id}`}
+            href={`${basePath}/user/reservations/${id}`}
             name="Change reservation details"
           />
           {/* for periodic reservation only */}

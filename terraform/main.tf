@@ -224,3 +224,49 @@ resource "google_cloud_run_service_iam_binding" "skeleton_server_binding" {
     "allUsers"
   ]
 }
+
+
+resource "google_cloud_run_v2_service" "skeleton_client" {
+  location = var.region
+  name     = "timeslotter-skeleton-client"
+  project  = var.project_id
+
+  deletion_protection = false
+
+  template {
+    containers {
+      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/skeleton-client"
+      ports {
+        container_port = 3000
+      }
+
+      env {
+        name  = "SSR_SKELETON_BACKEND_BASE_URL"
+        value = var.skeleton_backend_base_url
+      }
+
+      env {
+        name  = "SSR_SKELETON_FRONTEND_BASE_URL"
+        value = var.skeleton_frontend_base_url
+      }
+
+    }
+
+    service_account = google_service_account.cloud_run_sa.email
+  }
+
+  depends_on = [
+    google_artifact_registry_repository_iam_member.cloud_run_service_agent_access,
+    google_secret_manager_secret_iam_member.cloud_run_secret_access
+  ]
+}
+
+resource "google_cloud_run_service_iam_binding" "skeleton_client_binding" {
+  location = google_cloud_run_v2_service.skeleton_client.location
+  service  = google_cloud_run_v2_service.skeleton_client.name
+  role     = "roles/run.invoker"
+  members = [
+    "allUsers"
+  ]
+}
+

@@ -4,20 +4,22 @@ import { Button } from '@/components/atoms/buttons/Button';
 import { ResultPageWrapper } from '@/components/template/ResultPageWrapper';
 
 import type { PaymentStatus } from '@/types/enums';
-import type { PageProps } from '@/types/general';
+import type { PagePropsWithSubdomain } from '@/types/general';
 
 export const metadata: Metadata = {
   title: 'Order Created Successfully | Reservation App',
   description: 'Professional services'
 };
 
-type SuccessPageProps = PageProps<
+type SuccessPageProps = PagePropsWithSubdomain<
   unknown,
   { reservationName: string; email: string; paymentStatus: PaymentStatus }
 >;
 
-const Success = async ({ searchParams }: SuccessPageProps) => {
+const Success = async ({ params, searchParams }: SuccessPageProps) => {
   const { reservationName } = await searchParams;
+  const { subdomain } = await params;
+
   return (
     <ResultPageWrapper
       heading="Reservation created successfully"
@@ -25,9 +27,9 @@ const Success = async ({ searchParams }: SuccessPageProps) => {
       buttonData={[
         {
           name: 'Order another service',
-          navigateOnClickTo: '/order-service'
+          href: `/s/${subdomain}/order-service`
         },
-        { name: 'Return to Home Page', navigateOnClickTo: '/' }
+        { name: 'Return to Home Page', href: `/s/${subdomain}` }
       ]}
     >
       <div className="flex flex-col space-y-8">
@@ -41,7 +43,10 @@ const Success = async ({ searchParams }: SuccessPageProps) => {
             Use this code to check the status of the reservation by clicking the
             button below.
           </p>
-          <Button className="self-center" href="/check-reservation">
+          <Button
+            className="self-center"
+            href={`/s/${subdomain}/check-reservation/`}
+          >
             Check reservation status
           </Button>
           <p>

@@ -1,3 +1,4 @@
+import { getCurrentUser } from '@/api/auth';
 import { getCurrentCompany } from '@/api/company';
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllServices, getServiceById } from '@/api/services';
@@ -20,4 +21,9 @@ export const getAllServicesSsr = async () => {
 export const getServiceByIdSsr = async (serviceId: Service['id']) => {
   const requestHandler = await ssrRequestHandler();
   return await requestHandler.handle(getServiceById(serviceId));
+};
+
+export const getCurrentUserSsr = async () => {
+  const requestHandler = await ssrRequestHandler();
+  return await requestHandler.handle(getCurrentUser());
 };

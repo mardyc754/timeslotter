@@ -1,21 +1,27 @@
 import { getCookie, setCookie } from 'cookies-next/server';
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { extractSubdomain } from './utils/api';
-
 export async function middleware(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname, href, origin } = request.nextUrl;
+  const newResponse = NextResponse.next(); // prepare a new response
 
-  const subdomain = extractSubdomain(
-    request.url,
-    request.headers.get('host') ?? ''
-  );
+  let tenantId = '';
+
+  const hrefWithoutOrigin = href?.replace(origin, '');
+
+  if (
+    hrefWithoutOrigin?.startsWith('/s/') &&
+    hrefWithoutOrigin.split('/').length > 2
+  ) {
+    tenantId = hrefWithoutOrigin.split('/')[2] ?? '';
+
+    newResponse.headers.set('x-tenant-id', tenantId);
+  }
 
   // attach tenantId and authToken to client side requests if available
   if (pathname.startsWith('/api')) {
     console.log('Middleware: API request detected', pathname);
     // if sending a request to /api/...
-    const newResponse = NextResponse.next(); // prepare a new response
 
     const authToken = await getCookie('authToken', {
       req: request
@@ -26,21 +32,17 @@ export async function middleware(request: NextRequest) {
         res: newResponse
       });
     }
-
-    newResponse.headers.set('x-tenant-id', subdomain ?? ''); // set the subdomain as a header
-
-    return newResponse; // return the modified response
   }
 
   // For the root path on a subdomain, rewrite to the subdomain page
-  if (subdomain && pathname.startsWith('/')) {
-    return NextResponse.rewrite(
-      new URL(`/s/${subdomain}${pathname}${search}`, request.url)
-    );
-  }
+  // if (subdomain && pathname.startsWith('/')) {
+  //   return NextResponse.rewrite(
+  //     new URL(`/s/${subdomain}${pathname}${search}`, request.url)
+  //   );
+  // }
 
   // On the root domain, allow normal access
-  return NextResponse.next();
+  return newResponse;
 }
 
 export const config = {

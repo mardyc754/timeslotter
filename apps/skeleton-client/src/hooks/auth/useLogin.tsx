@@ -12,12 +12,15 @@ import type { ResponseError } from '@/api/errors/ResponseError';
 import type { LoginErrorData, LoginSuccessData } from '@/schemas/api/auth';
 import { type LoginData, loginDataResolver } from '@/schemas/forms/auth';
 
+import { useSubdomainBase } from '../routes/useSubdomain';
+
 interface useLoginProps {
   redirectOnSuccessTo?: string;
 }
 
 export const useLogin = ({ redirectOnSuccessTo }: useLoginProps) => {
   const router = useRouter();
+  const { basePath } = useSubdomainBase();
 
   const queryClient = useQueryClient();
 
@@ -36,7 +39,7 @@ export const useLogin = ({ redirectOnSuccessTo }: useLoginProps) => {
       toast.promise(
         (async () => {
           await queryClient.invalidateQueries({ queryKey: user });
-          router.push(redirectOnSuccessTo ?? '/');
+          router.push(redirectOnSuccessTo ?? `${basePath}/`);
         })(),
         {
           loading: 'Loading...',

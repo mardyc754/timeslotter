@@ -68,7 +68,6 @@ export class AuthController {
   }
 
   @Get('user')
-  @UseGuards(SkeletonJwtGuard)
   async getCurrentUser(@Req() req: Request) {
     try {
       const currentUser = await this.authService.getCurrentUser(req);
@@ -97,10 +96,4 @@ export class AuthController {
       return {};
     }
   }
-
-  // @UseGuards(JwtGuard)
-  // @Get('protected-route') // protected route
-  // async protectedAuthRoute() {
-  //   return 'I am protected';
-  // }
 }
