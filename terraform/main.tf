@@ -250,6 +250,11 @@ resource "google_cloud_run_v2_service" "skeleton_client" {
         value = var.skeleton_frontend_base_url
       }
 
+      env {
+        name  = "SSR_ADMIN_FRONTEND_BASE_URL"
+        value = var.admin_frontend_base_url
+      }
+
     }
 
     service_account = google_service_account.cloud_run_sa.email
