@@ -181,7 +181,8 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
                   target: '_blank',
                   rel: 'noopener noreferrer'
                 }}
-                href={`http://${companyData?.subdomain}.localhost:3000`}
+                // href={`http://${companyData?.subdomain}.localhost:3000`}
+                href={`${process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
               >
                 Show booking page preview
               </Button>

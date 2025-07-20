@@ -1,3 +1,4 @@
+import { AxiosError } from 'axios';
 import { type NextRequest, NextResponse } from 'next/server';
 
 import { login } from '@/api/auth';
@@ -33,7 +34,27 @@ export async function POST(req: NextRequest) {
 
     return res;
   } catch (error: unknown) {
-    console.error('Login proxy error:', (error as Error).message);
-    return new NextResponse('Internal Server Error', { status: 500 });
+    console.error('Login error:', (error as Error).message);
+    if (error instanceof AxiosError) {
+      return new NextResponse(
+        `Error: ${error.response?.data?.message ?? error.message}`,
+        {
+          status: error.response?.status ?? 500,
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+    }
+
+    return new NextResponse(
+      `Internal Server Error: ${(error as Error).message}`,
+      {
+        status: 500,
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      }
+    );
   }
 }

@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 
-// TODO: change on production
-const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? 'localhost:3000';
+const rootDomain =
+  process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL ?? 'localhost:3000';
 
 export function extractSubdomain(url: string, host = url) {
   const hostname = host.split(':')[0] ?? '';
