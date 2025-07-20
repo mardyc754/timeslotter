@@ -36,7 +36,7 @@ export const useLogin = ({ redirectOnSuccessTo }: useLoginProps) => {
       toast.promise(
         (async () => {
           await queryClient.invalidateQueries({ queryKey: user });
-          router.push(redirectOnSuccessTo ?? '/');
+          router.push(redirectOnSuccessTo ?? '/admin');
         })(),
         {
           loading: 'Loading...',

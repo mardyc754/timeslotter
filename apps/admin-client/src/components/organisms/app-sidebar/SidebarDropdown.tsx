@@ -1,4 +1,5 @@
 import { ChevronRight, LucideIcon } from 'lucide-react';
+import Link from 'next/link';
 
 import {
   Collapsible,
@@ -42,6 +43,7 @@ type SidebarDropdownItem = {
 };
 
 type SidebarDropdownProps = {
+  baseUrl?: string; // Optional base URL for the dropdown items
   title: string;
   url: string;
   icon: LucideIcon;
@@ -50,6 +52,7 @@ type SidebarDropdownProps = {
 };
 
 export function SidebarDropdown({
+  baseUrl = '',
   title,
   icon: Icon,
   isActive = false,
@@ -70,10 +73,10 @@ export function SidebarDropdown({
             {items?.map((subItem) => (
               <SidebarMenuSubItem key={subItem.title}>
                 <SidebarMenuSubButton asChild>
-                  <a href={subItem.url}>
+                  <Link href={`${baseUrl}${subItem.url}`}>
                     <subItem.Icon />
                     <span>{subItem.title}</span>
-                  </a>
+                  </Link>
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>
             ))}

@@ -12,7 +12,10 @@ export const ReservationField = ({ data }: ReservationDetailsProps) => {
   return (
     <SectionWithButton
       label={createReservationTitle(data)}
-      buttonProps={{ href: `/reservations/${data.name}`, content: 'Manage' }}
+      buttonProps={{
+        href: `/admin/reservations/${data.name}`,
+        content: 'Manage'
+      }}
     />
   );
 };

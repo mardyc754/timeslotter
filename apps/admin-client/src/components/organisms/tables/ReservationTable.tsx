@@ -45,7 +45,7 @@ function createReservationRows(data: ReservationWithVisits[]) {
       status: getReservationStatus(reservation),
       action: (
         <Button
-          href={`/reservations/${reservation.name}`}
+          href={`/admin/reservations/${reservation.name}`}
           disabled={isAfter(new Date(), getReservationEndDate(reservation))}
         >
           Manage

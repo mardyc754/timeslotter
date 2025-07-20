@@ -24,7 +24,7 @@ export const CreateEmployeeForm = () => {
 
   const { services, methods, errors, onSubmit } = useCreateEmployee({
     onSuccess: () => {
-      router.push('/employees');
+      router.push('/admin/employees');
     }
   });
 

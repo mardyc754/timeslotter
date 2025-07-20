@@ -15,7 +15,7 @@ export const CreateCompanyDataForm = () => {
 
   const { methods, errors, onSubmit } = useCreateCompany({
     onSuccess: () => {
-      router.push('/');
+      router.push('/admin');
     }
   });
 

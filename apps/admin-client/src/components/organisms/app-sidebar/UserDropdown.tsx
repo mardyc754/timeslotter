@@ -1,6 +1,7 @@
 'use client';
 
 import { BadgeCheck, ChevronsUpDown, LogOut } from 'lucide-react';
+import Link from 'next/link';
 import { useMemo } from 'react';
 
 import { AdminUser } from '@/schemas/api/auth';
@@ -92,10 +93,13 @@ export function UserDropdown({ userData }: UserDropdownProps) {
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <a href="/account" className="flex w-full items-center">
+                <Link
+                  href="/admin/account"
+                  className="flex w-full items-center"
+                >
                   <BadgeCheck />
                   Account
-                </a>
+                </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />

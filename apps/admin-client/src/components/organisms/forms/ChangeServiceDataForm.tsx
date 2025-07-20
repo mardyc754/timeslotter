@@ -38,7 +38,7 @@ export const ChangeServiceDataForm = ({
   const { methods, errors, onSubmit } = useChangeServiceData({
     data,
     onSuccess: () => {
-      router.push('/services');
+      router.push('/admin/services');
     }
   });
 

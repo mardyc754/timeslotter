@@ -22,7 +22,7 @@ function createServiceRows(data: Service[]) {
       pricePerUnit: getLabelForServiceUnit(service),
       isPrimary: isPrimary ? 'Yes' : 'No',
 
-      actions: <Button href={`/services/${id}`}>Edit</Button>
+      actions: <Button href={`/admin/services/${id}`}>Edit</Button>
     };
   });
 }
@@ -40,7 +40,7 @@ export const ServiceTable = () => {
       leftButtonSlot={
         <Button
           className="flex items-center justify-center space-x-1"
-          href="/services/create"
+          href="/admin/services/create"
         >
           <Plus size={16} />
           <span>Add service</span>

@@ -21,7 +21,9 @@ function createEmployeeRows(data: Employee[]) {
       phone: employee.phone ? employee.phone : '---',
       // isAdmin: employee.isAdmin ? 'Yes' : 'No',
       isAdmin: 'No',
-      actions: <Button href={`/employees/${employee.id}/change`}>Manage</Button>
+      actions: (
+        <Button href={`/admin/employees/${employee.id}/change`}>Manage</Button>
+      )
     };
   });
 }
@@ -39,7 +41,7 @@ export const EmployeeTable = () => {
       leftButtonSlot={
         <Button
           className="flex items-center justify-center space-x-1"
-          href="/employees/create"
+          href="/admin/employees/create"
         >
           <FontAwesomeIcon icon={faPlus} />
           <span>Add employee</span>

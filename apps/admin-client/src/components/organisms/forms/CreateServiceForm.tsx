@@ -27,7 +27,7 @@ export const CreateServiceForm = () => {
 
   const { services, methods, errors, onSubmit } = useCreateService({
     onSuccess: () => {
-      router.push('/services');
+      router.push('/admin/services');
     }
   });
 

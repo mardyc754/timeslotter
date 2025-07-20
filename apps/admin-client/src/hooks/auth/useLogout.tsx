@@ -24,7 +24,6 @@ export const useLogout = () => {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: user });
 
-      window.location.reload();
       router.push('/');
     }
   });

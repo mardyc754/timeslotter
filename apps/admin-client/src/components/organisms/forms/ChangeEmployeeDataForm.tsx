@@ -38,7 +38,7 @@ export const ChangeEmployeeDataForm = ({
   } = useChangeEmployeeData({
     employeeData,
     onSuccess: () => {
-      router.push('/employees');
+      router.push('/admin/employees');
     }
   });
 

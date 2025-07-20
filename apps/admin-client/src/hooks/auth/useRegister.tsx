@@ -45,7 +45,7 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
       toast.promise(
         (async () => {
           await queryClient.invalidateQueries({ queryKey: user });
-          router.push(redirectOnSuccessTo ?? '/');
+          router.push(redirectOnSuccessTo ?? '/sign-in');
         })(),
         {
           loading: 'Loading...',
