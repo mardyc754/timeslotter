@@ -1,11 +1,10 @@
 import axios, { type AxiosRequestConfig } from 'axios';
-import { headers as nextHeaders } from 'next/headers';
 
-import { extractSubdomain } from '@/utils/api';
+import { ssrHeaders } from '@/utils/api';
 
 import { RequestHandler } from './RequestHandler';
 
-const BACKEND_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
+const BACKEND_BASE_URL = process.env.SSR_SKELETON_BACKEND_BASE_URL;
 
 export const ssrClient = axios.create({
   baseURL: BACKEND_BASE_URL
@@ -25,9 +24,8 @@ export async function ssrRequestHandler(
 ) {
   const headersWithSsr = {
     ...headers,
-    'x-tenant-id':
-      extractSubdomain((await nextHeaders()).get('host') ?? '') ?? '',
-    cookie: (await nextHeaders()).get('cookie') ?? ''
+    ...(await ssrHeaders())
   };
+
   return new RequestHandler(headersWithSsr, axiosOptions, ssrClient);
 }

@@ -2,7 +2,8 @@ import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   Disclosure as HDisclosure,
-  DisclosureProps as HDisclosureProps,
+  DisclosureButton as HDisclosureButton,
+  DisclosurePanel as HDisclosurePanel,
   Transition
 } from '@headlessui/react';
 
@@ -12,14 +13,14 @@ interface DisclosureProps {
   children: React.ReactNode;
 }
 
-const Disclosure = ({
+export const Disclosure = ({
   titleComponent,
   children,
   defaultOpen = false
 }: DisclosureProps) => {
   return (
     <HDisclosure as="div" defaultOpen={defaultOpen}>
-      <HDisclosure.Button
+      <HDisclosureButton
         as="div"
         className="flex items-center justify-between gap-4 bg-secondary px-6 py-4 shadow-md focus:outline-none ui-open:rounded-t-lg ui-open:border-b-2 ui-open:border-b-slate-200 ui-not-open:rounded-lg"
       >
@@ -28,7 +29,7 @@ const Disclosure = ({
           icon={faChevronDown}
           className="h-5 w-5 transform text-accent-foreground hover:cursor-pointer ui-open:rotate-180"
         />
-      </HDisclosure.Button>
+      </HDisclosureButton>
       <Transition
         enter="transition duration-100 ease-out"
         enterFrom="transform scale-95 opacity-0"
@@ -37,15 +38,13 @@ const Disclosure = ({
         leaveFrom="transform scale-100 opacity-100"
         leaveTo="transform scale-95 opacity-0"
       >
-        <HDisclosure.Panel
+        <HDisclosurePanel
           className="flex items-center justify-between bg-secondary px-5 py-4 shadow-md focus:outline-none ui-open:rounded-b-lg"
           // "ui-open:border-t-2 ui-open:border-t-slate-400"
         >
           {children}
-        </HDisclosure.Panel>
+        </HDisclosurePanel>
       </Transition>
     </HDisclosure>
   );
 };
-
-export default Disclosure;

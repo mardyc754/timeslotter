@@ -26,11 +26,10 @@ async function bootstrap() {
     ); // skeleton front - accept all subdomains
     allowedOrigins.push(subdomains);
 
-    const testSubdomains = new RegExp(
-      `^https?://([a-z0-9-]+\\.)*${'http://myapp.local:3000'.replace('https://', '').replace('http://', '')}$`
-    ); // skeleton front - accept all subdomains
-    allowedOrigins.push(subdomains);
-    allowedOrigins.push(testSubdomains);
+    // const testSubdomains = new RegExp(
+    //   `^https?://([a-z0-9-]+\\.)*${'http://myapp.local:3000'.replace('https://', '').replace('http://', '')}$`
+    // ); // skeleton front - accept all subdomains
+    // allowedOrigins.push(testSubdomains);
   }
 
   app.enableCors({

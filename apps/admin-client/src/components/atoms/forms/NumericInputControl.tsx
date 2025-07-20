@@ -1,5 +1,3 @@
-import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { LucideIcon } from 'lucide-react';
 
 import type { NumericInputProps } from './NumericInput';
@@ -11,7 +9,7 @@ type NumericControlProps = {
   disabled?: boolean;
 };
 
-const NumericInputControl = ({
+export const NumericInputControl = ({
   icon: Icon,
   onClick,
   variant = 'outlined',
@@ -40,5 +38,3 @@ const NumericInputControl = ({
     </button>
   );
 };
-
-export default NumericInputControl;

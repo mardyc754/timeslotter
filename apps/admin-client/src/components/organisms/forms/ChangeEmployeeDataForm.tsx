@@ -7,13 +7,11 @@ import type { EmployeeWithServices } from '@/schemas/api/employee';
 
 import { useChangeEmployeeData } from '@/hooks/employee/mutations';
 
-import { Button } from '@/components/atoms/buttons';
-import { ErrorLabel } from '@/components/atoms/forms';
-import { Heading2 } from '@/components/atoms/typography/headings';
-import {
-  PhoneNumberInput,
-  Textfield
-} from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
+import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import {
   Card,
   CardContent,
@@ -21,7 +19,7 @@ import {
   CardHeader
 } from '@/components/ui/card';
 
-import { ServicesMultiSelect } from '../form-fields';
+import { ServicesMultiSelect } from '../form-fields/ServicesMultiSelect';
 
 type ChangeEmployeeDataFormProps = {
   employeeData: EmployeeWithServices;
@@ -32,10 +30,15 @@ export const ChangeEmployeeDataForm = ({
 }: ChangeEmployeeDataFormProps) => {
   const router = useRouter();
 
-  const { services, methods, errors, onSubmit } = useChangeEmployeeData({
+  const {
+    services: allServices,
+    methods,
+    errors,
+    onSubmit
+  } = useChangeEmployeeData({
     employeeData,
     onSuccess: () => {
-      router.push('/employees');
+      router.push('/admin/employees');
     }
   });
 
@@ -73,7 +76,8 @@ export const ChangeEmployeeDataForm = ({
             </CardHeader>
             <CardContent>
               <ServicesMultiSelect
-                serviceData={services ?? []}
+                allServices={allServices ?? []}
+                defaultServices={employeeData.services}
                 name="services"
               />
               <CardFooter className="py-4">

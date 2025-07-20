@@ -1,6 +1,6 @@
-import { type InputHTMLAttributes, forwardRef } from 'react';
+import { type InputHTMLAttributes } from 'react';
 
-import { Label } from '@/components/atoms/forms';
+import { Label } from '@/components/atoms/forms/Label';
 import { Checkbox as ShadcnCheckbox } from '@/components/shadcn/ui/checkbox';
 
 interface CheckboxProps
@@ -11,6 +11,7 @@ interface CheckboxProps
   name: string;
   label?: string;
   caption: string;
+  ref?: React.Ref<HTMLButtonElement>;
   // onChange?: (value: boolean) => void;
 }
 
@@ -36,23 +37,24 @@ const CheckboxWrapper = ({
     <>{children}</>
   );
 
-const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
-  ({ name, label, caption, className = '', ...props }, ref) => {
-    return (
-      <CheckboxWrapper name={name} label={label} className={className}>
-        <div className="flex items-center">
-          <ShadcnCheckbox ref={ref} {...props} />
-          <div className="p-1">
-            <label htmlFor={name} className="text-xs">
-              {caption}
-            </label>
-          </div>
+export const Checkbox = ({
+  name,
+  label,
+  caption,
+  className = '',
+  ref,
+  ...props
+}: CheckboxProps) => {
+  return (
+    <CheckboxWrapper name={name} label={label} className={className}>
+      <div className="flex items-center">
+        <ShadcnCheckbox ref={ref} {...props} />
+        <div className="p-1">
+          <label htmlFor={name} className="text-xs">
+            {caption}
+          </label>
         </div>
-      </CheckboxWrapper>
-    );
-  }
-);
-
-Checkbox.displayName = 'Checkbox';
-
-export default Checkbox;
+      </div>
+    </CheckboxWrapper>
+  );
+};

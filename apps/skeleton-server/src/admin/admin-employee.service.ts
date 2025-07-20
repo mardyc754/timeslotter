@@ -1,7 +1,7 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
-import * as bcrypt from 'bcrypt';
+import * as bcrypt from 'bcryptjs';
 import { omit, without } from 'lodash';
 
 import {

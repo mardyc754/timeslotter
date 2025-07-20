@@ -1,4 +1,4 @@
-import { Prisma } from "../generated/prisma";
+import { Prisma } from "../prisma/generated/prisma";
 
 type A<T extends string> = T extends `${infer U}ScalarFieldEnum` ? U : never;
 type Entity = A<keyof typeof Prisma>;
@@ -9,7 +9,7 @@ type Keys<T extends Entity> = Extract<
 
 export function prismaExclude<T extends Entity, K extends Keys<T>>(
   type: T,
-  omit: K[]
+  omit: K[],
 ) {
   type Key = Exclude<Keys<T>, K>;
   type TMap = Record<Key, true>;

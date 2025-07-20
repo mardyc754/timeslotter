@@ -6,7 +6,7 @@ type LogoProps = {
   color?: string;
 };
 
-const Logo = ({ color = 'ring' }: LogoProps) => {
+export const Logo = ({ color = 'ring' }: LogoProps) => {
   return (
     <p className={`${robotoBold.className} text-${color}`}>
       <Link href="/">Timeslotter</Link>
@@ -14,5 +14,3 @@ const Logo = ({ color = 'ring' }: LogoProps) => {
     // from https://thenounproject.com/icon/cleaning-111269/
   );
 };
-
-export default Logo;

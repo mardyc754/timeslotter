@@ -2,7 +2,10 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 
+import { useSubdomainBase } from '../routes/useSubdomain';
+
 export function useOrderServiceFormNavigation() {
+  const { basePath } = useSubdomainBase();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -11,7 +14,7 @@ export function useOrderServiceFormNavigation() {
   };
 
   const returnToHomePage = () => {
-    router.push('/');
+    router.push(`${basePath}/`);
   };
 
   return { onChangeStep, returnToHomePage };

@@ -8,13 +8,15 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { reservation } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { createReservation } from '@/api/reservation';
 
 import type { ReservationCreationData } from '@/schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 import { prepareVisitParts } from '@/stores/orderService/utils';
+
+import { useSubdomainBase } from '../routes/useSubdomain';
 
 type OrderServiceFormSubmitProps = {
   onSuccess?: VoidFunction | undefined;
@@ -23,6 +25,7 @@ type OrderServiceFormSubmitProps = {
 };
 export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
   const queryClient = useQueryClient();
+  const { basePath } = useSubdomainBase();
 
   const {
     // reservation creation data
@@ -67,7 +70,9 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
       }
 
       if (props?.redirectOnSubmit) {
-        router.push(`/order-service/success?reservationName=${data.name}`);
+        router.push(
+          `${basePath}/order-service/success?reservationName=${data.name}`
+        );
         useOrderServiceFormStore.persist.clearStorage();
       }
 
@@ -77,7 +82,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     },
     onError: (error) => {
       if (props?.redirectOnSubmit) {
-        router.push(`/order-service/error?message=${error.message}`);
+        router.push(`${basePath}/order-service/error?message=${error.message}`);
       }
       toast.dismiss();
       toast.error('Error creating reservation');

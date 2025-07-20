@@ -6,11 +6,21 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  const allowedOrigins = [];
+
+  const frontendBaseUrl = process.env.ADMIN_FRONTEND_BASE_URL; // skeleton front
+  const skeletonBackendUrl = process.env.SKELETON_BACKEND_BASE_URL; // skeleton
+
+  if (skeletonBackendUrl) {
+    allowedOrigins.push(skeletonBackendUrl);
+  }
+
+  if (frontendBaseUrl) {
+    allowedOrigins.push(frontendBaseUrl);
+  }
+
   app.enableCors({
-    origin: [
-      'http://localhost:3001', // admin front
-      'http://localhost:8080' // skeleton backend
-    ],
+    origin: allowedOrigins,
     credentials: true
   });
   app.use(cookieParser());
@@ -24,7 +34,6 @@ async function bootstrap() {
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
 
-  // await app.listen(process.env.PORT || 8081);
-  await app.listen(8081);
+  await app.listen(process.env.PORT || 8081);
 }
 bootstrap();

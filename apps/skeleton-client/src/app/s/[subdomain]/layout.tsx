@@ -7,7 +7,8 @@ import { Toaster } from 'react-hot-toast';
 
 import { getCurrentCompanySsr } from '@/server/api';
 
-import { Footer, Navbar } from '@/components/organisms/layout';
+import { Footer } from '@/components/organisms/layout/Footer';
+import { Navbar } from '@/components/organisms/layout/Navbar';
 
 import '@/styles/globals.css';
 

@@ -3,12 +3,13 @@ import {
   getDateAfter
 } from '@timeslotter/date-utils';
 
-import { Button, NavigationButton } from '@/components/atoms/buttons';
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { Button } from '@/components/atoms/buttons/Button';
+import { NavigationButton } from '@/components/atoms/buttons/NavigationButton';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 
 import type { SingleVisitData } from '@/types/user';
 
-import DialogBase from './DialogBase';
+import { DialogBase } from './DialogBase';
 
 type ReservationManagementDialogProps = {
   isOpen: boolean;
@@ -16,7 +17,7 @@ type ReservationManagementDialogProps = {
   data: SingleVisitData;
 };
 
-const ReservationManagementDialog = ({
+export const ReservationManagementDialog = ({
   isOpen,
   onClose,
   data
@@ -68,5 +69,3 @@ const ReservationManagementDialog = ({
     </DialogBase>
   );
 };
-
-export default ReservationManagementDialog;

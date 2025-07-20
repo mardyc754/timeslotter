@@ -3,7 +3,7 @@
 import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { use, useRef, useState } from 'react';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,7 +15,8 @@ import { getStatusFromVisitParts } from '@/utils/visitUtils';
 
 import { ReservationStatus } from '@/types/enums';
 
-import { CancelVisitButton, ChangeVisitDateButton } from '../dialogs';
+import { CancelVisitButton } from '../dialogs/CancelVisitButton';
+import { ChangeVisitDateButton } from '../dialogs/ChangeVisitDateButton';
 
 export const VisitActionsDropdown = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);

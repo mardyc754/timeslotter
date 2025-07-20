@@ -6,9 +6,9 @@ import { cn } from '@/lib/shadcn';
 
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
-import { Checkbox } from '@/components/atoms/forms';
-import { Heading3 } from '@/components/atoms/typography/headings';
-import { Dropdown } from '@/components/molecules/form-fields';
+import { Checkbox } from '@/components/atoms/forms/Checkbox';
+import { Heading3 } from '@/components/atoms/typography/headings/Heading3';
+import { Dropdown } from '@/components/molecules/form-fields/Dropdown';
 
 import {
   getServicesWithNumberOfUnitsFromReservation,
@@ -17,9 +17,9 @@ import {
 
 import { ReservationStatus } from '@/types/enums';
 
-import { ServiceCard } from '../cards';
 import { ReservationGeneralDetailsCard } from '../cards/ReservationGeneralDetailsCard';
-import VisitTable from './VisitTable';
+import { ServiceCard } from '../cards/ServiceCard';
+import { VisitTable } from './VisitTable';
 
 interface ReservationDetailsProps {
   data: ReservationWithExtendedVisits;
@@ -55,7 +55,7 @@ function filterVisits(
   }
 }
 
-const ReservationDetails = ({
+export const ReservationDetails = ({
   data,
   manageable = false,
   withPayments = false
@@ -134,5 +134,3 @@ const ReservationDetails = ({
     </>
   );
 };
-
-export default ReservationDetails;

@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 import { user } from '@/constants/queryKeys';
 
 import { register } from '@/api/auth';
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
 import type {
@@ -20,12 +20,16 @@ import {
   registrationDataResolver
 } from '@/schemas/forms/auth';
 
+import { useSubdomainBase } from '../routes/useSubdomain';
+
 interface useRegisterProps {
   redirectOnSuccessTo?: string;
 }
 
 export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
   const router = useRouter();
+  const { basePath } = useSubdomainBase();
+
   const queryClient = useQueryClient();
 
   const methods = useForm<RegistrationData>({
@@ -45,7 +49,7 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
       toast.promise(
         (async () => {
           await queryClient.invalidateQueries({ queryKey: user });
-          router.push(redirectOnSuccessTo ?? '/');
+          router.push(redirectOnSuccessTo ?? `${basePath}/`);
         })(),
         {
           loading: 'Loading...',

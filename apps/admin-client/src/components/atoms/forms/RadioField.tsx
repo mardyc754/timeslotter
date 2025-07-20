@@ -2,13 +2,13 @@ import { RadioGroup as HeadlessRadioGroup } from '@headlessui/react';
 
 import type { RadioFieldOption } from '@/types/forms';
 
-import { CircularCheckIcon } from '../icons';
+import { CircularCheckIcon } from '../icons/CircularCheckIcon';
 
 type RadioFieldProps<T extends RadioFieldOption> = {
   data: T;
 };
 
-const RadioField = <T extends RadioFieldOption>({
+export const RadioField = <T extends RadioFieldOption>({
   data
 }: RadioFieldProps<T>) => {
   return (
@@ -48,5 +48,3 @@ const RadioField = <T extends RadioFieldOption>({
     </HeadlessRadioGroup.Option>
   );
 };
-
-export default RadioField;

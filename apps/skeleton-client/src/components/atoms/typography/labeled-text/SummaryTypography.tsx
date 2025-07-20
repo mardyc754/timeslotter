@@ -5,7 +5,7 @@ type SummaryTypographyProps = {
   className?: string;
 };
 
-const SummaryTypography = ({
+export const SummaryTypography = ({
   label,
   value,
   size = 'medium'
@@ -26,5 +26,3 @@ const SummaryTypography = ({
     </div>
   );
 };
-
-export default SummaryTypography;

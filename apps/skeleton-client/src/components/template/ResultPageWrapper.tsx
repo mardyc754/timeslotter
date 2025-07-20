@@ -1,7 +1,7 @@
 import type { NavigationButtonProps } from '@/components/atoms/buttons/NavigationButton';
-import { Heading1 } from '@/components/atoms/typography/headings';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 
-import { IconIndicator } from '../molecules/status-indicators';
+import { IconIndicator } from '../molecules/status-indicators/IconIndicator';
 
 type ResultPageTemplateProps = {
   heading: string;

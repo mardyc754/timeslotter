@@ -1,0 +1,40 @@
+{
+  "$schema": "https://turborepo.org/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "dev": {
+      "env": [
+        "DATABASE_URL",
+        "FRONTEND_BASE_URL",
+        "GOOGLE_CLIENT_*",
+        "GOOGLE_REDIRECT_*",
+        "ENCRYPTION_KEY",
+        "ENCRYPTION_ALGORITHM"
+      ],
+      "inputs": ["$TURBO_DEFAULT$", ".env"],
+      "persistent": true
+    },
+    "build": {
+      "env": [
+        "DATABASE_URL",
+        "FRONTEND_BASE_URL",
+        "GOOGLE_CLIENT_*",
+        "GOOGLE_REDIRECT_*",
+        "ENCRYPTION_KEY",
+        "ENCRYPTION_ALGORITHM"
+      ],
+      "inputs": ["$TURBO_DEFAULT$", ".env"]
+    },
+    "start": {
+      "env": [
+        "DATABASE_URL",
+        "FRONTEND_BASE_URL",
+        "GOOGLE_CLIENT_*",
+        "GOOGLE_REDIRECT_*",
+        "ENCRYPTION_KEY",
+        "ENCRYPTION_ALGORITHM"
+      ],
+      "persistent": true
+    }
+  }
+}

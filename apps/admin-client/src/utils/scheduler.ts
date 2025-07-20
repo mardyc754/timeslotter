@@ -1,12 +1,10 @@
 import { convertISOStringToDate } from '@timeslotter/date-utils';
-import { type EventAttributes, type EventStatus, createEvents } from 'ics';
+import { type EventAttributes, createEvents } from 'ics';
 import { omit } from 'lodash';
 
 import type { AuthenticatedUser } from '@/schemas/api/auth';
-import type { Employee } from '@/schemas/api/employee';
 import type {
   EmployeeWithVisits,
-  ReservationWithExtendedVisits,
   ReservationWithVisits,
   VisitPartWithServiceAndReservation
 } from '@/schemas/api/reservation';
@@ -20,17 +18,8 @@ import {
   createReservationTitleForEmployee,
   createVisitPartTitleForAdmin
 } from './reservationUtils';
-import { generateAddressAsString, getUserFullName } from './userUtils';
+import { getUserFullName } from './userUtils';
 import { getStatusFromVisitParts, getVisitStartEndDates } from './visitUtils';
-
-const reservationStatusesToEventOnes = new Map([
-  [ReservationStatus.TO_BE_CONFIRMED, 'TENTATIVE'],
-  [ReservationStatus.ACTIVE, 'CONFIRMED'],
-  [ReservationStatus.CLOSED, 'CANCELLED'],
-  [ReservationStatus.TO_BE_CANCELLED, 'TENTATIVE'],
-  [ReservationStatus.CANCELLED, 'CANCELLED'],
-  [ReservationStatus.UNKNOWN, 'TENTATIVE']
-]);
 
 // client events
 export const getEventsForClient = (reservation: ReservationWithVisits) => {
@@ -175,89 +164,6 @@ export const generateIcsFileForAdmin = async (
       location: extraOptions?.location
     } satisfies EventAttributes;
   });
-
-  await generateIcsFile(
-    events,
-    calendarNamePrefix,
-    extraOptions?.calendarNameSuffix
-  );
-};
-
-export const generateIcsForClient = async (
-  reservationList: ReservationWithExtendedVisits[],
-  owner: Omit<AuthenticatedUser, 'isAdmin'>,
-  extraOptions?: Partial<{
-    calendarNameSuffix: string;
-  }>
-) => {
-  const calendarNamePrefix = getUserFullName(owner) ?? 'Visit calendar';
-
-  const events = reservationList.flatMap((reservation) => {
-    const { visits, address, extraInfo } = reservation;
-
-    return visits.map((visit) => {
-      const numberOfVisitParts = visit.visitParts.length;
-
-      const visitStatus = getStatusFromVisitParts(visit.visitParts);
-
-      return {
-        start: convertISOStringToDate(visit.visitParts[0]!.startDate).getTime(),
-        end: convertISOStringToDate(
-          visit.visitParts[numberOfVisitParts - 1]!.endDate
-        ).getTime(),
-        calName: calendarNamePrefix,
-        title: createReservationTitle(reservation),
-        location: address ? generateAddressAsString(address) : undefined,
-        description: extraInfo ?? undefined,
-        status: reservationStatusesToEventOnes.get(visitStatus) as
-          | EventStatus
-          | undefined
-      } satisfies EventAttributes;
-    });
-  });
-
-  await generateIcsFile(
-    events,
-    calendarNamePrefix,
-    extraOptions?.calendarNameSuffix
-  );
-};
-
-export const generateIscFileForEmployee = async (
-  visitEvents: VisitPartWithServiceAndReservation[],
-  owner: Omit<Employee, 'isAdmin'>,
-  extraOptions?: Partial<{
-    calendarNameSuffix: string;
-    organizer: EventAttributes['organizer'];
-    attendees: EventAttributes['attendees'];
-    location: EventAttributes['location'];
-  }>
-) => {
-  const calendarNamePrefix = getUserFullName(owner) ?? 'Visit calendar';
-
-  const events = visitEvents
-    .filter(
-      (visit) =>
-        visit.status !== ReservationStatus.CLOSED &&
-        visit.status !== ReservationStatus.CANCELLED
-    )
-    .map((visitEvent) => {
-      const { reservation, service, startDate, endDate } = visitEvent;
-
-      return {
-        startOutputType: 'local',
-        start: new Date(startDate).getTime(),
-        end: new Date(endDate).getTime(),
-        title: createReservationTitleForEmployee(reservation, service),
-        calName: calendarNamePrefix,
-        location: reservation.address
-          ? generateAddressAsString(reservation.address)
-          : undefined,
-        status: reservationStatusesToEventOnes.get(visitEvent.status) as
-          | EventStatus
-          | undefined
-      } satisfies EventAttributes;
-    });
 
   await generateIcsFile(
     events,

@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import { user } from '@/constants/queryKeys';
 
 import { logout } from '@/api/auth';
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
 import type { LogoutSuccessData } from '@/schemas/api/auth';
@@ -13,8 +13,11 @@ import type { BackendBasicErrorData } from '@/schemas/common';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
+import { useSubdomainBase } from '../routes/useSubdomain';
+
 export const useLogout = () => {
   const router = useRouter();
+  const { basePath } = useSubdomainBase();
 
   const queryClient = useQueryClient();
 
@@ -31,7 +34,7 @@ export const useLogout = () => {
       resetOrderServiceForm();
       useOrderServiceFormStore.persist.clearStorage();
 
-      router.push('/');
+      router.push(`${basePath}/`);
     }
   });
 

@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { AdminApiService } from './admin-api.service';
 
 describe('AdminApiService', () => {
@@ -6,7 +7,7 @@ describe('AdminApiService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [AdminApiService],
+      providers: [AdminApiService]
     }).compile();
 
     service = module.get<AdminApiService>(AdminApiService);

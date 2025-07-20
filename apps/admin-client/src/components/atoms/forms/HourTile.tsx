@@ -1,6 +1,6 @@
 import { extractHourStringFromDate } from '@timeslotter/date-utils';
 
-import { MediumTypography } from '../typography/regular-text';
+import { MediumTypography } from '../typography/regular-text/MediumTypography';
 
 type HourTileProps = {
   value: string;
@@ -42,7 +42,7 @@ const getHourTileStyle = (
  * Simple hour tile component
  * It probably will be using dayjs: https://www.npmjs.com/package/dayjs
  */
-const HourTile = ({
+export const HourTile = ({
   value,
   onSelect,
   available = false,
@@ -87,5 +87,3 @@ const HourTile = ({
     </div>
   );
 };
-
-export default HourTile;

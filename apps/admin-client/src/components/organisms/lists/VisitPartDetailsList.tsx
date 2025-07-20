@@ -6,7 +6,7 @@ import clsx from 'clsx';
 
 import type { VisitPartWithEmployees } from '@/schemas/api/reservation';
 
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { getVisitPartStatusDescription } from '@/utils/visitUtils';
@@ -15,7 +15,7 @@ interface VisitPartDetailsListProps {
   data: VisitPartWithEmployees;
 }
 
-const VisitPartDetailsList = ({ data }: VisitPartDetailsListProps) => {
+export const VisitPartDetailsList = ({ data }: VisitPartDetailsListProps) => {
   const status = getVisitPartStatusDescription(data);
 
   const listedData = new Map([
@@ -39,5 +39,3 @@ const VisitPartDetailsList = ({ data }: VisitPartDetailsListProps) => {
     </>
   );
 };
-
-export default VisitPartDetailsList;

@@ -27,6 +27,18 @@ export const register = (data: RegistrationWithoutConfirmPassword) => {
   };
 };
 
+// login path is handled by proxy (app/api/login/route.ts)
+// that's why it is different from the other paths in this file
+export const loginCSR = (data: LoginData) => {
+  return {
+    path: '/login',
+    method: RequestMethod.POST,
+    // successSchema: loginSuccess,
+    // errorSchema: loginError,
+    data
+  };
+};
+
 export const login = (data: LoginData) => {
   return {
     path: '/auth/login',
@@ -46,12 +58,23 @@ export const getCurrentUser = () => {
   };
 };
 
+// export const logout = () => {
+//   return {
+//     path: '/auth/logout',
+//     method: RequestMethod.POST,
+//     successSchema: logoutSuccess,
+//     errorSchema: basicError
+//   };
+// };
+
+// similar to login, logout path is handled by proxy (app/api/logout/route.ts)
+// that's why it is different from the other paths in this file
 export const logout = () => {
   return {
-    path: '/auth/logout',
-    method: RequestMethod.POST,
-    successSchema: logoutSuccess,
-    errorSchema: basicError
+    path: '/logout',
+    method: RequestMethod.POST
+    // successSchema: logoutSuccess,
+    // errorSchema: basicError
   };
 };
 

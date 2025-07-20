@@ -1,11 +1,8 @@
 import { z } from 'zod';
 
-import { company } from '@/constants/queryKeys';
-
 import { AuthType, UserRole } from '@/types/enums';
 
 import { basicError } from '../common';
-import { clientSchema } from './client';
 import { companySchema } from './company';
 import { employeeSchema } from './employee';
 
@@ -44,23 +41,9 @@ export const logoutSuccess = z.object({
   isAuthenticated: z.literal(false)
 });
 
-export const clientUserSchema = clientSchema.extend({
-  role: z.literal(UserRole.CLIENT),
-  oauthId: z.string().nullable(),
-  authType: authTypeSchema
-});
-
-export const regularEmployeeUserSchema = employeeSchema.extend({
-  role: z.literal(UserRole.EMPLOYEE)
-});
-
 export const adminUserSchema = employeeSchema.extend({
   role: z.literal(UserRole.ADMIN),
   company: companySchema.nullable()
-});
-
-export const employeeUserSchema = employeeSchema.extend({
-  role: z.union([z.literal(UserRole.EMPLOYEE), z.literal(UserRole.ADMIN)])
 });
 
 export const userSchema = adminUserSchema.or(z.object({}).strict());
@@ -77,12 +60,6 @@ export type LogoutSuccessData = z.infer<typeof logoutSuccess>;
 
 export type User = z.infer<typeof userSchema>;
 
-export type ClientUser = z.infer<typeof clientUserSchema>;
-
-export type EmployeeUser = z.infer<typeof employeeUserSchema>;
-
-export type RegularEmployeeUser = z.infer<typeof regularEmployeeUserSchema>;
-
 export type AdminUser = z.infer<typeof adminUserSchema>;
 
-export type AuthenticatedUser = ClientUser | EmployeeUser;
+export type AuthenticatedUser = AdminUser;

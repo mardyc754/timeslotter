@@ -13,7 +13,7 @@ import {
 import { AdminUser } from '@/schemas/api/auth';
 import { Company } from '@/schemas/api/company';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -34,6 +34,7 @@ import { SidebarDropdown } from './SidebarDropdown';
 
 // here will be the sidebar item configuration
 const data = {
+  baseUrl: '/admin',
   navMain: [
     // {
     //   title: 'Home',
@@ -135,6 +136,7 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
               {data.navMain.map((item) =>
                 item.items ? (
                   <SidebarDropdown
+                    baseUrl={data.baseUrl}
                     url={item.url}
                     key={item.title}
                     title={item.title}
@@ -145,7 +147,7 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
                   <SidebarButton
                     key={item.title}
                     title={item.title}
-                    url={item.url}
+                    url={`${data.baseUrl}${item.url}`}
                     icon={item.icon}
                   />
                 )
@@ -161,7 +163,7 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
                 <SidebarButton
                   key={item.title}
                   title={item.title}
-                  url={item.url}
+                  url={`${data.baseUrl}${item.url}`}
                   icon={item.icon}
                 />
               ))}
@@ -181,7 +183,8 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
                   target: '_blank',
                   rel: 'noopener noreferrer'
                 }}
-                href={`http://${companyData?.subdomain}.localhost:3000`}
+                // href={`http://${companyData?.subdomain}.localhost:3000`}
+                href={`${process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
               >
                 Show booking page preview
               </Button>

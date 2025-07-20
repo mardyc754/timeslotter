@@ -4,11 +4,11 @@ import { FormProvider } from 'react-hook-form';
 
 import { useChangeUserData } from '@/hooks/auth/useChangeUserData';
 
-import { Button } from '@/components/atoms/buttons';
-import { PhoneNumberInput } from '@/components/molecules/form-fields';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
-const ChangeUserDataForm = () => {
+export const ChangeUserDataForm = () => {
   const { methods, onSubmit, errors, isSubmitting } = useChangeUserData();
 
   return (
@@ -44,5 +44,3 @@ const ChangeUserDataForm = () => {
     </FormProvider>
   );
 };
-
-export default ChangeUserDataForm;

@@ -3,12 +3,10 @@ type LabelProps = {
   children: string;
 };
 
-const Label = ({ htmlFor, children }: LabelProps) => {
+export const Label = ({ htmlFor, children }: LabelProps) => {
   return (
     <label htmlFor={htmlFor} className="py-1">
       {children}
     </label>
   );
 };
-
-export default Label;

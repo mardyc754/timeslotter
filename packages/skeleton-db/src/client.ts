@@ -1,5 +1,5 @@
-import { PrismaClientOptions } from "../generated/prisma/runtime/library";
-import { PrismaClient } from "../generated/prisma";
+import { PrismaClientOptions } from "../prisma/generated/prisma/runtime/library";
+import { PrismaClient } from "../prisma/generated/prisma";
 import { withAccelerate } from "@prisma/extension-accelerate";
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
@@ -8,7 +8,7 @@ export const prisma =
   globalForPrisma.prisma || new PrismaClient().$extends(withAccelerate());
 
 export function createPrismaClient(
-  options: Pick<PrismaClientOptions, "datasources">
+  options: Pick<PrismaClientOptions, "datasources">,
 ) {
   return new PrismaClient({
     datasources: options.datasources,

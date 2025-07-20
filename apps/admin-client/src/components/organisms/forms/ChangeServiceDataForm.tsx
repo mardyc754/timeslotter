@@ -9,11 +9,12 @@ import type { Service } from '@/schemas/api/services';
 
 import { useChangeServiceData } from '@/hooks/service/mutations';
 
-import { Button } from '@/components/atoms/buttons';
-import { ErrorLabel, FormCheckbox } from '@/components/atoms/forms';
-import { Heading2 } from '@/components/atoms/typography/headings';
+import { Button } from '@/components/atoms/buttons/Button';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
+import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import {
   Card,
   CardContent,
@@ -21,7 +22,7 @@ import {
   CardHeader
 } from '@/components/ui/card';
 
-import { ServicesMultiSelect } from '../form-fields';
+import { ServicesMultiSelect } from '../form-fields/ServicesMultiSelect';
 
 type ChangeServiceDataFormProps = {
   data: Service;
@@ -30,14 +31,14 @@ type ChangeServiceDataFormProps = {
 
 export const ChangeServiceDataForm = ({
   data,
-  allServices: services
+  allServices
 }: ChangeServiceDataFormProps) => {
   const router = useRouter();
 
   const { methods, errors, onSubmit } = useChangeServiceData({
     data,
     onSuccess: () => {
-      router.push('/services');
+      router.push('/admin/services');
     }
   });
 
@@ -112,7 +113,13 @@ export const ChangeServiceDataForm = ({
             </CardHeader>
             <CardContent>
               <ServicesMultiSelect
-                serviceData={services?.filter((service) => service.unit) ?? []}
+                allServices={
+                  allServices?.filter((service) => service.unit) ?? []
+                }
+                defaultServices={[
+                  ...(data.primaryServices ?? []),
+                  ...(data.secondaryServices ?? [])
+                ]}
                 name="secondaryServices"
               />
               <div className="pt-4">

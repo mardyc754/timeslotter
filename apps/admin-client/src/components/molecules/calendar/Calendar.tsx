@@ -10,7 +10,7 @@ import type { Timeslot } from '@/schemas/forms/orderService';
 
 import { useHolidays } from '@/hooks/dates/useHolidays';
 
-import { ErrorLabel } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
 import {
   Calendar as ShadcnCalendar,
   type CalendarProps as ShadcnCalendarProps
@@ -26,7 +26,7 @@ export type CalendarProps = {
   onChange?: (value: ValidDate) => void;
 } & Omit<ShadcnCalendarProps, 'selected' | 'onDayClick' | 'mode' | 'disabled'>;
 
-const Calendar = ({
+export const Calendar = ({
   name,
   errorLabel,
   onChange,
@@ -80,5 +80,3 @@ const Calendar = ({
     </div>
   );
 };
-
-export default Calendar;

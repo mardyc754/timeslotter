@@ -7,17 +7,20 @@ import type { Company } from '@/schemas/api/company';
 // import HeroSectionImage from '@/assets/living_room.jpg';
 import type { Service } from '@/schemas/api/services';
 
-import { Button } from '@/components/atoms/buttons';
-import { Heading1 } from '@/components/atoms/typography/headings';
-import LargeTypography from '@/components/atoms/typography/regular-text/LargeTypography';
-import { Dropdown } from '@/components/molecules/form-fields';
+import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
+
+import { Button } from '@/components/atoms/buttons/Button';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
+import { LargeTypography } from '@/components/atoms/typography/regular-text/LargeTypography';
+import { Dropdown } from '@/components/molecules/form-fields/Dropdown';
 
 type HeroSectionProps = {
   services: Service[];
   companyData: Company;
 };
 
-const HeroSection = ({ services, companyData }: HeroSectionProps) => {
+export const HeroSection = ({ services, companyData }: HeroSectionProps) => {
+  const { basePath } = useSubdomainBase();
   const options = useMemo(
     () => services.map(({ id, name }) => ({ id, name })),
     [services]
@@ -55,7 +58,7 @@ const HeroSection = ({ services, companyData }: HeroSectionProps) => {
                 value={selectedValue}
                 onChange={setSelectedValue}
               />
-              <Button href={`/order-service/${selectedValue?.id}`}>
+              <Button href={`${basePath}/order-service/${selectedValue?.id}`}>
                 Order service
               </Button>
             </div>
@@ -65,5 +68,3 @@ const HeroSection = ({ services, companyData }: HeroSectionProps) => {
     </div>
   );
 };
-
-export default HeroSection;

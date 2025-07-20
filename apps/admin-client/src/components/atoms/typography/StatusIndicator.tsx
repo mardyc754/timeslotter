@@ -13,10 +13,9 @@ type StatusIndicatorProps = {
   component?: 'div' | 'span' | 'p';
 };
 
-const StatusIndicator = ({
+export const StatusIndicator = ({
   status,
-  perspective = 'client',
-  component = 'span'
+  perspective = 'client'
 }: StatusIndicatorProps) => {
   const statusSource =
     perspective === 'client'
@@ -32,5 +31,3 @@ const StatusIndicator = ({
     </span>
   );
 };
-
-export default StatusIndicator;

@@ -4,16 +4,18 @@ import { use } from 'react';
 
 import type { BasicServiceData } from '@/schemas/api/services';
 
-import { DialogTriggerButton } from '.';
-import { CheckoutForm } from '../forms';
-import type { DialogTriggerButtonProps } from './DialogTriggerButton';
+import { CheckoutForm } from '../forms/CheckoutForm';
+import {
+  DialogTriggerButton,
+  type DialogTriggerButtonProps
+} from './DialogTriggerButton';
 
 type PayForVisitDialogProps = Omit<
   DialogTriggerButtonProps,
   'buttonLabel' | 'children'
 >;
 
-const PayForVisitDialog = (props: PayForVisitDialogProps) => {
+export const PayForVisitDialog = (props: PayForVisitDialogProps) => {
   const router = useRouter();
   const { visitData, services } = use(VisitDataContext);
 
@@ -51,5 +53,3 @@ const PayForVisitDialog = (props: PayForVisitDialogProps) => {
     </DialogTriggerButton>
   );
 };
-
-export default PayForVisitDialog;

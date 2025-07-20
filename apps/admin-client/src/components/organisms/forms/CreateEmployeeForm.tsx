@@ -5,13 +5,11 @@ import { FormProvider } from 'react-hook-form';
 
 import { useCreateEmployee } from '@/hooks/employee/mutations';
 
-import { Button } from '@/components/atoms/buttons';
-import { ErrorLabel } from '@/components/atoms/forms';
-import { Heading2 } from '@/components/atoms/typography/headings';
-import {
-  PhoneNumberInput,
-  Textfield
-} from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
+import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import {
   Card,
   CardContent,
@@ -19,14 +17,14 @@ import {
   CardHeader
 } from '@/components/ui/card';
 
-import { ServicesMultiSelect } from '../form-fields';
+import { ServicesMultiSelect } from '../form-fields/ServicesMultiSelect';
 
 export const CreateEmployeeForm = () => {
   const router = useRouter();
 
   const { services, methods, errors, onSubmit } = useCreateEmployee({
     onSuccess: () => {
-      router.push('/employees');
+      router.push('/admin/employees');
     }
   });
 
@@ -85,7 +83,7 @@ export const CreateEmployeeForm = () => {
             </CardHeader>
             <CardContent>
               <ServicesMultiSelect
-                serviceData={services ?? []}
+                allServices={services ?? []}
                 name="services"
               />
               <CardFooter className="py-4">

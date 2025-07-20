@@ -1,0 +1,29 @@
+import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+
+import { getCurrentUserSsr } from '@/server/user';
+
+import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
+import { ChangeCompanyDataForm } from '@/components/organisms/forms/ChangeCompanyDataForm';
+import { CreateCompanyDataForm } from '@/components/organisms/forms/CreateCompanyDataForm';
+
+import { isAuthenticated } from '@/utils/userUtils';
+
+export const metadata: Metadata = {
+  title: 'Change General Data | Timeslotter',
+  description: 'Change general data'
+};
+
+export default async function GeneralInfo() {
+  const userData = await getCurrentUserSsr();
+
+  return (
+    <WrapperWithHeading title="General Info">
+      {isAuthenticated(userData) && userData?.company ? (
+        <ChangeCompanyDataForm companyData={userData?.company} />
+      ) : (
+        <CreateCompanyDataForm />
+      )}
+    </WrapperWithHeading>
+  );
+}

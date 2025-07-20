@@ -8,7 +8,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { Client, Employee } from '@prisma/client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
-import * as bcrypt from 'bcrypt';
+import * as bcrypt from 'bcryptjs';
 import { CookieOptions, Request, Response } from 'express';
 import { JwtPayload } from 'jsonwebtoken';
 import { omit } from 'lodash';
@@ -45,8 +45,6 @@ export class AuthService {
       path: '/',
       sameSite: 'none',
       secure: true, // set to true in production
-      // sameSite: 'lax', // for local development
-      // secure: false,
       expires: new Date(expirationDateInMilliseconds)
     };
 

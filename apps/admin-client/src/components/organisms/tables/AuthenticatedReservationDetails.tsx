@@ -14,13 +14,13 @@ type AuthenticatedReservationDetailsProps = {
 export const AuthenticatedReservationDetails = ({
   reservationData
 }: AuthenticatedReservationDetailsProps) => {
-  const { hasAccess } = useAuth((user) => {
-    return !!reservationData.bookerId && user.id === reservationData.bookerId;
-  });
-
+  const { currentUser } = useAuth(true);
   const { data } = useReservation(reservationData?.name);
 
   return (
-    <ReservationDetails data={data ?? reservationData} manageable={hasAccess} />
+    <ReservationDetails
+      data={data ?? reservationData}
+      manageable={currentUser?.id === reservationData.bookerId}
+    />
   );
 };

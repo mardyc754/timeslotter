@@ -8,9 +8,9 @@ import type { Employee } from '@/schemas/api/employee';
 
 import { useEmployeeListWithVisits } from '@/hooks/employee/queries';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 
-import DataTable from './DataTable';
+import { DataTable } from './DataTable';
 
 function createEmployeeRows(data: Employee[]) {
   return data.map((employee) => {
@@ -21,12 +21,14 @@ function createEmployeeRows(data: Employee[]) {
       phone: employee.phone ? employee.phone : '---',
       // isAdmin: employee.isAdmin ? 'Yes' : 'No',
       isAdmin: 'No',
-      actions: <Button href={`/employees/${employee.id}/change`}>Manage</Button>
+      actions: (
+        <Button href={`/admin/employees/${employee.id}/change`}>Manage</Button>
+      )
     };
   });
 }
 
-const EmployeeTable = () => {
+export const EmployeeTable = () => {
   const columns = ['Id', 'Employee', 'Email', 'Phone', 'Is admin', 'Actions'];
 
   const { employeeList } = useEmployeeListWithVisits();
@@ -39,7 +41,7 @@ const EmployeeTable = () => {
       leftButtonSlot={
         <Button
           className="flex items-center justify-center space-x-1"
-          href="/employees/create"
+          href="/admin/employees/create"
         >
           <FontAwesomeIcon icon={faPlus} />
           <span>Add employee</span>
@@ -48,5 +50,3 @@ const EmployeeTable = () => {
     />
   );
 };
-
-export default EmployeeTable;

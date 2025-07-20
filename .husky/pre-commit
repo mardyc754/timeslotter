@@ -1,0 +1,2 @@
+turbo check-types --filter=...[HEAD~1]
+lint-staged

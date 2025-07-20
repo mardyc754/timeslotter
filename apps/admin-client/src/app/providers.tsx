@@ -2,6 +2,7 @@
 
 // In Next.js, this file would be called: app/providers.jsx
 // Since QueryClientProvider relies on useContext under the hood, we have to put 'use client' on top
+import { EnvProvider } from '@/providers/EnvProvider';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import {
   QueryClient,

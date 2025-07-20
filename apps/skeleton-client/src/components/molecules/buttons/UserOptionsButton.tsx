@@ -7,28 +7,30 @@ import Link from 'next/link';
 import type { AuthenticatedUser } from '@/schemas/api/auth';
 
 import { useLogout } from '@/hooks/auth/useLogout';
+import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
 
 import { getUserLabel } from '@/utils/userUtils';
 
 import { UserRole } from '@/types/enums';
 
-import ButtonWithDropdown from './ButtonWithDropdown';
+import { ButtonWithDropdown } from './ButtonWithDropdown';
 
 interface UserOptionsButtonProps {
   userData: AuthenticatedUser;
 }
 
-const UserOptionsDropdown = ({ userData }: UserOptionsButtonProps) => {
+export const UserOptionsButton = ({ userData }: UserOptionsButtonProps) => {
   const { logout } = useLogout();
+  const { basePath } = useSubdomainBase();
 
-  let profileHref = '/';
+  let profileHref = `${basePath}/`;
 
   switch (userData.role) {
     case UserRole.CLIENT:
-      profileHref = '/client/profile';
+      profileHref = `${basePath}/client/profile`;
       break;
     case UserRole.EMPLOYEE:
-      profileHref = '/employee/profile';
+      profileHref = `${basePath}/employee/profile`;
       break;
     default:
       break;
@@ -50,5 +52,3 @@ const UserOptionsDropdown = ({ userData }: UserOptionsButtonProps) => {
     />
   );
 };
-
-export default UserOptionsDropdown;

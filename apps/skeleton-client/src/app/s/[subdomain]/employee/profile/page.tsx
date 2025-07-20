@@ -10,18 +10,24 @@ import { ProfilePageTemplate } from '@/components/template/ProfilePageTemplate';
 
 import { isEmployeeUser } from '@/utils/userUtils';
 
+import type { PagePropsWithSubdomain } from '@/types/general';
+
 export const metadata: Metadata = {
   title: 'Your profile | Reservation App',
   description: 'Professional services'
 };
 
-export default async function EmployeeProfilePage() {
+export default async function EmployeeProfilePage({
+  params
+}: PagePropsWithSubdomain) {
+  const { subdomain } = await params;
+
   const initialData = await fetchUserData();
 
   const { userData, dehydratedState } = initialData;
 
   if (!isEmployeeUser(userData)) {
-    return redirect('/sign-in');
+    return redirect(`/s/${subdomain}/sign-in`);
   }
 
   return (

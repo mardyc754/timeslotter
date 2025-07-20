@@ -7,19 +7,22 @@ import { fetchUserData } from '@/server/user';
 import type { Company } from '@/schemas/api/company';
 import type { Service } from '@/schemas/api/services';
 
-import { HeroSection } from '@/components/organisms/layout';
+import { HeroSection } from '@/components/organisms/layout/HeroSection';
 
 import { isClientUser, isEmployeeUser } from '@/utils/userUtils';
 
-const Home = async () => {
+import type { PagePropsWithSubdomain } from '@/types/general';
+
+const Home = async ({ params }: PagePropsWithSubdomain) => {
+  const { subdomain } = await params;
   const { dehydratedState, userData } = await fetchUserData();
 
   if (isClientUser(userData)) {
-    return redirect('/client/profile');
+    return redirect(`/s/${subdomain}/client/profile`);
   }
 
   if (isEmployeeUser(userData)) {
-    return redirect('/employee/profile');
+    return redirect(`/s/${subdomain}/employee/profile`);
   }
 
   let serviceData: Service[] = [];

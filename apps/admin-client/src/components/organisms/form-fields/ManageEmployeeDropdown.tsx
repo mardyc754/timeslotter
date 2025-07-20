@@ -4,13 +4,9 @@ import {
   DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu';
 
-import TableRowDropdown from './TableRowDropdown';
+import { TableRowDropdown } from './TableRowDropdown';
 
-interface TableRowDropdownProps {
-  children: React.ReactNode;
-}
-
-const ManageEmployeeDropdown = () => {
+export const ManageEmployeeDropdown = () => {
   return (
     <TableRowDropdown>
       <DropdownMenuLabel>Actions</DropdownMenuLabel>
@@ -25,5 +21,3 @@ const ManageEmployeeDropdown = () => {
     </TableRowDropdown>
   );
 };
-
-export default ManageEmployeeDropdown;

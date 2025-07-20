@@ -5,14 +5,12 @@ import { FormProvider } from 'react-hook-form';
 
 import { useReservationFinder } from '@/hooks/reservation/useReservationFinder';
 
-import { Button } from '@/components/atoms/buttons';
-import { Heading2 } from '@/components/atoms/typography/headings';
-import { Textfield } from '@/components/molecules/form-fields';
-import {
-  IconIndicator,
-  Spinner
-} from '@/components/molecules/status-indicators';
-import { ReservationDetails } from '@/components/organisms/tables';
+import { Button } from '@/components/atoms/buttons/Button';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
+import { IconIndicator } from '@/components/molecules/status-indicators/IconIndicator';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
+import { ReservationDetails } from '@/components/organisms/tables/ReservationDetails';
 
 export const metadata: Metadata = {
   title: 'Check Reservation | Reservation App',

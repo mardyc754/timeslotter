@@ -5,7 +5,11 @@ type OptionalLinkProps = Partial<LinkProps> & {
   children?: React.ReactNode;
 };
 
-const OptionalLink = ({ href, children, ...props }: OptionalLinkProps) => {
+export const OptionalLink = ({
+  href,
+  children,
+  ...props
+}: OptionalLinkProps) => {
   return href ? (
     <Link href={href} {...props}>
       {children}
@@ -14,5 +18,3 @@ const OptionalLink = ({ href, children, ...props }: OptionalLinkProps) => {
     <>{children}</>
   );
 };
-
-export default OptionalLink;

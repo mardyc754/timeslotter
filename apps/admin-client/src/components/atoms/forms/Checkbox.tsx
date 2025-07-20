@@ -14,7 +14,7 @@ interface CheckboxProps
   // onChange?: (value: boolean) => void;
 }
 
-const Checkbox = ({
+export const Checkbox = ({
   name,
   label,
   caption,
@@ -38,5 +38,3 @@ const Checkbox = ({
     </div>
   );
 };
-
-export default Checkbox;

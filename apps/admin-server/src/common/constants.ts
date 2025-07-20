@@ -1,7 +1,7 @@
 import 'dotenv/config';
 
 export const ADMIN_JWT_SECRET =
-  process.env.JWT_SECRET || 'some_very_secret_key';
+  process.env.ADMIN_JWT_SECRET || 'some_very_secret_key';
 
 export enum UserRole {
   CLIENT = 'client',

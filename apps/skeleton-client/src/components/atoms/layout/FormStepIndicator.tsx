@@ -3,7 +3,7 @@ type FormStepIndicatorProps = {
   rectangleColorClass: string;
 };
 
-const FormStepIndicator = ({
+export const FormStepIndicator = ({
   stepName,
   rectangleColorClass
 }: FormStepIndicatorProps) => {
@@ -20,5 +20,3 @@ const FormStepIndicator = ({
     </div>
   );
 };
-
-export default FormStepIndicator;

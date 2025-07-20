@@ -6,7 +6,7 @@ export type NavigationButtonProps = {
   className?: string;
 };
 
-const NavigationButton = ({
+export const NavigationButton = ({
   name,
   navigateOnClickTo,
   className = ''
@@ -21,5 +21,3 @@ const NavigationButton = ({
     </Link>
   );
 };
-
-export default NavigationButton;

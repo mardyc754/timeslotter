@@ -1,7 +1,17 @@
-import { RegularLink } from '@/components/atoms/links';
+import { RegularLink } from '@/components/atoms/links/RegularLink';
 import { FormPageTemplate } from '@/components/template/FormPageTemplate';
 
-const SignInLayout = ({ children }: { children: React.ReactNode }) => {
+import type { PagePropsWithSubdomain } from '@/types/general';
+
+const SignInLayout = async ({
+  params,
+  children
+}: {
+  params: PagePropsWithSubdomain['params'];
+  children: React.ReactNode;
+}) => {
+  const { subdomain } = await params;
+
   return (
     <FormPageTemplate
       headingTitle="Sign in"
@@ -9,7 +19,9 @@ const SignInLayout = ({ children }: { children: React.ReactNode }) => {
         <div className="py-8">
           <p>
             {`Don't have an account? `}
-            <RegularLink href="/sign-up">Sign up here</RegularLink>
+            <RegularLink href={`/s/${subdomain}/sign-up`}>
+              Sign up here
+            </RegularLink>
           </p>
         </div>
       }

@@ -1,19 +1,19 @@
-import clsx from 'clsx';
+import { cn } from '@/lib/shadcn';
 
 import {
   Button as ShadcnButton,
   type ButtonProps as ShadcnButtonProps
 } from '@/components/shadcn/ui/button';
 
-import { OptionalLink } from '../links';
+import { OptionalLink } from '../links/OptionalLink';
 
 export type ButtonProps = ShadcnButtonProps & {
+  // href?: string | UrlObject;
   href?: string;
   ref?: React.Ref<HTMLButtonElement>;
 };
 
-const Button = ({
-  color = 'default',
+export const Button = ({
   children,
   onClick,
   className,
@@ -25,7 +25,7 @@ const Button = ({
     <OptionalLink href={href} passHref>
       <ShadcnButton
         ref={ref}
-        className={clsx(
+        className={cn(
           // 'rounded-full',
 
           // 'px-10 py-2 font-emphasize text-base text-white shadow-md',
@@ -39,5 +39,3 @@ const Button = ({
     </OptionalLink>
   );
 };
-
-export default Button;

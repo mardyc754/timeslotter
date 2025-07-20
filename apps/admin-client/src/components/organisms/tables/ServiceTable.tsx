@@ -7,11 +7,11 @@ import type { Service } from '@/schemas/api/services';
 
 import { useServices } from '@/hooks/service/queries';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 
 import { getLabelForServiceUnit } from '@/utils/serviceUtils';
 
-import DataTable from './DataTable';
+import { DataTable } from './DataTable';
 
 function createServiceRows(data: Service[]) {
   return data.map((service) => {
@@ -22,12 +22,12 @@ function createServiceRows(data: Service[]) {
       pricePerUnit: getLabelForServiceUnit(service),
       isPrimary: isPrimary ? 'Yes' : 'No',
 
-      actions: <Button href={`/services/${id}`}>Edit</Button>
+      actions: <Button href={`/admin/services/${id}`}>Edit</Button>
     };
   });
 }
 
-const ServiceTable = () => {
+export const ServiceTable = () => {
   const columns = ['Id', 'Name', 'Price/unit', 'Is primary', 'Actions'];
 
   const { services } = useServices();
@@ -40,7 +40,7 @@ const ServiceTable = () => {
       leftButtonSlot={
         <Button
           className="flex items-center justify-center space-x-1"
-          href="/services/create"
+          href="/admin/services/create"
         >
           <Plus size={16} />
           <span>Add service</span>
@@ -49,5 +49,3 @@ const ServiceTable = () => {
     />
   );
 };
-
-export default ServiceTable;

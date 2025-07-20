@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getEmployeeReservations, getEmployeeVisits } from '@/api/employee';
 
 import { getEventsForEmployee } from '@/utils/scheduler';

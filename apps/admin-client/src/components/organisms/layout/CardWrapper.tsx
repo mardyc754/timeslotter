@@ -1,6 +1,6 @@
 import { cn } from '@/lib/shadcn';
 
-import { Heading2 } from '@/components/atoms/typography/headings';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import {
   Card,
   CardContent,
@@ -14,7 +14,11 @@ export type CardWrapperProps = {
   cardContentClassName?: string;
   footerClassName?: string;
   footerContent?: React.ReactNode;
-  contentWrapper?: ({ children }: { children: React.ReactNode }) => JSX.Element;
+  contentWrapper?: ({
+    children
+  }: {
+    children: React.ReactNode;
+  }) => React.JSX.Element;
   children?: React.ReactNode;
 };
 

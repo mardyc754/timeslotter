@@ -1,21 +1,25 @@
 'use client';
 
 import { useAuth } from '@/hooks/auth/useAuth';
+import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
 
-import { NavbarButton } from '@/components/atoms/buttons';
+import { NavbarButton } from '@/components/atoms/buttons/NavbarButton';
 
-const FooterButtons = () => {
+export const FooterButtons = () => {
   const { currentUser } = useAuth();
+  const { basePath } = useSubdomainBase();
 
   return (
     <div className="flex w-full flex-col items-center justify-center p-10 sm:flex-row sm:justify-evenly">
-      <NavbarButton href="/order-service">Order service</NavbarButton>
-      <NavbarButton href="/check-reservation">Check reservation</NavbarButton>
+      <NavbarButton href={`${basePath}/order-service`}>
+        Order service
+      </NavbarButton>
+      <NavbarButton href={`${basePath}/check-reservation`}>
+        Check reservation
+      </NavbarButton>
       {!currentUser && (
-        <NavbarButton href="/sign-up">Registration</NavbarButton>
+        <NavbarButton href={`${basePath}/sign-up`}>Registration</NavbarButton>
       )}
     </div>
   );
 };
-
-export default FooterButtons;

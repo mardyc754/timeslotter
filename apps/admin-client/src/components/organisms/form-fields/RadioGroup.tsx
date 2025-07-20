@@ -6,7 +6,8 @@ import { useFormContext } from 'react-hook-form';
 
 import { cn } from '@/lib/shadcn';
 
-import { ErrorLabel, RadioField } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
+import { RadioField } from '@/components/atoms/forms/RadioField';
 
 import type { RadioFieldOption } from '@/types/forms';
 
@@ -19,7 +20,7 @@ type RadioGroupProps<T extends RadioFieldOption> = {
   onChange?: (value: T['value'], availableOptions: T[]) => void;
 };
 
-const RadioGroup = <T extends RadioFieldOption>({
+export const RadioGroup = <T extends RadioFieldOption>({
   name,
   label,
   optionList,
@@ -54,5 +55,3 @@ const RadioGroup = <T extends RadioFieldOption>({
     </div>
   );
 };
-
-export default RadioGroup;

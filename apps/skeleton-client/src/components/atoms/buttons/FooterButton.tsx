@@ -5,7 +5,7 @@ type FooterButtonProps = {
   onClick?: VoidFunction;
 };
 
-const FooterButton = ({ name, onClick }: FooterButtonProps) => {
+export const FooterButton = ({ name, onClick }: FooterButtonProps) => {
   return (
     <button
       className={`${robotoBold.className} text-base text-white`}
@@ -15,5 +15,3 @@ const FooterButton = ({ name, onClick }: FooterButtonProps) => {
     </button>
   );
 };
-
-export default FooterButton;

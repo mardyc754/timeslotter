@@ -4,8 +4,8 @@ import { FormProvider } from 'react-hook-form';
 
 import { useLogin } from '@/hooks/auth/useLogin';
 
-import { Button } from '@/components/atoms/buttons';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 interface LoginFormProps {
   redirectOnSuccessTo?: string;

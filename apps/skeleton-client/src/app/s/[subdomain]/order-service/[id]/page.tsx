@@ -8,7 +8,7 @@ import type { Company } from '@/schemas/api/company';
 
 import { OrderServiceFormPage } from '@/components/template/OrderServiceFormPage';
 
-import type { PageProps } from '@/types/general';
+import type { PagePropsWithSubdomain } from '@/types/general';
 
 export const metadata: Metadata = {
   title: 'Order Service | Reservation App',
@@ -18,10 +18,11 @@ export const metadata: Metadata = {
 const OrderServicePage = async ({
   params,
   searchParams
-}: PageProps<{ id: string }, { currentStep: string }>) => {
+}: PagePropsWithSubdomain<{ id: string }, { currentStep: string }>) => {
   const { dehydratedState } = await fetchUserData();
+  const { id } = await params;
 
-  const data = await getServiceByIdSsr(parseInt((await params).id));
+  const data = await getServiceByIdSsr(parseInt(id));
 
   const currentStep = isFinite(parseInt((await searchParams).currentStep))
     ? parseInt((await searchParams).currentStep)

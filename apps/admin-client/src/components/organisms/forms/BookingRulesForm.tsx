@@ -6,9 +6,9 @@ import { Company } from '@/schemas/api/company';
 
 import { useChangeBookingRules } from '@/hooks/bookingRules/mutations';
 
-import { Button } from '@/components/atoms/buttons';
-import { FormCheckbox } from '@/components/atoms/forms';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type BookingRulesFormProps = {

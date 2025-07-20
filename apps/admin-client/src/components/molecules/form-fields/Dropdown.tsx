@@ -13,7 +13,7 @@ export type DropdownProps<T> = {
   onChange: (value: DropdownOption<T>) => void;
 };
 
-const Dropdown = <T,>({
+export const Dropdown = <T,>({
   options,
   value,
   onChange,
@@ -80,5 +80,3 @@ const Dropdown = <T,>({
     </div>
   );
 };
-
-export default Dropdown;

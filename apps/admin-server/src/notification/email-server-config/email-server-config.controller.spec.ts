@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { EmailServerConfigController } from './email-server-config.controller';
 
 describe('EmailServerConfigController', () => {
@@ -6,10 +7,12 @@ describe('EmailServerConfigController', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [EmailServerConfigController],
+      controllers: [EmailServerConfigController]
     }).compile();
 
-    controller = module.get<EmailServerConfigController>(EmailServerConfigController);
+    controller = module.get<EmailServerConfigController>(
+      EmailServerConfigController
+    );
   });
 
   it('should be defined', () => {

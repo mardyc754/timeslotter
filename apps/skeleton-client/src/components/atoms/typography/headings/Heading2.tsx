@@ -5,9 +5,8 @@ type Heading2Props = {
   color?: string;
 };
 
-const Heading2 = ({
+export const Heading2 = ({
   children,
-  color = 'ring',
   className = '',
   textSize = 'text-4xl'
 }: Heading2Props) => {
@@ -15,5 +14,3 @@ const Heading2 = ({
     <h2 className={`font-emphasize ${textSize} ${className}`}>{children}</h2>
   );
 };
-
-export default Heading2;

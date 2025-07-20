@@ -1,7 +1,8 @@
 import { CodeIcon } from 'lucide-react';
 
-import { Button } from '@/components/atoms/buttons';
-import TextArea, {
+import { Button } from '@/components/atoms/buttons/Button';
+import {
+  TextArea,
   type TextAreaProps
 } from '@/components/molecules/form-fields/TextArea';
 import {

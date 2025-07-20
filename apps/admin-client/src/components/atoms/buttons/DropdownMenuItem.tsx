@@ -11,7 +11,7 @@ interface DropdownButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string;
 }
 
-const DropdownMenuItem = ({
+export const DropdownMenuItem = ({
   position,
   children,
   icon,
@@ -36,5 +36,3 @@ const DropdownMenuItem = ({
     </Menu.Item>
   );
 };
-
-export default DropdownMenuItem;

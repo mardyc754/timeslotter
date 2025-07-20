@@ -4,7 +4,7 @@ import type { VisitPart } from '@/schemas/api/reservation';
 import type { ServiceForVisitPart } from '@/schemas/api/services';
 import type { Service } from '@/schemas/api/services';
 
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 import {
   Card,
   CardContent,
@@ -23,7 +23,7 @@ interface UserProfileCardProps {
   units: ServiceWithNumberOfUnits[];
 }
 
-const ServiceCard = ({ data, units }: UserProfileCardProps) => {
+export const ServiceCard = ({ data, units }: UserProfileCardProps) => {
   const mainService = data.find(
     (service) => service.isMainServiceForReservation
   );
@@ -73,5 +73,3 @@ const ServiceCard = ({ data, units }: UserProfileCardProps) => {
     </Card>
   );
 };
-
-export default ServiceCard;

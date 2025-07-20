@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 
 import { reservation, visit } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeVisitData } from '@/api/visit';
 
 import { changeVisitDataResolver } from '@/schemas/forms/reservationManagement';
@@ -16,7 +16,7 @@ import { changeVisitDataResolver } from '@/schemas/forms/reservationManagement';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeesBusyHours } from '@/hooks/orderServiceForm/useEmployeesBusyHours';
 
-import Button from '@/components/atoms/buttons/Button';
+import { Button } from '@/components/atoms/buttons/Button';
 import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
@@ -34,9 +34,9 @@ import {
   mergeDayDateAndHourDate
 } from '@timeslotter/date-utils';
 
-import { CalendarWithHours } from '../form-fields';
+import { CalendarWithHours } from '../form-fields/CalendarWithHours';
 
-const ChangeVisitDateForm = () => {
+export const ChangeVisitDateForm = () => {
   const { visitData, reservationName } = useContext(VisitDataContext);
   const { currentUser } = useAuth();
   const queryClient = useQueryClient();
@@ -185,5 +185,3 @@ const ChangeVisitDateForm = () => {
     </FormProvider>
   );
 };
-
-export default ChangeVisitDateForm;

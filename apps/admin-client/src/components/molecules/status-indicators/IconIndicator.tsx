@@ -18,7 +18,7 @@ interface IconIndicatorProps {
   caption?: string;
 }
 
-const IconIndicator = ({
+export const IconIndicator = ({
   variant,
   caption,
   size = 'medium'
@@ -37,5 +37,3 @@ const IconIndicator = ({
     </div>
   );
 };
-
-export default IconIndicator;

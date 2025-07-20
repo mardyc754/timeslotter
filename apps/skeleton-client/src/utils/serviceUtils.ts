@@ -1,3 +1,4 @@
+import type { ConfigType } from 'dayjs';
 import { difference } from 'lodash';
 
 import type { OrderedService, Service } from '@/schemas/api/services';
@@ -6,9 +7,7 @@ import type { Timeslot } from '@/schemas/forms/orderService';
 import { calculateServiceCostAndDuration } from '@/stores/orderService/utils';
 
 import {
-  type ValidDayjsDate,
   advanceByMinutes,
-  dateWithHour,
   dateWithTimeString,
   isAfter,
   isAfterOrSame,
@@ -63,7 +62,7 @@ export const timeslotsIntersection = (
 };
 
 export function getDisplayedHours(
-  currentDate: ValidDayjsDate,
+  currentDate: ConfigType,
   start: string,
   end: string,
   step: number
@@ -87,7 +86,7 @@ export function getDisplayedHours(
 }
 
 export function getHourAvailabilityData(
-  currentDate: ValidDayjsDate,
+  currentDate: ConfigType,
   busyHours: Timeslot[],
   startHour: string,
   endHour: string,
@@ -114,7 +113,7 @@ export function findMainService(services: Array<OrderedService | undefined>) {
 export function getStartDateForService(
   orderedServices: Array<OrderedService | undefined>,
   positionOnList: number,
-  baseStartDate: ValidDayjsDate
+  baseStartDate: ConfigType
 ) {
   const mainService = findMainService(orderedServices);
 

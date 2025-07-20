@@ -9,16 +9,14 @@ import type { Service } from '@/schemas/api/services';
 import { useOrderServicePageLoading } from '@/hooks/orderServiceForm/useOrderServicePageLoading';
 import { useSummaryData } from '@/hooks/useSummaryData';
 
-import { Heading1 } from '@/components/atoms/typography/headings';
-import { MultiStepFormIndicator } from '@/components/molecules';
-import { SummarySection } from '@/components/organisms/layout';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
+import { MultiStepFormIndicator } from '@/components/molecules/MultiStepFormIndicator';
+import { SummarySection } from '@/components/organisms/layout/SummarySection';
 
-import {
-  ContactDetailsForm,
-  OrderServiceCheckoutForm,
-  ServiceDetailsForm,
-  SummaryForm
-} from '../organisms/forms';
+import { ContactDetailsForm } from '../organisms/forms/ContactDetailsForm';
+import { OrderServiceCheckoutForm } from '../organisms/forms/OrderServiceCheckoutForm';
+import { ServiceDetailsForm } from '../organisms/forms/ServiceDetailsForm';
+import { SummaryForm } from '../organisms/forms/SummaryForm';
 
 type OrderServiceFormPageProps = {
   currentStep: number;

@@ -6,7 +6,7 @@ import type { SetRequired } from 'type-fest';
 
 import { cn } from '@/lib/shadcn';
 
-import { ErrorLabel } from '@/components/atoms/forms';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -23,7 +23,7 @@ export type TextAreaProps = {
   'onChange'
 >;
 
-const TextArea = ({
+export const TextArea = ({
   name,
   label,
   placeholder,
@@ -70,5 +70,3 @@ const TextArea = ({
     </div>
   );
 };
-
-export default TextArea;

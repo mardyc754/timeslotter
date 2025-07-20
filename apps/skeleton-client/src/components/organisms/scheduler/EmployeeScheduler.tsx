@@ -7,7 +7,7 @@ import type { EmployeeWithVisits } from '@/schemas/api/reservation';
 
 import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
 
-import { Spinner } from '@/components/molecules/status-indicators';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 
 import {
   generateIscFileForEmployee,
@@ -16,7 +16,7 @@ import {
 
 import { daysBetween } from '@timeslotter/date-utils';
 
-import Scheduler, { type SchedulerProps, type VisitEvent } from './Scheduler';
+import { Scheduler, type SchedulerProps, type VisitEvent } from './Scheduler';
 
 export type EmployeeWithVisitEvents = Omit<EmployeeWithVisits, 'visitParts'> & {
   visits: VisitEvent[];

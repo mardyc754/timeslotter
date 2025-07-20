@@ -1,46 +1,11 @@
-import { HydrationBoundary } from '@tanstack/react-query';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
-import { getAllServicesSsr, getCurrentCompanySsr } from '@/server/api';
-import { fetchUserData } from '@/server/user';
-
-import type { Company } from '@/schemas/api/company';
-import type { Service } from '@/schemas/api/services';
-
-import { HeroSection } from '@/components/organisms/layout';
-
-import { isClientUser, isEmployeeUser } from '@/utils/userUtils';
-
-const Home = async () => {
-  const { dehydratedState, userData } = await fetchUserData();
-
-  if (isClientUser(userData)) {
-    return redirect('/client/profile');
+const SkeletonHome = () => {
+  if (!process.env.SSR_ADMIN_FRONTEND_BASE_URL) {
+    return notFound();
   }
 
-  if (isEmployeeUser(userData)) {
-    return redirect('/employee/profile');
-  }
-
-  let serviceData: Service[] = [];
-  let companyData: Company | null = null;
-  try {
-    [serviceData, companyData] = await Promise.all([
-      getAllServicesSsr(),
-      getCurrentCompanySsr()
-    ]);
-  } catch (error) {
-    serviceData = [];
-    companyData = null;
-  }
-
-  return (
-    <HydrationBoundary state={dehydratedState}>
-      {companyData && (
-        <HeroSection services={serviceData} companyData={companyData} />
-      )}
-    </HydrationBoundary>
-  );
+  return redirect(process.env.SSR_ADMIN_FRONTEND_BASE_URL);
 };
 
-export default Home;
+export default SkeletonHome;

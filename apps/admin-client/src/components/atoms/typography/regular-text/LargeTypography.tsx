@@ -4,12 +4,10 @@ type LargeTypographyProps = {
   color?: string;
 };
 
-const LargeTypography = ({
+export const LargeTypography = ({
   children,
   color = 'ring',
   className = ''
 }: LargeTypographyProps) => {
   return <p className={`text-${color} text-xl ${className}`}>{children}</p>;
 };
-
-export default LargeTypography;

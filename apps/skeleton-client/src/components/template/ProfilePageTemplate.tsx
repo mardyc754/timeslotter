@@ -1,8 +1,7 @@
-import { Heading1 } from '@/components/atoms/typography/headings';
+import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 
-import { UserProfileCard } from '../organisms/cards';
-import { Tabs } from '../organisms/tabs';
-import type { TabsSlot } from '../organisms/tabs/Tabs';
+import { UserProfileCard } from '../organisms/cards/UserProfileCard';
+import { Tabs, type TabsSlot } from '../organisms/tabs/Tabs';
 
 type ProfilePageTemplateProps = {
   slots: TabsSlot[];

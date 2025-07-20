@@ -1,6 +1,7 @@
 'use client';
 
 import { GalleryVerticalEnd, Store } from 'lucide-react';
+import Link from 'next/link';
 
 import { Company } from '@/schemas/api/company';
 
@@ -24,7 +25,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton size="lg" asChild>
-          <a href="/">
+          <Link href="/">
             <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
               {/* TODO: Replace this icon with actual one or replace logo as png */}
               <GalleryVerticalEnd className="size-4" />
@@ -32,7 +33,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
             <div className="flex flex-col gap-0.5 leading-none">
               <span className="">Timeslotter Admin</span>
             </div>
-          </a>
+          </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
       {companyData && (
@@ -40,7 +41,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
           <Separator />
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <a href="/">
+              <Link href="/admin">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   {/* TODO: Replace this icon with actual one or replace logo as png */}
                   <Store className="size-4" />
@@ -48,7 +49,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
                 <div className="flex flex-col gap-0.5 leading-none">
                   <span className="">{company?.name ?? companyData.name}</span>
                 </div>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </>

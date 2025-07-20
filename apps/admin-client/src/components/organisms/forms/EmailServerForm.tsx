@@ -4,8 +4,8 @@ import { FullCompany } from '@/schemas/api/company';
 
 import { useChangeEmailServerConfig } from '@/hooks/email-server-config/mutations';
 
-import { FormCheckbox } from '@/components/atoms/forms';
-import { Textfield } from '@/components/molecules/form-fields';
+import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 import { FormCard } from '../layout/FormCard';
 

@@ -1,9 +1,5 @@
-import { Placement, useFloating } from '@floating-ui/react-dom';
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Popover, Portal, Transition } from '@headlessui/react';
-import clsx from 'clsx';
-import { Fragment } from 'react';
+import { type Placement, useFloating } from '@floating-ui/react-dom';
+import { Popover, Portal } from '@headlessui/react';
 
 interface BasicPopoverProps {
   buttonComponent: React.ReactNode;
@@ -12,7 +8,7 @@ interface BasicPopoverProps {
   placement?: Placement;
 }
 
-export default function BasicPopover({
+export function BasicPopover({
   children,
   buttonComponent,
   buttonClasses = '',

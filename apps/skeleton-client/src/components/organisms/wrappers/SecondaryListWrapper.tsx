@@ -3,7 +3,7 @@ interface SecondaryListWrapperProps {
   children?: React.ReactNode;
 }
 
-const SecondaryListWrapper = ({
+export const SecondaryListWrapper = ({
   title,
   children
 }: SecondaryListWrapperProps) => {
@@ -14,5 +14,3 @@ const SecondaryListWrapper = ({
     </div>
   );
 };
-
-export default SecondaryListWrapper;

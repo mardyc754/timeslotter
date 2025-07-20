@@ -1,7 +1,7 @@
 import { FormEventHandler } from 'react';
 import { FieldValues, UseFormReturn } from 'react-hook-form';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 
 import { FormWrapper } from '../wrappers/FormWrapper';
 import { CardWrapper, CardWrapperProps } from './CardWrapper';

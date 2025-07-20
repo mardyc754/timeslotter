@@ -1,43 +1,43 @@
-import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
-import { fetchUserData } from '@/server/user';
+import { getCurrentUserSsr } from '@/server/api';
 
-import { ClientScheduler } from '@/components/organisms/scheduler';
+import { ClientScheduler } from '@/components/organisms/scheduler/ClientScheduler';
 import { ClientReservationTable } from '@/components/organisms/tables/ClientReservationTable';
 import { ProfilePageTemplate } from '@/components/template/ProfilePageTemplate';
 
 import { isClientUser } from '@/utils/userUtils';
+
+import type { PagePropsWithSubdomain } from '@/types/general';
 
 export const metadata: Metadata = {
   title: 'Your profile | Reservation App',
   description: 'Professional services'
 };
 
-const ClientProfilePage = async () => {
-  const initialData = await fetchUserData();
+const ClientProfilePage = async ({ params }: PagePropsWithSubdomain) => {
+  const { subdomain } = await params;
 
-  const { userData, dehydratedState } = initialData;
+  const userData = await getCurrentUserSsr();
 
   if (!isClientUser(userData)) {
-    return redirect('/sign-in');
+    return redirect(`/s/${subdomain}/sign-in`);
   }
+
   return (
-    <HydrationBoundary state={dehydratedState}>
-      <ProfilePageTemplate
-        slots={[
-          {
-            name: 'Your Reservations',
-            content: () => <ClientReservationTable clientId={userData.id} />
-          },
-          {
-            name: 'Visit calendar',
-            content: () => <ClientScheduler clientId={userData.id} />
-          }
-        ]}
-      />
-    </HydrationBoundary>
+    <ProfilePageTemplate
+      slots={[
+        {
+          name: 'Your Reservations',
+          content: () => <ClientReservationTable clientId={userData.id} />
+        },
+        {
+          name: 'Visit calendar',
+          content: () => <ClientScheduler clientId={userData.id} />
+        }
+      ]}
+    />
   );
 };
 

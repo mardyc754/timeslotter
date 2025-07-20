@@ -1,4 +1,4 @@
-export enum CleaningFrequency {
+export enum Frequency {
   ONCE = "ONCE",
   ONCE_A_WEEK = "ONCE_A_WEEK",
   EVERY_TWO_WEEKS = "EVERY_TWO_WEEKS",

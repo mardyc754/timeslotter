@@ -1,15 +1,14 @@
 'use client';
 
-import { omit } from 'lodash';
 import { useMemo, useState } from 'react';
 
 import { cn } from '@/lib/shadcn';
 
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
-import { Checkbox } from '@/components/atoms/forms';
-import { Heading3 } from '@/components/atoms/typography/headings';
-import { Dropdown } from '@/components/molecules/form-fields';
+import { Checkbox } from '@/components/atoms/forms/Checkbox';
+import { Heading3 } from '@/components/atoms/typography/headings/Heading3';
+import { Dropdown } from '@/components/molecules/form-fields/Dropdown';
 
 import {
   getServicesWithNumberOfUnitsFromReservation,
@@ -18,8 +17,8 @@ import {
 
 import { ReservationStatus } from '@/types/enums';
 
-import { ServiceCard } from '../cards';
 import { ReservationGeneralDetailsCard } from '../cards/ReservationGeneralDetailsCard';
+import { ServiceCard } from '../cards/ServiceCard';
 
 interface ReservationDetailsProps {
   data: ReservationWithExtendedVisits;

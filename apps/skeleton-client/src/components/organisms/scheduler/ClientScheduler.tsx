@@ -8,10 +8,8 @@ import type { EmployeeWithVisits } from '@/schemas/api/reservation';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useClientReservations } from '@/hooks/client/useClientReservations';
 
-import {
-  IconIndicator,
-  Spinner
-} from '@/components/molecules/status-indicators';
+import { IconIndicator } from '@/components/molecules/status-indicators/IconIndicator';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 
 import {
   generateIcsForClient,
@@ -21,7 +19,7 @@ import {
 
 import { daysBetween } from '@timeslotter/date-utils';
 
-import Scheduler, { type SchedulerProps, type VisitEvent } from './Scheduler';
+import { Scheduler, type SchedulerProps, type VisitEvent } from './Scheduler';
 
 export type EmployeeWithVisitEvents = Omit<EmployeeWithVisits, 'visitParts'> & {
   visits: VisitEvent[];
@@ -31,7 +29,10 @@ type ClientSchedulerProps = {
   clientId: Client['id'];
 } & Omit<SchedulerProps, 'length' | 'events' | 'userRole'>;
 
-const ClientScheduler = ({ clientId, ...props }: ClientSchedulerProps) => {
+export const ClientScheduler = ({
+  clientId,
+  ...props
+}: ClientSchedulerProps) => {
   const { currentUser, isPending } = useAuth();
 
   const { data: reservationList, isLoading } = useClientReservations(clientId);
@@ -70,5 +71,3 @@ const ClientScheduler = ({ clientId, ...props }: ClientSchedulerProps) => {
     />
   );
 };
-
-export default ClientScheduler;

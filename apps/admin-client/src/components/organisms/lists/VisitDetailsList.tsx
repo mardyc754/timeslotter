@@ -2,7 +2,7 @@ import clsx from 'clsx';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { getVisitCost, getVisitStatusDescription } from '@/utils/visitUtils';
@@ -11,15 +11,15 @@ interface VisitDetailsListProps {
   data: VisitWithEmployees;
 }
 
-const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
+export const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
   const status = getVisitStatusDescription(data);
 
   const visitData = new Map([
     ['Status', status?.label ?? ''],
-    [
-      'Detergents included',
-      data.detergentsCost && data.detergentsCost > 0 ? 'Yes' : 'No'
-    ],
+    // [
+    //   'Detergents included',
+    //   data.detergentsCost && data.detergentsCost > 0 ? 'Yes' : 'No'
+    // ],
     ['Cost', `${getVisitCost(data).toFixed(2)} PLN`]
   ]);
 
@@ -38,5 +38,3 @@ const VisitDetailsList = ({ data }: VisitDetailsListProps) => {
     </>
   );
 };
-
-export default VisitDetailsList;

@@ -7,13 +7,6 @@ type Heading2Props = {
   color?: string;
 };
 
-const Heading2 = ({
-  children,
-  color = 'ring',
-  className = '',
-  textSize = 'text-4xl'
-}: Heading2Props) => {
+export const Heading2 = ({ children }: Heading2Props) => {
   return <CardTitle>{children}</CardTitle>;
 };
-
-export default Heading2;

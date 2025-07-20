@@ -6,13 +6,15 @@ import { useShallow } from 'zustand/react/shallow';
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
+import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
 
-import { StepButtons } from '../form-fields';
-import CheckoutForm from './CheckoutForm';
+import { StepButtons } from '../form-fields/StepButtons';
+import { CheckoutForm } from './CheckoutForm';
 
-const OrderServiceCheckoutForm = () => {
+export const OrderServiceCheckoutForm = () => {
   const { onChangeStep } = useOrderServiceFormNavigation();
   const router = useRouter();
+  const { basePath } = useSubdomainBase();
 
   const { createdReservation, resetOrderServiceForm } =
     useOrderServiceFormStore(
@@ -31,7 +33,7 @@ const OrderServiceCheckoutForm = () => {
     }
 
     router.push(
-      `/order-service/success?reservationName=${createdReservation.name}`
+      `${basePath}/order-service/success?reservationName=${createdReservation.name}`
     );
   };
 
@@ -60,5 +62,3 @@ const OrderServiceCheckoutForm = () => {
     </>
   );
 };
-
-export default OrderServiceCheckoutForm;

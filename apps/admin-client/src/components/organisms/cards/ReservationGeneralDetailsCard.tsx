@@ -6,14 +6,14 @@ import { cn } from '@/lib/shadcn';
 
 import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { getReservationEndDate } from '@/utils/reservationUtils';
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { generateAddressAsString } from '@/utils/userUtils';
 
-import { ReservationActions } from '../button-fields';
+import { ReservationActions } from '../button-fields/ReservationActions';
 
 interface ReservationDetailsCardProps {
   data: ReservationWithExtendedVisits; // TODO: maybe use simplified version of Reservation,

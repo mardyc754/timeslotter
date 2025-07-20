@@ -11,7 +11,7 @@ import { convertToCamelCase } from '@/utils/stringUtils';
 
 export type TabsSlot = {
   name: string;
-  content: () => JSX.Element;
+  content: () => React.JSX.Element;
 };
 
 type TabsProps = {
@@ -20,7 +20,11 @@ type TabsProps = {
   tabsListClasses?: string;
 };
 
-const Tabs = ({ slots, tabsListClasses, defaultTab = '0' }: TabsProps) => {
+export const Tabs = ({
+  slots,
+  tabsListClasses,
+  defaultTab = '0'
+}: TabsProps) => {
   return (
     <ShadcnTabs
       defaultValue={defaultTab}
@@ -48,5 +52,3 @@ const Tabs = ({ slots, tabsListClasses, defaultTab = '0' }: TabsProps) => {
     </ShadcnTabs>
   );
 };
-
-export default Tabs;

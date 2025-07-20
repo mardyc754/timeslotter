@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import Select, { GroupBase } from 'react-select';
+import React from 'react';
+import Select from 'react-select';
 
 type OptionType<T> = {
   value: T;
@@ -10,7 +10,7 @@ type MultiSelectProps<T> = {
   onChange: (value: Readonly<Array<OptionType<T>>>) => void;
   options: Array<OptionType<T>>;
   name?: string;
-  defaultValue?: OptionType<T> | null;
+  defaultValue?: OptionType<T> | Array<OptionType<T>> | null;
 };
 
 export const MultiSelect = <T,>({

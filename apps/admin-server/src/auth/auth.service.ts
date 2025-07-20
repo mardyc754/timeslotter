@@ -7,7 +7,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { Company, Manager } from '@prisma/admin-client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
-import * as bcrypt from 'bcrypt';
+import * as bcrypt from 'bcryptjs';
 import { CookieOptions, Request, Response } from 'express';
 import { JwtPayload } from 'jsonwebtoken';
 
@@ -38,7 +38,9 @@ export class AuthService {
 
     const cookieOptions: CookieOptions = {
       httpOnly: true,
-      expires: expirationDate
+      expires: expirationDate,
+      sameSite: 'none',
+      secure: true
     };
 
     res.cookie(
@@ -67,13 +69,13 @@ export class AuthService {
     });
 
     // TODO: uncomment when createOAuthClient is implemented
-    // if (!user) {
-    //   user = await this.managerService.createOAuthClient({
-    //     email,
-    //     firstName,
-    //     lastName
-    //   });
-    // }
+    if (!user) {
+      // user = await this.managerService.createOAuthClient({
+      //   email,
+      //   firstName,
+      //   lastName
+      // });
+    }
 
     role = UserRole.ADMIN;
 

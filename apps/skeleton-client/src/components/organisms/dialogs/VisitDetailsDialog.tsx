@@ -7,12 +7,12 @@ import { useMemo } from 'react';
 
 import { visit } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getVisitById } from '@/api/visit';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
-import { Spinner } from '@/components/molecules/status-indicators';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 import {
   Dialog,
   DialogContent,
@@ -22,12 +22,10 @@ import {
 
 import { getVisitEmployees } from '@/utils/visitUtils';
 
-import { VisitActions } from '../button-fields';
-import {
-  EmployeeSecondaryList,
-  ExtendedVisitDetailsList,
-  VisitDetailsList
-} from '../lists';
+import { VisitActions } from '../button-fields/VisitActions';
+import { EmployeeSecondaryList } from '../lists/EmployeeSecondaryList';
+import { ExtendedVisitDetailsList } from '../lists/ExtendedVisitDetailsList';
+import { VisitDetailsList } from '../lists/VisitDetailsList';
 
 type VisitDetailsDialogProps = {
   visitId: VisitWithEmployees['id'];
@@ -36,7 +34,7 @@ type VisitDetailsDialogProps = {
   reservationName: string;
 };
 
-const VisitDetailsDialog = ({
+export const VisitDetailsDialog = ({
   visitId,
   title,
   reservationName,
@@ -91,5 +89,3 @@ const VisitDetailsDialog = ({
     </VisitDataContext.Provider>
   );
 };
-
-export default VisitDetailsDialog;

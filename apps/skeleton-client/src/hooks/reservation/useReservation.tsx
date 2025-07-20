@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { reservation } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getReservationByName } from '@/api/reservation';
 
 export const useReservation = (

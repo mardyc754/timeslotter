@@ -24,7 +24,8 @@ import { GoogleUser } from '@/schemas/auth';
 import { UserUpdateData, userUpdateDataSchema } from '@/schemas/common';
 
 import { AuthService } from './auth.service';
-import { GoogleOAuthGuard } from './guards/google.guard';
+
+// import { GoogleOAuthGuard } from './guards/google.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -43,11 +44,11 @@ export class AuthController {
     return res.status(200).send(result);
   }
 
-  @UseGuards(GoogleOAuthGuard)
+  // @UseGuards(GoogleOAuthGuard)
   @Get('google')
   async googleAuth() {}
 
-  @UseGuards(GoogleOAuthGuard)
+  // @UseGuards(GoogleOAuthGuard)
   @UsePipes(new ZodValidationPipe(googleUserSchema))
   @Get('google-signin')
   async googleSignIn(@Req() req: Request, @Res() res: Response) {

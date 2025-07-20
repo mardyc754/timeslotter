@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 import {
   Table,
   TableBody,
@@ -22,7 +22,7 @@ interface DataTableProps {
   leftButtonSlot?: React.ReactNode;
 }
 
-const DataTable = ({
+export const DataTable = ({
   name,
   columns,
   rows,
@@ -109,5 +109,3 @@ const DataTable = ({
     </div>
   );
 };
-
-export default DataTable;

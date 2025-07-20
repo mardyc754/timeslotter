@@ -1,5 +1,6 @@
 /** @type {import("next").NextConfig} */
 const config = {
+  output: 'standalone',
   reactStrictMode: true,
   // your other config...
   // eslint-disable-next-line @typescript-eslint/require-await
@@ -7,7 +8,8 @@ const config = {
     return [
       {
         source: '/api/:path*', // get everything after /api/
-        destination: `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/:path*` // send it to your API
+        // destination: `${process.env.PUBLIC_BACKEND_BASE_URL}/:path*` // send it to your API
+        destination: `${process.env.SSR_SKELETON_BACKEND_BASE_URL}/:path*` // send it to your API
       }
     ];
   }

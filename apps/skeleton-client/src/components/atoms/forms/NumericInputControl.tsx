@@ -10,7 +10,7 @@ type NumericControlProps = {
   disabled?: boolean;
 };
 
-const NumericInputControl = ({
+export const NumericInputControl = ({
   icon,
   onClick,
   variant = 'outlined',
@@ -34,5 +34,3 @@ const NumericInputControl = ({
     </button>
   );
 };
-
-export default NumericInputControl;

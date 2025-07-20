@@ -3,14 +3,14 @@ import { cn } from '@/lib/shadcn';
 import type { Company } from '@/schemas/api/company';
 
 import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
-import { Logo } from '@/components/atoms/logo';
-import { NavbarButtons } from '@/components/molecules';
+import { Logo } from '@/components/atoms/logo/Logo';
+import { NavbarButtons } from '@/components/molecules/NavbarButtons';
 
 type NavbarProps = {
   companyData: Company;
 };
 
-const Navbar = ({ companyData }: NavbarProps) => {
+export const Navbar = ({ companyData }: NavbarProps) => {
   // const { isMobile } = useMobileCheck();
 
   return (
@@ -33,5 +33,3 @@ const Navbar = ({ companyData }: NavbarProps) => {
     </header>
   );
 };
-
-export default Navbar;

@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react';
 
-const CircularCheckIcon = (props?: SVGProps<SVGSVGElement>) => {
+export const CircularCheckIcon = (props?: SVGProps<SVGSVGElement>) => {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
       <circle cx={12} cy={12} r={12} fill="#fff" opacity="0.2" />
@@ -14,5 +14,3 @@ const CircularCheckIcon = (props?: SVGProps<SVGSVGElement>) => {
     </svg>
   );
 };
-
-export default CircularCheckIcon;

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { service } from '@/constants/queryKeys';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getServicesBusyHours } from '@/api/services';
 import type { ServiceBusyHoursQueryOptions } from '@/api/types';
 

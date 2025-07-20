@@ -7,7 +7,7 @@ import {
 import { loadStripe } from '@stripe/stripe-js';
 import { useMemo } from 'react';
 
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { createCheckoutSession, getPublishableKey } from '@/api/payment';
 
 import type { CreatedVisit } from '@/schemas/api/reservation';
@@ -39,7 +39,7 @@ const stripePromise = (async function handleStripeLoading() {
     });
 })();
 
-const CheckoutForm = ({
+export const CheckoutForm = ({
   visits,
   onPaymentProcessComplete
 }: CheckoutFormProps) => {
@@ -66,5 +66,3 @@ const CheckoutForm = ({
     </EmbeddedCheckoutProvider>
   );
 };
-
-export default CheckoutForm;

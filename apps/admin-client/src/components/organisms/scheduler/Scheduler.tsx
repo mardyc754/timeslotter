@@ -16,9 +16,10 @@ import { localizer } from '@/lib/dayjs';
 
 import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
-import { Button } from '@/components/atoms/buttons';
+import { Button } from '@/components/atoms/buttons/Button';
 
-import { VisitDetailsDialog, VisitPartDetailsDialog } from '../dialogs';
+import { VisitDetailsDialog } from '../dialogs/VisitDetailsDialog';
+import { VisitPartDetailsDialog } from '../dialogs/VisitPartDetailsDialog';
 import './scheduler.css';
 
 export interface VisitEvent extends CalendarEvent {
@@ -141,7 +142,7 @@ function EventAgenda({ event }: EventProps) {
  * ```
  * @param props the props that can be used with react-big-calendar's Calendar component
  */
-const Scheduler = ({
+export const Scheduler = ({
   className,
   actionsSlot,
   events,
@@ -218,5 +219,3 @@ const Scheduler = ({
     </>
   );
 };
-
-export default Scheduler;

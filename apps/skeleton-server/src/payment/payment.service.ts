@@ -97,7 +97,7 @@ export class PaymentService {
       { serviceId: number; price: number; quantity: number; priceId?: string }
     >();
 
-    for (const part of visits[0].visitParts) {
+    for (const part of visits[0]!.visitParts) {
       const serviceId = part.service.id;
 
       if (!serviceSummaryMap.has(serviceId)) {

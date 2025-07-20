@@ -11,14 +11,14 @@ export const TodoList = ({ companyData }: TodoListProps) => {
     <div className="flex flex-col gap-4">
       <h2 className="text-2xl font-bold">First steps</h2>
       <TodoListLink
-        href="/general"
+        href="admin/general"
         title="Configure general settings"
         description="Configure your company settings, such as name, address, and contact information. Also,
          configure the appearance settings, such as colors, logo and home page content."
         status={companyData ? 'done' : 'todo'}
       />
       <TodoListLink
-        href="/booking-rules"
+        href="admin/booking-rules"
         title="Configure booking rules"
         description="Set up your booking rules, such as minimum and maximum working hours, cancellation policies,
         and more."

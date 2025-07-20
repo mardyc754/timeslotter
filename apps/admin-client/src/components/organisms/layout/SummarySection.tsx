@@ -1,16 +1,16 @@
-import { Heading2 } from '@/components/atoms/typography/headings';
-import { SummaryTypography } from '@/components/atoms/typography/labeled-text';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
+import { SummaryTypography } from '@/components/atoms/typography/labeled-text/SummaryTypography';
 
 import type { SummaryData } from '@/types/forms';
 
-import LabeledTypographyList from './LabeledTypographyList';
+import { LabeledTypographyList } from './LabeledTypographyList';
 
 type SummarySectionProps = {
   data: SummaryData;
   totalCost: number;
 };
 
-const SummarySection = ({ data, totalCost }: SummarySectionProps) => {
+export const SummarySection = ({ data, totalCost }: SummarySectionProps) => {
   return (
     <div className="sticky top-8 rounded-lg bg-secondary p-8 shadow-md">
       <div className="pb-4">
@@ -34,5 +34,3 @@ const SummarySection = ({ data, totalCost }: SummarySectionProps) => {
     </div>
   );
 };
-
-export default SummarySection;

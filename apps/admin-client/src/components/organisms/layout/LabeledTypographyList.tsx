@@ -1,4 +1,4 @@
-import { LabeledTypography } from '@/components/atoms/typography/labeled-text';
+import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 
 type LabeledTypographyListProps = {
   data: Map<string, string>;
@@ -8,7 +8,7 @@ type LabeledTypographyListProps = {
   contentDistribution?: 'horizontal' | 'vertical' | 'stretch';
 };
 
-const LabeledTypographyList = ({
+export const LabeledTypographyList = ({
   data,
   name,
   labelClasses = 'text-xs',
@@ -30,5 +30,3 @@ const LabeledTypographyList = ({
     </>
   );
 };
-
-export default LabeledTypographyList;

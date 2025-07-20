@@ -9,8 +9,8 @@ import { cn } from '@/lib/shadcn';
 
 import { type ServiceWithUnit } from '@/schemas/api/services';
 
-import { Button } from '@/components/atoms/buttons';
-import { NumericInput } from '@/components/atoms/forms';
+import { Button } from '@/components/atoms/buttons/Button';
+import { NumericInput } from '@/components/atoms/forms/NumericInput';
 
 type ExtraDataFieldProps = {
   data: ServiceWithUnit;
@@ -20,7 +20,7 @@ type ExtraDataFieldProps = {
   disabled?: boolean;
 };
 
-const ExtraDataField = ({
+export const ExtraDataField = ({
   data,
   name,
   defaultValue,
@@ -92,5 +92,3 @@ const ExtraDataField = ({
     </div>
   );
 };
-
-export default ExtraDataField;

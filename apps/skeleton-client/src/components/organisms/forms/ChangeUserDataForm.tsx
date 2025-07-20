@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 import { user as userQueryKey } from '@/constants/queryKeys';
 
 import { changeCurrentUserData } from '@/api/auth';
-import { clientRequestHandler } from '@/api/core/clientAPI';
+import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 
 import {
   type ChangeUserData,
@@ -16,13 +16,11 @@ import {
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-import { Button } from '@/components/atoms/buttons';
-import {
-  PhoneNumberInput,
-  Textfield
-} from '@/components/molecules/form-fields';
+import { Button } from '@/components/atoms/buttons/Button';
+import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
-const ChangeUserDataForm = () => {
+export const ChangeUserDataForm = () => {
   const queryClient = useQueryClient();
   const { currentUser } = useAuth();
 
@@ -102,5 +100,3 @@ const ChangeUserDataForm = () => {
     </FormProvider>
   );
 };
-
-export default ChangeUserDataForm;

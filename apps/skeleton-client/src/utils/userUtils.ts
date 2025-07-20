@@ -8,7 +8,9 @@ import type { Address } from '@/schemas/forms/orderService';
 
 import { UserRole } from '@/types/enums';
 
-export function getUserFullName(user: Omit<AuthenticatedUser, 'role'>) {
+export function getUserFullName(
+  user: Omit<AuthenticatedUser, 'role' | 'oauthId' | 'authType'>
+) {
   return user.firstName && user.lastName
     ? `${user.firstName} ${user.lastName}`
     : null;

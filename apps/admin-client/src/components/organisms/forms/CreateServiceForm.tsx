@@ -7,11 +7,12 @@ import { frequencyValues } from '@/constants/mappings';
 
 import { useCreateService } from '@/hooks/service/mutations';
 
-import { Button } from '@/components/atoms/buttons';
-import { ErrorLabel, FormCheckbox } from '@/components/atoms/forms';
-import { Heading2 } from '@/components/atoms/typography/headings';
+import { Button } from '@/components/atoms/buttons/Button';
+import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
+import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
-import { Textfield } from '@/components/molecules/form-fields';
+import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import {
   Card,
   CardContent,
@@ -19,14 +20,14 @@ import {
   CardHeader
 } from '@/components/ui/card';
 
-import { ServicesMultiSelect } from '../form-fields';
+import { ServicesMultiSelect } from '../form-fields/ServicesMultiSelect';
 
 export const CreateServiceForm = () => {
   const router = useRouter();
 
   const { services, methods, errors, onSubmit } = useCreateService({
     onSuccess: () => {
-      router.push('/services');
+      router.push('/admin/services');
     }
   });
 
@@ -103,7 +104,7 @@ export const CreateServiceForm = () => {
             </CardHeader>
             <CardContent>
               <ServicesMultiSelect
-                serviceData={services?.filter((service) => service.unit) ?? []}
+                allServices={services?.filter((service) => service.unit) ?? []}
                 name="secondaryServices"
               />
               <div className="pt-4">

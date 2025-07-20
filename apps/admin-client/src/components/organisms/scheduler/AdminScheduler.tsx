@@ -3,18 +3,16 @@
 import { daysBetween } from '@timeslotter/date-utils';
 import { useMemo, useState } from 'react';
 
-import { AuthenticatedUser, User } from '@/schemas/api/auth';
+import { AuthenticatedUser } from '@/schemas/api/auth';
 import type { EmployeeWithVisits } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeeListWithVisits } from '@/hooks/employee/queries';
 import { useEmployeeVisits } from '@/hooks/employee/queries';
 
-import { LabeledDropdown } from '@/components/molecules/form-fields';
-import {
-  IconIndicator,
-  Spinner
-} from '@/components/molecules/status-indicators';
+import { LabeledDropdown } from '@/components/molecules/form-fields/LabeledDropdown';
+import { IconIndicator } from '@/components/molecules/status-indicators/IconIndicator';
+import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 
 import {
   generateIcsFileForAdmin,
@@ -23,7 +21,7 @@ import {
 } from '@/utils/scheduler';
 import { isAuthenticated } from '@/utils/userUtils';
 
-import Scheduler, { type SchedulerProps, type VisitEvent } from './Scheduler';
+import { Scheduler, type SchedulerProps, type VisitEvent } from './Scheduler';
 
 export type EmployeeWithVisitEvents = Omit<EmployeeWithVisits, 'visitParts'> & {
   visits: VisitEvent[];
