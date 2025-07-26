@@ -7,9 +7,11 @@ import {
   HttpCode,
   Param,
   ParseIntPipe,
-  Put
+  Put,
+  UseFilters
 } from '@nestjs/common';
 
+import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
@@ -20,6 +22,7 @@ import {
 
 import { PaymentGatewayService } from './payment-gateway.service';
 
+@UseFilters(PrismaClientExceptionFilter)
 @Controller('stripe-gateway-config')
 export class StripeGatewayConfigController {
   constructor(private readonly paymentGatewayService: PaymentGatewayService) {}

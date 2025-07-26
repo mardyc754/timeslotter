@@ -1,6 +1,14 @@
-import { Body, Controller, Param, ParseIntPipe, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Param,
+  ParseIntPipe,
+  Put,
+  UseFilters
+} from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 
+import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
@@ -10,6 +18,7 @@ import {
 
 import { EmailServerConfigService } from './email-server-config.service';
 
+@UseFilters(PrismaClientExceptionFilter)
 @Controller('email-server-config')
 export class EmailServerConfigController {
   constructor(private emailServerConfigService: EmailServerConfigService) {}

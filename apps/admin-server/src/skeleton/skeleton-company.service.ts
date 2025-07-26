@@ -38,7 +38,28 @@ export class SkeletonCompanyService {
     });
   }
 
-  public async getCompanyByUserId(userId: Manager['id']) {
+  public async getCompanyByUserId(
+    userId: Manager['id'],
+    includeManagers = false
+  ) {
+    if (includeManagers) {
+      return await this.prisma.company.findFirst({
+        where: { managers: { some: { id: userId } } },
+        include: {
+          emailServerConfig: true,
+          smsGatewayConfig: true,
+          bookingRules: true,
+          stripeGatewayConfig: true,
+          managers: {
+            select: {
+              id: true,
+              email: true
+            }
+          }
+        }
+      });
+    }
+
     return await this.prisma.company.findFirst({
       where: { managers: { some: { id: userId } } },
       ...includeFullCompanyDetails

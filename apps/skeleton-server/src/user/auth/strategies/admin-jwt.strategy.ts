@@ -28,13 +28,12 @@ export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
   }
 
   async validate(request: Request, payload: AdminJwtPayload) {
-    // console.log('Admin JWT payload:', payload);
-    if (!payload || !payload.id || !payload.email || !payload.subdomain) {
+    if (!payload || !payload.id || !payload.email) {
       throw new UnauthorizedException('Invalid token payload');
     }
 
     const companyDataWithManagers =
-      await this.companyService.getCompanyByIdWithManagers(payload.companyId);
+      await this.companyService.getCompanyByManagerId(payload.id);
 
     if (!companyDataWithManagers) {
       throw new UnauthorizedException('Company not found');
@@ -50,10 +49,7 @@ export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
 
     const tenantIdFromHeader = request.headers['x-tenant-id'] as string;
 
-    if (
-      tenantIdFromHeader !== payload.subdomain &&
-      tenantIdFromHeader !== companyDataWithManagers.subdomain
-    ) {
+    if (tenantIdFromHeader !== companyDataWithManagers.subdomain) {
       throw new UnauthorizedException(
         'Tenant ID from header does not match the token payload'
       );

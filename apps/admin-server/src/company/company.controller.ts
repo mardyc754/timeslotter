@@ -9,10 +9,12 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  UseFilters,
   UseGuards
 } from '@nestjs/common';
 import { Company, Manager } from '@prisma/admin-client';
 
+import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
@@ -25,6 +27,7 @@ import {
 
 import { CompanyService } from './company.service';
 
+@UseFilters(PrismaClientExceptionFilter)
 @Controller('companies')
 export class CompanyController {
   constructor(private companyService: CompanyService) {}
@@ -42,7 +45,9 @@ export class CompanyController {
   }
 
   @Get('user/:userId')
-  async getCompanyByUserId(@Param('userId', ParseIntPipe) userId: number) {
+  async getCompanyByUserId(
+    @Param('userId', ParseIntPipe) userId: Manager['id']
+  ) {
     const company = await this.companyService.getCompanyByUserId(userId);
     return company;
   }

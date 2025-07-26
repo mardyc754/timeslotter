@@ -1,12 +1,14 @@
 import { LookupTableService } from '@/skeleton-components/lookup-table/lookup-table.service';
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, UseFilters } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { encrypt } from '@timeslotter/cryptography';
 import { execSync } from 'child_process';
 import { Client } from 'pg';
 
+import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
 import { PrismaService } from '@/common/prisma.service';
 
+@UseFilters(PrismaClientExceptionFilter)
 @Injectable()
 export class DatabaseService {
   constructor(
@@ -63,6 +65,8 @@ export class DatabaseService {
   public runPrismaMigrations(dbName: string) {
     const dbUrl = `postgresql://${process.env.SKELETON_DATABASE_USER}:${process.env.SKELETON_DATABASE_PASSWORD}@${process.env.SKELETON_DATABASE_HOST}:${process.env.SKELETON_DATABASE_PORT}/${dbName}?sslmode=require`;
 
+    console.log('Running Prisma migrations for database:', dbUrl);
+
     // TODO: we need to give here the path to the schema.prisma file of the skeleton database that is stored in the separate package
     // maybe there is better way to handle this?
     const command = `pnpm prisma migrate deploy --schema=./node_modules/@timeslotter/skeleton-db/prisma/schema.prisma`;
@@ -71,7 +75,7 @@ export class DatabaseService {
       const statusOutput = execSync(command, {
         env: {
           ...process.env,
-          DATABASE_URL: dbUrl
+          SKELETON_DATABASE_URL: dbUrl
         }
       });
 

@@ -54,6 +54,21 @@ export class CompanyService {
       await this.adminApiService.get<CompanyWithManagers>(
         `companies/${id}`,
         { includeManagers: 'true' },
+        // undefined,
+        headers
+      );
+
+    return { ...getEssentialCompanyData(company), managers: company.managers };
+  }
+
+  async getCompanyByManagerId(
+    id: number, // Manager's ID
+    headers?: Record<string, string>
+  ) {
+    const { data: company } =
+      await this.adminApiService.get<CompanyWithManagers>(
+        `companies/user/${id}`,
+        { includeManagers: 'true' },
         headers
       );
 

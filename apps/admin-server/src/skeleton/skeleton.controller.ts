@@ -7,7 +7,7 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common';
-import { Company, DatabaseConfig } from '@prisma/admin-client';
+import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
 
 import { TenantGuard } from './guards/tenant.guard';
 import { SkeletonCompanyService } from './skeleton-company.service';
@@ -30,6 +30,18 @@ export class SkeletonController {
       id,
       includeManagers
     );
+  }
+
+  @Get('companies/user/:userId')
+  async getCompanyByUserId(
+    @Param('userId', ParseIntPipe) userId: Manager['id'],
+    @Query('includeManagers', ParseBoolPipe) includeManagers?: boolean
+  ) {
+    const company = await this.skeletonCompanyService.getCompanyByUserId(
+      userId,
+      includeManagers
+    );
+    return company;
   }
 
   @Get('companies/subdomain/:subdomain')

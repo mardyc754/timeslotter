@@ -23,6 +23,7 @@ async function bootstrap() {
     origin: allowedOrigins,
     credentials: true
   });
+
   app.use(cookieParser());
 
   const config = new DocumentBuilder()
