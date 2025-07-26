@@ -97,6 +97,14 @@ export const service = {
     [...service.find(id), 'employees'] as const
 };
 
+export const serviceExtraRequirement = {
+  all: ['serviceExtraRequirements'] as const,
+  filter: (filters?: ServiceQueryOptions | AllServicesQueryOptions) =>
+    [...serviceExtraRequirement.all, 'filter', { filters }] as const,
+  find: (id: number) =>
+    [...serviceExtraRequirement.all, 'find', { id }] as const
+};
+
 export const company = {
   all: ['companies'] as const,
   find: (id: string | undefined) => [...company.all, { id }] as const

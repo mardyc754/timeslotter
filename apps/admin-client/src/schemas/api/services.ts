@@ -18,7 +18,8 @@ export const basicService = z.object({
     .nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: decimalToFloat.nullish(),
-  detergentsCost: decimalToFloat.nullish()
+  detergentsCost: decimalToFloat.nullish(),
+  isPrimary: z.boolean()
 });
 
 export const primaryBasicService = basicService.extend({
@@ -34,8 +35,8 @@ export const service = basicService.extend({
     .array(z.object({ value: z.nativeEnum(Frequency), name: z.string() }))
     .optional(),
   isPrimary: z.boolean(),
-  secondaryServices: z.array(primaryBasicService).optional(),
-  primaryServices: z.array(secondaryBasicService).optional()
+  secondaryServices: z.array(basicService).optional(),
+  primaryServices: z.array(basicService).optional()
 });
 
 export const primaryService = service.extend({
@@ -43,6 +44,13 @@ export const primaryService = service.extend({
 });
 
 export const services = z.array(service);
+
+export const serviceExtraRequirementSchema = z.object({
+  id: z.number().int(),
+  name: z.string().max(100),
+  description: z.string().max(500).nullable(),
+  price: decimalToFloat.nullable()
+});
 
 export const orderedVisitPart = z.object({
   employeeId: z.number().int().optional(),
@@ -94,3 +102,7 @@ export type ServiceForVisitPart = z.infer<typeof serviceForVisitPart>;
 export type TimeInterval = z.infer<typeof timeInterval>;
 
 export type ServiceWithBusyHours = z.infer<typeof serviceWithBusyHours>;
+
+export type ServiceExtraRequirement = z.infer<
+  typeof serviceExtraRequirementSchema
+>;

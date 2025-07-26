@@ -4,12 +4,10 @@ import { LookupTableService } from './lookup-table.service';
 
 @Controller('lookup-tables')
 export class LookupTableController {
-  constructor(private notificationEventService: LookupTableService) {}
+  constructor(private lookupTableService: LookupTableService) {}
 
   @Get('notification-events')
   async getAllNotificationEvents(@Headers() headers: Record<string, string>) {
-    return await this.notificationEventService.getAllNotificationEvents(
-      headers
-    );
+    return await this.lookupTableService.getAllNotificationEvents(headers);
   }
 }

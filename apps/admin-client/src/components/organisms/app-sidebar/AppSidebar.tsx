@@ -2,7 +2,9 @@ import {
   Banknote,
   Calendar,
   CalendarCog,
+  Globe,
   HandHelping,
+  ListCheck,
   Mail,
   MessageCircle,
   MessageSquareDot,
@@ -13,7 +15,6 @@ import {
 import { AdminUser } from '@/schemas/api/auth';
 import { Company } from '@/schemas/api/company';
 
-import { Button } from '@/components/atoms/buttons/Button';
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -85,6 +86,22 @@ const data = {
       title: 'Services',
       url: '/services',
       icon: HandHelping
+      // isActive: true,
+      // items: [
+      //   {
+      //     title: 'All services',
+      //     url: '/services'
+      //   },
+      //   {
+      //     title: 'Add service',
+      //     url: '/services/create'
+      //   }
+      // ]
+    },
+    {
+      title: 'Service extra requirements',
+      url: '/service-extra-requirements',
+      icon: ListCheck
       // isActive: true,
       // items: [
       //   {
@@ -172,24 +189,16 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
         </SidebarGroup>
         <SidebarSeparator />
         <SidebarGroup>
-          <SidebarGroup>
-            <SidebarGroupLabel>Preview</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <Button
-                variant="outline"
-                className="w-full"
-                disabled={!companyData}
-                anchorProps={{
-                  target: '_blank',
-                  rel: 'noopener noreferrer'
-                }}
-                // href={`http://${companyData?.subdomain}.localhost:3000`}
-                href={`${process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
-              >
-                Show booking page preview
-              </Button>
-            </SidebarGroupContent>
-          </SidebarGroup>
+          <SidebarGroupLabel>Preview</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarButton
+                title="Show booking page preview"
+                url={`${process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
+                icon={Globe}
+              />
+            </SidebarMenu>
+          </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>

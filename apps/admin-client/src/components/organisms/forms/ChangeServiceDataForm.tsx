@@ -35,6 +35,8 @@ export const ChangeServiceDataForm = ({
 }: ChangeServiceDataFormProps) => {
   const router = useRouter();
 
+  console.log('ChangeServiceDataForm data', data);
+
   const { methods, errors, onSubmit } = useChangeServiceData({
     data,
     onSuccess: () => {
@@ -116,10 +118,7 @@ export const ChangeServiceDataForm = ({
                 allServices={
                   allServices?.filter((service) => service.unit) ?? []
                 }
-                defaultServices={[
-                  ...(data.primaryServices ?? []),
-                  ...(data.secondaryServices ?? [])
-                ]}
+                defaultServices={data.secondaryServices ?? []}
                 name="secondaryServices"
               />
               <div className="pt-4">
@@ -142,6 +141,12 @@ export const ChangeServiceDataForm = ({
                       value.map((v) => v.value)
                     );
                   }}
+                  defaultValue={
+                    data.frequencies?.map((f) => ({
+                      value: f.value,
+                      label: f.name
+                    })) ?? null
+                  }
                 />
               </div>
               <CardFooter className="py-4">

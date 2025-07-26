@@ -17,7 +17,8 @@ export const MultiSelect = <T,>({
   onChange,
   options,
   name,
-  defaultValue
+  defaultValue,
+  ...rest
 }: MultiSelectProps<T>) => {
   // const [selectedOption, setSelectedOption] = useState<{
   //   value: string;
@@ -26,6 +27,7 @@ export const MultiSelect = <T,>({
 
   return (
     <Select
+      {...rest}
       name={name}
       isMulti
       defaultValue={defaultValue}

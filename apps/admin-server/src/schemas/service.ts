@@ -27,6 +27,7 @@ export const changeServiceDataSchema = z
     minCostIfPrimary: z
       .string()
       .transform((val) => parseFloat(val))
+      .nullable()
       .optional()
   })
   .strict();

@@ -19,6 +19,7 @@ import {
   Employee,
   NotificationEvent,
   Service,
+  ServiceExtraRequirement,
   Status,
   VisitPart
 } from '@prisma/client';
@@ -53,6 +54,7 @@ import {
 
 // import { AdminDatabaseInterceptor } from './admin-database-info.interceptor';
 import { AdminEmployeeService } from './admin-employee.service';
+import { AdminServiceExtraRequirementsService } from './admin-service-extra-requirements.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
 import { EmailNotificationConfigService } from './email-notification-config.service';
@@ -70,7 +72,8 @@ export class AdminController {
     private stripeProductService: StripeServiceConnectionService,
     private adminServiceService: AdminServiceService,
     private adminEmployeeService: AdminEmployeeService,
-    private adminVisitPartService: AdminVisitPartService
+    private adminVisitPartService: AdminVisitPartService,
+    private adminServiceExtraRequirementsService: AdminServiceExtraRequirementsService
   ) {}
 
   @Get('email-notification-config/:notificationEventId')
@@ -185,6 +188,41 @@ export class AdminController {
     body: ChangeServiceData
   ) {
     return await this.adminServiceService.changeServiceData(id, body);
+  }
+
+  @Get('service-extra-requirements')
+  async getAllServiceExtraRequirements() {
+    return await this.adminServiceExtraRequirementsService.getAllServiceExtraRequirements();
+  }
+
+  @Post('service-extra-requirements')
+  @HttpCode(201)
+  async createServiceExtraRequirement(
+    @Body() body: Omit<ServiceExtraRequirement, 'id'>
+  ) {
+    return await this.adminServiceExtraRequirementsService.createServiceExtraRequirement(
+      body
+    );
+  }
+
+  @Get('service-extra-requirements/:id')
+  async getServiceExtraRequirementById(
+    @Param('id', ParseIntPipe) id: ServiceExtraRequirement['id']
+  ) {
+    return await this.adminServiceExtraRequirementsService.getServiceExtraRequirementById(
+      id
+    );
+  }
+
+  @Put('service-extra-requirements/:id')
+  async changeServiceExtraRequirementData(
+    @Param('id', ParseIntPipe) id: ServiceExtraRequirement['id'],
+    @Body() body: Omit<ServiceExtraRequirement, 'id'>
+  ) {
+    return await this.adminServiceExtraRequirementsService.changeServiceExtraRequirementData(
+      id,
+      body
+    );
   }
 
   @Get('employees')

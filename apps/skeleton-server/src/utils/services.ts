@@ -15,12 +15,13 @@ export type ServiceWithUnit = Service & {
 };
 
 function getSimplifiedServiceData(data: ServiceWithUnit) {
-  const { id, name, unit } = data;
+  const { id, name, unit, isPrimary } = data;
 
   return {
     id,
     name,
-    unit: unit ? omit(unit, ['id']) : null
+    unit: unit ? omit(unit, ['id']) : null,
+    isPrimary
   };
 }
 

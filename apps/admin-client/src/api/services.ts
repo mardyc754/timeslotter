@@ -101,9 +101,9 @@ export const changeServiceData = (
 };
 
 export const createService = (data: CreateServiceData) => {
-  const secondaryServices = Object.entries(data.secondaryServices).filter(
-    ([_, value]) => value
-  );
+  const secondaryServices = Object.values(data.secondaryServices ?? {})
+    .filter((service) => service.length > 0)
+    .flat();
 
   return {
     path: '/services',
@@ -114,7 +114,7 @@ export const createService = (data: CreateServiceData) => {
       ...data,
       secondaryServices:
         data.isPrimary && secondaryServices.length > 0
-          ? secondaryServices.map(([key]) => parseInt(key))
+          ? [...new Set(secondaryServices)]
           : undefined
     }
   };

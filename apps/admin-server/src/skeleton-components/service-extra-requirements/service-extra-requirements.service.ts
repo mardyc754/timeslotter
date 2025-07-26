@@ -1,0 +1,61 @@
+import { Injectable } from '@nestjs/common';
+import { ServiceExtraRequirement } from '@timeslotter/skeleton-db';
+
+import { CreateServiceExtraRequirementData } from '@/schemas/service-extra-requirement';
+
+import { ApiService } from '../api/api.service';
+
+@Injectable()
+export class ServiceExtraRequirementsService {
+  constructor(private readonly apiService: ApiService) {}
+
+  async getAllServiceExtraRequirements(headers?: Record<string, string>) {
+    const { data } = await this.apiService.get(
+      'service-extra-requirements',
+      undefined,
+      headers
+    );
+
+    return data;
+  }
+
+  async createServiceExtraRequirement(
+    serviceExtraRequirement: CreateServiceExtraRequirementData,
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.post(
+      'service-extra-requirements',
+      serviceExtraRequirement,
+      headers
+    );
+
+    return data;
+  }
+
+  async getServiceExtraRequirementById(
+    id: ServiceExtraRequirement['id'],
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.get(
+      `service-extra-requirements/${id}`,
+      undefined,
+      headers
+    );
+
+    return data;
+  }
+
+  async changeServiceExtraRequirement(
+    id: ServiceExtraRequirement['id'],
+    serviceExtraRequirement: CreateServiceExtraRequirementData,
+    headers?: Record<string, string>
+  ) {
+    const { data } = await this.apiService.put(
+      `service-extra-requirements/${id}`,
+      serviceExtraRequirement,
+      headers
+    );
+
+    return data;
+  }
+}
