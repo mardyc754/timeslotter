@@ -23,34 +23,35 @@ import {
   Status,
   VisitPart
 } from '@prisma/client';
-import { omit } from 'lodash';
-
-import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  type EmailNotificationUpsertData,
-  type SmsNotificationUpsertData,
-  emailNotificationUpsertSchema,
-  smsNotificationUpsertSchema
-} from '@/schemas/company';
-import {
-  type EmployeeChangeData,
-  type EmployeeCreationData,
-  changeEmployeeDataSchema,
-  employeeCreationSchema
-} from '@/schemas/employee';
 import {
   type UpdateStripeServicesForNewGatewayConfigData,
   updateStripeServicesForNewGatewayConfigSchema
-} from '@/schemas/payment';
+} from '@timeslotter/validation-schemas/api/payment';
 import {
-  type ChangeServiceData,
-  type CreateServiceData,
+  type EmailNotificationEventData,
+  emailNotificationEventDataSchema
+} from '@timeslotter/validation-schemas/forms/email';
+import {
+  type BackendCreateEmployeeData,
+  type BackendEmployeeChangeData,
+  backendChangeEmployeeDataSchema,
+  backendCreateEmployeeSchema
+} from '@timeslotter/validation-schemas/forms/employee';
+import {
+  type BackendChangeServiceData,
+  type BackendCreateServiceData,
   type GetAllServicesQueryType,
-  changeServiceDataSchema,
-  createServiceSchema,
+  backendChangeServiceDataSchema,
+  backendCreateServiceSchema,
   getAllServicesQuerySchema
-} from '@/schemas/service';
+} from '@timeslotter/validation-schemas/forms/service';
+import {
+  type SmsNotificationData,
+  smsNotificationSchema
+} from '@timeslotter/validation-schemas/forms/sms';
+import { omit } from 'lodash';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 // import { AdminDatabaseInterceptor } from './admin-database-info.interceptor';
 import { AdminEmployeeService } from './admin-employee.service';
@@ -90,8 +91,8 @@ export class AdminController {
   async createOrUpdateEmailNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id'],
-    @Body(new ZodValidationPipe(emailNotificationUpsertSchema))
-    body: EmailNotificationUpsertData
+    @Body(new ZodValidationPipe(emailNotificationEventDataSchema))
+    body: EmailNotificationEventData
   ) {
     return await this.emailNotificationConfigService.createOrUpdateEmailNotificationConfig(
       notificationEventId,
@@ -124,8 +125,8 @@ export class AdminController {
   async createOrUpdateSmsNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: NotificationEvent['id'],
-    @Body(new ZodValidationPipe(smsNotificationUpsertSchema))
-    body: SmsNotificationUpsertData
+    @Body(new ZodValidationPipe(smsNotificationSchema))
+    body: SmsNotificationData
   ) {
     return await this.smsNotificationConfigService.createOrUpdateSmsNotificationConfig(
       notificationEventId,
@@ -171,8 +172,8 @@ export class AdminController {
 
   @Post('services')
   @HttpCode(201)
-  @UsePipes(new ZodValidationPipe(createServiceSchema))
-  async createService(@Body() body: CreateServiceData) {
+  @UsePipes(new ZodValidationPipe(backendCreateServiceSchema))
+  async createService(@Body() body: BackendCreateServiceData) {
     return await this.adminServiceService.createService(body);
   }
 
@@ -184,8 +185,8 @@ export class AdminController {
   @Put('services/:id')
   async changeServiceData(
     @Param('id', ParseIntPipe) id: Service['id'],
-    @Body(new ZodValidationPipe(changeServiceDataSchema))
-    body: ChangeServiceData
+    @Body(new ZodValidationPipe(backendChangeServiceDataSchema))
+    body: BackendChangeServiceData
   ) {
     return await this.adminServiceService.changeServiceData(id, body);
   }
@@ -266,8 +267,8 @@ export class AdminController {
   @Post('employees')
   @HttpCode(201)
   async createEmployee(
-    @Body(new ZodValidationPipe(employeeCreationSchema))
-    data: EmployeeCreationData
+    @Body(new ZodValidationPipe(backendCreateEmployeeSchema))
+    data: BackendCreateEmployeeData
   ) {
     return await this.adminEmployeeService.createEmployee(
       omit(data, 'confirmPassword')
@@ -278,8 +279,8 @@ export class AdminController {
   @HttpCode(201)
   async changeEmployeeData(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Body(new ZodValidationPipe(changeEmployeeDataSchema))
-    data: EmployeeChangeData
+    @Body(new ZodValidationPipe(backendChangeEmployeeDataSchema))
+    data: BackendEmployeeChangeData
   ) {
     return await this.adminEmployeeService.changeEmployeeData(id, data);
   }

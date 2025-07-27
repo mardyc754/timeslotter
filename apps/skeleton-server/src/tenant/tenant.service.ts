@@ -3,11 +3,10 @@ import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { decrypt } from '@timeslotter/cryptography';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 import type { Cache } from 'cache-manager';
 
 import { DatabaseInfo } from '@/common/types';
-
-import { Company } from '@/schemas/company';
 
 @Injectable()
 export class TenantService {

@@ -1,6 +1,7 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
 import { PrismaClient, type Service } from '@prisma/client';
+import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
 
 import {
   employeeData,
@@ -9,8 +10,6 @@ import {
   serviceUnit,
   visitPartTimeframe
 } from '@/common/prismaQuery';
-
-import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
 
 import { getResponseServiceData } from '@/utils/services';
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';

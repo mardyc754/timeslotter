@@ -1,6 +1,5 @@
 import { decrypt } from '@timeslotter/cryptography';
-
-import { FullCompany } from '@/schemas/company';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 export function parseCompanyData(company: FullCompany) {
   return {

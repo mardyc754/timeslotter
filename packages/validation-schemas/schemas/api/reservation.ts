@@ -3,7 +3,7 @@ import { z } from "zod";
 import { Frequency, PaymentStatus, ReservationStatus } from "../../types/enums";
 
 import { decimalToFloat } from "../common";
-import { address } from "../forms/orderService";
+import { address } from "../api/address";
 import { employeeSchema } from "./employee";
 import { basicService, serviceForVisitPart } from "./services";
 

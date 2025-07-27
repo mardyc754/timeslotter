@@ -1,7 +1,5 @@
-import type {
-  Address,
-  ContactDetails
-} from '@timeslotter/validation-schemas/forms/orderService';
+import type { Address } from '@timeslotter/validation-schemas/api/address';
+import type { ContactDetails } from '@timeslotter/validation-schemas/forms/orderService';
 
 type AddressDataFieldProps = {
   data: Address & ContactDetails;

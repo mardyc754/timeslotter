@@ -1,8 +1,7 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
 import { NotificationEvent, PrismaClient } from '@prisma/client';
-
-import { EmailNotificationUpsertData } from '@/schemas/company';
+import { EmailNotificationEventData } from '@timeslotter/validation-schemas/forms/email';
 
 @Injectable()
 export class EmailNotificationConfigService {
@@ -20,14 +19,13 @@ export class EmailNotificationConfigService {
 
   public async createOrUpdateEmailNotificationConfig(
     notificationEventId: NotificationEvent['id'],
-    data: EmailNotificationUpsertData
+    data: EmailNotificationEventData
   ) {
     return await this.prisma.emailNotification.upsert({
       where: {
         notificationEventId
       },
       create: {
-        notificationEventId: notificationEventId,
         emailBody: '', // TODO: consider removing this field
         ...data
       },

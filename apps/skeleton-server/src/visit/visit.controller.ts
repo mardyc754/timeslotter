@@ -12,11 +12,13 @@ import {
   UseGuards
 } from '@nestjs/common';
 import { Visit } from '@prisma/client';
+import {
+  type BackendChangeVisitData,
+  changeVisitDataSchema
+} from '@timeslotter/validation-schemas/forms/visit';
 
 import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import { type ChangeVisitData, changeVisitDataSchema } from '@/schemas/visit';
 
 import { VisitService } from './visit.service';
 
@@ -34,7 +36,8 @@ export class VisitController {
   @Roles(UserRole.CLIENT)
   async changeVisitData(
     @Param('id', ParseIntPipe) id: Visit['id'],
-    @Body(new ZodValidationPipe(changeVisitDataSchema)) body: ChangeVisitData,
+    @Body(new ZodValidationPipe(changeVisitDataSchema))
+    body: BackendChangeVisitData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.visitService.changeVisitData(

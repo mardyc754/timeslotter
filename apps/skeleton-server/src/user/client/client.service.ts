@@ -1,6 +1,11 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
 import { AuthType, Client, PrismaClient, Status } from '@prisma/client';
+import {
+  ChangeUserData,
+  GoogleUser,
+  RegistrationData
+} from '@timeslotter/validation-schemas/forms/auth';
 import type { SetOptional } from 'type-fest';
 
 import { prismaExclude } from '@/lib/prismaExclude';
@@ -11,17 +16,18 @@ import {
   visitPartWithEmployee
 } from '@/common/prismaQuery';
 
-import { RegisterData } from '@/schemas/auth';
-import { GoogleUser } from '@/schemas/auth';
-import { UserUpdateData } from '@/schemas/common';
-
 import { flattenNestedReservationServices } from '@/utils/visits';
 
 @Injectable()
 export class ClientService {
   constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
-  public async createClient(data: SetOptional<RegisterData, 'password'>) {
+  public async createClient(
+    data: SetOptional<
+      RegistrationData,
+      'password' | 'firstName' | 'lastName' | 'confirmPassword'
+    >
+  ) {
     {
       return await this.prisma.client.upsert({
         where: { email: data.email },
@@ -103,7 +109,7 @@ export class ClientService {
 
   public async changeClientData(
     clientId: Client['id'],
-    userData: UserUpdateData
+    userData: ChangeUserData
   ) {
     try {
       const updatedClient = await this.prisma.client.update({

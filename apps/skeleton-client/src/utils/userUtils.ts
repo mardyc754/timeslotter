@@ -1,10 +1,10 @@
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 import type {
   AuthenticatedUser,
   ClientUser,
   EmployeeUser,
   User
 } from '@timeslotter/validation-schemas/api/auth';
-import type { Address } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { UserRole } from '@/types/enums';
 

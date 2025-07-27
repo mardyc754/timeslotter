@@ -1,6 +1,10 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
 import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
+import {
+  BackendEmployeeChangeData,
+  EmployeeWorkingHoursOptions
+} from '@timeslotter/validation-schemas/forms/employee';
 import { omit, without } from 'lodash';
 
 import {
@@ -11,11 +15,6 @@ import {
   serviceWithUnit,
   visitPartTimeframe
 } from '@/common/prismaQuery';
-
-import {
-  EmployeeChangeData,
-  EmployeeWorkingHoursOptions
-} from '@/schemas/employee';
 
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
 import {
@@ -177,7 +176,7 @@ export class EmployeeService {
 
   public async changeEmployeeData(
     employeeId: Employee['id'],
-    data: Partial<EmployeeChangeData>
+    data: Partial<BackendEmployeeChangeData>
   ) {
     return await this.prisma.$transaction(async (tx) => {
       const employee = await tx.employee.findUnique({

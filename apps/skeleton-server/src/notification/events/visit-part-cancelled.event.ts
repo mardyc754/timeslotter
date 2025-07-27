@@ -1,8 +1,7 @@
 import { Reservation } from '@prisma/client';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { ClientData, VisitPartWithService } from '@/common/prismaTypes';
-
-import { Company } from '@/schemas/company';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from './notification.event';

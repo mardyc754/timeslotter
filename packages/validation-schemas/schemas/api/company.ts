@@ -46,8 +46,19 @@ export const emptyCompanySchema = fullCompanySchema.extend({
   homepageSubTitle: z.literal(""),
 });
 
+export const companyWithManagersSchema = fullCompanySchema.extend({
+  managers: z.array(
+    z.object({
+      id: z.number().int(),
+      email: z.string().email(),
+    }),
+  ),
+});
+
 export type Company = z.infer<typeof companySchema>;
 
 export type CompanyWithGateway = z.infer<typeof companyWithGatewaySchema>;
 
 export type FullCompany = z.infer<typeof fullCompanySchema>;
+
+export type CompanyWithManagers = z.infer<typeof companyWithManagersSchema>;

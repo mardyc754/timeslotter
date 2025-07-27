@@ -759,6 +759,9 @@ importers:
       '@timeslotter/email-templates':
         specifier: workspace:*
         version: link:../../packages/email-templates
+      '@timeslotter/validation-schemas':
+        specifier: workspace:*
+        version: link:../../packages/validation-schemas
       axios:
         specifier: ^1.7.3
         version: 1.9.0

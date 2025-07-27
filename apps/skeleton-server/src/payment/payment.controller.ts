@@ -7,13 +7,12 @@ import {
   Query,
   RawBody
 } from '@nestjs/common';
-
-import { ZodValidationPipe } from '@/common/zod.pipe';
-
 import {
   type CreateCheckoutSessionData,
   createCheckoutSessionSchema
-} from '@/schemas/payment';
+} from '@timeslotter/validation-schemas/api/payment';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { PaymentService } from './payment.service';
 

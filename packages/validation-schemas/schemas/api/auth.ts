@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { AuthType, UserRole } from "@/types/enums";
+import { AuthType, UserRole } from "../../types/enums";
 
 import { basicError } from "../common";
 import { clientSchema } from "./client";

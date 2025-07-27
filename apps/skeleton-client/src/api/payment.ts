@@ -1,6 +1,6 @@
 import type { Company } from '@timeslotter/validation-schemas/api/company';
 import {
-  createCheckoutSessionSchema,
+  createCheckoutSessionResponseSchema,
   publishableKeySchema,
   sessionStatusSchema
 } from '@timeslotter/validation-schemas/api/payment';
@@ -13,7 +13,7 @@ export const createCheckoutSession = (visits: CreatedVisit[]) => {
   return {
     path: `/payments/create-checkout-session`,
     method: RequestMethod.POST,
-    successSchema: createCheckoutSessionSchema,
+    successSchema: createCheckoutSessionResponseSchema,
     errorSchema: basicError,
     data: { visits }
   };

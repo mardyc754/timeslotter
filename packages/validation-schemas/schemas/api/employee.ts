@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { ReservationStatus } from "@/types/enums";
+import { ReservationStatus } from "../../types/enums";
 
 import { service } from "./services";
 

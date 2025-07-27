@@ -1,6 +1,5 @@
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import type { Request } from 'express';
-
-import type { Company } from '@/schemas/company';
 
 export type RequestWithDatabase = Request & {
   body?: {

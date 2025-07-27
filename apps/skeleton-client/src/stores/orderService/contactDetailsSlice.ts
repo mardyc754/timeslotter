@@ -1,8 +1,8 @@
 import type { ValueOf } from 'type-fest';
 import { type StateCreator } from 'zustand';
 
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 import type {
-  Address,
   ContactDetails,
   ContactDetailsFormData
 } from '@timeslotter/validation-schemas/forms/orderService';

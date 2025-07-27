@@ -7,6 +7,8 @@ import { basicService } from "@timeslotter/validation-schemas/api/services";
 import { ISOString } from "@timeslotter/validation-schemas/common";
 
 import { employeeSchema } from "../api/employee";
+import { address } from "../api/address";
+import { unitSchema } from "../api/payment";
 
 // CLEANING DETAILS PAGE
 export const orderServiceSubmitDataSchema = z.object({
@@ -106,12 +108,6 @@ export const busyHoursData = z.object({
 export type BusyHoursData = z.infer<typeof busyHoursData>;
 
 // CONTACT DETAILS PAGE
-export const address = z.object({
-  street: z.string().max(40),
-  houseNumber: z.string().max(6),
-  postCode: z.string().length(6),
-});
-
 export const contactDetails = z.object({
   firstName: z
     .string()
@@ -138,8 +134,6 @@ export const extraInfoDataSchema = z.object({
 export const contactDetailsForm = address
   .merge(contactDetails)
   .merge(extraInfoDataSchema);
-
-export type Address = z.infer<typeof address>;
 
 export type ContactDetails = z.infer<typeof contactDetails>;
 
@@ -202,3 +196,58 @@ export const reservationCreationSchema = z
   .merge(extraInfoDataSchema);
 
 export type ReservationCreationData = z.infer<typeof reservationCreationSchema>;
+
+export const reservationConfirmationSchema = z.object({
+  employeeId: z.number().int(),
+});
+
+export type ReservationConfirmationData = z.infer<
+  typeof reservationConfirmationSchema
+>;
+
+const FrequencySchema = z.nativeEnum(Frequency);
+
+export const reservationServiceSchema = z
+  .object({
+    serviceId: z.number().int(),
+    isMainServiceForReservation: z.boolean(),
+    unit: unitSchema.nullish(),
+  })
+  .strict();
+
+export const backendReservationCreationSchema = z
+  .object({
+    frequency: FrequencySchema,
+    bookerEmail: z.string().email(),
+    // detergentsCost: z.number(),
+    // detergentsCost: z.number().int().min(0),
+    visitParts: z.array(
+      z.object({
+        employeeId: z.number().int(),
+        serviceId: z.number().int(),
+        numberOfUnits: z.number().int(),
+        startDate: z.string().datetime(),
+        endDate: z.string().datetime(),
+        cost: z.number(),
+      }),
+    ),
+    address: address,
+    contactDetails,
+    extraInfo: z.string().max(500).nullish(),
+    services: z.array(reservationServiceSchema).refine(
+      (val) => {
+        return (
+          val.filter((service) => service.isMainServiceForReservation)
+            .length === 1
+        );
+      },
+      { message: "There must be exactly one main service for reservation" },
+    ),
+  })
+  .strict();
+
+export type BackendReservationCreationData = z.infer<
+  typeof backendReservationCreationSchema
+>;
+
+export type ReservationService = z.infer<typeof reservationServiceSchema>;

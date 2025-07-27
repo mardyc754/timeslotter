@@ -1,6 +1,5 @@
 import type { VisitPart } from '@prisma/client';
-
-import { ReservationService } from '@/schemas/reservation';
+import { ReservationService } from '@timeslotter/validation-schemas/forms/orderService';
 
 type VisitPartCalculationData = Pick<VisitPart, 'numberOfUnits' | 'serviceId'>;
 

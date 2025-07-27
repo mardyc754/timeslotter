@@ -6,11 +6,14 @@ import {
   Injectable,
   Logger
 } from '@nestjs/common';
+import {
+  Company,
+  CompanyWithManagers,
+  FullCompany
+} from '@timeslotter/validation-schemas/api/company';
 import type { Cache } from 'cache-manager';
 
-import type { DatabaseInfo } from '@/common/types';
-
-import { Company, CompanyWithManagers, FullCompany } from '@/schemas/company';
+import { DatabaseInfo } from '@/common/types';
 
 import { getEssentialCompanyData, parseCompanyData } from './utils';
 

@@ -10,15 +10,14 @@ import {
   UseGuards,
   UsePipes
 } from '@nestjs/common';
-import { Employee, FrequencyValue, Status } from '@prisma/client';
-
-import { UserRole } from '@/common/constants';
-import { ZodValidationPipe } from '@/common/zod.pipe';
-
+import { Employee, Status } from '@prisma/client';
 import {
   type EmployeeBusyHoursQueryType,
   employeeBusyHoursQuerySchema
-} from '@/schemas/employee';
+} from '@timeslotter/validation-schemas/forms/employee';
+
+import { UserRole } from '@/common/constants';
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { SkeletonJwtGuard } from '../auth/guards/skeleton-jwt.guard';
@@ -48,7 +47,7 @@ export class EmployeeController {
       visitIds: query.visitIds
         ? query.visitIds.split(',').map((id) => parseInt(id))
         : undefined,
-      frequency: query.frequency as FrequencyValue | undefined,
+      frequency: query.frequency,
       period: query.period,
       excludeFrom: query.excludeFrom,
       excludeTo: query.excludeTo

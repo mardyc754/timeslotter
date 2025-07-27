@@ -2,7 +2,12 @@ import { StripeProductService } from '@/admin/stripe-product.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
-import { PrismaClient, type Service } from '@prisma/client';
+import { FrequencyValue, PrismaClient, type Service } from '@prisma/client';
+import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
+import {
+  BackendChangeServiceData,
+  BackendCreateServiceData
+} from '@timeslotter/validation-schemas/forms/service';
 
 import {
   employeeData,
@@ -11,9 +16,6 @@ import {
   serviceUnit,
   visitPartTimeframe
 } from '@/common/prismaQuery';
-
-import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
 
 import { getResponseServiceData } from '@/utils/services';
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
@@ -62,7 +64,7 @@ export class AdminServiceService {
   }
 
   // admin only
-  public async createService(data: CreateServiceData) {
+  public async createService(data: BackendCreateServiceData) {
     const { unit, secondaryServices, frequencies, ...otherData } = data;
 
     const unitCreationQuery = unit
@@ -115,7 +117,10 @@ export class AdminServiceService {
   }
 
   // admin only
-  public async changeServiceData(id: Service['id'], data: ChangeServiceData) {
+  public async changeServiceData(
+    id: Service['id'],
+    data: BackendChangeServiceData
+  ) {
     const existingService = await this.prisma.service.findUnique({
       where: { id },
       include: {
@@ -135,7 +140,10 @@ export class AdminServiceService {
     );
 
     const frequenciesToDisconnect = existingService.frequencies.filter(
-      (value) => !data.frequencies?.includes(value.value)
+      (value) =>
+        !(data.frequencies as FrequencyValue[] | undefined)?.includes(
+          value.value
+        )
     );
 
     const secondaryServicesToConnect = data.secondaryServices?.filter(

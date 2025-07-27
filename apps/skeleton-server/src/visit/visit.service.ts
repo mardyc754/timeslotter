@@ -17,14 +17,13 @@ import {
   isNewStartDateValid,
   minutesBetween
 } from '@timeslotter/date-utils';
+import { BackendChangeVisitData } from '@timeslotter/validation-schemas/forms/visit';
 
 import {
   selectClientWithCompany,
   visitPartWithEmployee,
   visitPartWithEmployeeAndService
 } from '@/common/prismaQuery';
-
-import { ChangeVisitData } from '@/schemas/visit';
 
 @Injectable()
 export class VisitService {
@@ -61,7 +60,7 @@ export class VisitService {
   }
 
   public async changeVisitData(
-    data: ChangeVisitData & { id: Visit['id'] },
+    data: BackendChangeVisitData & { id: Visit['id'] },
     headers: Record<string, string>
   ) {
     const { id, startDate } = data;

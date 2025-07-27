@@ -1,8 +1,7 @@
 import { CompanyService } from '@/company/company.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 import { createTransport } from 'nodemailer';
-
-import { Company } from '@/schemas/company';
 
 @Injectable()
 export class EmailConfigService {

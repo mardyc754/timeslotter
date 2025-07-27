@@ -7,14 +7,16 @@ import {
   Query,
   UsePipes
 } from '@nestjs/common';
-
-import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import { type Address, address } from '@/schemas/address';
+import {
+  type Address,
+  address
+} from '@timeslotter/validation-schemas/api/address';
 import {
   type GetHolidaysQueryType,
   getHolidaysQuerySchema
-} from '@/schemas/dates';
+} from '@timeslotter/validation-schemas/api/dates';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { getHolidaysForYear } from '@/utils/holidays';
 

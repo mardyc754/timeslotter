@@ -7,9 +7,8 @@ import {
   Logger
 } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
+import { UpdateStripeServicesForNewGatewayConfigData } from '@timeslotter/validation-schemas/api/payment';
 import stripeModule from 'stripe';
-
-import { UpdateStripeServicesForNewGatewayConfigData } from '@/schemas/payment';
 
 @Injectable()
 export class StripeServiceConnectionService {

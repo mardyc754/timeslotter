@@ -1,6 +1,11 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
+import {
+  BackendCreateEmployeeData,
+  BackendEmployeeChangeData,
+  EmployeeWorkingHoursOptions
+} from '@timeslotter/validation-schemas/forms/employee';
 import * as bcrypt from 'bcryptjs';
 import { omit, without } from 'lodash';
 
@@ -12,12 +17,6 @@ import {
   serviceWithUnit,
   visitPartTimeframe
 } from '@/common/prismaQuery';
-
-import {
-  EmployeeChangeData,
-  EmployeeCreationData,
-  EmployeeWorkingHoursOptions
-} from '@/schemas/employee';
 
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
 import {
@@ -153,7 +152,7 @@ export class AdminEmployeeService {
 
   public async changeEmployeeData(
     employeeId: Employee['id'],
-    data: Partial<EmployeeChangeData>
+    data: Partial<BackendEmployeeChangeData>
   ) {
     return await this.prisma.$transaction(async (tx) => {
       const employee = await tx.employee.findUnique({
@@ -236,7 +235,7 @@ export class AdminEmployeeService {
   }
 
   public async createEmployee(
-    data: Omit<EmployeeCreationData, 'confirmPassword'>
+    data: Omit<BackendCreateEmployeeData, 'confirmPassword'>
   ) {
     const { password, ...restData } = data;
 

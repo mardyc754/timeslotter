@@ -1,6 +1,5 @@
 import { EmailNotification } from '@prisma/client';
-
-import { Company } from '@/schemas/company';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 
 export type EmailNotificationData = Pick<
   EmailNotification,

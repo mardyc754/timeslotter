@@ -7,17 +7,14 @@ import {
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
 import { FrequencyValue } from '@prisma/client';
-
-import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  type ServiceBusyHoursQueryType,
-  serviceBusyHoursQuerySchema
-} from '@/schemas/service';
 import {
   type GetAllServicesQueryType,
-  getAllServicesQuerySchema
-} from '@/schemas/service';
+  type ServiceBusyHoursQueryType,
+  getAllServicesQuerySchema,
+  serviceBusyHoursQuerySchema
+} from '@timeslotter/validation-schemas/forms/service';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { ServiceService } from './service.service';
 
@@ -50,7 +47,7 @@ export class ServiceController {
       serviceIds: serviceIds
         ? serviceIds.split(',').map((id) => parseInt(id))
         : undefined,
-      frequency: frequency as FrequencyValue | undefined,
+      frequency: frequency,
       excludeFrom: excludeFrom,
       excludeTo: excludeTo
     });

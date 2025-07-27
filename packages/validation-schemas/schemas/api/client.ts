@@ -13,3 +13,11 @@ export const clientSchema = z
   .strict();
 
 export type Client = z.infer<typeof clientSchema>;
+
+export const createAnonymousClientSchema = z.object({
+  email: z.string().email(),
+});
+
+export type CreateAnonymousClientData = z.infer<
+  typeof createAnonymousClientSchema
+>;

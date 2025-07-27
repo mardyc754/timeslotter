@@ -9,11 +9,10 @@ import {
   advanceDateByOneYear,
   isTheSameDay
 } from '@timeslotter/date-utils';
-
 import {
-  ReservationCreationData,
+  BackendReservationCreationData,
   ReservationService
-} from '@/schemas/reservation';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import { calculateVisitCostAndDuration } from './costCalculation';
 import { getHolidayBusyHours } from './holidays';
@@ -27,7 +26,7 @@ import { flattenNestedVisits } from './visits';
  */
 export function prepareVisits(
   visitData: Pick<
-    ReservationCreationData,
+    BackendReservationCreationData,
     'visitParts' | 'frequency' // | 'detergentsCost'
   >,
   services: ReservationService[]

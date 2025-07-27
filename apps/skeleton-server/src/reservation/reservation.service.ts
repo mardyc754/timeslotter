@@ -19,6 +19,7 @@ import {
   Status
 } from '@prisma/client';
 import { isAfter, isAtLeastOneDayBetween } from '@timeslotter/date-utils';
+import type { BackendReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 import type { RequireAtLeastOne } from 'type-fest';
 
 import {
@@ -31,8 +32,6 @@ import {
   visitPartstWithGivenStatuses,
   visitWithVisitPartWithEmployeeAndService
 } from '@/common/prismaQuery';
-
-import type { ReservationCreationData } from '@/schemas/reservation';
 
 import {
   checkReservationConflict,
@@ -84,7 +83,9 @@ export class ReservationService {
     });
   }
 
-  private async getAllPendingReservations(data: ReservationCreationData) {
+  private async getAllPendingReservations(
+    data: BackendReservationCreationData
+  ) {
     return await this.prisma.reservation.findMany({
       where: {
         visits: {
@@ -187,7 +188,7 @@ export class ReservationService {
    * @returns
    */
   public async createReservation(
-    data: ReservationCreationData,
+    data: BackendReservationCreationData,
     headers: Record<string, string>
   ) {
     const allPendingVisits = (

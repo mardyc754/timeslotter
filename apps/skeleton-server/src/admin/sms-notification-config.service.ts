@@ -5,8 +5,7 @@ import {
   PrismaClient,
   SmsNotification
 } from '@prisma/client';
-
-import { SmsNotificationUpsertData } from '@/schemas/company';
+import { SmsNotificationData } from '@timeslotter/validation-schemas/forms/sms';
 
 @Injectable()
 export class SmsNotificationConfigService {
@@ -22,14 +21,13 @@ export class SmsNotificationConfigService {
 
   public async createOrUpdateSmsNotificationConfig(
     notificationEventId: NotificationEvent['id'],
-    data: SmsNotificationUpsertData
+    data: SmsNotificationData
   ) {
     return await this.prisma.smsNotification.upsert({
       where: {
         notificationEventId
       },
       create: {
-        notificationEventId: notificationEventId,
         ...data
       },
       update: { ...data }

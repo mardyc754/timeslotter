@@ -1,7 +1,7 @@
 import { type SetNonNullable } from "type-fest";
 import { z } from "zod";
 
-import { Frequency } from "@/types/enums";
+import { Frequency } from "../../types/enums";
 
 import { decimalToFloat } from "../common";
 

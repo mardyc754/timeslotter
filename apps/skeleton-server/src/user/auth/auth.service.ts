@@ -8,15 +8,18 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { Client, Employee } from '@prisma/client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
+import type {
+  ChangeUserData,
+  GoogleUser,
+  LoginData,
+  RegistrationData
+} from '@timeslotter/validation-schemas/forms/auth';
 import * as bcrypt from 'bcryptjs';
 import { CookieOptions, Request, Response } from 'express';
 import { JwtPayload } from 'jsonwebtoken';
 import { omit } from 'lodash';
 
 import { UserRole } from '@/common/constants';
-
-import { GoogleUser, LoginData, RegisterData } from '@/schemas/auth';
-import { UserUpdateData } from '@/schemas/common';
 
 import { ClientService } from '../client/client.service';
 import { EmployeeService } from '../employee/employee.service';
@@ -128,7 +131,7 @@ export class AuthService {
     };
   }
 
-  async localSignUp(data: RegisterData) {
+  async localSignUp(data: RegistrationData) {
     const { email, password } = data;
     const userExists = Boolean(
       await this.employeeService.getEmployeeByEmail(email)
@@ -198,7 +201,7 @@ export class AuthService {
     };
   }
 
-  async changeCurrentUserData(req: Request, data: UserUpdateData) {
+  async changeCurrentUserData(req: Request, data: ChangeUserData) {
     const decoded = this.jwtService.decode(req.cookies.authToken) as JwtPayload;
 
     const { userId, role } = decoded;

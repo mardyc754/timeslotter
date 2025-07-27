@@ -1,6 +1,5 @@
 import { Controller, Get, Headers, Param, ParseIntPipe } from '@nestjs/common';
-
-import { Company } from '@/schemas/company';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { CompanyService } from './company.service';
 
