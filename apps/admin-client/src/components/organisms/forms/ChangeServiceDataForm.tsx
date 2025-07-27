@@ -1,6 +1,9 @@
 'use client';
 
-import type { Service } from '@timeslotter/validation-schemas/api/services';
+import type {
+  Service,
+  ServiceExtraRequirement
+} from '@timeslotter/validation-schemas/api/services';
 import { useRouter } from 'next/navigation';
 import { FormProvider } from 'react-hook-form';
 
@@ -26,15 +29,15 @@ import { ServicesMultiSelect } from '../form-fields/ServicesMultiSelect';
 type ChangeServiceDataFormProps = {
   data: Service;
   allServices: Service[];
+  allServiceExtraRequirements: ServiceExtraRequirement[];
 };
 
 export const ChangeServiceDataForm = ({
   data,
-  allServices
+  allServices,
+  allServiceExtraRequirements
 }: ChangeServiceDataFormProps) => {
   const router = useRouter();
-
-  console.log('ChangeServiceDataForm data', data);
 
   const { methods, errors, onSubmit } = useChangeServiceData({
     data,
@@ -144,6 +147,36 @@ export const ChangeServiceDataForm = ({
                     data.frequencies?.map((f) => ({
                       value: f.value,
                       label: f.name
+                    })) ?? null
+                  }
+                />
+              </div>
+              <div className="pt-4">
+                <p>Available extra requirements:</p>
+
+                {/* // <FormCheckbox
+                  //   key={`frequencyCheckbox-${frequency.value}`}
+                  //   name={`frequencies.${frequency.value}`}
+                  //   caption={frequency.name}
+                  // /> */}
+                <MultiSelect
+                  {...methods.register('serviceExtraRequirements')}
+                  options={allServiceExtraRequirements.map(
+                    (extraRequirement) => ({
+                      value: extraRequirement.id,
+                      label: extraRequirement.name
+                    })
+                  )}
+                  onChange={(value) => {
+                    methods.setValue(
+                      'serviceExtraRequirements',
+                      value.map((v) => v.value)
+                    );
+                  }}
+                  defaultValue={
+                    data.serviceExtraRequirements?.map((extraRequirement) => ({
+                      value: extraRequirement.id,
+                      label: extraRequirement.name
                     })) ?? null
                   }
                 />

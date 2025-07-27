@@ -38,7 +38,8 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     services,
     resetOrderServiceForm,
     extraInfo,
-    setReservation
+    setReservation,
+    serviceExtraRequirements
   } = useOrderServiceFormStore(
     useShallow((state) => ({
       frequency: state.frequencyDisplayData?.value,
@@ -48,6 +49,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
       services: state.orderedServices,
       totalCost: state.totalCost,
       extraInfo: state.extraInfo,
+      serviceExtraRequirements: state.serviceExtraRequirements,
       fullStartDate: state.fullStartDate,
       endDate: state.endDate,
       resetOrderServiceForm: state.resetOrderServiceForm,
@@ -73,7 +75,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
         router.push(
           `${basePath}/order-service/success?reservationName=${data.name}`
         );
-        useOrderServiceFormStore.persist.clearStorage();
+        // useOrderServiceFormStore.persist.clearStorage();
       }
 
       toast.dismiss();
@@ -104,7 +106,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
 
     mutation.mutate({
       frequency: frequency,
-      // detergentsCost,
+      serviceExtraRequirements,
       visitParts: prepareVisitParts(services),
       bookerEmail: clientData.email,
       address,

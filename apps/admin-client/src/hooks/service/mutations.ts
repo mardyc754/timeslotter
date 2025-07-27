@@ -6,7 +6,7 @@ import {
   CreateServiceError,
   changeServiceDataResolver,
   createServiceResolver
-} from '@timeslotter/validation-schemas/forms/admin';
+} from '@timeslotter/validation-schemas/forms/service';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -18,6 +18,7 @@ import { ResponseError } from '@/api/errors/ResponseError';
 import { changeServiceData, createService } from '@/api/services';
 
 import { useAuth } from '../auth/useAuth';
+import { useServiceExtraRequirements } from '../service-extra-requirements/queries';
 import { useServices } from './queries';
 
 type useChangeServiceDataProps = {
@@ -57,7 +58,11 @@ export const useChangeServiceData = ({
           .filter((service) => !service.isPrimary)
           .map((service) => service.id)
       },
-      frequencies: frequencyValues.map((frequency) => frequency.value)
+      frequencies: frequencyValues.map((frequency) => frequency.value),
+      serviceExtraRequirements:
+        data.serviceExtraRequirements?.map(
+          (extraRequirement) => extraRequirement.id
+        ) ?? []
     },
     resolver: changeServiceDataResolver
   });
@@ -126,6 +131,7 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
   const tenantId = currentUser?.company?.subdomain;
 
   const { services } = useServices();
+  const { servicesExtraRequirements } = useServiceExtraRequirements();
 
   const methods = useForm<CreateServiceData>({
     defaultValues: {
@@ -137,7 +143,8 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
           .filter((service) => !service.isPrimary)
           .map((service) => service.id)
       },
-      frequencies: frequencyValues.map((frequency) => frequency.value)
+      frequencies: frequencyValues.map((frequency) => frequency.value),
+      serviceExtraRequirements: []
     },
 
     resolver: createServiceResolver
@@ -146,7 +153,6 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
   const {
     formState: { errors },
     handleSubmit,
-    getValues,
     setError
   } = methods;
 
@@ -175,6 +181,7 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
       );
     },
     onError: (error) => {
+      console.error('Error creating service:', error);
       // need to throw an error or at least reject the promise
       if (error.data.affectedField) {
         setError(error.data.affectedField, { message: error.message });
@@ -191,6 +198,7 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
 
   return {
     services,
+    servicesExtraRequirements,
     methods,
     errors,
     onSubmit,

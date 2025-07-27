@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Frequency } from "../../types/enums";
 
 import { basicError, price, validPriceString } from "../common";
+import { service, serviceExtraRequirementSchema } from "../api/services";
 
 const primarySecondaryServiceChangeSchema = z.object({
   primaryServices: z
@@ -66,6 +67,11 @@ export const createServiceDataSchema = z
       .optional(),
     secondaryServices: primarySecondaryServiceChangeSchema,
     frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+    serviceExtraRequirements: z
+      .number()
+      .int()
+      .array()
+      .default(() => []),
   })
   .refine(
     (data) => {
@@ -153,6 +159,7 @@ export const changeServiceDataSchema = z
       .optional(),
     secondaryServices: primarySecondaryServiceChangeSchema,
     frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+    serviceExtraRequirements: z.array(z.number().int()).default(() => []),
   })
   .refine(
     (data) => {
@@ -215,6 +222,11 @@ export const backendChangeServiceDataSchema = z
       .transform((val) => parseFloat(val))
       .nullable()
       .optional(),
+    serviceExtraRequirements: z
+      .number()
+      .int()
+      .array()
+      .default(() => []),
   })
   .strict();
 
@@ -246,6 +258,7 @@ export const backendCreateServiceSchema = z.object({
     .transform((val) => parseFloat(val))
     .nullable()
     .optional(),
+  serviceExtraRequirements: z.number().int().array(),
 });
 
 export type BackendCreateServiceData = z.infer<

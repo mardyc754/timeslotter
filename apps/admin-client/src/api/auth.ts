@@ -11,7 +11,7 @@ import type {
   LoginData,
   RegistrationData
 } from '@timeslotter/validation-schemas/forms/auth';
-import type { ChangeUserData } from '@timeslotter/validation-schemas/forms/userProfile';
+import type { ChangeUserData } from '@timeslotter/validation-schemas/forms/auth';
 
 import { RequestMethod } from './core/constants';
 

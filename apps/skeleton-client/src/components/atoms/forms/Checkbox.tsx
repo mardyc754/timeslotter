@@ -1,13 +1,14 @@
-import { type InputHTMLAttributes } from 'react';
+import type * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 
 import { Label } from '@/components/atoms/forms/Label';
 import { Checkbox as ShadcnCheckbox } from '@/components/shadcn/ui/checkbox';
 
 interface CheckboxProps
-  extends Omit<
-    InputHTMLAttributes<HTMLButtonElement>,
-    'type' | 'onChange' | 'name'
-  > {
+  // extends Omit<
+  //   InputHTMLAttributes<HTMLButtonElement>,
+  //   'type' | 'onChange' | 'name'
+  // >
+  extends CheckboxPrimitive.CheckboxProps {
   name: string;
   label?: string;
   caption: string;
@@ -30,7 +31,7 @@ const CheckboxWrapper = ({
 }: CheckboxWrapperProps) =>
   label ? (
     <div className={`flex flex-col ${className}`}>
-      <Label htmlFor={name}>{label}</Label>
+      {/* <Label htmlFor={name}>{label}</Label> */}
       {children}
     </div>
   ) : (

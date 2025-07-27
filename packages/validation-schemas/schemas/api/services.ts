@@ -30,6 +30,13 @@ export const secondaryBasicService = basicService.extend({
   isPrimary: z.literal(false),
 });
 
+export const serviceExtraRequirementSchema = z.object({
+  id: z.number().int(),
+  name: z.string().max(100),
+  description: z.string().max(500).nullable(),
+  price: decimalToFloat.nullable(),
+});
+
 export const service = basicService.extend({
   frequencies: z
     .array(z.object({ value: z.nativeEnum(Frequency), name: z.string() }))
@@ -37,6 +44,7 @@ export const service = basicService.extend({
   isPrimary: z.boolean(),
   secondaryServices: z.array(basicService).optional(),
   primaryServices: z.array(basicService).optional(),
+  serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
 });
 
 export const primaryService = service.extend({
@@ -44,13 +52,6 @@ export const primaryService = service.extend({
 });
 
 export const services = z.array(service);
-
-export const serviceExtraRequirementSchema = z.object({
-  id: z.number().int(),
-  name: z.string().max(100),
-  description: z.string().max(500).nullable(),
-  price: decimalToFloat.nullable(),
-});
 
 export const orderedVisitPart = z.object({
   employeeId: z.number().int().optional(),

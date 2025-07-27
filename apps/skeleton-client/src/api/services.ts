@@ -2,7 +2,7 @@ import type { Stringified } from 'type-fest';
 import type { ZodType } from 'zod';
 
 import {
-  type PrimaryService,
+  type BasicServiceData,
   type Service,
   primaryServices,
   service,
@@ -24,7 +24,7 @@ export const getAllServices = (options?: AllServicesQueryOptions) => {
     path: `/services`,
     method: RequestMethod.GET,
     successSchema: primaryOnly
-      ? (primaryServices as ZodType<PrimaryService[]>)
+      ? (primaryServices as ZodType<BasicServiceData[]>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
     params: options

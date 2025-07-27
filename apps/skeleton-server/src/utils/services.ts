@@ -2,19 +2,21 @@ import {
   type Employee,
   type Frequency,
   type Service,
+  ServiceExtraRequirement,
   type Unit
 } from '@prisma/client';
 import { omit } from 'lodash';
 
-export type ServiceWithUnit = Service & {
+export type ServiceWithUnitAndExtraRequirements = Service & {
   unit: Unit | null;
-  secondaryServices?: ServiceWithUnit[];
-  primaryServices?: ServiceWithUnit[];
+  secondaryServices?: ServiceWithUnitAndExtraRequirements[];
+  primaryServices?: ServiceWithUnitAndExtraRequirements[];
   employees?: Array<{ employee: Omit<Employee, 'password'> }>;
   frequencies?: Omit<Frequency, 'id'>[];
+  serviceExtraRequirements?: ServiceExtraRequirement[];
 };
 
-function getSimplifiedServiceData(data: ServiceWithUnit) {
+function getSimplifiedServiceData(data: ServiceWithUnitAndExtraRequirements) {
   const { id, name, unit, isPrimary } = data;
 
   return {
@@ -25,7 +27,9 @@ function getSimplifiedServiceData(data: ServiceWithUnit) {
   };
 }
 
-export function getResponseServiceData(data: ServiceWithUnit) {
+export function getResponseServiceData(
+  data: ServiceWithUnitAndExtraRequirements
+) {
   const { isPrimary, secondaryServices, primaryServices, employees, ...rest } =
     data;
   return {

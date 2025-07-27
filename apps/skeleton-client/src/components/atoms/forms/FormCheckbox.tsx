@@ -1,4 +1,4 @@
-import { type InputHTMLAttributes } from 'react';
+import { type InputHTMLAttributes, useEffect } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 import { Checkbox } from './Checkbox';
@@ -19,13 +19,19 @@ export const FormCheckbox = ({ name, onChange, ...props }: CheckboxProps) => {
 
   const checked = useWatch({ name }) as boolean;
 
+  useEffect(() => {
+    // to remove the 'on' value default set by radix-ui
+    // TODO: improve this to remove this useEffect
+    setValue(name, checked);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <Checkbox
       {...props}
+      {...register(name)}
       defaultChecked={checked}
-      {...register(name, { value: false })}
-      onClick={() => {
-        const newValue = !checked;
+      onCheckedChange={(newValue: boolean) => {
         setValue(name, newValue);
         onChange?.(newValue);
       }}

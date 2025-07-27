@@ -5,7 +5,7 @@ import { getAllServicesSsr, getCurrentCompanySsr } from '@/server/api';
 import { fetchUserData } from '@/server/user';
 
 import type { Company } from '@timeslotter/validation-schemas/api/company';
-import type { Service } from '@timeslotter/validation-schemas/api/services';
+import type { BasicServiceData } from '@timeslotter/validation-schemas/api/services';
 
 import { HeroSection } from '@/components/organisms/layout/HeroSection';
 
@@ -25,7 +25,7 @@ const Home = async ({ params }: PagePropsWithSubdomain) => {
     return redirect(`/s/${subdomain}/employee/profile`);
   }
 
-  let serviceData: Service[] = [];
+  let serviceData: BasicServiceData[] = [];
   let companyData: Company | null = null;
   try {
     [serviceData, companyData] = await Promise.all([

@@ -48,7 +48,8 @@ export function useServiceDetailsForm({
       getOrderedServicesIds: state.getOrderedServicesIds,
       getInitialServiceDetailsFormData: state.getInitialServiceDetailsFormData,
       canAddMoreServices: state.canAddMoreServices,
-      totalCost: state.totalCost
+      totalCost: state.totalCost,
+      serviceExtraRequirements: state.serviceExtraRequirements
     }))
   );
 

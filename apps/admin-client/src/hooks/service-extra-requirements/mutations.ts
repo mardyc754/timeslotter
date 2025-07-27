@@ -1,16 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import {
-  Service,
-  ServiceExtraRequirement
-} from '@timeslotter/validation-schemas/api/services';
+import { ServiceExtraRequirement } from '@timeslotter/validation-schemas/api/services';
 import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
-import {
-  ChangeServiceData,
-  CreateServiceData,
-  CreateServiceError,
-  changeServiceDataResolver,
-  createServiceResolver
-} from '@timeslotter/validation-schemas/forms/admin';
 import {
   CreateServiceExtraRequirementData,
   changeServiceExtraRequirementResolver,
@@ -19,8 +9,7 @@ import {
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
-import { frequencyValues } from '@/constants/mappings';
-import { service, serviceExtraRequirement } from '@/constants/queryKeys';
+import { serviceExtraRequirement } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
@@ -28,7 +17,6 @@ import {
   changeServiceExtraRequirementData,
   createServiceExtraRequirement
 } from '@/api/service-extra-requirements';
-import { changeServiceData, createService } from '@/api/services';
 
 import { useAuth } from '../auth/useAuth';
 

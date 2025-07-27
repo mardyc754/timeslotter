@@ -22,19 +22,39 @@ export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
     resetFormOnSubmit: true
   });
 
-  const { summaryData, totalCost, contactDetails, extraInfo } =
-    useSummaryData(serviceName);
+  const {
+    summaryData,
+    totalCost,
+    contactDetails,
+    extraInfo,
+    extraRequirements
+  } = useSummaryData(serviceName);
 
   return (
     <form className="pt-16" onSubmit={onSubmit}>
       <div className="flex flex-col">
-        <LabeledTypographyList
-          data={summaryData}
-          contentDistribution="stretch"
-          labelClasses="text-lg"
-          valueClasses="text-2xl"
-          name="SummarySection"
-        />
+        <div className="flex flex-col pb-6">
+          <LabeledTypographyList
+            data={summaryData}
+            contentDistribution="stretch"
+            labelClasses="text-lg"
+            valueClasses="text-2xl"
+            name="SummarySection"
+          />
+        </div>
+        {extraRequirements.length > 0 && (
+          <div className="flex flex-col gap-4 border-t-2 py-6">
+            <p className="text-2xl font-semibold">Selected additionally:</p>
+            <div className="flex flex-col gap-2">
+              {extraRequirements.map((requirement) => (
+                <p key={requirement.id} className="text-accent-foreground">
+                  {`${requirement.name}${requirement.price ? ` + ${requirement.price.toFixed(2)} PLN` : ''}`}{' '}
+                  <br />
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
         <SummaryTypography
           size="large"
           label="Total costs"

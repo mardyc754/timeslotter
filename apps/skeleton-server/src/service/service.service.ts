@@ -40,13 +40,15 @@ export class ServiceService {
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
-            employees: serviceEmployees
+            employees: serviceEmployees,
+            serviceExtraRequirements: true
           }
         })
       : await this.prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
-            ...serviceUnit
+            ...serviceUnit,
+            serviceExtraRequirements: true
           }
         });
     return services.map((service) => getResponseServiceData(service));

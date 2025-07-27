@@ -12,6 +12,7 @@ import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrder
 import { useServiceDetailsForm } from '@/hooks/orderServiceForm/useServiceDetailsForm';
 import { useServicesBusyHours } from '@/hooks/orderServiceForm/useServicesBusyHours';
 
+import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 import { extractYearAndMonthFromDateToString } from '@timeslotter/date-utils';
@@ -30,7 +31,8 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
     isPrimary,
     unit,
     id,
-    name
+    name,
+    serviceExtraRequirements
     // detergentsCost
   } = data;
   const { onChangeStep, returnToHomePage } = useOrderServiceFormNavigation();
@@ -57,19 +59,20 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
     onChangeHourDate,
     setAvailableEmployees,
     getAvailableEmployeesForService,
+    onChangeServiceExtraRequirements,
     isReservationAvailable,
     frequencyDisplayData,
     duration,
     startDate
   } = useOrderServiceFormStore(
     useShallow((state) => ({
-      // onChangeDetergentsCost: state.onChangeDetergentsCost,
       onChangeServiceNumberOfUnits: state.onChangeServiceNumberOfUnits,
       onChangeFrequency: state.onChangeFrequency,
       onChangeStartDate: state.onChangeStartDate,
       onChangeHourDate: state.onChangeHourDate,
       setAvailableEmployees: state.setAvailableEmployees,
       getAvailableEmployeesForService: state.getAvailableEmployeesForService,
+      onChangeServiceExtraRequirements: state.onChangeServiceExtraRequirements,
       frequencyDisplayData: state.frequencyDisplayData,
       duration: state.durationInMinutes,
       startDate: state.startDate,
@@ -169,6 +172,23 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
             direction="column"
             disableHourSelection={!busyHoursData?.employees.length}
           />
+          {serviceExtraRequirements.length > 0 && (
+            <div className="flex flex-col space-y-2">
+              <span className="text-sm font-semibold">Extra requirements</span>
+              {serviceExtraRequirements.map((requirement) => (
+                <FormCheckbox
+                  key={`ServiceExtraRequirement_${requirement.id}`}
+                  caption={`${requirement.name}${requirement.price ? ` (+${requirement.price} PLN)` : ''}`}
+                  name={`serviceExtraRequirements.${requirement.id}`}
+                  onChange={(newValue) => {
+                    onChangeServiceExtraRequirements(requirement, newValue);
+                  }}
+                >
+                  {requirement.name}
+                </FormCheckbox>
+              ))}
+            </div>
+          )}
           {secondaryServicesWithUnit.length > 0 && unit && (
             <ExtraDataMultiSelect
               title="Extra services"

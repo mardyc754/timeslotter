@@ -1,12 +1,12 @@
-import type { Service } from '@timeslotter/validation-schemas/api/services';
+import type { BasicServiceData } from '@timeslotter/validation-schemas/api/services';
 import clsx from 'clsx';
 import { useFormContext } from 'react-hook-form';
 
 import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 
 interface ChangeEmployeeDataFormProps {
-  allServices: Service[];
-  defaultServices?: Service[];
+  allServices: BasicServiceData[];
+  defaultServices?: BasicServiceData[];
   checkboxGroupsDirection?: 'row' | 'column';
   showHeader?: boolean;
   name?: string;

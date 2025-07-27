@@ -6,7 +6,7 @@ import stripeModule, { Stripe } from 'stripe';
 
 import { serviceWithUnit } from '@/common/prismaQuery';
 
-import { ServiceWithUnit } from '@/utils/services';
+import { ServiceWithUnitAndExtraRequirements } from '@/utils/services';
 
 @Injectable()
 export class StripeProductService {
@@ -29,7 +29,10 @@ export class StripeProductService {
     return await callback(stripe);
   }
 
-  async createService(payload: ServiceWithUnit, tenantId: string) {
+  async createService(
+    payload: ServiceWithUnitAndExtraRequirements,
+    tenantId: string
+  ) {
     return await this.handleStripeTransaction(tenantId, async (stripe) => {
       const { name } = payload;
 
@@ -64,11 +67,18 @@ export class StripeProductService {
           }
         }
       },
-      ...serviceWithUnit
+      // ...serviceWithUnit
+      include: {
+        unit: true,
+        serviceExtraRequirements: true
+      }
     });
   }
 
-  async updateService(payload: ServiceWithUnit, tenantId: string) {
+  async updateService(
+    payload: ServiceWithUnitAndExtraRequirements,
+    tenantId: string
+  ) {
     return await this.handleStripeTransaction(tenantId, async (stripe) => {
       const { id, name, stripeProductId, unit } = payload;
 

@@ -36,7 +36,7 @@ export class DatabaseService {
       host,
       password,
       port,
-      ssl: true,
+      ssl: process.env.NODE_ENV === 'production',
       database: defaultDatabase
     });
 
@@ -47,7 +47,7 @@ export class DatabaseService {
     // run migrations, to create the schema and tables for the new database
     this.runPrismaMigrations(dbName);
 
-    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}?sslmode=require`;
+    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}${process.env.NODE_ENV === 'production' ? '?sslmode=require' : ''}`;
 
     const databaseConfigId = await this.createDatabaseConfig(dbUrl, companyId);
 
@@ -63,7 +63,12 @@ export class DatabaseService {
   }
 
   public runPrismaMigrations(dbName: string) {
-    const dbUrl = `postgresql://${process.env.SKELETON_DATABASE_USER}:${process.env.SKELETON_DATABASE_PASSWORD}@${process.env.SKELETON_DATABASE_HOST}:${process.env.SKELETON_DATABASE_PORT}/${dbName}?sslmode=require`;
+    const user = process.env.SKELETON_DATABASE_USER;
+    const host = process.env.SKELETON_DATABASE_HOST;
+    const password = process.env.SKELETON_DATABASE_PASSWORD;
+    const port = parseInt(process.env.SKELETON_DATABASE_PORT || '5432', 10);
+
+    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}${process.env.NODE_ENV === 'production' ? '?sslmode=require' : ''}`;
 
     console.log('Running Prisma migrations for database:', dbUrl);
 

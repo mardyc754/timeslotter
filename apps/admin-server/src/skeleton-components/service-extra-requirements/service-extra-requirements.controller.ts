@@ -11,8 +11,8 @@ import {
 } from '@nestjs/common';
 import { ServiceExtraRequirement } from '@timeslotter/skeleton-db';
 import {
-  type CreateServiceExtraRequirementData,
-  createServiceExtraRequirementSchema
+  type ParsedCreateServiceExtraRequirementData,
+  parsedCreateServiceExtraRequirementSchema
 } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
@@ -37,8 +37,8 @@ export class ServiceExtraRequirementsController {
   @Post()
   @HttpCode(201)
   async createServiceExtraRequirement(
-    @Body(new ZodValidationPipe(createServiceExtraRequirementSchema))
-    body: CreateServiceExtraRequirementData,
+    @Body(new ZodValidationPipe(parsedCreateServiceExtraRequirementSchema))
+    body: ParsedCreateServiceExtraRequirementData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.serviceExtraRequirementsService.createServiceExtraRequirement(
@@ -61,8 +61,8 @@ export class ServiceExtraRequirementsController {
   @Put(':id')
   async changeServiceExtraRequirement(
     @Param('id', ParseIntPipe) id: ServiceExtraRequirement['id'],
-    @Body(new ZodValidationPipe(createServiceExtraRequirementSchema))
-    body: CreateServiceExtraRequirementData,
+    @Body(new ZodValidationPipe(parsedCreateServiceExtraRequirementSchema))
+    body: ParsedCreateServiceExtraRequirementData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.serviceExtraRequirementsService.changeServiceExtraRequirement(

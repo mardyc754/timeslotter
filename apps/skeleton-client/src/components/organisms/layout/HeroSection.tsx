@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 
 import type { Company } from '@timeslotter/validation-schemas/api/company';
 // import HeroSectionImage from '@/assets/living_room.jpg';
-import type { Service } from '@timeslotter/validation-schemas/api/services';
+import type { BasicServiceData } from '@timeslotter/validation-schemas/api/services';
 
 import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
 
@@ -15,7 +15,7 @@ import { LargeTypography } from '@/components/atoms/typography/regular-text/Larg
 import { Dropdown } from '@/components/molecules/form-fields/Dropdown';
 
 type HeroSectionProps = {
-  services: Service[];
+  services: BasicServiceData[];
   companyData: Company;
 };
 

@@ -16,6 +16,15 @@ export type CreateServiceExtraRequirementData = z.infer<
   typeof createServiceExtraRequirementSchema
 >;
 
+export const parsedCreateServiceExtraRequirementSchema =
+  createServiceExtraRequirementSchema.extend({
+    price: z.number(),
+  });
+
+export type ParsedCreateServiceExtraRequirementData = z.infer<
+  typeof createServiceExtraRequirementSchema
+>;
+
 export const createServiceExtraRequirementResolver = zodResolver(
   createServiceExtraRequirementSchema,
 );

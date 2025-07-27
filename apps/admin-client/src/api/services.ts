@@ -1,17 +1,16 @@
 import {
-  type PrimaryService,
   type Service,
   primaryServices,
   service,
   services
 } from '@timeslotter/validation-schemas/api/services';
 import { basicError } from '@timeslotter/validation-schemas/common';
+import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
 import {
   ChangeServiceData,
   type CreateServiceData,
   createServiceErrorSchema
-} from '@timeslotter/validation-schemas/forms/admin';
-import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/service';
 import type { Stringified } from 'type-fest';
 import type { ZodType } from 'zod';
 
@@ -28,7 +27,7 @@ export const getAllServices = (options?: AllServicesQueryOptions) => {
     path: `/services`,
     method: RequestMethod.GET,
     successSchema: primaryOnly
-      ? (primaryServices as ZodType<PrimaryService[]>)
+      ? (primaryServices as ZodType<Service['primaryServices']>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
     params: options

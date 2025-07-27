@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { devtools, persist } from 'zustand/middleware';
+import { devtools } from 'zustand/middleware';
 
 import {
   type ContactDetailsSlice,
@@ -29,22 +29,22 @@ type OrderServiceFormStoreState = ServiceDetailsSlice &
 
 export const useOrderServiceFormStore = create<OrderServiceFormStoreState>()(
   devtools(
-    persist(
-      (set, ...actions) => ({
-        ...createServiceDetailsSlice(set, ...actions),
-        ...createContactDetailsSlice(set, ...actions),
-        ...createServiceNavigationSlice(set, ...actions),
-        ...createReservationSlice(set, ...actions),
-        resetOrderServiceForm: () => {
-          set({
-            ...initialServiceDetailsState,
-            ...initialContactDetailsState,
-            createdReservation: null
-          });
-        }
-      }),
-      { name: 'orderServiceFormStore' }
-    ),
+    // persist(
+    (set, ...actions) => ({
+      ...createServiceDetailsSlice(set, ...actions),
+      ...createContactDetailsSlice(set, ...actions),
+      ...createServiceNavigationSlice(set, ...actions),
+      ...createReservationSlice(set, ...actions),
+      resetOrderServiceForm: () => {
+        set({
+          ...initialServiceDetailsState,
+          ...initialContactDetailsState,
+          createdReservation: null
+        });
+      }
+    }),
     { name: 'orderServiceFormStore' }
+    // ),
+    // { name: 'orderServiceFormStore' }
   )
 );

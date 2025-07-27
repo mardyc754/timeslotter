@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { getAllServicesSsr } from '@/server/api';
 
-import type { Service } from '@timeslotter/validation-schemas/api/services';
+import type { BasicServiceData } from '@timeslotter/validation-schemas/api/services';
 
 import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 
@@ -11,7 +11,7 @@ import type { PagePropsWithSubdomain } from '@/types/general';
 const OrderServicePage = async ({ params }: PagePropsWithSubdomain) => {
   const { subdomain } = await params;
 
-  let data: Service[] = [];
+  let data: BasicServiceData[] = [];
   try {
     data = await getAllServicesSsr();
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

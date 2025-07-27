@@ -50,13 +50,15 @@ export class AdminServiceService {
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
-            employees: serviceEmployees
+            employees: serviceEmployees,
+            serviceExtraRequirements: true
           }
         })
       : await this.prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
-            ...serviceUnit
+            ...serviceUnit,
+            serviceExtraRequirements: true
           }
         });
 
@@ -91,10 +93,14 @@ export class AdminServiceService {
             connect: selectedFrequencies.map((frequency) => ({
               id: frequency.id
             }))
+          },
+          serviceExtraRequirements: {
+            connect: data.serviceExtraRequirements?.map((id) => ({ id })) ?? []
           }
         },
         include: {
-          ...serviceUnit
+          ...serviceUnit,
+          serviceExtraRequirements: true
         }
       });
     });
@@ -126,7 +132,8 @@ export class AdminServiceService {
       include: {
         ...serviceUnit,
         frequencies: true,
-        secondaryServices: true
+        secondaryServices: true,
+        serviceExtraRequirements: true
       }
     });
 
@@ -156,6 +163,19 @@ export class AdminServiceService {
         ({ id }) => !data.secondaryServices?.includes(id)
       );
 
+    const serviceExtraRequirementsToConnect =
+      data.serviceExtraRequirements?.filter(
+        (id) =>
+          !existingService.serviceExtraRequirements
+            .map(({ id }) => id)
+            .includes(id)
+      );
+
+    const serviceExtraRequirementsToDisconnect =
+      existingService.serviceExtraRequirements.filter(
+        ({ id }) => !data.serviceExtraRequirements?.includes(id)
+      );
+
     let service = await this.prisma.service.update({
       where: { id },
       data: {
@@ -173,10 +193,17 @@ export class AdminServiceService {
         secondaryServices: {
           connect: secondaryServicesToConnect?.map((id) => ({ id })),
           disconnect: secondaryServicesToDisconnect.map(({ id }) => ({ id }))
+        },
+        serviceExtraRequirements: {
+          connect: serviceExtraRequirementsToConnect?.map((id) => ({ id })),
+          disconnect: serviceExtraRequirementsToDisconnect.map(({ id }) => ({
+            id
+          }))
         }
       },
       include: {
-        ...serviceUnit
+        ...serviceUnit,
+        serviceExtraRequirements: true
       }
     });
 

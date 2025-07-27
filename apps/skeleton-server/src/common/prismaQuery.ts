@@ -62,7 +62,8 @@ export const getSingleServiceData = (id: Service['id']) => {
       ...serviceUnit,
       primaryServices: serviceWithUnit,
       secondaryServices: serviceWithUnit,
-      frequencies: { select: { name: true, value: true } }
+      frequencies: { select: { name: true, value: true } },
+      serviceExtraRequirements: true
     }
   });
 };

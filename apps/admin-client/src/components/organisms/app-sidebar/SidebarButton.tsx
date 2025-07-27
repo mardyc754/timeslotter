@@ -6,16 +6,18 @@ type SidebarButtonProps = {
   title: string;
   url: string;
   icon: LucideIcon;
+  disabled?: boolean;
 };
 
 export const SidebarButton = ({
   title,
   url,
-  icon: Icon
+  icon: Icon,
+  disabled = false
 }: SidebarButtonProps) => {
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild>
+      <SidebarMenuButton asChild disabled={disabled}>
         <a href={url}>
           <Icon />
           <span>{title}</span>

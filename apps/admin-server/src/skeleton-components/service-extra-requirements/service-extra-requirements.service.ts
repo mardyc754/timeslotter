@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ServiceExtraRequirement } from '@timeslotter/skeleton-db';
-import { type CreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
+import { type ParsedCreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
 import { ApiService } from '../api/api.service';
 
@@ -19,7 +19,7 @@ export class ServiceExtraRequirementsService {
   }
 
   async createServiceExtraRequirement(
-    serviceExtraRequirement: CreateServiceExtraRequirementData,
+    serviceExtraRequirement: ParsedCreateServiceExtraRequirementData,
     headers?: Record<string, string>
   ) {
     const { data } = await this.apiService.post(
@@ -46,7 +46,7 @@ export class ServiceExtraRequirementsService {
 
   async changeServiceExtraRequirement(
     id: ServiceExtraRequirement['id'],
-    serviceExtraRequirement: CreateServiceExtraRequirementData,
+    serviceExtraRequirement: ParsedCreateServiceExtraRequirementData,
     headers?: Record<string, string>
   ) {
     const { data } = await this.apiService.put(

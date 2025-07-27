@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   type ChangeUserData,
   changeUserDataResolver
-} from '@timeslotter/validation-schemas/forms/userProfile';
+} from '@timeslotter/validation-schemas/forms/auth';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 

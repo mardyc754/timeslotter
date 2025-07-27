@@ -11,7 +11,7 @@ import { reservation, visit } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeVisitData } from '@/api/visit';
 
-import { changeVisitDataResolver } from '@timeslotter/validation-schemas/forms/reservationManagement';
+import { changeVisitDataResolver } from '@timeslotter/validation-schemas/forms/visit';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeesBusyHours } from '@/hooks/orderServiceForm/useEmployeesBusyHours';

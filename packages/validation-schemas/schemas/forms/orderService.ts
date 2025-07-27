@@ -3,8 +3,11 @@ import { z } from "zod";
 
 import { Frequency } from "../../types/enums";
 
-import { basicService } from "@timeslotter/validation-schemas/api/services";
-import { ISOString } from "@timeslotter/validation-schemas/common";
+import {
+  basicService,
+  serviceExtraRequirementSchema,
+} from "@timeslotter/validation-schemas/api/services";
+import { ISOString, price } from "@timeslotter/validation-schemas/common";
 
 import { employeeSchema } from "../api/employee";
 import { address } from "../api/address";
@@ -32,6 +35,7 @@ export const orderServiceSubmitDataSchema = z.object({
   // detergentsCost: z.number().min(0).optional(),
   extraServices: z.array(z.number().int().or(z.undefined())).optional(),
   totalCost: z.number().min(0),
+  serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
 });
 
 export function createOrderServiceSubmitDataSchema(
@@ -51,6 +55,7 @@ export function createOrderServiceSubmitDataSchema(
     totalCost: z.number().min(minCost ?? 0, {
       message: `Total cost must be greater than ${minCost}`,
     }),
+    serviceExtraRequirements: z.array(z.undefined().or(z.boolean())),
   });
 
   if (!minNumberOfUnits) {
@@ -171,6 +176,7 @@ export const reservationCreationSchema = z
     ),
     address: address.or(z.number().int()),
     contactDetails: contactDetails,
+    serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
     // detergentsCost: z.number().min(0).optional(),
 
     services: z
@@ -229,6 +235,11 @@ export const backendReservationCreationSchema = z
         startDate: z.string().datetime(),
         endDate: z.string().datetime(),
         cost: z.number(),
+      }),
+    ),
+    serviceExtraRequirements: z.array(
+      serviceExtraRequirementSchema.extend({
+        price: z.number().nullable(),
       }),
     ),
     address: address,

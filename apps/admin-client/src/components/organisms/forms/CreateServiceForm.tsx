@@ -25,11 +25,12 @@ import { ServicesMultiSelect } from '../form-fields/ServicesMultiSelect';
 export const CreateServiceForm = () => {
   const router = useRouter();
 
-  const { services, methods, errors, onSubmit } = useCreateService({
-    onSuccess: () => {
-      router.push('/admin/services');
-    }
-  });
+  const { services, servicesExtraRequirements, methods, errors, onSubmit } =
+    useCreateService({
+      onSuccess: () => {
+        router.push('/admin/services');
+      }
+    });
 
   return (
     <FormProvider {...methods}>
@@ -118,6 +119,24 @@ export const CreateServiceForm = () => {
                   onChange={(value) => {
                     methods.setValue(
                       'frequencies',
+                      value.map((v) => v.value)
+                    );
+                  }}
+                />
+              </div>
+              <div className="pt-4">
+                <p>Available extra requirements:</p>
+                <MultiSelect
+                  {...methods.register(`serviceExtraRequirements`)}
+                  options={
+                    servicesExtraRequirements?.map((f) => ({
+                      value: f.id,
+                      label: f.name
+                    })) ?? []
+                  }
+                  onChange={(value) => {
+                    methods.setValue(
+                      'serviceExtraRequirements',
                       value.map((v) => v.value)
                     );
                   }}

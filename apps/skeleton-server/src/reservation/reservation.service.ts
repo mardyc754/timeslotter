@@ -259,6 +259,14 @@ export class ReservationService {
             },
             payment: {
               create: visit.payment
+            },
+            visitExtraRequirements: {
+              create: data.serviceExtraRequirements.map(
+                (serviceExtraRequirement) => ({
+                  name: serviceExtraRequirement.name,
+                  price: serviceExtraRequirement.price
+                })
+              )
             }
           }))
         },

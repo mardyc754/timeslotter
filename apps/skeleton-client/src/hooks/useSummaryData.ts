@@ -22,6 +22,7 @@ export const useSummaryData = (serviceName: string) => {
     clientData,
     addressData,
     extraInfo,
+    serviceExtraRequirements,
     getAssignedEmployees
   } = useOrderServiceFormStore(
     useShallow((state) => ({
@@ -33,6 +34,7 @@ export const useSummaryData = (serviceName: string) => {
       clientData: state.clientData,
       addressData: state.addressData,
       extraInfo: state.extraInfo,
+      serviceExtraRequirements: state.serviceExtraRequirements,
       // detergentsCost: state.detergentsCost,
       getAssignedEmployees: state.getAssignedEmployees
     }))
@@ -59,6 +61,7 @@ export const useSummaryData = (serviceName: string) => {
     totalCost: visitCost, //+ detergentsCost,
     extraInfo,
     summaryData,
+    extraRequirements: serviceExtraRequirements,
     contactDetails: { ...clientData, ...addressData, city: 'Kraków' },
     assignedEmployees: getAssignedEmployees()
   };

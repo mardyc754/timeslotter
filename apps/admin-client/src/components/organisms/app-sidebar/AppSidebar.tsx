@@ -192,6 +192,7 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarButton
+                disabled={!companyData?.subdomain}
                 title="Show booking page preview"
                 url={`${process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
                 icon={Globe}

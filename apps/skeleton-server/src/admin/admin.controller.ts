@@ -46,6 +46,10 @@ import {
   getAllServicesQuerySchema
 } from '@timeslotter/validation-schemas/forms/service';
 import {
+  type ParsedCreateServiceExtraRequirementData,
+  parsedCreateServiceExtraRequirementSchema
+} from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
+import {
   type SmsNotificationData,
   smsNotificationSchema
 } from '@timeslotter/validation-schemas/forms/sms';
@@ -199,8 +203,10 @@ export class AdminController {
   @Post('service-extra-requirements')
   @HttpCode(201)
   async createServiceExtraRequirement(
-    @Body() body: Omit<ServiceExtraRequirement, 'id'>
+    @Body(new ZodValidationPipe(parsedCreateServiceExtraRequirementSchema))
+    body: ParsedCreateServiceExtraRequirementData
   ) {
+    console.log('Creating service extra requirement', body);
     return await this.adminServiceExtraRequirementsService.createServiceExtraRequirement(
       body
     );
@@ -218,7 +224,8 @@ export class AdminController {
   @Put('service-extra-requirements/:id')
   async changeServiceExtraRequirementData(
     @Param('id', ParseIntPipe) id: ServiceExtraRequirement['id'],
-    @Body() body: Omit<ServiceExtraRequirement, 'id'>
+    @Body(new ZodValidationPipe(parsedCreateServiceExtraRequirementSchema))
+    body: ParsedCreateServiceExtraRequirementData
   ) {
     return await this.adminServiceExtraRequirementsService.changeServiceExtraRequirementData(
       id,

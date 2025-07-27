@@ -103,10 +103,14 @@ export class CompanyService {
       throw new BadRequestException('Failed to create company');
     }
 
-    await this.databaseService.createSkeletonDatabase(data.subdomain, 7, {
-      ...headers,
-      'x-tenant-id': data.subdomain
-    });
+    await this.databaseService.createSkeletonDatabase(
+      data.subdomain,
+      createdCompany.id,
+      {
+        ...headers,
+        'x-tenant-id': data.subdomain
+      }
+    );
 
     return createdCompany;
   }

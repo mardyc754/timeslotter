@@ -1,8 +1,8 @@
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 import type {
   AdminAppUser,
   AdminUser
 } from '@timeslotter/validation-schemas/api/auth';
-import { Address } from '@timeslotter/validation-schemas/forms/orderService';
 
 export function getUserFullName(user: Omit<AdminUser, 'role' | 'company'>) {
   return user.firstName && user.lastName

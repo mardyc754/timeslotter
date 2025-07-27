@@ -1,10 +1,11 @@
 import { omit } from 'lodash';
 import { type StateCreator } from 'zustand';
 
-import {
-  type BasicServiceData,
-  type OrderedService,
-  type Service
+import type {
+  BasicServiceData,
+  OrderedService,
+  Service,
+  ServiceExtraRequirement
 } from '@timeslotter/validation-schemas/api/services';
 import type {
   EmployeeAvailabilityData,
@@ -44,12 +45,14 @@ interface ServiceDetailsSliceData {
   // we convert the ISO strings to Date objects
   startDate: StoredDate;
   hourDate: StoredDate;
+  serviceExtraRequirements: ServiceExtraRequirement[];
   orderedServices: (OrderedService | undefined)[];
   frequencyDisplayData: FrequencyData | null;
 }
 
 const initialServiceDetailsFormData = {
   numberOfUnits: 0,
+  serviceExtraRequirements: [] as ServiceExtraRequirement[],
   // includeDetergents: false,
   frequency: null,
   startDate: null,
@@ -60,6 +63,10 @@ const initialServiceDetailsFormData = {
 export interface ServiceDetailsSlice extends ServiceDetailsSliceData {
   availableEmployees: EmployeeAvailabilityData[];
   isReservationAvailable: boolean;
+  onChangeServiceExtraRequirements: (
+    requirement: ServiceExtraRequirement,
+    checked: boolean
+  ) => void;
   onChangeServiceNumberOfUnits: (
     numberOfUnits: number,
     isMainService: boolean,
@@ -120,7 +127,6 @@ export const initialServiceDetailsState = {
   ...omit(initialServiceDetailsFormData, ['extraServices']),
   totalCost: 0,
   durationInMinutes: 0,
-  // detergentsCost: 0,
   orderedServices: [],
   frequencyDisplayData: null
 };
@@ -131,14 +137,17 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
 ) => ({
   ...initialServiceDetailsState,
   availableEmployees: [],
-  // detergentsCost: 0,
   isReservationAvailable: false,
-  // onChangeDetergentsCost: (detergentsCost) => {
-  //   set(() => ({
-  //     detergentsCost: detergentsCost >= 0 ? detergentsCost : 0,
-  //     includeDetergents: detergentsCost >= 0
-  //   }));
-  // },
+  onChangeServiceExtraRequirements: (requirement, checked) => {
+    set(() => ({
+      serviceExtraRequirements: checked
+        ? [...get().serviceExtraRequirements, requirement]
+        : get().serviceExtraRequirements.filter((id) => id !== requirement),
+      totalCost: checked
+        ? get().totalCost + (requirement.price ?? 0)
+        : get().totalCost - (requirement.price ?? 0)
+    }));
+  },
   onChangeServiceNumberOfUnits: (
     numberOfUnits,
     isMainService,
@@ -293,12 +302,14 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
       frequencyDisplayData,
       startDate,
       hourDate,
+      serviceExtraRequirements,
       // includeDetergents,
       // detergentsCost,
       totalCost
     } = get();
 
     return {
+      serviceExtraRequirements,
       numberOfUnits: calculateServiceNumberOfUnits(
         orderedServices.find((service) => service?.isMainServiceForReservation)
       ),
