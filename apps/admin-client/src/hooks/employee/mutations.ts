@@ -10,7 +10,7 @@ import {
   EmployeeChangeData,
   changeEmployeeDataResolver,
   createEmployeeResolver
-} from '@timeslotter/validation-schemas/forms/admin';
+} from '@timeslotter/validation-schemas/forms/employee';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -47,8 +47,6 @@ export const useChangeEmployeeData = ({
       firstName: employeeData.firstName,
       lastName: employeeData.lastName,
       phone: employeeData.phone,
-      // isAdmin: data.isAdmin,
-      isAdmin: false,
       services: {
         primaryServices: employeeData.services
           .filter((service) => service.isPrimary)

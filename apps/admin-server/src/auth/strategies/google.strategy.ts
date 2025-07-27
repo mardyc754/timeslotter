@@ -4,9 +4,8 @@ import {
   Logger
 } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
+import { GoogleUser } from '@timeslotter/validation-schemas/forms/auth';
 import { Profile, Strategy, VerifyCallback } from 'passport-google-oauth20';
-
-import { GoogleUser } from '@/schemas/auth';
 
 @Injectable()
 export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {

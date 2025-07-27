@@ -12,17 +12,16 @@ import {
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
 import { Service } from '@timeslotter/skeleton-db';
+import {
+  type BackendChangeServiceData,
+  type BackendCreateServiceData,
+  type GetAllServicesQueryType,
+  backendChangeServiceDataSchema,
+  backendCreateServiceSchema,
+  getAllServicesQuerySchema
+} from '@timeslotter/validation-schemas/forms/service';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  ChangeServiceData,
-  CreateServiceData,
-  GetAllServicesQueryType,
-  changeServiceDataSchema,
-  createServiceSchema,
-  getAllServicesQuerySchema
-} from '@/schemas/service';
 
 import { ServiceService } from './service.service';
 
@@ -49,9 +48,9 @@ export class ServiceController {
 
   @Post()
   @HttpCode(201)
-  @UsePipes(new ZodValidationPipe(createServiceSchema))
+  @UsePipes(new ZodValidationPipe(backendCreateServiceSchema))
   async createService(
-    @Body() body: CreateServiceData,
+    @Body() body: BackendCreateServiceData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.serviceService.createService(body, headers);
@@ -61,8 +60,8 @@ export class ServiceController {
   async changeServiceData(
     @Headers() headers: Record<string, string>,
     @Param('id', ParseIntPipe) id: Service['id'],
-    @Body(new ZodValidationPipe(changeServiceDataSchema))
-    body: ChangeServiceData
+    @Body(new ZodValidationPipe(backendChangeServiceDataSchema))
+    body: BackendChangeServiceData
   ) {
     return await this.serviceService.changeServiceData(id, body, headers);
   }

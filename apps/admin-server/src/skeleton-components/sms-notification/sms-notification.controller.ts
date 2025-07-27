@@ -8,13 +8,12 @@ import {
   Put
 } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
+import {
+  type SmsNotificationData,
+  smsNotificationSchema
+} from '@timeslotter/validation-schemas/forms/sms';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  SmsNotificationUpsertData,
-  smsNotificationUpsertSchema
-} from '@/schemas/company';
 
 import { SmsNotificationService } from './sms-notification.service';
 
@@ -38,8 +37,8 @@ export class SmsNotificationController {
   async createOrUpdateSmsNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: Company['id'],
-    @Body(new ZodValidationPipe(smsNotificationUpsertSchema))
-    body: SmsNotificationUpsertData,
+    @Body(new ZodValidationPipe(smsNotificationSchema))
+    body: SmsNotificationData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.smsNotificationService.createOrUpdateSmsNotificationConfig(

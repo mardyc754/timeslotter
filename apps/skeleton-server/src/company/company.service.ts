@@ -6,7 +6,7 @@ import {
   Injectable,
   Logger
 } from '@nestjs/common';
-import { Cache } from 'cache-manager';
+import type { Cache } from 'cache-manager';
 
 import type { DatabaseInfo } from '@/common/types';
 

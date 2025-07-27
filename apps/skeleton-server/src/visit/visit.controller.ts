@@ -16,7 +16,7 @@ import { Visit } from '@prisma/client';
 import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
-import { ChangeVisitData, changeVisitDataSchema } from '@/schemas/visit';
+import { type ChangeVisitData, changeVisitDataSchema } from '@/schemas/visit';
 
 import { VisitService } from './visit.service';
 

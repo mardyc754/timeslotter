@@ -14,14 +14,14 @@ import type { Request, Response } from 'express';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  LoginData,
-  RegisterData,
+  type LoginData,
+  type RegisterData,
   googleUserSchema,
   loginSchema,
   registerSchema
 } from '@/schemas/auth';
 import { GoogleUser } from '@/schemas/auth';
-import { UserUpdateData, userUpdateDataSchema } from '@/schemas/common';
+import { type UserUpdateData, userUpdateDataSchema } from '@/schemas/common';
 
 import { AuthService } from './auth.service';
 import { GoogleOAuthGuard } from './guards/google.guard';

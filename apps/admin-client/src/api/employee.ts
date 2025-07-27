@@ -17,7 +17,7 @@ import {
   type CreateEmployeeData,
   type EmployeeChangeData,
   createEmployeeErrorSchema
-} from '@timeslotter/validation-schemas/forms/admin';
+} from '@timeslotter/validation-schemas/forms/employee';
 import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
 import type { RequireAtLeastOne, Stringified } from 'type-fest';
 import type { ZodType } from 'zod';

@@ -13,17 +13,16 @@ import {
   UseGuards
 } from '@nestjs/common';
 import { Company, Manager } from '@prisma/admin-client';
+import { type ChangeBookingRules } from '@timeslotter/validation-schemas/forms/bookingRules';
+import {
+  type CompanyChangeData,
+  type CreateCompanyData,
+  companyChangeDataSchema,
+  createCompanySchema
+} from '@timeslotter/validation-schemas/forms/company';
 
 import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  ChangeBookingRules,
-  CompanyChangeData,
-  CreateCompanyData,
-  companyChangeDataSchema,
-  createCompanySchema
-} from '@/schemas/company';
 
 import { CompanyService } from './company.service';
 

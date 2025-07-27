@@ -18,8 +18,8 @@ import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  ReservationConfirmationData,
-  ReservationCreationData,
+  type ReservationConfirmationData,
+  type ReservationCreationData,
   reservationConfirmationSchema,
   reservationCreationSchema
 } from '@/schemas/reservation';

@@ -3,7 +3,6 @@ import {
   Controller,
   Get,
   Headers,
-  Param,
   Post,
   Query,
   RawBody
@@ -11,9 +10,8 @@ import {
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
-import type { Company } from '@/schemas/company';
 import {
-  CreateCheckoutSessionData,
+  type CreateCheckoutSessionData,
   createCheckoutSessionSchema
 } from '@/schemas/payment';
 

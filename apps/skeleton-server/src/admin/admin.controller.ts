@@ -28,25 +28,25 @@ import { omit } from 'lodash';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  EmailNotificationUpsertData,
-  SmsNotificationUpsertData,
+  type EmailNotificationUpsertData,
+  type SmsNotificationUpsertData,
   emailNotificationUpsertSchema,
   smsNotificationUpsertSchema
 } from '@/schemas/company';
 import {
-  EmployeeChangeData,
-  EmployeeCreationData,
+  type EmployeeChangeData,
+  type EmployeeCreationData,
   changeEmployeeDataSchema,
   employeeCreationSchema
 } from '@/schemas/employee';
 import {
-  UpdateStripeServicesForNewGatewayConfigData,
+  type UpdateStripeServicesForNewGatewayConfigData,
   updateStripeServicesForNewGatewayConfigSchema
 } from '@/schemas/payment';
 import {
-  ChangeServiceData,
-  CreateServiceData,
-  GetAllServicesQueryType,
+  type ChangeServiceData,
+  type CreateServiceData,
+  type GetAllServicesQueryType,
   changeServiceDataSchema,
   createServiceSchema,
   getAllServicesQuerySchema

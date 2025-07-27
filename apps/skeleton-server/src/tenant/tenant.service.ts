@@ -3,7 +3,7 @@ import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { decrypt } from '@timeslotter/cryptography';
-import { Cache } from 'cache-manager';
+import type { Cache } from 'cache-manager';
 
 import { DatabaseInfo } from '@/common/types';
 

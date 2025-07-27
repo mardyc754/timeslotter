@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { NotificationEvent, SmsNotification } from '@timeslotter/skeleton-db';
-
-import { SmsNotificationUpsertData } from '@/schemas/company';
+import type { SmsNotificationData } from '@timeslotter/validation-schemas/forms/sms';
 
 import { ApiService } from '../api/api.service';
 
@@ -23,7 +22,7 @@ export class SmsNotificationService {
 
   public async createOrUpdateSmsNotificationConfig(
     notificationEventId: NotificationEvent['id'],
-    data: SmsNotificationUpsertData,
+    data: SmsNotificationData,
     headers?: Record<string, string>
   ) {
     const { data: newSmsNotificationConfig } = await this.apiService.put(

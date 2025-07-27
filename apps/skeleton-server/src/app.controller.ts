@@ -1,4 +1,3 @@
-import { krakowPostcodes } from '@/fixtures/krakowPostcodes';
 import {
   BadRequestException,
   Body,
@@ -11,8 +10,11 @@ import {
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
-import { Address, address } from '@/schemas/address';
-import { GetHolidaysQueryType, getHolidaysQuerySchema } from '@/schemas/dates';
+import { type Address, address } from '@/schemas/address';
+import {
+  type GetHolidaysQueryType,
+  getHolidaysQuerySchema
+} from '@/schemas/dates';
 
 import { getHolidaysForYear } from '@/utils/holidays';
 

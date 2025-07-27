@@ -11,11 +11,11 @@ import { FrequencyValue } from '@prisma/client';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  ServiceBusyHoursQueryType,
+  type ServiceBusyHoursQueryType,
   serviceBusyHoursQuerySchema
 } from '@/schemas/service';
 import {
-  GetAllServicesQueryType,
+  type GetAllServicesQueryType,
   getAllServicesQuerySchema
 } from '@/schemas/service';
 

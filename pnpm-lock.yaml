@@ -297,6 +297,9 @@ importers:
       '@timeslotter/skeleton-db':
         specifier: workspace:*
         version: link:../../packages/skeleton-db
+      '@timeslotter/validation-schemas':
+        specifier: workspace:*
+        version: link:../../packages/validation-schemas
       axios:
         specifier: ^1.7.3
         version: 1.9.0

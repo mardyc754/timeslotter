@@ -7,14 +7,13 @@ import {
   UseFilters
 } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
+import {
+  type EmailServerData,
+  emailServerDataSchema
+} from '@timeslotter/validation-schemas/forms/email';
 
 import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  EmailServerConfigUpsert,
-  emailServerConfigUpsertSchema
-} from '@/schemas/company';
 
 import { EmailServerConfigService } from './email-server-config.service';
 
@@ -26,8 +25,8 @@ export class EmailServerConfigController {
   @Put('/:id')
   async createOrUpdateEmailServerConfig(
     @Param('id', ParseIntPipe) id: Company['id'],
-    @Body(new ZodValidationPipe(emailServerConfigUpsertSchema))
-    body: EmailServerConfigUpsert
+    @Body(new ZodValidationPipe(emailServerDataSchema))
+    body: EmailServerData
   ) {
     return await this.emailServerConfigService.createOrUpdateEmailServerConfig(
       id,

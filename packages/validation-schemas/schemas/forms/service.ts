@@ -1,10 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-import { Frequency } from "@/types/enums";
+import { Frequency } from "../../types/enums";
 
 import { basicError, price, validPriceString } from "../common";
-import { loginDataValidator } from "./auth";
 
 const primarySecondaryServiceChangeSchema = z.object({
   primaryServices: z
@@ -18,75 +17,6 @@ const primarySecondaryServiceChangeSchema = z.object({
     .array()
     .default(() => []),
 });
-
-export const createEmployeeSchema = z
-  .object({
-    firstName: z
-      .string()
-      .min(1, { message: "First name is required" })
-      .max(50, { message: "First name is too long" }),
-    lastName: z
-      .string()
-      .min(1, { message: "Last name is required" })
-      .max(50, { message: "Last name is too long" }),
-    phone: z
-      .string()
-      .min(9, { message: "Phone number must have at least 9 digits" })
-      .max(15, { message: "Phone number is too long" })
-      .nullish(),
-    services: primarySecondaryServiceChangeSchema.refine(
-      (data) =>
-        data.primaryServices.length > 0 || data.secondaryServices.length > 0,
-      {
-        message: "At least one service must be selected",
-      },
-    ),
-  })
-  .merge(loginDataValidator)
-  .extend({
-    confirmPassword: z
-      .string()
-      .min(8, { message: "Password must have at least 8 characters" })
-      .max(32, { message: "Password is too long" }),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-  });
-
-export type CreateEmployeeData = z.infer<typeof createEmployeeSchema>;
-
-export const createEmployeeResolver = zodResolver(createEmployeeSchema);
-
-export const createEmployeeErrorSchema = basicError.extend({
-  affectedField: z
-    .union([z.literal("confirmPassword"), z.literal("email")])
-    .optional(),
-});
-
-export type CreateEmployeeError = z.infer<typeof createEmployeeErrorSchema>;
-
-export const changeEmployeeDataSchema = z.object({
-  firstName: z
-    .string()
-    .min(1, { message: "First name is required" })
-    .max(50, { message: "First name is too long" }),
-  lastName: z
-    .string()
-    .min(1, { message: "Last name is required" })
-    .max(50, { message: "Last name is too long" }),
-  phone: z
-    .string()
-    .min(9, { message: "Phone number must have at least 9 digits" })
-    .max(15, { message: "Phone number is too long" })
-    .nullish(),
-  services: primarySecondaryServiceChangeSchema,
-  isAdmin: z.boolean().optional(),
-});
-
-export type EmployeeChangeData = z.infer<typeof changeEmployeeDataSchema>;
-
-export const changeEmployeeDataResolver = zodResolver(changeEmployeeDataSchema);
 
 export const updateServiceSchema = z.object({
   unit: z.object({
@@ -255,3 +185,103 @@ export const changeServiceDataSchema = z
 export type ChangeServiceData = z.infer<typeof changeServiceDataSchema>;
 
 export const changeServiceDataResolver = zodResolver(changeServiceDataSchema);
+
+//!!! TODO: Unify this between frontent and backend
+export const backendChangeServiceDataSchema = z
+  .object({
+    name: z.string().max(100),
+    isPrimary: z.boolean().optional(),
+    unit: z
+      .object({
+        shortName: z.string().max(12),
+        fullName: z.string().max(40),
+        price: z
+          .number()
+          .min(0.01, { message: "Price must be greater than 0" })
+          .max(9999.99, { message: "Price must be less than 10000" }),
+        duration: z.number().max(480),
+      })
+      .optional(),
+    secondaryServices: z.number().int().array().optional(),
+    // detergentsCost: z.number().optional(),
+    frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+    minNumberOfUnitsIfPrimary: z.coerce
+      .number()
+      .int()
+      .max(500, { message: "Minimum number of units must be less than 500" })
+      .optional(),
+    minCostIfPrimary: z
+      .string()
+      .transform((val) => parseFloat(val))
+      .nullable()
+      .optional(),
+  })
+  .strict();
+
+export type BackendChangeServiceData = z.infer<
+  typeof backendChangeServiceDataSchema
+>;
+
+export const backendCreateServiceSchema = z.object({
+  name: z.string().max(100),
+  isPrimary: z.boolean().optional(),
+  unit: z
+    .object({
+      shortName: z.string().max(40),
+      fullName: z.string().max(40),
+      price: z.number().max(300),
+      duration: z.number().max(480),
+    })
+    .optional(),
+  secondaryServices: z.number().int().array().optional(),
+  // detergentsCost: z.number().optional(),
+  frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+  minNumberOfUnitsIfPrimary: z
+    .number()
+    .int()
+    .max(500, { message: "Minimum number of units must be less than 500" })
+    .optional(),
+  minCostIfPrimary: z
+    .string()
+    .transform((val) => parseFloat(val))
+    .nullable()
+    .optional(),
+});
+
+export type BackendCreateServiceData = z.infer<
+  typeof backendCreateServiceSchema
+>;
+
+export const linkPrimarySecondaryServiceSchema = z.object({
+  primaryServiceId: z.number().int(),
+  secondaryServiceId: z.number().int(),
+});
+
+export type PrimarySecondaryIds = z.infer<
+  typeof linkPrimarySecondaryServiceSchema
+>;
+
+export const getAllServicesQuerySchema = z.object({
+  includeEmployees: z
+    .string()
+    .transform((val) => val === "true")
+    .optional(),
+  primaryOnly: z
+    .string()
+    .transform((val) => val === "true")
+    .optional(),
+});
+
+export type GetAllServicesQueryType = z.infer<typeof getAllServicesQuerySchema>;
+
+export const serviceBusyHoursQuerySchema = z.object({
+  period: z.string().optional(),
+  serviceIds: z.string().optional(),
+  frequency: z.nativeEnum(Frequency).optional(),
+  excludeFrom: z.string().datetime().optional(),
+  excludeTo: z.string().datetime().optional(),
+});
+
+export type ServiceBusyHoursQueryType = z.infer<
+  typeof serviceBusyHoursQuerySchema
+>;

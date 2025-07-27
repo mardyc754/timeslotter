@@ -12,15 +12,14 @@ import {
   Query
 } from '@nestjs/common';
 import { Employee, Status } from '@timeslotter/skeleton-db';
+import {
+  type BackendCreateEmployeeData,
+  type BackendEmployeeChangeData,
+  backendChangeEmployeeDataSchema,
+  backendCreateEmployeeSchema
+} from '@timeslotter/validation-schemas/forms/employee';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  EmployeeChangeData,
-  EmployeeCreationData,
-  changeEmployeeDataSchema,
-  employeeCreationSchema
-} from '@/schemas/employee';
 
 import { EmployeeService } from './employee.service';
 
@@ -39,8 +38,8 @@ export class EmployeeController {
   @Post()
   @HttpCode(201)
   async createEmployee(
-    @Body(new ZodValidationPipe(employeeCreationSchema))
-    data: EmployeeCreationData,
+    @Body(new ZodValidationPipe(backendCreateEmployeeSchema))
+    data: BackendCreateEmployeeData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.employeeService.createEmployee(data, headers);
@@ -90,8 +89,8 @@ export class EmployeeController {
   @Put(':id')
   async changeEmployeeData(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Body(new ZodValidationPipe(changeEmployeeDataSchema))
-    data: EmployeeChangeData,
+    @Body(new ZodValidationPipe(backendChangeEmployeeDataSchema))
+    data: BackendEmployeeChangeData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.employeeService.changeEmployeeData(id, data, headers);

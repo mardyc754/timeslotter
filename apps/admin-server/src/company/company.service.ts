@@ -1,10 +1,9 @@
 import { DatabaseService } from '@/database/database.service';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { BookingRules, Company, Manager } from '@prisma/admin-client';
+import { CreateCompanyData } from '@timeslotter/validation-schemas/forms/company';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import { CreateCompanyData } from '@/schemas/company';
 
 import { includeFullCompanyDetails } from '@/queries/serviceQuery';
 

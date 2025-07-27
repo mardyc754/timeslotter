@@ -8,13 +8,12 @@ import {
   Put
 } from '@nestjs/common';
 import { EmailNotification } from '@timeslotter/skeleton-db';
+import {
+  type EmailNotificationEventData,
+  emailNotificationEventDataSchema
+} from '@timeslotter/validation-schemas/forms/email';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  EmailNotificationUpsertData,
-  emailNotificationUpsertSchema
-} from '@/schemas/company';
 
 import { EmailNotificationService } from './email-notification.service';
 
@@ -38,8 +37,8 @@ export class EmailNotificationController {
   async createOrUpdateEmailNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id'],
-    @Body(new ZodValidationPipe(emailNotificationUpsertSchema))
-    body: EmailNotificationUpsertData,
+    @Body(new ZodValidationPipe(emailNotificationEventDataSchema))
+    body: EmailNotificationEventData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.emailNotificationService.createOrUpdateEmailNotificationConfig(

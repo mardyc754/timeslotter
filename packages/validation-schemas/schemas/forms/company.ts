@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-const createCompanySchema = z.object({
+export const createCompanySchema = z.object({
   name: z.string().min(1, { message: "Company name is required" }),
   phone: z
     .string()
@@ -28,7 +28,7 @@ const createCompanySchema = z.object({
 export type CreateCompanyData = z.infer<typeof createCompanySchema>;
 export const createCompanyResolver = zodResolver(createCompanySchema);
 
-const companyChangeDataSchema = createCompanySchema.partial({
+export const companyChangeDataSchema = createCompanySchema.partial({
   homepageMainTitle: true,
   homepageSubTitle: true,
 });

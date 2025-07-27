@@ -1,10 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
-
 import {
-  EmployeeChangeData,
-  type EmployeeCreationData
-} from '@/schemas/employee';
+  type BackendCreateEmployeeData,
+  BackendEmployeeChangeData
+} from '@timeslotter/validation-schemas/forms/employee';
 
 import { ApiService } from '../api/api.service';
 
@@ -85,7 +84,7 @@ export class EmployeeService {
 
   // admin only
   public async createEmployee(
-    data: Omit<EmployeeCreationData, 'confirmPassword'>,
+    data: Omit<BackendCreateEmployeeData, 'confirmPassword'>,
     headers?: Record<string, string>
   ) {
     const { data: createdEmployeeData } = await this.apiService.post(
@@ -98,7 +97,7 @@ export class EmployeeService {
 
   public async changeEmployeeData(
     employeeId: Employee['id'],
-    data: Partial<EmployeeChangeData>,
+    data: Partial<BackendEmployeeChangeData>,
     headers?: Record<string, string>
   ) {
     const { data: changedEmployeeData } = await this.apiService.put(

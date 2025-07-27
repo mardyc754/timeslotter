@@ -2,10 +2,9 @@ import { StripeServiceConnectionService } from '@/skeleton-components/stripe/str
 import { Injectable } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
+import type { PaymentGatewayConfigData } from '@timeslotter/validation-schemas/forms/payment';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import { PaymentGatewayConfigData } from '@/schemas/company';
 
 @Injectable()
 export class PaymentGatewayService {

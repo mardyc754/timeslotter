@@ -16,7 +16,7 @@ import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  EmployeeBusyHoursQueryType,
+  type EmployeeBusyHoursQueryType,
   employeeBusyHoursQuerySchema
 } from '@/schemas/employee';
 

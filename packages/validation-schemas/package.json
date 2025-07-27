@@ -2,6 +2,7 @@
   "name": "@timeslotter/validation-schemas",
   "version": "1.0.0",
   "private": true,
+  "types": "./dist/*.d.ts",
   "files": [
     "./dist/**"
   ],

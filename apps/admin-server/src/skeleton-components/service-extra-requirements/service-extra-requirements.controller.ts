@@ -10,13 +10,12 @@ import {
   Put
 } from '@nestjs/common';
 import { ServiceExtraRequirement } from '@timeslotter/skeleton-db';
+import {
+  type CreateServiceExtraRequirementData,
+  createServiceExtraRequirementSchema
+} from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  CreateServiceExtraRequirementData,
-  createServiceExtraRequirementSchema
-} from '@/schemas/service-extra-requirement';
 
 import { ServiceExtraRequirementsService } from './service-extra-requirements.service';
 

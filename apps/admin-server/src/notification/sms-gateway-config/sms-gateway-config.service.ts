@@ -1,10 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
+import { type SmsGatewayData } from '@timeslotter/validation-schemas/forms/sms';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import { SmsGatewayConfigUpsert } from '@/schemas/company';
 
 @Injectable()
 export class SmsGatewayConfigService {
@@ -12,7 +11,7 @@ export class SmsGatewayConfigService {
 
   public async createOrUpdateSmsGatewayConfig(
     id: Company['id'],
-    data: SmsGatewayConfigUpsert
+    data: SmsGatewayData
   ) {
     return await this.prisma.smsGatewayConfig.upsert({
       where: { companyId: id },

@@ -18,7 +18,7 @@ import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import {
-  CreateAnonymousClientData,
+  type CreateAnonymousClientData,
   createAnonymousClientSchema
 } from '@/schemas/client';
 

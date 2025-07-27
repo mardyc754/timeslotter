@@ -1,10 +1,9 @@
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { encrypt } from '@timeslotter/cryptography';
+import { PaymentGatewayConfigData } from '@timeslotter/validation-schemas/forms/payment';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import { PaymentGatewayConfigData } from '@/schemas/company';
 
 import { ApiService } from '../api/api.service';
 

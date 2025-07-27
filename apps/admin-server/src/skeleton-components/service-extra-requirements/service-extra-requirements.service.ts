@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ServiceExtraRequirement } from '@timeslotter/skeleton-db';
-
-import { CreateServiceExtraRequirementData } from '@/schemas/service-extra-requirement';
+import { type CreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
 import { ApiService } from '../api/api.service';
 
