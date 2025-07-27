@@ -1,4 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Company } from '@timeslotter/validation-schemas/api/company';
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import {
+  type ChangeBookingRules,
+  changeBookingRulesResolver
+} from '@timeslotter/validation-schemas/forms/bookingRules';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -7,13 +13,6 @@ import { company } from '@/constants/queryKeys';
 import { changeBookingRules } from '@/api/company';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
-
-import { Company } from '@/schemas/api/company';
-import type { BackendBasicErrorData } from '@/schemas/common';
-import {
-  type ChangeBookingRules,
-  changeBookingRulesResolver
-} from '@/schemas/forms/bookingRules';
 
 type UseChangeBookingRulesProps = {
   companyData: Company;

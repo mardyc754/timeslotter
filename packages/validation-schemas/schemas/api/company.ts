@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-import { emailServerDataSchema } from '../forms/email';
-import { paymentGatewayConfigSchema } from '../forms/payment';
-import { smsGatewaySchema } from '../forms/sms';
+import { emailServerDataSchema } from "../forms/email";
+import { paymentGatewayConfigSchema } from "../forms/payment";
+import { smsGatewaySchema } from "../forms/sms";
 
 export const bookingRulesSchema = z.object({
   id: z.number().int(),
@@ -13,7 +13,7 @@ export const bookingRulesSchema = z.object({
   percentageToPayOnCancellation: z.number().int(),
   addressRequired: z.boolean(),
   maximumBookingDaysAhead: z.number().int(),
-  changed: z.boolean()
+  changed: z.boolean(),
 });
 
 export const companySchema = z.object({
@@ -24,22 +24,22 @@ export const companySchema = z.object({
   email: z.string().email(),
   homepageMainTitle: z.string(),
   homepageSubTitle: z.string(),
-  bookingRules: bookingRulesSchema.nullable()
+  bookingRules: bookingRulesSchema.nullable(),
 });
 
 export const fullCompanySchema = companySchema.extend({
   emailServerConfig: emailServerDataSchema.nullable(),
   smsGatewayConfig: smsGatewaySchema.nullable(),
-  stripeGatewayConfig: paymentGatewayConfigSchema.nullable()
+  stripeGatewayConfig: paymentGatewayConfigSchema.nullable(),
 });
 
 export const emptyCompanySchema = fullCompanySchema.extend({
   id: z.literal(0),
-  name: z.literal(''),
-  phone: z.literal(''),
-  email: z.literal(''),
-  homepageMainTitle: z.literal(''),
-  homepageSubTitle: z.literal('')
+  name: z.literal(""),
+  phone: z.literal(""),
+  email: z.literal(""),
+  homepageMainTitle: z.literal(""),
+  homepageSubTitle: z.literal(""),
 });
 
 export type Company = z.infer<typeof companySchema>;

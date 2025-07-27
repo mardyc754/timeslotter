@@ -1,6 +1,5 @@
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import { ZodError } from 'zod';
-
-import type { BackendBasicErrorData } from '@/schemas/common';
 
 export type ErrorResponseData = BackendBasicErrorData;
 

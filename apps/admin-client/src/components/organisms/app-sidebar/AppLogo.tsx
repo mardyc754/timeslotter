@@ -1,9 +1,8 @@
 'use client';
 
+import { Company } from '@timeslotter/validation-schemas/api/company';
 import { GalleryVerticalEnd, Store } from 'lucide-react';
 import Link from 'next/link';
-
-import { Company } from '@/schemas/api/company';
 
 import { useCompany } from '@/hooks/company/queries';
 

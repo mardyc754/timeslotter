@@ -1,10 +1,10 @@
-import { FullCompany } from '@/schemas/api/company';
-import { basicError } from '@/schemas/common';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { basicError } from '@timeslotter/validation-schemas/common';
 import {
   PaymentGatewayConfigData,
   deletePaymentGatewayConfigSchema,
   paymentGatewayConfigSchema
-} from '@/schemas/forms/payment';
+} from '@timeslotter/validation-schemas/forms/payment';
 
 import { RequestMethod } from './core/constants';
 

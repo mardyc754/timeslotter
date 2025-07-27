@@ -1,7 +1,7 @@
+import { ServiceExtraRequirement } from '@timeslotter/validation-schemas/api/services';
+
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getServiceExtraRequirement } from '@/api/service-extra-requirements';
-
-import { ServiceExtraRequirement } from '@/schemas/api/services';
 
 export async function getServiceExtraRequirementSsr(
   serviceExtraRequirementId: ServiceExtraRequirement['id'],

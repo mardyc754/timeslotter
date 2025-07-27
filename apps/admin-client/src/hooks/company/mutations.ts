@@ -1,4 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Company } from '@timeslotter/validation-schemas/api/company';
+import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import {
+  type CompanyChangeData,
+  type CreateCompanyData,
+  companyChangeDataResolver,
+  createCompanyResolver
+} from '@timeslotter/validation-schemas/forms/company';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -7,15 +15,6 @@ import { company } from '@/constants/queryKeys';
 import { changeCompanyData, createCompany } from '@/api/company';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
-
-import { Company } from '@/schemas/api/company';
-import { BackendBasicErrorData } from '@/schemas/common';
-import {
-  type CompanyChangeData,
-  type CreateCompanyData,
-  companyChangeDataResolver,
-  createCompanyResolver
-} from '@/schemas/forms/company';
 
 type UseChangeCompanyDataProps = {
   initialCompanyData: Company;

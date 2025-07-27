@@ -1,26 +1,26 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
 export const loginDataValidator = z.object({
   email: z.string().email(),
   password: z
     .string()
-    .min(8, { message: 'Password must be atleast 8 characters' })
-    .max(32, { message: 'Password must be atmost 32 characters' })
+    .min(8, { message: "Password must be atleast 8 characters" })
+    .max(32, { message: "Password must be atmost 32 characters" }),
 });
 
 export const registrationDataValidator = loginDataValidator
   .extend({
-    firstName: z.string().min(1, { message: 'First name required' }).max(50),
-    lastName: z.string().min(1, { message: 'Last name required' }).max(50),
+    firstName: z.string().min(1, { message: "First name required" }).max(50),
+    lastName: z.string().min(1, { message: "Last name required" }).max(50),
     confirmPassword: z
       .string()
-      .min(8, { message: 'Password must be atleast 8 characters' })
-      .max(32, { message: 'Password is too long' })
+      .min(8, { message: "Password must be atleast 8 characters" })
+      .max(32, { message: "Password is too long" }),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword']
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
   });
 
 export type LoginData = z.infer<typeof loginDataValidator>;

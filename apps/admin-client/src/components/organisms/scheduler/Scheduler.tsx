@@ -1,6 +1,7 @@
 'use client';
 
 import { dateWithHour } from '@timeslotter/date-utils';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 import clsx from 'clsx';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -13,8 +14,6 @@ import {
 import { ValueOf } from 'type-fest';
 
 import { localizer } from '@/lib/dayjs';
-
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { Button } from '@/components/atoms/buttons/Button';
 

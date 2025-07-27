@@ -1,7 +1,6 @@
 import type { Placement } from '@floating-ui/react-dom';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 import React from 'react';
-
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { VisitDetailsList } from '../lists/VisitDetailsList';
 import { BasicPopover } from './BasicPopover';

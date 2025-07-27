@@ -1,4 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import { SmsNotificationData } from '@timeslotter/validation-schemas/forms/sms';
 import toast from 'react-hot-toast';
 
 import { smsNotificationEvent } from '@/constants/queryKeys';
@@ -6,10 +9,6 @@ import { smsNotificationEvent } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsNotificationConfig } from '@/api/smsNotification';
-
-import { NotificationEvent } from '@/schemas/api/emailNotification';
-import { BackendBasicErrorData } from '@/schemas/common';
-import { SmsNotificationData } from '@/schemas/forms/sms';
 
 type ChangeSmsNotificationMutationOptions = {
   tenantId: string;

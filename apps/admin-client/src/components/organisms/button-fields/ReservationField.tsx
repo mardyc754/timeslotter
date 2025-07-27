@@ -1,4 +1,4 @@
-import type { ReservationWithVisits } from '@/schemas/api/reservation';
+import type { ReservationWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { createReservationTitle } from '@/utils/reservationUtils';
 

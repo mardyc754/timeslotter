@@ -1,18 +1,17 @@
 import { displayDateWithHours } from '@timeslotter/date-utils';
-
-import { frequencyToDescriptionMap } from '@/constants/mappings';
-
 import type {
   EmployeeWithVisits,
   ReservationWithVisits
-} from '@/schemas/api/reservation';
+} from '@timeslotter/validation-schemas/api/reservation';
 import type {
   EmployeeReservation,
   Reservation,
   ReservationWithExtendedVisits,
   VisitPartWithServiceAndReservation
-} from '@/schemas/api/reservation';
-import type { BasicServiceData } from '@/schemas/api/services';
+} from '@timeslotter/validation-schemas/api/reservation';
+import type { BasicServiceData } from '@timeslotter/validation-schemas/api/services';
+
+import { frequencyToDescriptionMap } from '@/constants/mappings';
 
 import { getCumulatedStatus, getVisitStartEndDates } from './visitUtils';
 

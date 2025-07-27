@@ -1,49 +1,49 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-import { AuthType, UserRole } from '@/types/enums';
+import { AuthType, UserRole } from "@/types/enums";
 
-import { basicError } from '../common';
-import { companySchema } from './company';
-import { employeeSchema } from './employee';
+import { basicError } from "../common";
+import { companySchema } from "./company";
+import { employeeSchema } from "./employee";
 
 export const authTypeSchema = z.nativeEnum(AuthType);
 
 export const registrationSuccess = z.object({
   id: z.number().int(),
   email: z.string().email(),
-  message: z.literal('User created succesfully')
+  message: z.literal("User created succesfully"),
 });
 
 export const registrationError = basicError.merge(
   z.object({
-    affectedField: z.literal('email').optional()
-  })
+    affectedField: z.literal("email").optional(),
+  }),
 );
 
 export const loginSuccess = z.object({
-  message: z.literal('Logged in successfully'),
+  message: z.literal("Logged in successfully"),
   isAuthenticated: z.literal(true),
   role: z.nativeEnum(UserRole),
   email: z.string().email(),
-  userId: z.number().int()
+  userId: z.number().int(),
 });
 
 export const loginError = basicError.merge(
   z.object({
     affectedField: z
-      .union([z.literal('password'), z.literal('email')])
-      .optional()
-  })
+      .union([z.literal("password"), z.literal("email")])
+      .optional(),
+  }),
 );
 
 export const logoutSuccess = z.object({
-  message: z.literal('Logged out successfully'),
-  isAuthenticated: z.literal(false)
+  message: z.literal("Logged out successfully"),
+  isAuthenticated: z.literal(false),
 });
 
 export const adminUserSchema = employeeSchema.extend({
   role: z.literal(UserRole.ADMIN),
-  company: companySchema.nullable()
+  company: companySchema.nullable(),
 });
 
 export const userSchema = adminUserSchema.or(z.object({}).strict());

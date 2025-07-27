@@ -1,15 +1,15 @@
-import { FullCompany } from '@/schemas/api/company';
-import { NotificationEvent } from '@/schemas/api/emailNotification';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 import {
   nullableSmsNotificationConfigSchema,
   smsNotificationConfigSchema
-} from '@/schemas/api/smsNotification';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/smsNotification';
+import { basicError } from '@timeslotter/validation-schemas/common';
 import {
   SmsGatewayData,
   SmsNotificationData,
   smsGatewaySchema
-} from '@/schemas/forms/sms';
+} from '@timeslotter/validation-schemas/forms/sms';
 
 import { RequestMethod } from './core/constants';
 

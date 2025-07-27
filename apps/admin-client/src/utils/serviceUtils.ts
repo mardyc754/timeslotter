@@ -6,15 +6,14 @@ import {
   minutesBetween,
   nextDay
 } from '@timeslotter/date-utils';
-import { ConfigType, Dayjs } from 'dayjs';
-import { difference } from 'lodash';
-
 import type {
   OrderedService,
   OrderedVisitPart,
   Service
-} from '@/schemas/api/services';
-import { Timeslot } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/api/services';
+import { Timeslot } from '@timeslotter/validation-schemas/forms/orderService';
+import { ConfigType, Dayjs } from 'dayjs';
+import { difference } from 'lodash';
 
 export const calculateServiceCostAndDuration = (
   orderedService: OrderedService | undefined

@@ -1,14 +1,14 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const basicError = z.object({
-  message: z.string()
+  message: z.string(),
 });
 
 export const ISOString = z.string().datetime();
 
 export const decimalToFloat = z
   .string()
-  .transform((val) => parseFloat(val.replace(',', '.')));
+  .transform((val) => parseFloat(val.replace(",", ".")));
 
 export const price = z
   .string()
@@ -17,11 +17,11 @@ export const price = z
     (val) => {
       return !isNaN(val);
     },
-    { message: 'Price must be a valid number' }
+    { message: "Price must be a valid number" },
   )
-  .refine((val) => val > 0, { message: 'Price must be greater than 0' })
+  .refine((val) => val > 0, { message: "Price must be greater than 0" })
   .refine((val) => val < 10000, {
-    message: 'Price must be less than 10000'
+    message: "Price must be less than 10000",
   });
 
 export const validPriceString = z
@@ -30,17 +30,17 @@ export const validPriceString = z
     (val) => {
       return !isNaN(parseFloat(val));
     },
-    { message: 'Price must be a valid number' }
+    { message: "Price must be a valid number" },
   )
   .refine((val) => parseFloat(val) > 0, {
-    message: 'Price must be greater than 0'
+    message: "Price must be greater than 0",
   })
   .refine((val) => parseFloat(val) < 10000, {
-    message: 'Price must be less than 10000'
+    message: "Price must be less than 10000",
   });
 
 export type BackendBasicErrorData = z.infer<typeof basicError>;
 
 export const timeSchema = z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, {
-  message: 'Invalid time format. Expected HH:mm.'
+  message: "Invalid time format. Expected HH:mm.",
 });

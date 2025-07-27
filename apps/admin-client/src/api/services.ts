@@ -1,20 +1,19 @@
-import type { Stringified } from 'type-fest';
-import type { ZodType } from 'zod';
-
 import {
   type PrimaryService,
   type Service,
   primaryServices,
   service,
   services
-} from '@/schemas/api/services';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/services';
+import { basicError } from '@timeslotter/validation-schemas/common';
 import {
   ChangeServiceData,
   type CreateServiceData,
   createServiceErrorSchema
-} from '@/schemas/forms/admin';
-import { busyHoursData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/admin';
+import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
+import type { Stringified } from 'type-fest';
+import type { ZodType } from 'zod';
 
 import { RequestMethod } from './core/constants';
 import type {

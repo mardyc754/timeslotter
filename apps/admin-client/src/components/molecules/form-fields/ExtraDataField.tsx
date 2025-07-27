@@ -2,12 +2,11 @@
 
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type ServiceWithUnit } from '@timeslotter/validation-schemas/api/services';
 import { useEffect, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 import { cn } from '@/lib/shadcn';
-
-import { type ServiceWithUnit } from '@/schemas/api/services';
 
 import { Button } from '@/components/atoms/buttons/Button';
 import { NumericInput } from '@/components/atoms/forms/NumericInput';

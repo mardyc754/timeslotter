@@ -1,12 +1,11 @@
-import type { ZodType } from 'zod';
-
 import {
   type Reservation,
   type ReservationWithExtendedVisits,
   reservationSchema,
   reservationWithExtendedVisitsSchema
-} from '@/schemas/api/reservation';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/reservation';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import type { ZodType } from 'zod';
 
 import { RequestMethod } from './core/constants';
 

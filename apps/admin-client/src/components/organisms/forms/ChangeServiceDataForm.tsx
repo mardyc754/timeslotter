@@ -1,11 +1,10 @@
 'use client';
 
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 import { useRouter } from 'next/navigation';
 import { FormProvider } from 'react-hook-form';
 
 import { frequencyValues } from '@/constants/mappings';
-
-import type { Service } from '@/schemas/api/services';
 
 import { useChangeServiceData } from '@/hooks/service/mutations';
 

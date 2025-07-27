@@ -1,7 +1,6 @@
+import type { TimeInterval } from '@timeslotter/validation-schemas/api/services';
 import clsx from 'clsx';
 import { useWatch } from 'react-hook-form';
-
-import type { TimeInterval } from '@/schemas/api/services';
 
 import { MediumTypography } from '@/components/atoms/typography/regular-text/MediumTypography';
 import {

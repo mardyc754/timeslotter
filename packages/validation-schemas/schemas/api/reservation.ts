@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-import { Frequency, PaymentStatus, ReservationStatus } from '@/types/enums';
+import { Frequency, PaymentStatus, ReservationStatus } from "@/types/enums";
 
-import { decimalToFloat } from '../common';
-import { address } from '../forms/orderService';
-import { employeeSchema } from './employee';
-import { basicService, serviceForVisitPart } from './services';
+import { decimalToFloat } from "../common";
+import { address } from "../forms/orderService";
+import { employeeSchema } from "./employee";
+import { basicService, serviceForVisitPart } from "./services";
 
 export const visitPartSchema = z.object({
   id: z.number().int(),
@@ -15,13 +15,13 @@ export const visitPartSchema = z.object({
   startDate: z.string().datetime(),
   endDate: z.string().datetime(),
   cost: decimalToFloat,
-  status: z.nativeEnum(ReservationStatus)
+  status: z.nativeEnum(ReservationStatus),
 });
 
 export type VisitPart = z.infer<typeof visitPartSchema>;
 
 export const visitPartWithEmployeeSchema = visitPartSchema.extend({
-  employee: employeeSchema
+  employee: employeeSchema,
 });
 
 export const visitPartWithVisitData = visitPartWithEmployeeSchema.extend({
@@ -39,11 +39,11 @@ export const visitSchema = z.object({
   // detergentsCost: decimalToFloat,
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
-  visitParts: z.array(visitPartSchema)
+  visitParts: z.array(visitPartSchema),
 });
 
 export const visitSchemaWithEmployees = visitSchema.extend({
-  visitParts: z.array(visitPartWithEmployeeSchema)
+  visitParts: z.array(visitPartWithEmployeeSchema),
 });
 
 export const reservationSchema = z.object({
@@ -54,47 +54,47 @@ export const reservationSchema = z.object({
   addressId: z.number().int(),
   bookerFirstName: z.string().max(50),
   bookerLastName: z.string().max(50),
-  extraInfo: z.string().max(500).nullish()
+  extraInfo: z.string().max(500).nullish(),
 });
 
 export const employeeReservationsSchema = reservationSchema.extend({
   visits: z.array(visitSchema),
-  services: z.array(serviceForVisitPart)
+  services: z.array(serviceForVisitPart),
 });
 
 export const reservationWithVisitsSchema = reservationSchema.extend({
   visits: z.array(visitSchema),
   services: z.array(serviceForVisitPart),
-  address: address.optional()
+  address: address.optional(),
 });
 
 export const reservationWithExtendedVisitsSchema =
   reservationWithVisitsSchema.extend({
     visits: z.array(visitSchemaWithEmployees),
-    services: z.array(serviceForVisitPart)
+    services: z.array(serviceForVisitPart),
   });
 
 export const visitWithReservationSchema = visitSchemaWithEmployees.extend({
-  reservation: employeeReservationsSchema
+  reservation: employeeReservationsSchema,
 });
 
 export const visitWithStatusAndReservationSchema = z.object({
   visit: visitWithReservationSchema,
-  status: z.nativeEnum(ReservationStatus)
+  status: z.nativeEnum(ReservationStatus),
 });
 
 export const visitPartWithService = visitPartSchema.extend({
-  service: basicService
+  service: basicService,
 });
 
 export const visitPartWithServiceAndReservation = visitPartWithService.extend({
   reservation: reservationSchema.extend({
-    address: address.optional()
-  })
+    address: address.optional(),
+  }),
 });
 
 export const employeeWithVisitsSchema = employeeSchema.extend({
-  visitParts: z.array(visitPartWithServiceAndReservation)
+  visitParts: z.array(visitPartWithServiceAndReservation),
 });
 
 export type VisitPartWithService = z.infer<typeof visitPartWithService>;

@@ -169,16 +169,16 @@ export class AdminController {
     return await this.adminServiceService.getAllServices(query);
   }
 
-  @Get('services/:id')
-  async getServiceById(@Param('id', ParseIntPipe) id: number) {
-    return await this.adminServiceService.getServiceById(id);
-  }
-
   @Post('services')
   @HttpCode(201)
   @UsePipes(new ZodValidationPipe(createServiceSchema))
   async createService(@Body() body: CreateServiceData) {
     return await this.adminServiceService.createService(body);
+  }
+
+  @Get('services/:id')
+  async getServiceById(@Param('id', ParseIntPipe) id: number) {
+    return await this.adminServiceService.getServiceById(id);
   }
 
   @Put('services/:id')

@@ -1,12 +1,11 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
+import type { User } from '@timeslotter/validation-schemas/api/auth';
 import type { AxiosResponse } from 'axios';
 import { headers } from 'next/headers';
 
 import { user } from '@/constants/queryKeys';
 
 import { fetcher } from '@/lib/axios';
-
-import type { User } from '@/schemas/api/auth';
 
 // TODO: remove ctx from parameters when migration to app router will be done
 export const prefetchUserQuery = async (queryClient: QueryClient) => {

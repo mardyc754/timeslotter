@@ -1,6 +1,12 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import {
+  PaymentGatewayConfigData,
+  paymentGatewayConfigResolver
+} from '@timeslotter/validation-schemas/forms/payment';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -9,13 +15,6 @@ import { company } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeStripeGatewayConfig } from '@/api/payment';
-
-import { FullCompany } from '@/schemas/api/company';
-import { BackendBasicErrorData } from '@/schemas/common';
-import {
-  PaymentGatewayConfigData,
-  paymentGatewayConfigResolver
-} from '@/schemas/forms/payment';
 
 type StripeGatewayFormProps = {
   companyData: FullCompany;

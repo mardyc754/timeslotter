@@ -1,11 +1,10 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 import { company } from '@/constants/queryKeys';
 
 import { getCompanyByTenantId } from '@/api/company';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-
-import { FullCompany } from '@/schemas/api/company';
 
 export const useCompany = (tenantId: FullCompany['subdomain'] | undefined) => {
   const query = useQuery({

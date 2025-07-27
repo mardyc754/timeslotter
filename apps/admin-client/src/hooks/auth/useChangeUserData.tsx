@@ -1,4 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  type ChangeUserData,
+  changeUserDataResolver
+} from '@timeslotter/validation-schemas/forms/userProfile';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -6,11 +10,6 @@ import { user as userQueryKey } from '@/constants/queryKeys';
 
 import { changeCurrentUserData } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-
-import {
-  type ChangeUserData,
-  changeUserDataResolver
-} from '@/schemas/forms/userProfile';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 

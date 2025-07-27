@@ -1,11 +1,10 @@
 import { QueryClient, dehydrate, skipToken } from '@tanstack/react-query';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { company } from '@/constants/queryKeys';
 
 import { getCompanyById, getCompanyByTenantId } from '@/api/company';
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
-
-import { Company } from '@/schemas/api/company';
 
 import { getCurrentUserSsr } from './user';
 

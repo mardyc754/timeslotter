@@ -1,9 +1,8 @@
 'use client';
 
+import type { ServiceExtraRequirement } from '@timeslotter/validation-schemas/api/services';
 import { Plus } from 'lucide-react';
 import * as React from 'react';
-
-import type { ServiceExtraRequirement } from '@/schemas/api/services';
 
 import { useServiceExtraRequirements } from '@/hooks/service-extra-requirements/queries';
 

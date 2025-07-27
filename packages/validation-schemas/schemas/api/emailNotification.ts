@@ -1,17 +1,17 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 import {
   emailNotificationEventDataSchema,
-  emailServerDataSchema
-} from '../forms/email';
+  emailServerDataSchema,
+} from "../forms/email";
 
 export const emailServerConfigSchema = emailServerDataSchema.extend({
-  id: z.number().int()
+  id: z.number().int(),
 });
 
 export const emailNotificationConfigSchema =
   emailNotificationEventDataSchema.extend({
-    id: z.number().int()
+    id: z.number().int(),
   });
 
 export type EmailNotificationConfig = z.infer<
@@ -22,10 +22,10 @@ export type EmailServerConfig = z.infer<typeof emailServerConfigSchema>;
 
 export const notificationEventSchema = z.object({
   id: z.number().int(),
-  name: z.string()
+  name: z.string(),
 });
 
 export type NotificationEvent = z.infer<typeof notificationEventSchema>;
 
 export const nullableEmailNotificationConfigSchema =
-  emailNotificationConfigSchema.or(z.literal('').transform(() => null));
+  emailNotificationConfigSchema.or(z.literal("").transform(() => null));

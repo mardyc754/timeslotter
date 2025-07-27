@@ -1,11 +1,10 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { reservation } from '@/constants/queryKeys';
 
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getReservationByName } from '@/api/reservation';
-
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
 export const fetchReservationDetails = async (reservationName: string) => {
   const queryClient = new QueryClient();

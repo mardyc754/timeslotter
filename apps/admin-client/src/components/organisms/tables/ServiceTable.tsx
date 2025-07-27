@@ -1,9 +1,8 @@
 'use client';
 
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 import { Plus } from 'lucide-react';
 import * as React from 'react';
-
-import type { Service } from '@/schemas/api/services';
 
 import { useServices } from '@/hooks/service/queries';
 

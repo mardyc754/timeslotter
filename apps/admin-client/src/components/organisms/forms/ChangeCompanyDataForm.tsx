@@ -1,8 +1,7 @@
 'use client';
 
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import { FormProvider } from 'react-hook-form';
-
-import type { Company } from '@/schemas/api/company';
 
 import { useChangeCompanyData } from '@/hooks/company/mutations';
 

@@ -1,11 +1,10 @@
-import { ZodType } from 'zod';
-
 import {
   ServiceExtraRequirement,
   serviceExtraRequirementSchema
-} from '@/schemas/api/services';
-import { basicError } from '@/schemas/common';
-import { CreateServiceExtraRequirementData } from '@/schemas/forms/serviceExtraRequirement';
+} from '@timeslotter/validation-schemas/api/services';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import { CreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
+import { ZodType } from 'zod';
 
 import { RequestMethod } from './core/constants';
 

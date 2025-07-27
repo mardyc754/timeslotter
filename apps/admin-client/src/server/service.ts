@@ -1,11 +1,10 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
+import { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { service } from '@/constants/queryKeys';
 
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllServices, getServiceById } from '@/api/services';
-
-import { Service } from '@/schemas/api/services';
 
 export const prefetchServiceQuery = async (
   tenantId: string,
@@ -109,6 +108,7 @@ export const fetchDataForServicePage = async (
     fetchServiceQuery(tenantId, queryClient, serviceId),
     fetchAllServicesQuery(tenantId, queryClient)
   ]);
+
   return {
     dehydratedState: dehydrate(queryClient),
     singleServiceData,

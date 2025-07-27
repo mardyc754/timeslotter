@@ -1,4 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import type {
+  LoginErrorData,
+  LoginSuccessData
+} from '@timeslotter/validation-schemas/api/auth';
+import {
+  type LoginData,
+  loginDataResolver
+} from '@timeslotter/validation-schemas/forms/auth';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -8,9 +16,6 @@ import { user } from '@/constants/queryKeys';
 import { loginCSR } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
-
-import type { LoginErrorData, LoginSuccessData } from '@/schemas/api/auth';
-import { type LoginData, loginDataResolver } from '@/schemas/forms/auth';
 
 interface useLoginProps {
   redirectOnSuccessTo?: string;

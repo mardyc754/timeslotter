@@ -1,11 +1,13 @@
 import { QueryClient, dehydrate } from '@tanstack/react-query';
+import type {
+  Employee,
+  EmployeeWithServices
+} from '@timeslotter/validation-schemas/api/employee';
 
 import { employee } from '@/constants/queryKeys';
 
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllEmployees, getEmployeeWithServices } from '@/api/employee';
-
-import type { Employee, EmployeeWithServices } from '@/schemas/api/employee';
 
 export const fetchEmployeeData = async (
   tenantId: string,

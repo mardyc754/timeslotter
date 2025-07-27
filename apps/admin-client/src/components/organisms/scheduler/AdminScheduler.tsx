@@ -1,10 +1,9 @@
 'use client';
 
 import { daysBetween } from '@timeslotter/date-utils';
+import { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
+import type { EmployeeWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 import { useMemo, useState } from 'react';
-
-import { AuthenticatedUser } from '@/schemas/api/auth';
-import type { EmployeeWithVisits } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeeListWithVisits } from '@/hooks/employee/queries';

@@ -1,10 +1,9 @@
 'use client';
 
+import { AdminUser } from '@timeslotter/validation-schemas/api/auth';
 import { BadgeCheck, ChevronsUpDown, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo } from 'react';
-
-import { AdminUser } from '@/schemas/api/auth';
 
 import { useLogout } from '@/hooks/auth/useLogout';
 

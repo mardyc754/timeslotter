@@ -1,4 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  Employee,
+  EmployeeWithServices
+} from '@timeslotter/validation-schemas/api/employee';
+import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import {
+  CreateEmployeeData,
+  CreateEmployeeError,
+  EmployeeChangeData,
+  changeEmployeeDataResolver,
+  createEmployeeResolver
+} from '@timeslotter/validation-schemas/forms/admin';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -7,16 +19,6 @@ import { employee } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeEmployeeData, createEmployee } from '@/api/employee';
 import { ResponseError } from '@/api/errors/ResponseError';
-
-import { Employee, EmployeeWithServices } from '@/schemas/api/employee';
-import { BackendBasicErrorData } from '@/schemas/common';
-import {
-  CreateEmployeeData,
-  CreateEmployeeError,
-  EmployeeChangeData,
-  changeEmployeeDataResolver,
-  createEmployeeResolver
-} from '@/schemas/forms/admin';
 
 import { useAuth } from '../auth/useAuth';
 import { useServices } from '../useServices';

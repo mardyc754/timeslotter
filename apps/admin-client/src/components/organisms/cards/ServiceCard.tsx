@@ -1,8 +1,7 @@
+import type { VisitPart } from '@timeslotter/validation-schemas/api/reservation';
+import type { ServiceForVisitPart } from '@timeslotter/validation-schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 import * as React from 'react';
-
-import type { VisitPart } from '@/schemas/api/reservation';
-import type { ServiceForVisitPart } from '@/schemas/api/services';
-import type { Service } from '@/schemas/api/services';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

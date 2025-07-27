@@ -1,6 +1,6 @@
-import { smsParameters } from '@/constants/mappings';
+import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 
-import { NotificationEvent } from '@/schemas/api/emailNotification';
+import { smsParameters } from '@/constants/mappings';
 
 export const filterSmsParametersByNotificationEventType = (
   notificationEventType: NotificationEvent['name']

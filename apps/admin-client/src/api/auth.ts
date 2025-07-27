@@ -1,14 +1,16 @@
 import {
   loginError,
   loginSuccess,
-  logoutSuccess,
   registrationError,
   registrationSuccess,
   userSchema
-} from '@/schemas/api/auth';
-import { basicError } from '@/schemas/common';
-import type { LoginData, RegistrationData } from '@/schemas/forms/auth';
-import type { ChangeUserData } from '@/schemas/forms/userProfile';
+} from '@timeslotter/validation-schemas/api/auth';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import type {
+  LoginData,
+  RegistrationData
+} from '@timeslotter/validation-schemas/forms/auth';
+import type { ChangeUserData } from '@timeslotter/validation-schemas/forms/userProfile';
 
 import { RequestMethod } from './core/constants';
 

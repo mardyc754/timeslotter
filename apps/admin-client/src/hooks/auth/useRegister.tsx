@@ -1,4 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import type {
+  RegistrationErrorData,
+  RegistrationSuccessData
+} from '@timeslotter/validation-schemas/api/auth';
+import {
+  type RegistrationData,
+  registrationDataResolver
+} from '@timeslotter/validation-schemas/forms/auth';
 import { omit } from 'lodash';
 import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
@@ -10,15 +18,6 @@ import { user } from '@/constants/queryKeys';
 import { RegistrationWithoutConfirmPassword, register } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
-
-import type {
-  RegistrationErrorData,
-  RegistrationSuccessData
-} from '@/schemas/api/auth';
-import {
-  type RegistrationData,
-  registrationDataResolver
-} from '@/schemas/forms/auth';
 
 interface useRegisterProps {
   redirectOnSuccessTo?: string;

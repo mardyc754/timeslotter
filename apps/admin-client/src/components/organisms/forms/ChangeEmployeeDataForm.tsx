@@ -1,9 +1,8 @@
 'use client';
 
+import type { EmployeeWithServices } from '@timeslotter/validation-schemas/api/employee';
 import { useRouter } from 'next/navigation';
 import { FormProvider } from 'react-hook-form';
-
-import type { EmployeeWithServices } from '@/schemas/api/employee';
 
 import { useChangeEmployeeData } from '@/hooks/employee/mutations';
 

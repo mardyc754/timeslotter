@@ -1,15 +1,15 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
-import { decimalToFloat } from '../common';
+import { decimalToFloat } from "../common";
 
 export const createServiceExtraRequirementSchema = z.object({
-  name: z.string().max(100, { message: 'Name is too long' }),
+  name: z.string().max(100, { message: "Name is too long" }),
   description: z
     .string()
-    .max(500, { message: 'Description is too long' })
+    .max(500, { message: "Description is too long" })
     .nullable(),
-  price: decimalToFloat.nullable()
+  price: decimalToFloat.nullable(),
 });
 
 export type CreateServiceExtraRequirementData = z.infer<
@@ -17,9 +17,9 @@ export type CreateServiceExtraRequirementData = z.infer<
 >;
 
 export const createServiceExtraRequirementResolver = zodResolver(
-  createServiceExtraRequirementSchema
+  createServiceExtraRequirementSchema,
 );
 
 export const changeServiceExtraRequirementResolver = zodResolver(
-  createServiceExtraRequirementSchema
+  createServiceExtraRequirementSchema,
 );

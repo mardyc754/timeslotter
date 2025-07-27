@@ -1,13 +1,12 @@
 'use client';
 
-import { useForm } from 'react-hook-form';
-
-import { FullCompany } from '@/schemas/api/company';
-import { NotificationEvent } from '@/schemas/api/emailNotification';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 import {
   SmsNotificationData,
   smsNotificationEventResolver
-} from '@/schemas/forms/sms';
+} from '@timeslotter/validation-schemas/forms/sms';
+import { useForm } from 'react-hook-form';
 
 import { useChangeSmsNotificationMutation } from '@/hooks/sms-notification/smsNotificationMutations';
 

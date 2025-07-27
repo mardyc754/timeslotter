@@ -3,14 +3,13 @@
 import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { DialogPortal, DialogTrigger } from '@radix-ui/react-dialog';
 import { useQuery } from '@tanstack/react-query';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 import { useMemo } from 'react';
 
 import { visit } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getVisitById } from '@/api/visit';
-
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 

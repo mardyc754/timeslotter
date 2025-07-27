@@ -1,4 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import type { LogoutSuccessData } from '@timeslotter/validation-schemas/api/auth';
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 
@@ -7,9 +9,6 @@ import { user } from '@/constants/queryKeys';
 import { logout } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
-
-import type { LogoutSuccessData } from '@/schemas/api/auth';
-import type { BackendBasicErrorData } from '@/schemas/common';
 
 export const useLogout = () => {
   const router = useRouter();

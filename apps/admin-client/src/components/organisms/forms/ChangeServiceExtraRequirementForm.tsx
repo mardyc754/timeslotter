@@ -1,9 +1,8 @@
 'use client';
 
+import { ServiceExtraRequirement } from '@timeslotter/validation-schemas/api/services';
 import { useRouter } from 'next/navigation';
 import { FormProvider } from 'react-hook-form';
-
-import { ServiceExtraRequirement } from '@/schemas/api/services';
 
 import { useChangeServiceExtraRequirementData } from '@/hooks/service-extra-requirements/mutations';
 

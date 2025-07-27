@@ -1,7 +1,6 @@
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 import React from 'react';
-
-import { FullCompany } from '@/schemas/api/company';
-import { NotificationEvent } from '@/schemas/api/emailNotification';
 
 import { CardWrapper } from '../layout/CardWrapper';
 

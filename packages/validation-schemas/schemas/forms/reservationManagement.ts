@@ -1,24 +1,24 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
-import { ReservationStatus } from '@/types/enums';
+import { ReservationStatus } from "@/types/enums";
 
 export const statusChangeSchema = z.object({
   status: z.nativeEnum(ReservationStatus),
-  employeeId: z.number().int()
+  employeeId: z.number().int(),
 });
 
 export type StatusChangeData = z.infer<typeof statusChangeSchema>;
 
 export const changeVisitDataSchema = z.object({
   startDate: z.date({
-    required_error: 'Select a date',
-    invalid_type_error: 'Select a date'
+    required_error: "Select a date",
+    invalid_type_error: "Select a date",
   }),
   hourDate: z.date({
-    required_error: 'Select an hour',
-    invalid_type_error: 'Select an hour'
-  })
+    required_error: "Select an hour",
+    invalid_type_error: "Select an hour",
+  }),
 });
 
 export type ChangeVisitData = z.infer<typeof changeVisitDataSchema>;

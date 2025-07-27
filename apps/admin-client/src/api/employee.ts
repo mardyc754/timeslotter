@@ -1,12 +1,9 @@
-import type { RequireAtLeastOne, Stringified } from 'type-fest';
-import type { ZodType } from 'zod';
-
 import {
   type Employee,
   type EmployeeWithServices,
   employeeSchema,
   employeeWithServicesSchema
-} from '@/schemas/api/employee';
+} from '@timeslotter/validation-schemas/api/employee';
 import {
   type EmployeeReservation,
   type EmployeeWithVisits,
@@ -14,14 +11,16 @@ import {
   employeeReservationsSchema,
   employeeWithVisitsSchema,
   visitPartWithServiceAndReservation
-} from '@/schemas/api/reservation';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/reservation';
+import { basicError } from '@timeslotter/validation-schemas/common';
 import {
   type CreateEmployeeData,
   type EmployeeChangeData,
   createEmployeeErrorSchema
-} from '@/schemas/forms/admin';
-import { busyHoursData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/admin';
+import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
+import type { RequireAtLeastOne, Stringified } from 'type-fest';
+import type { ZodType } from 'zod';
 
 import type { ReservationStatus } from '@/types/enums';
 

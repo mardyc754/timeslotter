@@ -1,13 +1,12 @@
 import { convertISOStringToDate } from '@timeslotter/date-utils';
-import { type EventAttributes, createEvents } from 'ics';
-import { omit } from 'lodash';
-
-import type { AuthenticatedUser } from '@/schemas/api/auth';
+import type { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
 import type {
   EmployeeWithVisits,
   ReservationWithVisits,
   VisitPartWithServiceAndReservation
-} from '@/schemas/api/reservation';
+} from '@timeslotter/validation-schemas/api/reservation';
+import { type EventAttributes, createEvents } from 'ics';
+import { omit } from 'lodash';
 
 import type { VisitEvent } from '@/components/organisms/scheduler/Scheduler';
 

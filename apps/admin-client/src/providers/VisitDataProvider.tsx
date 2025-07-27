@@ -1,9 +1,8 @@
-import { createContext } from 'react';
-
 import type {
   ReservationWithExtendedVisits,
   VisitWithEmployees
-} from '@/schemas/api/reservation';
+} from '@timeslotter/validation-schemas/api/reservation';
+import { createContext } from 'react';
 
 export const VisitDataContext = createContext<{
   visitData: VisitWithEmployees | null;

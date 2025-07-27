@@ -1,7 +1,6 @@
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 import clsx from 'clsx';
 import { useFormContext } from 'react-hook-form';
-
-import type { Service } from '@/schemas/api/services';
 
 import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 

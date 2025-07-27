@@ -1,3 +1,5 @@
+import { AdminUser } from '@timeslotter/validation-schemas/api/auth';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 import {
   Banknote,
   Calendar,
@@ -11,9 +13,6 @@ import {
   Store,
   Users
 } from 'lucide-react';
-
-import { AdminUser } from '@/schemas/api/auth';
-import { Company } from '@/schemas/api/company';
 
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
 import { Separator } from '@/components/ui/separator';

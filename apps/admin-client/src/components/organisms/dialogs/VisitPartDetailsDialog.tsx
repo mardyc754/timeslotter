@@ -2,14 +2,13 @@
 
 import { DialogPortal, DialogTrigger } from '@radix-ui/react-dialog';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 import toast from 'react-hot-toast';
 
 import { visit, visitPart } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelVisitPart, getVisitPartById } from '@/api/visit';
-
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 

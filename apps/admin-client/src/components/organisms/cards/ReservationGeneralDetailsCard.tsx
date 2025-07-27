@@ -1,10 +1,9 @@
 import { displayDateWithHours } from '@timeslotter/date-utils';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { frequencyToDescriptionMap } from '@/constants/mappings';
 
 import { cn } from '@/lib/shadcn';
-
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

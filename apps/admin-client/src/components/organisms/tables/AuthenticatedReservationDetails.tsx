@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useReservation } from '@/hooks/reservation/useReservation';

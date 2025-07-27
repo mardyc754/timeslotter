@@ -1,11 +1,10 @@
+import { AdminUser } from '@timeslotter/validation-schemas/api/auth';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 
 import { getCurrentUserSsr } from '@/server/user';
-
-import { AdminUser } from '@/schemas/api/auth';
-import { Company } from '@/schemas/api/company';
 
 import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 import { MainWrapper } from '@/components/atoms/wrappers/MainWrapper';

@@ -1,4 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Service } from '@timeslotter/validation-schemas/api/services';
+import {
+  ChangeServiceData,
+  CreateServiceData,
+  CreateServiceError,
+  changeServiceDataResolver,
+  createServiceResolver
+} from '@timeslotter/validation-schemas/forms/admin';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -8,15 +16,6 @@ import { service } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeServiceData, createService } from '@/api/services';
-
-import { Service } from '@/schemas/api/services';
-import {
-  ChangeServiceData,
-  CreateServiceData,
-  CreateServiceError,
-  changeServiceDataResolver,
-  createServiceResolver
-} from '@/schemas/forms/admin';
 
 import { useAuth } from '../auth/useAuth';
 import { useServices } from './queries';

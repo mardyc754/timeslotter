@@ -36,6 +36,7 @@
     "@radix-ui/react-tooltip": "^1.1.3",
     "@tanstack/react-query": "^5.51.21",
     "@tanstack/react-query-devtools": "^5.51.21",
+    "@timeslotter/validation-schemas": "workspace:*",
     "@timeslotter/date-utils": "workspace:*",
     "@timeslotter/email-templates": "workspace:*",
     "@types/lodash": "^4.17.7",

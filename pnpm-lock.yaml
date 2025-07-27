@@ -119,6 +119,9 @@ importers:
       '@timeslotter/email-templates':
         specifier: workspace:*
         version: link:../../packages/email-templates
+      '@timeslotter/validation-schemas':
+        specifier: workspace:*
+        version: link:../../packages/validation-schemas
       '@types/lodash':
         specifier: ^4.17.7
         version: 4.17.17
@@ -1123,6 +1126,25 @@ importers:
       typescript:
         specifier: 5.8.2
         version: 5.8.2
+
+  packages/validation-schemas:
+    dependencies:
+      '@hookform/resolvers':
+        specifier: ^3.9.0
+        version: 3.10.0(react-hook-form@7.56.4(react@19.1.0))
+      react-hook-form:
+        specifier: ^7.52.2
+        version: 7.56.4(react@19.1.0)
+      zod:
+        specifier: ^3.20.2
+        version: 3.25.32
+    devDependencies:
+      '@timeslotter/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@timeslotter/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
 
 packages:
 
@@ -8696,6 +8718,10 @@ snapshots:
     dependencies:
       react-hook-form: 7.56.4(react@19.0.0)
 
+  '@hookform/resolvers@3.10.0(react-hook-form@7.56.4(react@19.1.0))':
+    dependencies:
+      react-hook-form: 7.56.4(react@19.1.0)
+
   '@humanwhocodes/config-array@0.13.0':
     dependencies:
       '@humanwhocodes/object-schema': 2.0.3
@@ -15336,6 +15362,10 @@ snapshots:
   react-hook-form@7.56.4(react@19.0.0):
     dependencies:
       react: 19.0.0
+
+  react-hook-form@7.56.4(react@19.1.0):
+    dependencies:
+      react: 19.1.0
 
   react-hot-toast@2.5.2(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
     dependencies:

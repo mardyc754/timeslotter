@@ -1,15 +1,15 @@
-import { FullCompany } from '@/schemas/api/company';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
 import {
   NotificationEvent,
   emailNotificationConfigSchema,
   emailServerConfigSchema,
   nullableEmailNotificationConfigSchema
-} from '@/schemas/api/emailNotification';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/emailNotification';
+import { basicError } from '@timeslotter/validation-schemas/common';
 import {
   EmailNotificationEventData,
   EmailServerData
-} from '@/schemas/forms/email';
+} from '@timeslotter/validation-schemas/forms/email';
 
 import { RequestMethod } from './core/constants';
 
