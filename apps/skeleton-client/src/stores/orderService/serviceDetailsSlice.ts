@@ -5,12 +5,12 @@ import {
   type BasicServiceData,
   type OrderedService,
   type Service
-} from '@/schemas/api/services';
+} from '@timeslotter/validation-schemas/api/services';
 import type {
   EmployeeAvailabilityData,
   OrderServiceInputData,
   Timeslot
-} from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 

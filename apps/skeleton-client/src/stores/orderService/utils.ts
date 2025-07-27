@@ -1,13 +1,16 @@
 import type { ConfigType } from 'dayjs';
 
-import type { VisitPart, VisitWithEmployees } from '@/schemas/api/reservation';
+import type {
+  VisitPart,
+  VisitWithEmployees
+} from '@timeslotter/validation-schemas/api/reservation';
 import type {
   BasicServiceData,
   OrderedService,
   OrderedVisitPart,
   Service
-} from '@/schemas/api/services';
-import type { EmployeeAvailabilityData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/api/services';
+import type { EmployeeAvailabilityData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 

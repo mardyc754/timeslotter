@@ -1,6 +1,6 @@
 import { type StateCreator } from 'zustand';
 
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import {
   type ServiceDetailsSlice,

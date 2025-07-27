@@ -8,7 +8,7 @@ import { reservation } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { confirmReservation } from '@/api/reservation';
 
-import type { Reservation } from '@/schemas/api/reservation';
+import type { Reservation } from '@timeslotter/validation-schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useReservation } from '@/hooks/reservation/useReservation';

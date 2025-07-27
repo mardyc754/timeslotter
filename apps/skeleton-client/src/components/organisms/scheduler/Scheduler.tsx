@@ -11,7 +11,7 @@ import {
 
 import { localizer } from '@/lib/dayjs';
 
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 
 import { Button } from '@/components/atoms/buttons/Button';
 

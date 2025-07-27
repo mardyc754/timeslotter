@@ -1,5 +1,8 @@
-import { basicError } from '@/schemas/common';
-import { type Address, address } from '@/schemas/forms/orderService';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import {
+  type Address,
+  address
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import { RequestMethod } from './core/constants';
 

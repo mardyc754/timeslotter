@@ -2,11 +2,14 @@ import { useEffect, useMemo } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
-import { type Service, type ServiceWithUnit } from '@/schemas/api/services';
+import {
+  type Service,
+  type ServiceWithUnit
+} from '@timeslotter/validation-schemas/api/services';
 import {
   type OrderServiceInputData,
   serviceDetailsResolver
-} from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -19,7 +22,14 @@ export function useServiceDetailsForm({
   data,
   submitHandler
 }: UseServiceDetailsFormProps) {
-  const { id, name, unit, minNumberOfUnitsIfPrimary, minCostIfPrimary } = data;
+  const {
+    id,
+    name,
+    unit,
+    isPrimary,
+    minNumberOfUnitsIfPrimary,
+    minCostIfPrimary
+  } = data;
 
   const secondaryServicesWithUnit = useMemo(
     () => data.secondaryServices?.filter((service) => !!service.unit) ?? [],
@@ -71,7 +81,7 @@ export function useServiceDetailsForm({
       onChangeServiceNumberOfUnits(
         0,
         true,
-        { id, name, unit },
+        { id, name, unit, isPrimary },
         secondaryServicesWithUnit.length
       );
     }
@@ -81,7 +91,8 @@ export function useServiceDetailsForm({
     name,
     onChangeServiceNumberOfUnits,
     secondaryServicesWithUnit?.length,
-    unit
+    unit,
+    isPrimary
   ]);
 
   const onSubmit = handleSubmit(submitHandler);

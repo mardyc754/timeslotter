@@ -10,7 +10,7 @@ import { useMemo } from 'react';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { createCheckoutSession, getPublishableKey } from '@/api/payment';
 
-import type { CreatedVisit } from '@/schemas/api/reservation';
+import type { CreatedVisit } from '@timeslotter/validation-schemas/api/reservation';
 
 type CheckoutFormProps = {
   visits: CreatedVisit[];

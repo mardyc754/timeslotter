@@ -11,7 +11,7 @@ import { reservation } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { createReservation } from '@/api/reservation';
 
-import type { ReservationCreationData } from '@/schemas/forms/orderService';
+import type { ReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 import { prepareVisitParts } from '@/stores/orderService/utils';

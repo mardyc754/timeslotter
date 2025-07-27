@@ -8,7 +8,10 @@ import type {
   VisitQueryOptions
 } from '@/api/types';
 
-import type { Reservation, Visit } from '@/schemas/api/reservation';
+import type {
+  Reservation,
+  Visit
+} from '@timeslotter/validation-schemas/api/reservation';
 
 import type { ReservationStatus } from '@/types/enums';
 

@@ -7,8 +7,8 @@ import {
   frequencyToDescriptionMap
 } from '@/constants/mappings';
 
-import type { Employee } from '@/schemas/api/employee';
-import type { EmployeeReservation } from '@/schemas/api/reservation';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
+import type { EmployeeReservation } from '@timeslotter/validation-schemas/api/reservation';
 
 import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
 

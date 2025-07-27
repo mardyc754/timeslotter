@@ -7,7 +7,7 @@ import axios, {
 import type { ValueOf } from 'type-fest';
 import z, { type ZodType } from 'zod';
 
-import type { BackendBasicErrorData } from '@/schemas/common';
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 
 import { ResponseError } from '../errors/ResponseError';
 import type { RequestMethod } from './constants';

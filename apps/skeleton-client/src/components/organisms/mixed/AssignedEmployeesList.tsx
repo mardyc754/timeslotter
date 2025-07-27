@@ -1,7 +1,7 @@
 import { Separator } from '@radix-ui/react-dropdown-menu';
 
-import type { Employee } from '@/schemas/api/employee';
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 
 import { EmployeeConfirmationIndicator } from '@/components/molecules/status-indicators/EmployeeConfirmationIndicator';
 import {

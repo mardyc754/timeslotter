@@ -1,12 +1,12 @@
 import { frequencyToDescriptionMap } from '@/constants/mappings';
 
-import type { ReservationWithVisits } from '@/schemas/api/reservation';
+import type { ReservationWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 import type {
   EmployeeReservation,
   Reservation,
   ReservationWithExtendedVisits
-} from '@/schemas/api/reservation';
-import type { BasicServiceData } from '@/schemas/api/services';
+} from '@timeslotter/validation-schemas/api/reservation';
+import type { BasicServiceData } from '@timeslotter/validation-schemas/api/services';
 
 import { displayDateWithHours } from '@timeslotter/date-utils';
 

@@ -5,7 +5,7 @@ import type {
   Address,
   ContactDetails,
   ContactDetailsFormData
-} from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 export interface ContactDetailsSlice {
   clientData: ContactDetails;

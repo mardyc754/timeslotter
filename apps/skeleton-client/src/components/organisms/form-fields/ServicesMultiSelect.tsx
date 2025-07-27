@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
 

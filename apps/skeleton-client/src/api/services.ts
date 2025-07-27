@@ -7,9 +7,9 @@ import {
   primaryServices,
   service,
   services
-} from '@/schemas/api/services';
-import { basicError } from '@/schemas/common';
-import { busyHoursData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/api/services';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { RequestMethod } from './core/constants';
 import type {

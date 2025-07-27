@@ -9,7 +9,7 @@ import { ResponseError } from '@/api/errors/ResponseError';
 import {
   type ContactDetailsFormData,
   contactDetailsResolver
-} from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 

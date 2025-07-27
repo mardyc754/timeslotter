@@ -3,8 +3,8 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { login } from '@/api/auth';
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 
-import type { LoginSuccessData } from '@/schemas/api/auth';
-import type { LoginData } from '@/schemas/forms/auth';
+import type { LoginSuccessData } from '@timeslotter/validation-schemas/api/auth';
+import type { LoginData } from '@timeslotter/validation-schemas/forms/auth';
 
 // Proxied login route to handle cookies correctly for subdomains
 // Next js does not support cookies from main domain to subdomain

@@ -15,7 +15,7 @@ const config = {
     '^@/assets/(.*)$',
     '^@/lib/(.*)$',
     '^@/api/(.*)$',
-    '^@/schemas/(.*)$',
+    '^@timeslotter/validation-schemas/(.*)$',
     '^@/stores/(.*)$',
     '^@/hooks/(.*)$',
     '^@/components/(.*)$',

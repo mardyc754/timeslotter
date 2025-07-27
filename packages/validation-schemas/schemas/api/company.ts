@@ -27,6 +27,10 @@ export const companySchema = z.object({
   bookingRules: bookingRulesSchema.nullable(),
 });
 
+export const companyWithGatewaySchema = companySchema.extend({
+  hasPaymentGateway: z.boolean(),
+});
+
 export const fullCompanySchema = companySchema.extend({
   emailServerConfig: emailServerDataSchema.nullable(),
   smsGatewayConfig: smsGatewaySchema.nullable(),
@@ -43,5 +47,7 @@ export const emptyCompanySchema = fullCompanySchema.extend({
 });
 
 export type Company = z.infer<typeof companySchema>;
+
+export type CompanyWithGateway = z.infer<typeof companyWithGatewaySchema>;
 
 export type FullCompany = z.infer<typeof fullCompanySchema>;

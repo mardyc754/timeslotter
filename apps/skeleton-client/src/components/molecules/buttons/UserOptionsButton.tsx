@@ -4,7 +4,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 
-import type { AuthenticatedUser } from '@/schemas/api/auth';
+import type { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
 
 import { useLogout } from '@/hooks/auth/useLogout';
 import { useSubdomainBase } from '@/hooks/routes/useSubdomain';

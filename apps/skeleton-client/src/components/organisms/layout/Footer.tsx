@@ -1,4 +1,4 @@
-import type { Company } from '@/schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { Logo } from '@/components/atoms/logo/Logo';
 import { SmallTypography } from '@/components/atoms/typography/regular-text/SmallTypography';

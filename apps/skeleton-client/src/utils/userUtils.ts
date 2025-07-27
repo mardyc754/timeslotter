@@ -3,8 +3,8 @@ import type {
   ClientUser,
   EmployeeUser,
   User
-} from '@/schemas/api/auth';
-import type { Address } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/api/auth';
+import type { Address } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { UserRole } from '@/types/enums';
 

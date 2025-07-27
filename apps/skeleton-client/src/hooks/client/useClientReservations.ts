@@ -5,7 +5,7 @@ import { visit } from '@/constants/queryKeys';
 import { getClientReservations } from '@/api/client';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 
-import type { Client } from '@/schemas/api/client';
+import type { Client } from '@timeslotter/validation-schemas/api/client';
 
 export const useClientReservations = (userId: Client['id']) => {
   return useQuery({

@@ -3,9 +3,9 @@
 // import Image from 'next/image';
 import { useMemo, useState } from 'react';
 
-import type { Company } from '@/schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 // import HeroSectionImage from '@/assets/living_room.jpg';
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
 

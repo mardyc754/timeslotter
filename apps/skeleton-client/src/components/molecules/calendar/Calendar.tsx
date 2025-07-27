@@ -5,7 +5,7 @@ import { useFormContext } from 'react-hook-form';
 
 import { cn } from '@/lib/shadcn';
 
-import type { Timeslot } from '@/schemas/forms/orderService';
+import type { Timeslot } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { useHolidays } from '@/hooks/dates/useHolidays';
 

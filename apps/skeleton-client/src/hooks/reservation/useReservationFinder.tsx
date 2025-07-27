@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import {
   type FindReservationData,
   findReservationResolver
-} from '@/schemas/forms/findReservation';
+} from '@timeslotter/validation-schemas/forms/findReservation';
 
 import { useReservation } from './useReservation';
 

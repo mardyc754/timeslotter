@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { robotoBold } from '@/settings/fontSetting';
 
-import type { Company } from '@/schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
 

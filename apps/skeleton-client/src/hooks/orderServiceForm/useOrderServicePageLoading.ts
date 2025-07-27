@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 

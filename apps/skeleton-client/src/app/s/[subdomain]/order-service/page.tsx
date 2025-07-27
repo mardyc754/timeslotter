@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { getAllServicesSsr } from '@/server/api';
 
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 

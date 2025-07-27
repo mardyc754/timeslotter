@@ -14,11 +14,11 @@ import type { ResponseError } from '@/api/errors/ResponseError';
 import type {
   RegistrationErrorData,
   RegistrationSuccessData
-} from '@/schemas/api/auth';
+} from '@timeslotter/validation-schemas/api/auth';
 import {
   type RegistrationData,
   registrationDataResolver
-} from '@/schemas/forms/auth';
+} from '@timeslotter/validation-schemas/forms/auth';
 
 import { useSubdomainBase } from '../routes/useSubdomain';
 

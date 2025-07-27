@@ -3,7 +3,7 @@ import { createContext } from 'react';
 import type {
   ReservationWithExtendedVisits,
   VisitWithEmployees
-} from '@/schemas/api/reservation';
+} from '@timeslotter/validation-schemas/api/reservation';
 
 export const VisitDataContext = createContext<{
   visitData: VisitWithEmployees | null;

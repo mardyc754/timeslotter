@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServicePageLoading } from '@/hooks/orderServiceForm/useOrderServicePageLoading';
 import { useSummaryData } from '@/hooks/useSummaryData';

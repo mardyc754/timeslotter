@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { useWatch } from 'react-hook-form';
 
-import type { TimeInterval } from '@/schemas/api/services';
+import type { TimeInterval } from '@timeslotter/validation-schemas/api/services';
 
 import { useCompany } from '@/hooks/company/useCompany';
 

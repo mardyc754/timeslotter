@@ -12,7 +12,7 @@ import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import {
   type ChangeUserData,
   changeUserDataResolver
-} from '@/schemas/forms/userProfile';
+} from '@timeslotter/validation-schemas/forms/userProfile';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 

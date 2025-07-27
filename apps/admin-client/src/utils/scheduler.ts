@@ -1,5 +1,5 @@
 import { convertISOStringToDate } from '@timeslotter/date-utils';
-import type { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
+import type { AdminUser } from '@timeslotter/validation-schemas/api/auth';
 import type {
   EmployeeWithVisits,
   ReservationWithVisits,
@@ -139,7 +139,7 @@ const generateIcsFile = async (
 
 export const generateIcsFileForAdmin = async (
   visitEvents: VisitEvent[],
-  owner: AuthenticatedUser,
+  owner: AdminUser,
   extraOptions?: Partial<{
     calendarNameSuffix: string;
     organizer: EventAttributes['organizer'];

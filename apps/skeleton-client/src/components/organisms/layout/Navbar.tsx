@@ -1,6 +1,6 @@
 import { cn } from '@/lib/shadcn';
 
-import type { Company } from '@/schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 import { Logo } from '@/components/atoms/logo/Logo';

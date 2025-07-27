@@ -1,6 +1,6 @@
 'use client';
 
-import type { Client } from '@/schemas/api/client';
+import type { Client } from '@timeslotter/validation-schemas/api/client';
 
 import { useClientReservations } from '@/hooks/client/useClientReservations';
 

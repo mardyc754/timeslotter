@@ -10,7 +10,7 @@ import { reservation, visit } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelVisit } from '@/api/visit';
 
-import type { Visit } from '@/schemas/api/reservation';
+import type { Visit } from '@timeslotter/validation-schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 

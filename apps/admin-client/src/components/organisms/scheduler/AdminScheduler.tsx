@@ -1,7 +1,7 @@
 'use client';
 
 import { daysBetween } from '@timeslotter/date-utils';
-import { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
+import { AdminUser } from '@timeslotter/validation-schemas/api/auth';
 import type { EmployeeWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 import { useMemo, useState } from 'react';
 
@@ -32,7 +32,7 @@ type AdminSchedulerProps = Omit<
 >;
 
 type SchedulerComponentProps = {
-  currentUser: AuthenticatedUser;
+  currentUser: AdminUser;
 } & AdminSchedulerProps;
 
 const SchedulerComponent = ({
@@ -121,10 +121,7 @@ export const AdminScheduler = ({ ...props }: AdminSchedulerProps) => {
 
   return (
     !isLoading && (
-      <SchedulerComponent
-        currentUser={currentUser as AuthenticatedUser}
-        {...props}
-      />
+      <SchedulerComponent currentUser={currentUser as AdminUser} {...props} />
     )
   );
 };

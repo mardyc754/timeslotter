@@ -2,8 +2,8 @@
 
 import { useMemo } from 'react';
 
-import type { Employee } from '@/schemas/api/employee';
-import type { EmployeeWithVisits } from '@/schemas/api/reservation';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
+import type { EmployeeWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
 

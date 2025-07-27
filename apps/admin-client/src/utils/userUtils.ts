@@ -1,4 +1,7 @@
-import type { AdminUser, User } from '@timeslotter/validation-schemas/api/auth';
+import type {
+  AdminAppUser,
+  AdminUser
+} from '@timeslotter/validation-schemas/api/auth';
 import { Address } from '@timeslotter/validation-schemas/forms/orderService';
 
 export function getUserFullName(user: Omit<AdminUser, 'role' | 'company'>) {
@@ -15,7 +18,9 @@ export function getUserLabel(user: AdminUser) {
   return getUserFullName(user) ?? user.email;
 }
 
-export const isAuthenticated = (user: User | undefined): user is AdminUser => {
+export const isAuthenticated = (
+  user: AdminAppUser | undefined
+): user is AdminUser => {
   return !!user && 'id' in user;
 };
 

@@ -1,8 +1,11 @@
 import type { ConfigType } from 'dayjs';
 import { difference } from 'lodash';
 
-import type { OrderedService, Service } from '@/schemas/api/services';
-import type { Timeslot } from '@/schemas/forms/orderService';
+import type {
+  OrderedService,
+  Service
+} from '@timeslotter/validation-schemas/api/services';
+import type { Timeslot } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { calculateServiceCostAndDuration } from '@/stores/orderService/utils';
 

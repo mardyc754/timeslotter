@@ -6,9 +6,9 @@ import {
   type VisitPartWithServiceAndReservation,
   employeeReservationsSchema,
   visitPartWithServiceAndReservation
-} from '@/schemas/api/reservation';
-import { basicError } from '@/schemas/common';
-import { busyHoursData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/api/reservation';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import type { ReservationStatus } from '@/types/enums';
 

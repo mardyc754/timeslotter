@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { getCurrentCompanySsr, getServiceByIdSsr } from '@/server/api';
 import { fetchUserData } from '@/server/user';
 
-import type { Company } from '@/schemas/api/company';
+import type { CompanyWithGateway } from '@timeslotter/validation-schemas/api/company';
 
 import { OrderServiceFormPage } from '@/components/template/OrderServiceFormPage';
 
@@ -28,7 +28,7 @@ const OrderServicePage = async ({
     ? parseInt((await searchParams).currentStep)
     : 0;
 
-  let companyData: Company | null = null;
+  let companyData: CompanyWithGateway | null = null;
   try {
     companyData = await getCurrentCompanySsr();
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

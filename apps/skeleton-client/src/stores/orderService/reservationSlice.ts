@@ -1,6 +1,6 @@
 import type { StateCreator } from 'zustand';
 
-import type { CreatedReservation } from '@/schemas/api/reservation';
+import type { CreatedReservation } from '@timeslotter/validation-schemas/api/reservation';
 
 export interface ReservationSlice {
   createdReservation: CreatedReservation | null;

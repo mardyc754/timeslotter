@@ -1,11 +1,11 @@
-import type { Company } from '@/schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import {
   createCheckoutSessionSchema,
   publishableKeySchema,
   sessionStatusSchema
-} from '@/schemas/api/payment';
-import type { CreatedVisit } from '@/schemas/api/reservation';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/payment';
+import type { CreatedVisit } from '@timeslotter/validation-schemas/api/reservation';
+import { basicError } from '@timeslotter/validation-schemas/common';
 
 import { RequestMethod } from './core/constants';
 

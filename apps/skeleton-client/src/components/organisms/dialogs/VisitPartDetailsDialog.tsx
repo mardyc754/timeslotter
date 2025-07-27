@@ -9,7 +9,7 @@ import { visit, visitPart } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelVisitPart, getVisitPartById } from '@/api/visit';
 
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 

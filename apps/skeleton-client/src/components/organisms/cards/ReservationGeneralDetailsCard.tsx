@@ -2,7 +2,7 @@ import { frequencyToDescriptionMap } from '@/constants/mappings';
 
 import { cn } from '@/lib/shadcn';
 
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 import {

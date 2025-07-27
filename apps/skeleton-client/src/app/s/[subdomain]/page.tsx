@@ -4,8 +4,8 @@ import { redirect } from 'next/navigation';
 import { getAllServicesSsr, getCurrentCompanySsr } from '@/server/api';
 import { fetchUserData } from '@/server/user';
 
-import type { Company } from '@/schemas/api/company';
-import type { Service } from '@/schemas/api/services';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { HeroSection } from '@/components/organisms/layout/HeroSection';
 

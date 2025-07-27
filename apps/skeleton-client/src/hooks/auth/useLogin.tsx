@@ -9,8 +9,14 @@ import { loginCSR } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
-import type { LoginErrorData, LoginSuccessData } from '@/schemas/api/auth';
-import { type LoginData, loginDataResolver } from '@/schemas/forms/auth';
+import type {
+  LoginErrorData,
+  LoginSuccessData
+} from '@timeslotter/validation-schemas/api/auth';
+import {
+  type LoginData,
+  loginDataResolver
+} from '@timeslotter/validation-schemas/forms/auth';
 
 import { useSubdomainBase } from '../routes/useSubdomain';
 

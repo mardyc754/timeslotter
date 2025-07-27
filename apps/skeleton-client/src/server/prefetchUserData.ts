@@ -5,7 +5,7 @@ import { user } from '@/constants/queryKeys';
 import { getCurrentUser } from '@/api/auth';
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 
-import type { User } from '@/schemas/api/auth';
+import type { User } from '@timeslotter/validation-schemas/api/auth';
 
 export const prefetchUserQuery = async (queryClient: QueryClient) => {
   await queryClient.prefetchQuery({

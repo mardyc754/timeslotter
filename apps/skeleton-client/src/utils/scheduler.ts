@@ -1,12 +1,12 @@
 import { type EventAttributes, type EventStatus, createEvents } from 'ics';
 
-import type { AuthenticatedUser } from '@/schemas/api/auth';
-import type { Employee } from '@/schemas/api/employee';
+import type { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
 import type {
   ReservationWithExtendedVisits,
   ReservationWithVisits,
   VisitPartWithServiceAndReservation
-} from '@/schemas/api/reservation';
+} from '@timeslotter/validation-schemas/api/reservation';
 
 import type { VisitEvent } from '@/components/organisms/scheduler/Scheduler';
 

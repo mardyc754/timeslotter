@@ -3,7 +3,7 @@ import * as React from 'react';
 
 import { paymentStatusMap, reservationStatusMap } from '@/constants/mappings';
 
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 

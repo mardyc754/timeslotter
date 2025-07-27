@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
-import { type Service } from '@/schemas/api/services';
+import { type Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -27,6 +27,7 @@ interface ServiceDetailsFormProps {
 
 export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
   const {
+    isPrimary,
     unit,
     id,
     name
@@ -113,7 +114,7 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
         onChangeServiceNumberOfUnits(
           parseInt(value),
           true,
-          { id, name, unit },
+          { id, name, unit, isPrimary },
           secondaryServicesWithUnit.length
         )
       }

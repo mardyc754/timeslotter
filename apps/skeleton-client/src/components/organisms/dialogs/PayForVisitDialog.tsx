@@ -2,7 +2,7 @@ import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useRouter } from 'next/navigation';
 import { use } from 'react';
 
-import type { BasicServiceData } from '@/schemas/api/services';
+import type { BasicServiceData } from '@timeslotter/validation-schemas/api/services';
 
 import { CheckoutForm } from '../forms/CheckoutForm';
 import {

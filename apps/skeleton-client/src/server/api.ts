@@ -3,7 +3,7 @@ import { getCurrentCompany } from '@/api/company';
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllServices, getServiceById } from '@/api/services';
 
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 export const getCurrentCompanySsr = async () => {
   const requestHandler = await ssrRequestHandler();

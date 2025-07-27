@@ -1,10 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-import { basicService } from "../api/services";
-import { ISOString } from "../common";
+import { Frequency } from "../../types/enums";
 
-import { Frequency } from "@/types/enums";
+import { basicService } from "@timeslotter/validation-schemas/api/services";
+import { ISOString } from "@timeslotter/validation-schemas/common";
 
 import { employeeSchema } from "../api/employee";
 
@@ -15,9 +15,9 @@ export const orderServiceSubmitDataSchema = z.object({
     .int()
     .max(500, { message: "Must be less than 500" })
     .min(1, { message: `Must be atleast 1` }),
-  cleaningFrequency: z.nativeEnum(Frequency, {
-    required_error: "Cleaning frequency is required",
-    invalid_type_error: "Cleaning frequency is required",
+  frequency: z.nativeEnum(Frequency, {
+    required_error: "Frequency is required",
+    invalid_type_error: "Frequency is required",
   }),
   startDate: z.date({
     required_error: "Select a date",
@@ -27,7 +27,7 @@ export const orderServiceSubmitDataSchema = z.object({
     required_error: "Select an hour",
     invalid_type_error: "Select an hour",
   }),
-  detergentsCost: z.number().min(0).optional(),
+  // detergentsCost: z.number().min(0).optional(),
   extraServices: z.array(z.number().int().or(z.undefined())).optional(),
   totalCost: z.number().min(0),
 });
@@ -39,7 +39,7 @@ export function createOrderServiceSubmitDataSchema(
   const minUnits = minNumberOfUnits ?? 0;
 
   const schema = orderServiceSubmitDataSchema.extend({
-    numberOfUnits: z
+    numberOfUnits: z.coerce
       .number()
       .int()
       .max(500, { message: "Must be less than 500" })
@@ -63,7 +63,7 @@ export function createOrderServiceSubmitDataSchema(
 }
 
 export const orderServiceInputDataSchema = orderServiceSubmitDataSchema.extend({
-  cleaningFrequency: z.nativeEnum(Frequency).nullable(),
+  frequency: z.nativeEnum(Frequency).nullable(),
   startDate: z.date().nullable(),
   hourDate: z.date().nullable(),
 });
@@ -74,7 +74,7 @@ export type OrderServiceSubmitData = z.infer<
 
 export type OrderServiceInputData = z.infer<typeof orderServiceInputDataSchema>;
 
-export function cleaningDetailsResolver(
+export function serviceDetailsResolver(
   minNumberOfUnits?: number | null,
   minTotalCost?: number | null,
 ) {
@@ -160,3 +160,45 @@ export const orderedServiceSchema = basicService.extend({
   isMainServiceForReservation: z.boolean(),
   numberOfUnits: z.number().int().max(500).min(1),
 });
+
+export const reservationCreationSchema = z
+  .object({
+    frequency: z.nativeEnum(Frequency),
+    bookerEmail: z.string().email(),
+    visitParts: z.array(
+      z.object({
+        employeeId: z.number().int(),
+        serviceId: z.number().int(),
+        numberOfUnits: z.number().int(),
+        startDate: z.string().datetime(),
+        endDate: z.string().datetime(),
+        cost: z.number().min(0),
+      }),
+    ),
+    address: address.or(z.number().int()),
+    contactDetails: contactDetails,
+    // detergentsCost: z.number().min(0).optional(),
+
+    services: z
+      .array(
+        orderedServiceSchema
+          .pick({
+            id: true,
+            isMainServiceForReservation: true,
+            unit: true,
+          })
+          .transform((val) => ({
+            serviceId: val.id,
+            isMainServiceForReservation: val.isMainServiceForReservation,
+            unit: val.unit,
+          })),
+      )
+      .refine(
+        (arr) =>
+          arr.filter((service) => service.isMainServiceForReservation)
+            .length === 1,
+      ),
+  })
+  .merge(extraInfoDataSchema);
+
+export type ReservationCreationData = z.infer<typeof reservationCreationSchema>;

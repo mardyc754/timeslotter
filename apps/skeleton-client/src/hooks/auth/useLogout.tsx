@@ -8,8 +8,8 @@ import { logout } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
-import type { LogoutSuccessData } from '@/schemas/api/auth';
-import type { BackendBasicErrorData } from '@/schemas/common';
+import type { LogoutSuccessData } from '@timeslotter/validation-schemas/api/auth';
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 

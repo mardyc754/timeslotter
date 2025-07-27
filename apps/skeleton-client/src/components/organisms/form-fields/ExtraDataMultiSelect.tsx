@@ -1,8 +1,11 @@
-import type { Service, ServiceWithUnit } from '@/schemas/api/services';
+import type {
+  Service,
+  ServiceWithUnit
+} from '@timeslotter/validation-schemas/api/services';
 import type {
   EmployeeAvailabilityData,
   OrderServiceInputData
-} from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import type { ServiceDetailsSlice } from '@/stores/orderService/serviceDetailsSlice';
 

@@ -7,8 +7,8 @@ import {
   type VisitWithEmployees,
   visitPartWithVisitData,
   visitSchemaWithEmployees
-} from '@/schemas/api/reservation';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/reservation';
+import { basicError } from '@timeslotter/validation-schemas/common';
 
 import { RequestMethod } from './core/constants';
 
