@@ -8,7 +8,8 @@ import type {
   BasicServiceData,
   OrderedService,
   OrderedVisitPart,
-  Service
+  Service,
+  ServiceExtraRequirement
 } from '@timeslotter/validation-schemas/api/services';
 import type { EmployeeAvailabilityData } from '@timeslotter/validation-schemas/forms/orderService';
 
@@ -153,14 +154,15 @@ export const calculateTotalCostAndDuration = (
 };
 
 export const calculateVisitCostAndDuration = (
-  orderedServices: (OrderedService | undefined)[]
+  orderedServices: (OrderedService | undefined)[],
+  extraRequirements: ServiceExtraRequirement[]
 ) => {
   // this should be always greater than 0, since the user cannot order 0 services
   const highestNumberOfVisitParts = Math.max(
     ...orderedServices.map((service) => service?.visitParts.length ?? 0)
   );
 
-  const totalCost = orderedServices.reduce((acc, service) => {
+  const orderedServicesCost = orderedServices.reduce((acc, service) => {
     if (!service?.unit) {
       return acc;
     }
@@ -169,6 +171,11 @@ export const calculateVisitCostAndDuration = (
 
     return acc + serviceCost;
   }, 0);
+
+  const extraRequirementsCost = extraRequirements.reduce(
+    (acc, requirement) => acc + (requirement.price ?? 0),
+    0
+  );
 
   const employeeDurations =
     highestNumberOfVisitParts > 0
@@ -187,7 +194,7 @@ export const calculateVisitCostAndDuration = (
   });
 
   return {
-    totalCost,
+    totalCost: orderedServicesCost + extraRequirementsCost,
     durationInMinutes:
       employeeDurations.length > 0 ? Math.max(...employeeDurations) : 0
   };

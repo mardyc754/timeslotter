@@ -6,11 +6,11 @@ import { basicError } from '@timeslotter/validation-schemas/common';
 
 import { RequestMethod } from './core/constants';
 
-export const getAddress = (data: Address) => {
+export const getAddress = (data: Omit<Address, 'id'>) => {
   return {
     path: `/addresses/check`,
     method: RequestMethod.POST,
-    successSchema: address,
+    successSchema: address.omit({ id: true }),
     errorSchema: basicError,
     data
   };

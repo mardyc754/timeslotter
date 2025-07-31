@@ -16,8 +16,8 @@ function createServiceExtraRequirementsRows(data: ServiceExtraRequirement[]) {
     return {
       id,
       name,
-      description: description || 'No description',
-      price: price || '--',
+      description: description ?? 'No description',
+      price: price?.toFixed(2) ?? '--',
       actions: (
         <Button href={`/admin/service-extra-requirements/${id}`}>Edit</Button>
       )

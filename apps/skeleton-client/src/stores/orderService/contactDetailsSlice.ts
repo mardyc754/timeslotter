@@ -9,7 +9,7 @@ import type {
 
 export interface ContactDetailsSlice {
   clientData: ContactDetails;
-  addressData: Address;
+  addressData: Omit<Address, 'id'>;
   extraInfo: string | null;
   onChangeClientData: (
     fieldName: keyof ContactDetails,

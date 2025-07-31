@@ -18,7 +18,7 @@ export type CreateServiceExtraRequirementData = z.infer<
 
 export const parsedCreateServiceExtraRequirementSchema =
   createServiceExtraRequirementSchema.extend({
-    price: z.number(),
+    price: z.number().nullable(),
   });
 
 export type ParsedCreateServiceExtraRequirementData = z.infer<

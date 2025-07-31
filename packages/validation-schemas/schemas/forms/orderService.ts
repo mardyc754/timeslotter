@@ -137,6 +137,7 @@ export const extraInfoDataSchema = z.object({
 });
 
 export const contactDetailsForm = address
+  .omit({ id: true })
   .merge(contactDetails)
   .merge(extraInfoDataSchema);
 
@@ -174,7 +175,7 @@ export const reservationCreationSchema = z
         cost: z.number().min(0),
       }),
     ),
-    address: address.or(z.number().int()),
+    address: address.omit({ id: true }).or(z.number().int()),
     contactDetails: contactDetails,
     serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
     // detergentsCost: z.number().min(0).optional(),
@@ -242,7 +243,7 @@ export const backendReservationCreationSchema = z
         price: z.number().nullable(),
       }),
     ),
-    address: address,
+    address: address.omit({ id: true }),
     contactDetails,
     extraInfo: z.string().max(500).nullish(),
     services: z.array(reservationServiceSchema).refine(

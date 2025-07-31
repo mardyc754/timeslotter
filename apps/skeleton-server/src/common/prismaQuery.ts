@@ -114,7 +114,8 @@ export const fullReservationDataInclude =
 export const includeAllVisitData = Prisma.validator<Prisma.VisitDefaultArgs>()({
   include: {
     payment: true,
-    visitParts: visitPartWithEmployeeAndService
+    visitParts: visitPartWithEmployeeAndService,
+    visitExtraRequirements: true
     // include services only if the option is true
   }
 });

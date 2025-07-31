@@ -49,9 +49,20 @@ function createVisitRows(
           status={visitStatus}
         />
       ),
+      extraData:
+        visit.visitExtraRequirements.length > 0 ? (
+          <ul className="list-inside list-disc">
+            {visit.visitExtraRequirements.map((req) => (
+              <li key={`VisitExtraReq-${req.id}-${visit.id}`}>
+                {req.name} {req.price ? `(+${req.price.toFixed(2)} PLN)` : ''}
+              </li>
+            ))}
+          </ul>
+        ) : null,
       ...(withPayments && {
         paymentStatus:
-          visit.payment.status === PaymentStatus.NOT_PAID && manageable ? (
+          (visit.payment.status as PaymentStatus) === PaymentStatus.NOT_PAID &&
+          manageable ? (
             <VisitDataContext.Provider
               value={{
                 visitData: visit,
@@ -111,7 +122,8 @@ export const VisitTable = ({
     // 'Detergents included',
     'Cost',
     'Assigned employees',
-    'Status'
+    'Status',
+    'Extra data'
   ];
 
   if (withPayments) {

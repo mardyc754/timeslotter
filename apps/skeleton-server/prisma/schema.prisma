@@ -62,7 +62,7 @@ model Visit {
 
 model VisitExtraRequirement {
   id                            Int                           @id @default(autoincrement())
-  name                          String                        @db.VarChar(100) @unique
+  name                          String                        @db.VarChar(100)
   price                         Decimal?                      @db.Money
   visitId                       Int                           
   visit                         Visit                         @relation(fields: [visitId], references: [id], onDelete: Cascade)

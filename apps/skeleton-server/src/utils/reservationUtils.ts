@@ -27,15 +27,11 @@ import { flattenNestedVisits } from './visits';
 export function prepareVisits(
   visitData: Pick<
     BackendReservationCreationData,
-    'visitParts' | 'frequency' // | 'detergentsCost'
+    'visitParts' | 'frequency' | 'serviceExtraRequirements'
   >,
   services: ReservationService[]
 ) {
-  const {
-    visitParts,
-    frequency
-    // detergentsCost
-  } = visitData;
+  const { visitParts, frequency, serviceExtraRequirements } = visitData;
 
   const visitPartTimeslots = visitParts.map(
     ({ startDate, endDate, ...other }) => ({
@@ -112,8 +108,8 @@ export function prepareVisits(
       status: PaymentStatus.NOT_PAID,
       amount: calculateVisitCostAndDuration(
         visitParts,
-        // detergentsCost,
-        services
+        services,
+        serviceExtraRequirements
       ).totalCost
     };
 

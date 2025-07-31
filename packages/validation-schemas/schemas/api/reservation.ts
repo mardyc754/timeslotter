@@ -52,6 +52,15 @@ export const visitSchemaWithEmployees = visitSchema.extend({
   payment: paymentSchema,
 });
 
+export const visitExtraRequirementSchema = z.object({
+  id: z.number().int(),
+  name: z.string().max(100),
+  price: decimalToFloat.nullable(),
+  visitId: z.number().int(),
+});
+
+export type VisitExtraRequirement = z.infer<typeof visitExtraRequirementSchema>;
+
 export const reservationSchema = z.object({
   id: z.number().int(),
   name: z.string().max(100),
@@ -76,7 +85,11 @@ export const reservationWithVisitsSchema = reservationSchema.extend({
 
 export const reservationWithExtendedVisitsSchema =
   reservationWithVisitsSchema.extend({
-    visits: z.array(visitSchemaWithEmployees),
+    visits: z.array(
+      visitSchemaWithEmployees.extend({
+        visitExtraRequirements: z.array(visitExtraRequirementSchema),
+      }),
+    ),
     services: z.array(serviceForVisitPart),
   });
 

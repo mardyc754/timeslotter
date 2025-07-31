@@ -183,7 +183,10 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
 
       return {
         orderedServices: newServices,
-        ...calculateVisitCostAndDuration(newServices),
+        ...calculateVisitCostAndDuration(
+          newServices,
+          get().serviceExtraRequirements
+        ),
         isReservationAvailable: checkReservationAvailability(
           state.startDate,
           state.hourDate,

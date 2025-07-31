@@ -115,7 +115,7 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
       errorLabel={errors.numberOfUnits?.message}
       onChange={(value: string) =>
         onChangeServiceNumberOfUnits(
-          parseInt(value),
+          parseInt(value === '' ? '0' : value),
           true,
           { id, name, unit, isPrimary },
           secondaryServicesWithUnit.length
