@@ -14,11 +14,12 @@ export const basicService = z.object({
       fullName: z.string().max(60),
       price: z.string().transform((val) => parseFloat(val.replace(",", "."))),
       duration: z.number().max(480),
+      stripePriceId: z.string().nullable(),
     })
     .nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: decimalToFloat.nullish(),
-  detergentsCost: decimalToFloat.nullish(),
+  stripeProductId: z.string().nullable(),
   isPrimary: z.boolean(),
 });
 
@@ -35,6 +36,8 @@ export const serviceExtraRequirementSchema = z.object({
   name: z.string().max(100),
   description: z.string().max(500).nullable(),
   price: decimalToFloat.nullable(),
+  stripePriceId: z.string().nullable(),
+  stripeProductId: z.string().nullable(),
 });
 
 export const service = basicService.extend({

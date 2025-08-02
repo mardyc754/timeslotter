@@ -11,6 +11,7 @@ import type { SetOptional } from 'type-fest';
 import { prismaExclude } from '@/lib/prismaExclude';
 
 import {
+  includeFullPaymentData,
   reservationWithGivenStatuses,
   serviceInclude,
   visitPartWithEmployee
@@ -87,8 +88,9 @@ export class ClientService {
           include: {
             visits: {
               include: {
-                payment: true,
-                visitParts: visitPartWithEmployee
+                payment: includeFullPaymentData,
+                visitParts: visitPartWithEmployee,
+                visitExtraRequirements: true
               }
             },
             services: serviceInclude,

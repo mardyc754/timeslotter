@@ -31,7 +31,6 @@ function createVisitRows(
 ) {
   const rows = data.visits.map((visit) => {
     const { startDate, endDate } = getVisitStartEndDates(visit);
-    const visitStatus = getStatusFromVisitParts(visit.visitParts);
 
     return {
       id: visit.id,
@@ -43,12 +42,6 @@ function createVisitRows(
         ? `${visit.payment.amount.toFixed(2)} PLN`
         : 'N/A',
       assignedEmployees: <AssignedEmployeesList data={visit} />,
-      status: (
-        <StatusIndicator
-          statusSource={reservationStatusMap}
-          status={visitStatus}
-        />
-      ),
       extraData:
         visit.visitExtraRequirements.length > 0 ? (
           <ul className="list-inside list-disc">
@@ -122,7 +115,6 @@ export const VisitTable = ({
     // 'Detergents included',
     'Cost',
     'Assigned employees',
-    'Status',
     'Extra data'
   ];
 

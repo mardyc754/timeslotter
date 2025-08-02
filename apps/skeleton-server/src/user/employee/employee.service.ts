@@ -9,6 +9,7 @@ import { omit, without } from 'lodash';
 
 import {
   employeeData,
+  includeFullPaymentData,
   includeServiceVisitPartsAndReservation,
   includeVisitParts,
   selectEmployee,
@@ -98,7 +99,7 @@ export class EmployeeService {
           },
           include: {
             visitParts: { where: { employeeId: id } },
-            payment: true
+            payment: includeFullPaymentData
           }
         },
         services: {

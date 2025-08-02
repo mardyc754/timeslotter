@@ -65,7 +65,7 @@ import { AdminVisitPartService } from './admin-visit-part.service';
 import { EmailNotificationConfigService } from './email-notification-config.service';
 import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
-import { StripeServiceConnectionService } from './stripe-service-connection.service';
+import { StripeConnectionService } from './stripe-connection.service';
 
 @Controller('admin')
 @UseGuards(AdminJwtGuard)
@@ -74,7 +74,7 @@ export class AdminController {
     private emailNotificationConfigService: EmailNotificationConfigService,
     private lookupTableService: LookupTableService,
     private smsNotificationConfigService: SmsNotificationConfigService,
-    private stripeProductService: StripeServiceConnectionService,
+    private stripeProductService: StripeConnectionService,
     private adminServiceService: AdminServiceService,
     private adminEmployeeService: AdminEmployeeService,
     private adminVisitPartService: AdminVisitPartService,

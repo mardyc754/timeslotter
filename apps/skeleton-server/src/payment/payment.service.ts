@@ -91,39 +91,51 @@ export class PaymentService {
       return { clientSecret: null };
     }
 
-    const serviceSummaryMap = new Map<
-      number,
-      { serviceId: number; price: number; quantity: number; priceId?: string }
-    >();
+    const lineItems: Array<Stripe.Checkout.SessionCreateParams.LineItem> = [];
+
+    const payment = visits[0]!.payment;
+    const stripeServicePayments = payment.stripeServicePayments;
+    const stripeServiceExtraRequirementPayments =
+      payment.stripeServiceExtraRequirementPayments;
 
     for (const part of visits[0]!.visitParts) {
-      const serviceId = part.service.id;
+      const serviceId = part.serviceId;
 
-      if (!serviceSummaryMap.has(serviceId)) {
-        serviceSummaryMap.set(serviceId, {
-          serviceId,
-          price: 0,
-          priceId: part.service.unit?.stripePriceId ?? undefined,
-          quantity: 0
-        });
+      const stripeServicePayment = stripeServicePayments.find(
+        (payment) => payment.serviceId === serviceId
+      );
+
+      if (!stripeServicePayment?.priceId) {
+        continue; // skip if no priceId
       }
 
-      const current = serviceSummaryMap.get(serviceId)!;
-      current.price += part.cost;
-      current.quantity += part.numberOfUnits;
+      const lineItem = lineItems.find(
+        (item) => item.price === stripeServicePayment?.priceId
+      );
+
+      if (lineItem) {
+        lineItem.quantity! += part.numberOfUnits;
+      } else {
+        lineItems.push({
+          price: stripeServicePayment?.priceId,
+          quantity: part.numberOfUnits
+        });
+      }
     }
 
-    const serviceSummary = Array.from(serviceSummaryMap.values()).filter(
-      (item) => !!item.priceId
+    lineItems.push(
+      ...stripeServiceExtraRequirementPayments
+        .filter((payment) => payment.priceId)
+        .map((payment) => ({
+          price: payment.priceId!,
+          quantity: 1 // each extra requirement is added once per visit
+        }))
     );
 
     return await this.handleStripeTransaction(headers, async (stripe) => {
       const session = await stripe.checkout.sessions.create({
         ui_mode: 'embedded',
-        line_items: serviceSummary.map(({ priceId, quantity }) => ({
-          price: priceId,
-          quantity
-        })),
+        line_items: lineItems,
         mode: 'payment', // we only pay for the first visit
         redirect_on_completion: 'never', // the frontend will handle the redirect
         // return_url: `${process.env.FRONTEND_BASE_URL}/order-service/success?session_id={CHECKOUT_SESSION_ID}`

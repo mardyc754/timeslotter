@@ -111,9 +111,17 @@ export const fullReservationDataInclude =
     }
   });
 
+export const includeFullPaymentData =
+  Prisma.validator<Prisma.PaymentDefaultArgs>()({
+    include: {
+      stripeServicePayments: true,
+      stripeServiceExtraRequirementPayments: true
+    }
+  });
+
 export const includeAllVisitData = Prisma.validator<Prisma.VisitDefaultArgs>()({
   include: {
-    payment: true,
+    payment: includeFullPaymentData,
     visitParts: visitPartWithEmployeeAndService,
     visitExtraRequirements: true
     // include services only if the option is true
@@ -243,6 +251,7 @@ export const visitWithVisitPartWithEmployeeAndService =
           service: serviceWithUnit
         }
       },
-      payment: true
+      visitExtraRequirements: true,
+      payment: includeFullPaymentData
     }
   });

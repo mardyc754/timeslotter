@@ -1,7 +1,10 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
+import { REQUEST } from '@nestjs/core';
 import { PrismaClient, ServiceExtraRequirement } from '@prisma/client';
 import { type ParsedCreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
+
+import { StripeProductService } from './stripe-product.service';
 
 export type AllServicesQueryOptions = {
   primaryOnly: boolean;
@@ -10,7 +13,11 @@ export type AllServicesQueryOptions = {
 
 @Injectable()
 export class AdminServiceExtraRequirementsService {
-  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
+  constructor(
+    private readonly stripeProductService: StripeProductService,
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
+    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
+  ) {}
 
   public async getAllServiceExtraRequirements() {
     const serviceExtraRequirements =
@@ -22,9 +29,28 @@ export class AdminServiceExtraRequirementsService {
   public async createServiceExtraRequirement(
     data: ParsedCreateServiceExtraRequirementData
   ) {
-    const newRequirement = await this.prisma.serviceExtraRequirement.create({
+    let newRequirement = await this.prisma.serviceExtraRequirement.create({
       data
     });
+
+    if (!newRequirement.price) {
+      return newRequirement;
+    }
+
+    // update payment info for the created service if the payment gateway is configured
+    const createdServiceExtraRequirementPaymentInfo =
+      await this.stripeProductService.createServiceExtraRequirement(
+        newRequirement,
+        this.req.tenantId
+      );
+
+    if (createdServiceExtraRequirementPaymentInfo) {
+      newRequirement =
+        await this.stripeProductService.updateServiceExtraRequirementStripeProductId(
+          newRequirement,
+          createdServiceExtraRequirementPaymentInfo
+        );
+    }
 
     return newRequirement;
   }
@@ -43,13 +69,34 @@ export class AdminServiceExtraRequirementsService {
     id: ServiceExtraRequirement['id'],
     data: ParsedCreateServiceExtraRequirementData
   ) {
-    const updatedRequirement = await this.prisma.serviceExtraRequirement.update(
-      {
-        where: { id },
-        data
-      }
-    );
+    const existingRequirement =
+      await this.prisma.serviceExtraRequirement.findUnique({
+        where: { id }
+      });
 
+    let updatedRequirement = await this.prisma.serviceExtraRequirement.update({
+      where: { id },
+      data
+    });
+
+    if (!updatedRequirement.price && !existingRequirement?.price) {
+      return updatedRequirement;
+    }
+
+    // update payment info for the created service if the payment gateway is configured
+    const serviceExtraRequirementPaymentInfo =
+      await this.stripeProductService.updateServiceExtraRequirement(
+        updatedRequirement,
+        this.req.tenantId
+      );
+
+    if (serviceExtraRequirementPaymentInfo) {
+      updatedRequirement =
+        await this.stripeProductService.updateServiceExtraRequirementStripeProductId(
+          updatedRequirement,
+          serviceExtraRequirementPaymentInfo
+        );
+    }
     return updatedRequirement;
   }
 }

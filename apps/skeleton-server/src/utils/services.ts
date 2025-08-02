@@ -17,13 +17,14 @@ export type ServiceWithUnitAndExtraRequirements = Service & {
 };
 
 function getSimplifiedServiceData(data: ServiceWithUnitAndExtraRequirements) {
-  const { id, name, unit, isPrimary } = data;
+  const { id, name, unit, isPrimary, stripeProductId } = data;
 
   return {
     id,
     name,
     unit: unit ? omit(unit, ['id']) : null,
-    isPrimary
+    isPrimary,
+    stripeProductId
   };
 }
 

@@ -23,6 +23,18 @@ export const registrationDataValidator = loginDataValidator
     path: ["confirmPassword"],
   });
 
+export const skeletonRegistrationSchema = loginDataValidator
+  .extend({
+    confirmPassword: z
+      .string()
+      .min(8, { message: "Password must be atleast 8 characters" })
+      .max(32, { message: "Password is too long" }),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
 export const googleUserSchema = z.object({
   email: z.string().email(),
   firstName: z.string(),
@@ -54,9 +66,17 @@ export type LoginData = z.infer<typeof loginDataValidator>;
 
 export type RegistrationData = z.infer<typeof registrationDataValidator>;
 
+export type SkeletonRegistrationData = z.infer<
+  typeof skeletonRegistrationSchema
+>;
+
 export type GoogleUser = z.infer<typeof googleUserSchema>;
 
 export const loginDataResolver = zodResolver(loginDataValidator);
+
+export const skeletonRegistrationDataResolver = zodResolver(
+  skeletonRegistrationSchema,
+);
 
 export const registrationDataResolver = zodResolver(registrationDataValidator);
 

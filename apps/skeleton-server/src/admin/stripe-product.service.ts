@@ -1,10 +1,8 @@
 import { StripeService } from '@/admin/stripe.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { PrismaClient, Service } from '@prisma/client';
+import { PrismaClient, Service, ServiceExtraRequirement } from '@prisma/client';
 import stripeModule, { Stripe } from 'stripe';
-
-import { serviceWithUnit } from '@/common/prismaQuery';
 
 import { ServiceWithUnitAndExtraRequirements } from '@/utils/services';
 
@@ -52,7 +50,29 @@ export class StripeProductService {
     });
   }
 
-  async updateStripeProductId(
+  async createServiceExtraRequirement(
+    payload: ServiceExtraRequirement,
+    tenantId: string
+  ) {
+    return await this.handleStripeTransaction(tenantId, async (stripe) => {
+      const { name } = payload;
+
+      try {
+        return await stripe.products.create({
+          name,
+          default_price_data: {
+            currency: 'pln',
+            unit_amount: (payload.price?.toNumber() ?? 0) * 100
+          }
+        });
+      } catch (error) {
+        this.logger.error(`Error creating service: ${error}`);
+        throw error;
+      }
+    });
+  }
+
+  async updateServiceStripeProductId(
     createdService: Service,
     createdServicePaymentInfo: Stripe.Product
   ) {
@@ -71,6 +91,20 @@ export class StripeProductService {
       include: {
         unit: true,
         serviceExtraRequirements: true
+      }
+    });
+  }
+
+  async updateServiceExtraRequirementStripeProductId(
+    createdServiceExtraRequirement: ServiceExtraRequirement,
+    createdServicePaymentInfo: Stripe.Product
+  ) {
+    return await this.prisma.serviceExtraRequirement.update({
+      where: { id: createdServiceExtraRequirement.id },
+      data: {
+        stripeProductId: createdServicePaymentInfo.id,
+        stripePriceId:
+          createdServicePaymentInfo.default_price?.toString() ?? null
       }
     });
   }
@@ -100,6 +134,33 @@ export class StripeProductService {
           //   currency: 'pln',
           //   unit_amount: (payload.serviceUnit?.price?.toNumber() ?? 0) * 100
           // }
+        });
+      } catch (error) {
+        this.logger.error(`Error updating service: ${error}`);
+        throw error;
+      }
+    });
+  }
+
+  async updateServiceExtraRequirement(
+    payload: ServiceExtraRequirement,
+    tenantId: string
+  ) {
+    return await this.handleStripeTransaction(tenantId, async (stripe) => {
+      const { id, name, stripeProductId, stripePriceId } = payload;
+
+      if (!stripeProductId) {
+        this.logger.verbose(
+          `Service Extra Requirement ${id} does not have a Stripe product ID, creating service instead.`
+        );
+
+        return await this.createServiceExtraRequirement(payload, tenantId);
+      }
+
+      try {
+        return await stripe.products.update(stripeProductId, {
+          name: name,
+          default_price: stripePriceId ?? undefined
         });
       } catch (error) {
         this.logger.error(`Error updating service: ${error}`);

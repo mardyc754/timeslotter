@@ -31,11 +31,36 @@ export type VisitPartWithVisitData = z.infer<typeof visitPartWithVisitData>;
 export type VisitPartWithEmployees = z.infer<
   typeof visitPartWithEmployeeSchema
 >;
+
+export const stripeServicePaymentSchema = z.object({
+  id: z.number().int(),
+  priceId: z.string().nullable(),
+  productId: z.string().nullable(),
+  serviceId: z.number().int(),
+});
+
+export type StripeServicePayment = z.infer<typeof stripeServicePaymentSchema>;
+
+export const stripeServiceExtraRequirementSchema = z.object({
+  id: z.number().int(),
+  priceId: z.string().nullable(),
+  productId: z.string().nullable(),
+  serviceExtraRequirementId: z.number().int(),
+});
+
+export type StripeServiceExtraRequirement = z.infer<
+  typeof stripeServiceExtraRequirementSchema
+>;
+
 export const paymentSchema = z.object({
   id: z.number().int(),
   visitId: z.number().int(),
   amount: decimalToFloat,
   status: z.nativeEnum(PaymentStatus),
+  stripeServicePayments: z.array(stripeServicePaymentSchema),
+  stripeServiceExtraRequirementPayments: z.array(
+    stripeServiceExtraRequirementSchema,
+  ),
 });
 
 export const visitSchema = z.object({
@@ -47,16 +72,17 @@ export const visitSchema = z.object({
   payment: paymentSchema,
 });
 
-export const visitSchemaWithEmployees = visitSchema.extend({
-  visitParts: z.array(visitPartWithEmployeeSchema),
-  payment: paymentSchema,
-});
-
 export const visitExtraRequirementSchema = z.object({
   id: z.number().int(),
   name: z.string().max(100),
   price: decimalToFloat.nullable(),
   visitId: z.number().int(),
+});
+
+export const visitSchemaWithEmployees = visitSchema.extend({
+  visitParts: z.array(visitPartWithEmployeeSchema),
+  visitExtraRequirements: z.array(visitExtraRequirementSchema),
+  payment: paymentSchema,
 });
 
 export type VisitExtraRequirement = z.infer<typeof visitExtraRequirementSchema>;
@@ -153,6 +179,7 @@ export const createdVisitPartSchema = visitPartSchema.extend({
 
 export const createdVisitSchema = visitSchema.extend({
   visitParts: z.array(createdVisitPartSchema),
+  visitExtraRequirements: z.array(visitExtraRequirementSchema),
   payment: paymentSchema,
   address: address.optional(),
 });

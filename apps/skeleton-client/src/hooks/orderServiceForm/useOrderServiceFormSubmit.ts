@@ -116,7 +116,8 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
         .map((service) => ({
           serviceId: service.id,
           isMainServiceForReservation: service.isMainServiceForReservation,
-          unit: service.unit
+          unit: service.unit,
+          stripeProductId: service.stripeProductId
         })),
       extraInfo
     });

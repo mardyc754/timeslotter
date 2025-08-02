@@ -14,7 +14,7 @@ import { AdminController } from './admin.controller';
 import { EmailNotificationConfigService } from './email-notification-config.service';
 import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
-import { StripeServiceConnectionService } from './stripe-service-connection.service';
+import { StripeConnectionService } from './stripe-connection.service';
 import { StripeService } from './stripe.service';
 
 @Module({
@@ -29,7 +29,7 @@ import { StripeService } from './stripe.service';
     EmailNotificationConfigService,
     LookupTableService,
     SmsNotificationConfigService,
-    StripeServiceConnectionService,
+    StripeConnectionService,
     StripeProductService,
     AdminServiceService,
     AdminEmployeeService,

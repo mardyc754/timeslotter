@@ -22,14 +22,7 @@ export function useServiceDetailsForm({
   data,
   submitHandler
 }: UseServiceDetailsFormProps) {
-  const {
-    id,
-    name,
-    unit,
-    isPrimary,
-    minNumberOfUnitsIfPrimary,
-    minCostIfPrimary
-  } = data;
+  const { id, name, unit, minNumberOfUnitsIfPrimary, minCostIfPrimary } = data;
 
   const secondaryServicesWithUnit = useMemo(
     () => data.secondaryServices?.filter((service) => !!service.unit) ?? [],
@@ -82,18 +75,16 @@ export function useServiceDetailsForm({
       onChangeServiceNumberOfUnits(
         0,
         true,
-        { id, name, unit, isPrimary },
+        data,
         secondaryServicesWithUnit.length
       );
     }
   }, [
-    id,
     methods,
-    name,
     onChangeServiceNumberOfUnits,
     secondaryServicesWithUnit?.length,
-    unit,
-    isPrimary
+    data,
+    unit
   ]);
 
   const onSubmit = handleSubmit(submitHandler);

@@ -10,7 +10,6 @@ export function useOrderServiceFormNavigation() {
   const pathname = usePathname();
 
   const onChangeStep = (newStep: number) => {
-    console.log(`Changing step to ${newStep}`);
     router.push(`${pathname}?currentStep=${newStep}`);
   };
 

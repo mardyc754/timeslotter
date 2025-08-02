@@ -11,15 +11,13 @@ import {
 } from '@nestjs/common';
 import {
   type ChangeUserData,
-  changeUserDataSchema
-} from '@timeslotter/validation-schemas/forms/auth';
-import { GoogleUser } from '@timeslotter/validation-schemas/forms/auth';
-import {
+  type GoogleUser,
   type LoginData,
-  type RegistrationData,
+  type SkeletonRegistrationData,
+  changeUserDataSchema,
   googleUserSchema,
   loginDataValidator,
-  registrationDataValidator
+  skeletonRegistrationSchema
 } from '@timeslotter/validation-schemas/forms/auth';
 import type { Request, Response } from 'express';
 
@@ -34,8 +32,8 @@ export class AuthController {
   constructor(private authService: AuthService) {}
 
   @Post('register')
-  @UsePipes(new ZodValidationPipe(registrationDataValidator))
-  async register(@Body() body: RegistrationData) {
+  @UsePipes(new ZodValidationPipe(skeletonRegistrationSchema))
+  async register(@Body() body: SkeletonRegistrationData) {
     return await this.authService.localSignUp(body);
   }
 

@@ -217,6 +217,7 @@ const FrequencySchema = z.nativeEnum(Frequency);
 export const reservationServiceSchema = z
   .object({
     serviceId: z.number().int(),
+    stripeProductId: z.string().nullable(),
     isMainServiceForReservation: z.boolean(),
     unit: unitSchema.nullish(),
   })

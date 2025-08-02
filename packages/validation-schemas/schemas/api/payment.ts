@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { address } from "./address";
 import { Frequency, ReservationStatus } from "../../types/enums";
+import { visitExtraRequirementSchema } from "./reservation";
 
 export const createCheckoutSessionResponseSchema = z.object({
   clientSecret: z.string().nullable(),
@@ -28,6 +29,22 @@ export const paymentSchema = z.object({
   visitId: z.number().int(),
   amount: z.number().min(0),
   status: z.enum(["NOT_PAID", "PAID"]),
+  stripeServicePayments: z.array(
+    z.object({
+      id: z.number().int(),
+      priceId: z.string().nullable(),
+      productId: z.string().nullable(),
+      serviceId: z.number().int(),
+    }),
+  ),
+  stripeServiceExtraRequirementPayments: z.array(
+    z.object({
+      id: z.number().int(),
+      priceId: z.string().nullable(),
+      productId: z.string().nullable(),
+      serviceExtraRequirementId: z.number().int(),
+    }),
+  ),
 });
 
 // SKELETON-SERVER
@@ -54,7 +71,6 @@ export const orderedBasicService = z.object({
   unit: unitSchema.nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: z.number().int().min(0).nullish(),
-  // detergentsCost: z.number().int().min(0).nullish(),
   stripeProductId: z.string().nullish(),
 });
 
@@ -72,13 +88,17 @@ export const createdVisitPartSchema = z.object({
 
 export const createdVisitSchema = z.object({
   id: z.number().int(),
-  // detergentsCost: z.number().min(0),
   canDateBeChanged: z.boolean(),
   reservationId: z.number().int(),
   paymentId: z.number().int().nullable(),
   payment: paymentSchema,
   visitParts: z.array(createdVisitPartSchema),
   address: address.optional(),
+  visitExtraRequirements: z.array(
+    visitExtraRequirementSchema.extend({
+      price: z.number().nullable(),
+    }),
+  ),
 });
 
 export const createdReservationSchema = z.object({

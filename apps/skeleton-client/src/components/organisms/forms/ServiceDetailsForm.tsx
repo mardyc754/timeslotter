@@ -28,10 +28,8 @@ interface ServiceDetailsFormProps {
 
 export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
   const {
-    isPrimary,
     unit,
     id,
-    name,
     serviceExtraRequirements
     // detergentsCost
   } = data;
@@ -117,7 +115,7 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
         onChangeServiceNumberOfUnits(
           parseInt(value === '' ? '0' : value),
           true,
-          { id, name, unit, isPrimary },
+          data,
           secondaryServicesWithUnit.length
         )
       }

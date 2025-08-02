@@ -12,7 +12,7 @@ import type {
   ChangeUserData,
   GoogleUser,
   LoginData,
-  RegistrationData
+  SkeletonRegistrationData
 } from '@timeslotter/validation-schemas/forms/auth';
 import * as bcrypt from 'bcryptjs';
 import { CookieOptions, Request, Response } from 'express';
@@ -131,7 +131,7 @@ export class AuthService {
     };
   }
 
-  async localSignUp(data: RegistrationData) {
+  async localSignUp(data: SkeletonRegistrationData) {
     const { email, password } = data;
     const userExists = Boolean(
       await this.employeeService.getEmployeeByEmail(email)

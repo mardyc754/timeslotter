@@ -23,6 +23,7 @@ import type { BackendReservationCreationData } from '@timeslotter/validation-sch
 import type { RequireAtLeastOne } from 'type-fest';
 
 import {
+  includeFullPaymentData,
   includeFullReservationDetails,
   reservationWithGivenStatuses,
   selectClientWithCompany,
@@ -65,7 +66,7 @@ export class ReservationService {
           visits: {
             include: {
               visitParts: visitPartWithEmployee,
-              payment: true
+              payment: includeFullPaymentData
             }
           },
           services: serviceInclude,
@@ -258,7 +259,15 @@ export class ReservationService {
               }))
             },
             payment: {
-              create: visit.payment
+              create: {
+                ...visit.payment,
+                stripeServicePayments: {
+                  create: visit.payment.stripeServicePayments
+                },
+                stripeServiceExtraRequirementPayments: {
+                  create: visit.payment.stripeServiceExtraRequirementPayments
+                }
+              }
             },
             visitExtraRequirements: {
               create: data.serviceExtraRequirements.map(

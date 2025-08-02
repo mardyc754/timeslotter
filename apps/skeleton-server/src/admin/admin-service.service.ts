@@ -113,10 +113,11 @@ export class AdminServiceService {
       );
 
     if (createdServicePaymentInfo) {
-      createdService = await this.stripeProductService.updateStripeProductId(
-        createdService,
-        createdServicePaymentInfo
-      );
+      createdService =
+        await this.stripeProductService.updateServiceStripeProductId(
+          createdService,
+          createdServicePaymentInfo
+        );
     }
 
     return createdService;
@@ -214,7 +215,7 @@ export class AdminServiceService {
     );
 
     if (servicePaymentInfo) {
-      service = await this.stripeProductService.updateStripeProductId(
+      service = await this.stripeProductService.updateServiceStripeProductId(
         service,
         servicePaymentInfo
       );

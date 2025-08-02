@@ -8,13 +8,15 @@ import {
 import { basicError } from '@timeslotter/validation-schemas/common';
 import type {
   LoginData,
-  RegistrationData
+  SkeletonRegistrationData
 } from '@timeslotter/validation-schemas/forms/auth';
 import type { ChangeUserData } from '@timeslotter/validation-schemas/forms/auth';
 
 import { RequestMethod } from './core/constants';
 
-export const register = (data: Omit<RegistrationData, 'confirmPassword'>) => {
+export const register = (
+  data: Omit<SkeletonRegistrationData, 'confirmPassword'>
+) => {
   return {
     path: '/auth/register',
     method: RequestMethod.POST,
