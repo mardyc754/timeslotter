@@ -210,6 +210,7 @@ export class AdminServiceService {
 
     // update payment info for the created service if the payment gateway is configured
     const servicePaymentInfo = await this.stripeProductService.updateService(
+      existingService,
       service,
       this.req.tenantId
     );

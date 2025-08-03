@@ -86,6 +86,7 @@ export class AdminServiceExtraRequirementsService {
     // update payment info for the created service if the payment gateway is configured
     const serviceExtraRequirementPaymentInfo =
       await this.stripeProductService.updateServiceExtraRequirement(
+        existingRequirement,
         updatedRequirement,
         this.req.tenantId
       );

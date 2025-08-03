@@ -110,7 +110,11 @@ export class StripeProductService {
   }
 
   async updateService(
-    payload: ServiceWithUnitAndExtraRequirements,
+    existingService: Omit<
+      ServiceWithUnitAndExtraRequirements,
+      'secondaryServices'
+    >,
+    payload: Omit<ServiceWithUnitAndExtraRequirements, 'secondaryServices'>,
     tenantId: string
   ) {
     return await this.handleStripeTransaction(tenantId, async (stripe) => {
@@ -124,16 +128,24 @@ export class StripeProductService {
         return await this.createService(payload, tenantId);
       }
 
+      let stripePriceId = unit?.stripePriceId;
+
+      // if the unit price has changed, create a new default price
+      if (existingService.unit?.price.toString() !== unit?.price.toString()) {
+        stripePriceId = (
+          await stripe.prices.create({
+            product: stripeProductId,
+            unit_amount: (unit?.price?.toNumber() ?? 0) * 100,
+            currency: 'pln'
+          })
+        ).id;
+      }
+
       try {
         return await stripe.products.update(stripeProductId, {
           name: name,
           unit_label: payload.unit?.shortName,
-          default_price: unit?.stripePriceId ?? undefined
-
-          // default_price_data: {
-          //   currency: 'pln',
-          //   unit_amount: (payload.serviceUnit?.price?.toNumber() ?? 0) * 100
-          // }
+          default_price: stripePriceId ?? undefined
         });
       } catch (error) {
         this.logger.error(`Error updating service: ${error}`);
@@ -143,11 +155,18 @@ export class StripeProductService {
   }
 
   async updateServiceExtraRequirement(
+    existingRequirement: ServiceExtraRequirement | null,
     payload: ServiceExtraRequirement,
     tenantId: string
   ) {
     return await this.handleStripeTransaction(tenantId, async (stripe) => {
-      const { id, name, stripeProductId, stripePriceId } = payload;
+      const {
+        id,
+        name,
+        stripeProductId,
+        stripePriceId: oldPriceId,
+        price
+      } = payload;
 
       if (!stripeProductId) {
         this.logger.verbose(
@@ -158,6 +177,19 @@ export class StripeProductService {
       }
 
       try {
+        let stripePriceId = oldPriceId;
+
+        // if the unit price has changed, create a new default price
+        if (existingRequirement?.price?.toString() !== price?.toString()) {
+          stripePriceId = (
+            await stripe.prices.create({
+              product: stripeProductId,
+              unit_amount: (price?.toNumber() ?? 0) * 100,
+              currency: 'pln'
+            })
+          ).id;
+        }
+
         return await stripe.products.update(stripeProductId, {
           name: name,
           default_price: stripePriceId ?? undefined
