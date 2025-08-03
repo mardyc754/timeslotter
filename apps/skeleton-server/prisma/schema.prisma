@@ -227,7 +227,7 @@ model StripeServicePayment {
   service                       Service                       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
   priceId                       String?                       @db.VarChar(100) // Stripe price ID
   productId                     String?                       @db.VarChar(100) // Stripe product ID
-  price                         Decimal?                      @db.Money
+  unitPrice                     Decimal?                      @db.Money
   paymentId                     Int                           
   payment                       Payment                       @relation(fields: [paymentId], references: [id], onDelete: Cascade)
 }
@@ -238,7 +238,7 @@ model StripeServiceExtraRequirementPayment {
   serviceExtraRequirement       ServiceExtraRequirement       @relation(fields: [serviceExtraRequirementId], references: [id], onDelete: Cascade)
   priceId                       String?                       @db.VarChar(100) // Stripe price ID
   productId                     String?                       @db.VarChar(100) // Stripe product ID
-  price                         Decimal?                      @db.Money
+  unitPrice                     Decimal?                      @db.Money
   paymentId                     Int                           
   payment                       Payment                       @relation(fields: [paymentId], references: [id], onDelete: Cascade)
 }

@@ -8,8 +8,8 @@ import { PrismaService } from '@/common/prisma.service';
 import { ApiService } from '../api/api.service';
 
 @Injectable()
-export class StripeServiceConnectionService {
-  private logger = new Logger(StripeServiceConnectionService.name);
+export class StripeConnectionService {
+  private logger = new Logger(StripeConnectionService.name);
 
   constructor(
     private prisma: PrismaService,
@@ -18,7 +18,7 @@ export class StripeServiceConnectionService {
 
   async connectAllServicesToGatewayConfig(headers?: Record<string, string>) {
     const { data: services } = await this.apiService.put(
-      `stripe-service-connection/connect`,
+      `stripe-connection/connect`,
       undefined,
       headers
     );
@@ -29,7 +29,7 @@ export class StripeServiceConnectionService {
     headers?: Record<string, string>
   ) {
     const { data: services } = await this.apiService.put(
-      `stripe-service-connection/disconnect`,
+      `stripe-connection/disconnect`,
       undefined,
       headers
     );
@@ -45,7 +45,7 @@ export class StripeServiceConnectionService {
       async (tx) => {
         await this.apiService
           .put(
-            `stripe-service-connection`,
+            `stripe-connection`,
             {
               data: {
                 stripeSecretKey: data.stripeSecretKey

@@ -138,7 +138,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection')
+  @Put('stripe-connection')
   async updateServicesToGatewayConfig(
     @Headers('x-tenant-id') tenantId: string,
     @Body(new ZodValidationPipe(updateStripeServicesForNewGatewayConfigSchema))
@@ -150,7 +150,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection/connect')
+  @Put('stripe-connection/connect')
   async connectAllServicesToGatewayConfig(
     @Headers('x-tenant-id') tenantId: string
   ) {
@@ -159,7 +159,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection/disconnect')
+  @Put('stripe-connection/disconnect')
   async disconnectAllServicesFromGatewayConfig(
     @Headers('x-tenant-id') tenantId: string
   ) {
@@ -206,7 +206,6 @@ export class AdminController {
     @Body(new ZodValidationPipe(parsedCreateServiceExtraRequirementSchema))
     body: ParsedCreateServiceExtraRequirementData
   ) {
-    console.log('Creating service extra requirement', body);
     return await this.adminServiceExtraRequirementsService.createServiceExtraRequirement(
       body
     );

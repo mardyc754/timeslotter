@@ -3,11 +3,11 @@ import { Module } from '@nestjs/common';
 import { PrismaModule } from '@/common/prisma.module';
 
 import { ApiModule } from '../api/api.module';
-import { StripeServiceConnectionService } from './stripe-service-connection.service';
+import { StripeConnectionService } from './stripe-connection.service';
 
 @Module({
   imports: [PrismaModule, ApiModule],
-  providers: [StripeServiceConnectionService],
-  exports: [StripeServiceConnectionService]
+  providers: [StripeConnectionService],
+  exports: [StripeConnectionService]
 })
 export class StripeModule {}

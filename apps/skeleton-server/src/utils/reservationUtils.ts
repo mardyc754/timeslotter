@@ -111,18 +111,24 @@ export function prepareVisits(
         services,
         serviceExtraRequirements
       ).totalCost,
-      stripeServicePayments: services.map((service) => ({
-        serviceId: service.serviceId,
-        productId: service.stripeProductId,
-        priceId: service.unit?.stripePriceId ?? null
-      })),
-      stripeServiceExtraRequirementPayments: serviceExtraRequirements.map(
-        (serviceExtraRequirement) => ({
+      stripeServicePayments: services
+        .filter((service) => service.stripeProductId)
+        .map((service) => ({
+          serviceId: service.serviceId,
+          productId: service.stripeProductId,
+          priceId: service.unit?.stripePriceId ?? null,
+          unitPrice: service.unit?.price ?? null
+        })),
+      stripeServiceExtraRequirementPayments: serviceExtraRequirements
+        .filter(
+          (serviceExtraRequirement) => serviceExtraRequirement.stripeProductId
+        )
+        .map((serviceExtraRequirement) => ({
           serviceExtraRequirementId: serviceExtraRequirement.id,
           productId: serviceExtraRequirement.stripeProductId,
-          priceId: serviceExtraRequirement.stripePriceId
-        })
-      )
+          priceId: serviceExtraRequirement.stripePriceId,
+          unitPrice: serviceExtraRequirement.price ?? null
+        }))
     };
 
     return {

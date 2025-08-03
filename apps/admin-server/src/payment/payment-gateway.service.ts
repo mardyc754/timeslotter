@@ -1,4 +1,4 @@
-import { StripeServiceConnectionService } from '@/skeleton-components/stripe/stripe-service-connection.service';
+import { StripeConnectionService } from '@/skeleton-components/stripe/stripe-connection.service';
 import { Injectable } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
@@ -10,7 +10,7 @@ import { PrismaService } from '@/common/prisma.service';
 export class PaymentGatewayService {
   constructor(
     private prisma: PrismaService,
-    private stripeServiceConnectionService: StripeServiceConnectionService
+    private stripeConnectionService: StripeConnectionService
   ) {}
 
   public async getStripeGatewayConfig(id: Company['id']) {
@@ -51,7 +51,7 @@ export class PaymentGatewayService {
     });
 
     // connect all company services to the stripe gateway config
-    await this.stripeServiceConnectionService.connectAllServicesToGatewayConfig(
+    await this.stripeConnectionService.connectAllServicesToGatewayConfig(
       headers
     );
 
@@ -83,7 +83,7 @@ export class PaymentGatewayService {
         return gatewayConfig;
       }
 
-      return await this.stripeServiceConnectionService.updateServicesToGatewayConfig(
+      return await this.stripeConnectionService.updateServicesToGatewayConfig(
         id,
         data,
         headers
@@ -110,7 +110,7 @@ export class PaymentGatewayService {
     }
 
     // disconnect all company services from the stripe gateway config
-    await this.stripeServiceConnectionService.disconnectAllServicesFromGatewayConfig(
+    await this.stripeConnectionService.disconnectAllServicesFromGatewayConfig(
       headers
     );
 
