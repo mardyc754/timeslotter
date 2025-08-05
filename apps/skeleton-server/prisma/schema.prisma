@@ -119,9 +119,8 @@ model Service {
   reservations                  ReservationService[]
   primaryServices               Service[]                     @relation("PrimarySecondaryService")
   secondaryServices             Service[]                     @relation("PrimarySecondaryService")
-  stripeProductId               String?                       @db.VarChar(100) @unique
   serviceExtraRequirements      ServiceExtraRequirement[]    
-  stripeServicePayments         StripeServicePayment[]
+  servicePrices                 ServicePrice[]
 }
 
 model ServiceExtraRequirement {
@@ -129,10 +128,8 @@ model ServiceExtraRequirement {
   name                                          String                        @db.VarChar(100) @unique
   description                                   String?                       @db.VarChar(500)
   price                                         Decimal?                      @db.Money
-  stripeProductId                               String?                       @db.VarChar(100) @unique
-  stripePriceId                                 String?                       @db.VarChar(100) @unique
   services                                      Service[]
-  stripeServiceExtraRequirementPayments         StripeServiceExtraRequirementPayment[]
+  serviceExtraRequirementPrices                 ServiceExtraRequirementPrice[]
 }
 
 model Unit {
@@ -140,8 +137,7 @@ model Unit {
   shortName                     String                        @db.VarChar(40)
   fullName                      String                        @db.VarChar(60)
   price                         Decimal                       @db.Money
-  duration                      Int                            // duration of the service unit in minutes
-  stripePriceId                 String?                       @db.VarChar(100) @unique                      
+  duration                      Int                            // duration of the service unit in minutes                  
   service                       Service?                     
 }
 
@@ -217,28 +213,32 @@ model Payment {
   visit                                     Visit                         @relation(fields: [visitId], references: [id], onDelete: Cascade)
   visitId                                   Int                           @unique
   createdAt                                 DateTime                      @default(now())
-  stripeServicePayments                     StripeServicePayment[]         
-  stripeServiceExtraRequirementPayments     StripeServiceExtraRequirementPayment[]
+  servicePayments                           ServicePrice[]         
+  serviceExtraRequirementPayments           ServiceExtraRequirementPrice[]
 }
 
-model StripeServicePayment {
+model ServicePrice {
   id                            Int                           @id @default(autoincrement())
   serviceId                     Int                           
   service                       Service                       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
-  priceId                       String?                       @db.VarChar(100) // Stripe price ID
-  productId                     String?                       @db.VarChar(100) // Stripe product ID
-  unitPrice                     Decimal?                      @db.Money
-  paymentId                     Int                           
-  payment                       Payment                       @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  stripePriceId                 String?                       @db.VarChar(100) // Stripe price ID
+  stripeProductId               String?                       @db.VarChar(100) // Stripe product ID
+  unitPrice                     Decimal?                      @db.Money                         
+  payments                      Payment[]                     
+  version                       Int                           @default(1) // versioning for price changes
+  
+  @@unique([serviceId, version]) // Ensure unique version per service
 }
 
-model StripeServiceExtraRequirementPayment {
+model ServiceExtraRequirementPrice {
   id                            Int                           @id @default(autoincrement())
   serviceExtraRequirementId     Int                           
   serviceExtraRequirement       ServiceExtraRequirement       @relation(fields: [serviceExtraRequirementId], references: [id], onDelete: Cascade)
-  priceId                       String?                       @db.VarChar(100) // Stripe price ID
-  productId                     String?                       @db.VarChar(100) // Stripe product ID
-  unitPrice                     Decimal?                      @db.Money
-  paymentId                     Int                           
-  payment                       Payment                       @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  stripePriceId                 String?                       @db.VarChar(100) // Stripe price ID
+  stripeProductId               String?                       @db.VarChar(100) // Stripe product ID
+  unitPrice                     Decimal?                      @db.Money                 
+  payments                      Payment[]                     
+  version                       Int                           @default(1) // versioning for price changes
+
+  @@unique([serviceExtraRequirementId, version]) // Ensure unique version per requirement
 }

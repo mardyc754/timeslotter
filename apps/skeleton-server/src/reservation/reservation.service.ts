@@ -261,11 +261,15 @@ export class ReservationService {
             payment: {
               create: {
                 ...visit.payment,
-                stripeServicePayments: {
-                  create: visit.payment.stripeServicePayments
+                servicePayments: {
+                  connect: visit.payment.servicePayments
+                    .filter((id) => !!id)
+                    .map((id) => ({ id }))
                 },
-                stripeServiceExtraRequirementPayments: {
-                  create: visit.payment.stripeServiceExtraRequirementPayments
+                serviceExtraRequirementPayments: {
+                  connect: visit.payment.serviceExtraRequirementPayments
+                    .filter((id) => !!id)
+                    .map((id) => ({ id }))
                 }
               }
             },

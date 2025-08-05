@@ -117,7 +117,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
           serviceId: service.id,
           isMainServiceForReservation: service.isMainServiceForReservation,
           unit: service.unit,
-          stripeProductId: service.stripeProductId
+          defaultPriceId: service.defaultPriceId
         })),
       extraInfo
     });

@@ -6,6 +6,7 @@ import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schema
 import {
   employeeData,
   getSingleServiceData,
+  includeServiceExtraRequirements,
   serviceEmployees,
   serviceUnit,
   visitPartTimeframe
@@ -40,15 +41,16 @@ export class ServiceService {
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
+            servicePrices: true,
             employees: serviceEmployees,
-            serviceExtraRequirements: true
+            serviceExtraRequirements: includeServiceExtraRequirements
           }
         })
       : await this.prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
-            serviceExtraRequirements: true
+            serviceExtraRequirements: includeServiceExtraRequirements
           }
         });
     return services.map((service) => getResponseServiceData(service));

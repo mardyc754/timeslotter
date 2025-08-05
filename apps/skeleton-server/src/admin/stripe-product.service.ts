@@ -1,10 +1,22 @@
 import { StripeService } from '@/admin/stripe.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { PrismaClient, Service, ServiceExtraRequirement } from '@prisma/client';
+import {
+  PrismaClient,
+  ServiceExtraRequirement,
+  ServiceExtraRequirementPrice
+} from '@prisma/client';
 import stripeModule, { Stripe } from 'stripe';
 
-import { ServiceWithUnitAndExtraRequirements } from '@/utils/services';
+import { includeServiceExtraRequirements } from '@/common/prismaQuery';
+
+import {
+  ServiceWithUnitAndExtraRequirements,
+  getDefaultServiceExtraRequirementStripeData,
+  getDefaultServiceStripeData
+} from '@/utils/services';
+
+import { getNewPriceVersion } from './utils/stripeUtils';
 
 @Injectable()
 export class StripeProductService {
@@ -73,39 +85,52 @@ export class StripeProductService {
   }
 
   async updateServiceStripeProductId(
-    createdService: Service,
+    createdService: ServiceWithUnitAndExtraRequirements,
     createdServicePaymentInfo: Stripe.Product
   ) {
     return await this.prisma.service.update({
       where: { id: createdService.id },
       data: {
-        stripeProductId: createdServicePaymentInfo.id,
-        unit: {
-          update: {
+        servicePrices: {
+          create: {
             stripePriceId:
-              createdServicePaymentInfo.default_price?.toString() ?? null
+              createdServicePaymentInfo.default_price?.toString() ?? null,
+            stripeProductId: createdServicePaymentInfo.id,
+            unitPrice: createdService.unit?.price?.toString() ?? null,
+            version: getNewPriceVersion(createdService.servicePrices ?? []) // Increment the version for the new price
           }
         }
       },
-      // ...serviceWithUnit
       include: {
         unit: true,
-        serviceExtraRequirements: true
+        serviceExtraRequirements: includeServiceExtraRequirements,
+        servicePrices: true
       }
     });
   }
 
   async updateServiceExtraRequirementStripeProductId(
-    createdServiceExtraRequirement: ServiceExtraRequirement,
+    createdServiceExtraRequirement: ServiceExtraRequirement & {
+      serviceExtraRequirementPrices?: ServiceExtraRequirementPrice[];
+    },
     createdServicePaymentInfo: Stripe.Product
   ) {
     return await this.prisma.serviceExtraRequirement.update({
       where: { id: createdServiceExtraRequirement.id },
       data: {
-        stripeProductId: createdServicePaymentInfo.id,
-        stripePriceId:
-          createdServicePaymentInfo.default_price?.toString() ?? null
-      }
+        serviceExtraRequirementPrices: {
+          create: {
+            stripePriceId:
+              createdServicePaymentInfo.default_price?.toString() ?? null,
+            stripeProductId: createdServicePaymentInfo.id,
+            unitPrice: createdServiceExtraRequirement.price?.toString() ?? null,
+            version: getNewPriceVersion(
+              createdServiceExtraRequirement.serviceExtraRequirementPrices ?? []
+            ) // Increment the version for the new price
+          }
+        }
+      },
+      ...includeServiceExtraRequirements
     });
   }
 
@@ -118,7 +143,11 @@ export class StripeProductService {
     tenantId: string
   ) {
     return await this.handleStripeTransaction(tenantId, async (stripe) => {
-      const { id, name, stripeProductId, unit } = payload;
+      const { id, name, unit } = payload;
+
+      const stripeData = getDefaultServiceStripeData(existingService);
+
+      const { stripeProductId } = stripeData || {};
 
       if (!stripeProductId) {
         this.logger.verbose(
@@ -128,7 +157,7 @@ export class StripeProductService {
         return await this.createService(payload, tenantId);
       }
 
-      let stripePriceId = unit?.stripePriceId;
+      let stripePriceId = stripeData?.stripePriceId;
 
       // if the unit price has changed, create a new default price
       if (existingService.unit?.price.toString() !== unit?.price.toString()) {
@@ -155,18 +184,19 @@ export class StripeProductService {
   }
 
   async updateServiceExtraRequirement(
-    existingRequirement: ServiceExtraRequirement | null,
+    existingRequirement: ServiceExtraRequirement & {
+      serviceExtraRequirementPrices?: ServiceExtraRequirementPrice[];
+    },
     payload: ServiceExtraRequirement,
     tenantId: string
   ) {
     return await this.handleStripeTransaction(tenantId, async (stripe) => {
-      const {
-        id,
-        name,
-        stripeProductId,
-        stripePriceId: oldPriceId,
-        price
-      } = payload;
+      const { id, name, price } = payload;
+
+      const stripeData =
+        getDefaultServiceExtraRequirementStripeData(existingRequirement);
+
+      const { stripeProductId, stripePriceId: oldPriceId } = stripeData || {};
 
       if (!stripeProductId) {
         this.logger.verbose(

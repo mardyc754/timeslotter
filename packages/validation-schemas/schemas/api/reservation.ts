@@ -32,24 +32,24 @@ export type VisitPartWithEmployees = z.infer<
   typeof visitPartWithEmployeeSchema
 >;
 
-export const stripeServicePaymentSchema = z.object({
+export const servicePaymentSchema = z.object({
   id: z.number().int(),
-  priceId: z.string().nullable(),
-  productId: z.string().nullable(),
+  stripePriceId: z.string().nullable(),
+  stripeProductId: z.string().nullable(),
   serviceId: z.number().int(),
 });
 
-export type StripeServicePayment = z.infer<typeof stripeServicePaymentSchema>;
+export type StripeServicePayment = z.infer<typeof servicePaymentSchema>;
 
-export const stripeServiceExtraRequirementSchema = z.object({
+export const serviceExtraRequirementPaymentSchema = z.object({
   id: z.number().int(),
-  priceId: z.string().nullable(),
-  productId: z.string().nullable(),
+  stripePriceId: z.string().nullable(),
+  stripeProductId: z.string().nullable(),
   serviceExtraRequirementId: z.number().int(),
 });
 
 export type StripeServiceExtraRequirement = z.infer<
-  typeof stripeServiceExtraRequirementSchema
+  typeof serviceExtraRequirementPaymentSchema
 >;
 
 export const paymentSchema = z.object({
@@ -57,9 +57,9 @@ export const paymentSchema = z.object({
   visitId: z.number().int(),
   amount: decimalToFloat,
   status: z.nativeEnum(PaymentStatus),
-  stripeServicePayments: z.array(stripeServicePaymentSchema),
-  stripeServiceExtraRequirementPayments: z.array(
-    stripeServiceExtraRequirementSchema,
+  servicePayments: z.array(servicePaymentSchema),
+  serviceExtraRequirementPayments: z.array(
+    serviceExtraRequirementPaymentSchema,
   ),
 });
 

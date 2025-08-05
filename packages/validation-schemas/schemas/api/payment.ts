@@ -29,19 +29,19 @@ export const paymentSchema = z.object({
   visitId: z.number().int(),
   amount: z.number().min(0),
   status: z.enum(["NOT_PAID", "PAID"]),
-  stripeServicePayments: z.array(
+  servicePayments: z.array(
     z.object({
       id: z.number().int(),
-      priceId: z.string().nullable(),
-      productId: z.string().nullable(),
+      stripePriceId: z.string().nullable(),
+      stripeProductId: z.string().nullable(),
       serviceId: z.number().int(),
     }),
   ),
-  stripeServiceExtraRequirementPayments: z.array(
+  serviceExtraRequirementPayments: z.array(
     z.object({
       id: z.number().int(),
-      priceId: z.string().nullable(),
-      productId: z.string().nullable(),
+      stripePriceId: z.string().nullable(),
+      stripeProductId: z.string().nullable(),
       serviceExtraRequirementId: z.number().int(),
     }),
   ),
@@ -53,7 +53,6 @@ export const unitSchema = z.object({
   fullName: z.string().max(60),
   price: z.number().min(0),
   duration: z.number().max(480),
-  stripePriceId: z.string().nullish(),
 });
 
 export const orderedVisitPart = z.object({
@@ -71,7 +70,6 @@ export const orderedBasicService = z.object({
   unit: unitSchema.nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: z.number().int().min(0).nullish(),
-  stripeProductId: z.string().nullish(),
 });
 
 export const createdVisitPartSchema = z.object({

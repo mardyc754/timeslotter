@@ -4,6 +4,10 @@ import { REQUEST } from '@nestjs/core';
 import { PrismaClient, ServiceExtraRequirement } from '@prisma/client';
 import { type ParsedCreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
+import { includeServiceExtraRequirements } from '@/common/prismaQuery';
+
+import { simplifyServiceExtraRequirement } from '@/utils/services';
+
 import { StripeProductService } from './stripe-product.service';
 
 export type AllServicesQueryOptions = {
@@ -21,16 +25,19 @@ export class AdminServiceExtraRequirementsService {
 
   public async getAllServiceExtraRequirements() {
     const serviceExtraRequirements =
-      await this.prisma.serviceExtraRequirement.findMany();
+      await this.prisma.serviceExtraRequirement.findMany(
+        includeServiceExtraRequirements
+      );
 
-    return serviceExtraRequirements;
+    return serviceExtraRequirements.map(simplifyServiceExtraRequirement);
   }
 
   public async createServiceExtraRequirement(
     data: ParsedCreateServiceExtraRequirementData
   ) {
     let newRequirement = await this.prisma.serviceExtraRequirement.create({
-      data
+      data,
+      ...includeServiceExtraRequirements
     });
 
     if (!newRequirement.price) {
@@ -52,17 +59,22 @@ export class AdminServiceExtraRequirementsService {
         );
     }
 
-    return newRequirement;
+    return simplifyServiceExtraRequirement(newRequirement);
   }
 
   public async getServiceExtraRequirementById(
     id: ServiceExtraRequirement['id']
   ) {
     const requirement = await this.prisma.serviceExtraRequirement.findUnique({
-      where: { id }
+      where: { id },
+      ...includeServiceExtraRequirements
     });
 
-    return requirement;
+    if (!requirement) {
+      return null;
+    }
+
+    return simplifyServiceExtraRequirement(requirement);
   }
 
   public async changeServiceExtraRequirementData(
@@ -71,16 +83,22 @@ export class AdminServiceExtraRequirementsService {
   ) {
     const existingRequirement =
       await this.prisma.serviceExtraRequirement.findUnique({
-        where: { id }
+        where: { id },
+        ...includeServiceExtraRequirements
       });
+
+    if (!existingRequirement) {
+      return null;
+    }
 
     let updatedRequirement = await this.prisma.serviceExtraRequirement.update({
       where: { id },
-      data
+      data,
+      ...includeServiceExtraRequirements
     });
 
     if (!updatedRequirement.price && !existingRequirement?.price) {
-      return updatedRequirement;
+      return simplifyServiceExtraRequirement(updatedRequirement);
     }
 
     // update payment info for the created service if the payment gateway is configured
@@ -98,6 +116,6 @@ export class AdminServiceExtraRequirementsService {
           serviceExtraRequirementPaymentInfo
         );
     }
-    return updatedRequirement;
+    return simplifyServiceExtraRequirement(updatedRequirement);
   }
 }

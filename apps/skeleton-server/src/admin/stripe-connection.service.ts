@@ -10,10 +10,14 @@ import { PrismaClient } from '@prisma/client';
 import { UpdateStripeServicesForNewGatewayConfigData } from '@timeslotter/validation-schemas/api/payment';
 import stripeModule from 'stripe';
 
+import { includeServiceExtraRequirements } from '@/common/prismaQuery';
+
 import {
-  deactivateStripeProductAndPrices,
-  isPriceSetForProduct
-} from './utils/stripeUtils';
+  getDefaultServiceExtraRequirementStripeData,
+  getDefaultServiceStripeData
+} from '@/utils/services';
+
+import { deactivateStripeProductAndPrices } from './utils/stripeUtils';
 
 @Injectable()
 export class StripeConnectionService {
@@ -46,17 +50,15 @@ export class StripeConnectionService {
             select: {
               id: true,
               shortName: true,
-              price: true,
-              stripePriceId: true
+              price: true
             }
           },
-          stripeProductId: true,
-          stripeServicePayments: true
+          servicePrices: true
         }
       });
 
       for (const service of companyServices) {
-        const updatedService = await this.prisma.$transaction(async (tx) => {
+        await this.prisma.$transaction(async (tx) => {
           const stripeProduct = await stripe.products.create({
             name: service.name,
             unit_label: service.unit?.shortName,
@@ -66,86 +68,36 @@ export class StripeConnectionService {
             }
           });
 
-          return await tx.service.update({
-            where: { id: service.id },
+          const servicePrices = service.servicePrices.toSorted(
+            (a, b) => b.version - a.version
+          );
+
+          for (const servicePrice of servicePrices.slice(1)) {
+            const createdPrice = await stripe.prices.create({
+              product: stripeProduct.id,
+              unit_amount: servicePrice.unitPrice
+                ? servicePrice.unitPrice.toNumber() * 100
+                : undefined,
+              currency: 'pln'
+            });
+
+            await tx.servicePrice.update({
+              where: { id: servicePrice.id },
+              data: {
+                stripeProductId: stripeProduct.id,
+                stripePriceId: createdPrice.id ?? null
+              }
+            });
+          }
+
+          await tx.servicePrice.update({
+            where: { id: servicePrices[0]!.id },
             data: {
               stripeProductId: stripeProduct.id,
-              unit: service.unit
-                ? {
-                    update: {
-                      stripePriceId:
-                        stripeProduct.default_price?.toString() ?? null
-                    }
-                  }
-                : undefined
-            },
-            include: {
-              unit: true,
-              stripeServicePayments: true
+              stripePriceId: stripeProduct.default_price?.toString() ?? null
             }
           });
         });
-
-        for (const stripeServicePayment of service.stripeServicePayments) {
-          if (
-            stripeServicePayment.unitPrice?.toString() ===
-            service.unit?.price.toString()
-          ) {
-            await this.prisma.stripeServicePayment.upsert({
-              where: {
-                id: stripeServicePayment.id
-                // payment: {
-                //   status: PaymentStatus.NOT_PAID
-                // }
-              },
-              update: {
-                productId: updatedService.stripeProductId,
-                priceId: updatedService.unit?.stripePriceId ?? null
-              },
-              create: {
-                paymentId: stripeServicePayment.paymentId,
-                serviceId: updatedService.id,
-                productId: updatedService.stripeProductId,
-                priceId: updatedService.unit?.stripePriceId ?? null
-              }
-            });
-          } else if (
-            !(await isPriceSetForProduct(
-              stripe,
-              updatedService.stripeProductId!,
-              stripeServicePayment.unitPrice?.toNumber() ?? 0
-            ))
-          ) {
-            // create a new non-default price for the service
-            await this.prisma.$transaction(async (tx) => {
-              const stripePrice = await stripe.prices.create({
-                product: updatedService.stripeProductId!,
-                unit_amount:
-                  (stripeServicePayment.unitPrice?.toNumber() ?? 0) * 100,
-                currency: 'pln'
-              });
-
-              await tx.stripeServicePayment.upsert({
-                where: {
-                  id: stripeServicePayment.id
-                  // payment: {
-                  //   status: PaymentStatus.NOT_PAID
-                  // }
-                },
-                update: {
-                  productId: updatedService.stripeProductId,
-                  priceId: stripePrice.id
-                },
-                create: {
-                  paymentId: stripeServicePayment.paymentId,
-                  serviceId: updatedService.id,
-                  productId: updatedService.stripeProductId,
-                  priceId: stripePrice.id
-                }
-              });
-            });
-          }
-        }
       }
 
       // connect extra requirements with defined price
@@ -157,95 +109,56 @@ export class StripeConnectionService {
                 equals: null
               }
             }
+          },
+          include: {
+            serviceExtraRequirementPrices: true
           }
         });
 
       for (const serviceExtraRequirement of companyExtraRequirements) {
-        const updatedExtraRequirement = await this.prisma.$transaction(
-          async (tx) => {
-            const stripeProduct = await stripe.products.create({
-              name: serviceExtraRequirement.name,
-              default_price_data: {
-                currency: 'pln',
-                unit_amount:
-                  (serviceExtraRequirement?.price?.toNumber() ?? 0) * 100
-              }
+        await this.prisma.$transaction(async (tx) => {
+          const stripeProduct = await stripe.products.create({
+            name: serviceExtraRequirement.name,
+            default_price_data: {
+              currency: 'pln',
+              unit_amount:
+                (serviceExtraRequirement?.price?.toNumber() ?? 0) * 100
+            }
+          });
+
+          const servicePrices =
+            serviceExtraRequirement.serviceExtraRequirementPrices.toSorted(
+              (a, b) => b.version - a.version
+            );
+
+          for (const serviceExtraRequirementPrice of servicePrices.slice(1)) {
+            const createdPrice = await stripe.prices.create({
+              product: stripeProduct.id,
+              unit_amount: serviceExtraRequirementPrice.unitPrice
+                ? serviceExtraRequirementPrice.unitPrice.toNumber() * 100
+                : undefined,
+              currency: 'pln'
             });
 
-            return await tx.serviceExtraRequirement.update({
-              where: { id: serviceExtraRequirement.id },
+            await tx.serviceExtraRequirementPrice.update({
+              where: { id: serviceExtraRequirementPrice.id },
               data: {
                 stripeProductId: stripeProduct.id,
-                stripePriceId: stripeProduct.default_price?.toString() ?? null
-              },
-              include: {
-                stripeServiceExtraRequirementPayments: true
+                stripePriceId: createdPrice.id ?? null
               }
             });
           }
-        );
 
-        for (const stripeServiceExtraRequirementPayment of updatedExtraRequirement.stripeServiceExtraRequirementPayments) {
-          if (
-            stripeServiceExtraRequirementPayment.unitPrice?.toString() ===
-            updatedExtraRequirement.price?.toString()
-          ) {
-            await this.prisma.stripeServiceExtraRequirementPayment.upsert({
-              where: {
-                id: stripeServiceExtraRequirementPayment.id
-                // payment: {
-                //   status: PaymentStatus.NOT_PAID
-                // }
-              },
-              update: {
-                productId: updatedExtraRequirement.stripeProductId,
-                priceId: updatedExtraRequirement.stripePriceId
-              },
-              create: {
-                paymentId: stripeServiceExtraRequirementPayment.paymentId,
-                serviceExtraRequirementId: updatedExtraRequirement.id,
-                productId: updatedExtraRequirement.stripeProductId,
-                priceId: updatedExtraRequirement.stripePriceId
-              }
-            });
-          } else if (
-            !(await isPriceSetForProduct(
-              stripe,
-              updatedExtraRequirement.stripeProductId!,
-              stripeServiceExtraRequirementPayment.unitPrice?.toNumber() ?? 0
-            ))
-          ) {
-            // create a new price for the service extra requirement
-            await this.prisma.$transaction(async (tx) => {
-              const stripePrice = await stripe.prices.create({
-                product: updatedExtraRequirement.stripeProductId!,
-                unit_amount:
-                  (stripeServiceExtraRequirementPayment.unitPrice?.toNumber() ??
-                    0) * 100,
-                currency: 'pln'
-              });
-
-              await tx.stripeServiceExtraRequirementPayment.upsert({
-                where: {
-                  id: stripeServiceExtraRequirementPayment.id
-                  // payment: {
-                  //   status: PaymentStatus.NOT_PAID
-                  // }
-                },
-                update: {
-                  productId: updatedExtraRequirement.stripeProductId,
-                  priceId: stripePrice.id
-                },
-                create: {
-                  paymentId: stripeServiceExtraRequirementPayment.paymentId,
-                  serviceExtraRequirementId: updatedExtraRequirement.id,
-                  productId: updatedExtraRequirement.stripeProductId,
-                  priceId: stripePrice.id
-                }
-              });
-            });
-          }
-        }
+          await tx.serviceExtraRequirementPrice.update({
+            where: {
+              id: servicePrices[0]!.id
+            },
+            data: {
+              stripeProductId: stripeProduct.id,
+              stripePriceId: stripeProduct.default_price?.toString() ?? null
+            }
+          });
+        });
       }
     });
   }
@@ -256,93 +169,64 @@ export class StripeConnectionService {
         select: {
           id: true,
           name: true,
-          stripeProductId: true,
-          unit: {
-            select: {
-              id: true,
-              shortName: true,
-              stripePriceId: true
-            }
-          },
-          stripeServicePayments: true
+          unit: true,
+          servicePrices: true
         }
       });
 
       for (const service of companyServices ?? []) {
-        const updatedService = await this.prisma.$transaction(async (tx) => {
-          if (!service.stripeProductId) {
+        const { stripeProductId, stripePriceId } =
+          getDefaultServiceStripeData(service) ?? {};
+        await this.prisma.$transaction(async (tx) => {
+          if (!stripeProductId) {
             return;
           }
 
           try {
             await deactivateStripeProductAndPrices(
               stripe,
-              service.stripeProductId,
-              service.unit?.stripePriceId ?? null,
-              service.stripeServicePayments.map((sp) => sp.priceId)
+              stripeProductId,
+              stripePriceId ?? null,
+              service.servicePrices.map((sp) => sp.stripePriceId)
             );
           } catch (error) {
             this.logger.warn(
               `Error deactivating service ${service.id} in Stripe: ${error}`
             );
           }
-          return await tx.service.update({
-            where: { id: service.id },
+
+          await tx.servicePrice.updateMany({
+            where: { stripeProductId: stripeProductId },
             data: {
               stripeProductId: null,
-              unit: service.unit
-                ? {
-                    update: {
-                      stripePriceId: null
-                    }
-                  }
-                : undefined
-            },
-            include: {
-              stripeServicePayments: true
+              stripePriceId: null
             }
           });
         });
 
-        for (const stripeServicePayment of updatedService?.stripeServicePayments ??
-          []) {
-          await this.prisma.stripeServicePayment.update({
-            where: {
-              id: stripeServicePayment.id
-            },
-            data: {
-              productId: null,
-              priceId: null
-            }
+        // disconnect extra requirements with defined stripe product id
+        const companyExtraRequirements =
+          await this.prisma.serviceExtraRequirement.findMany({
+            ...includeServiceExtraRequirements
           });
-        }
-      }
 
-      // disconnect extra requirements with defined stripe product id
-      const companyExtraRequirements =
-        await this.prisma.serviceExtraRequirement.findMany({
-          where: {
-            NOT: {
-              stripeProductId: {
-                equals: null
-              }
-            }
-          },
-          include: {
-            stripeServiceExtraRequirementPayments: true
-          }
-        });
+        for (const serviceExtraRequirement of companyExtraRequirements) {
+          const { stripeProductId, stripePriceId } =
+            getDefaultServiceExtraRequirementStripeData(
+              serviceExtraRequirement
+            ) ?? {};
 
-      for (const serviceExtraRequirement of companyExtraRequirements) {
-        const updatedExtraRequirement = await this.prisma.$transaction(
-          async (tx) => {
+          await this.prisma.$transaction(async (tx) => {
             try {
+              if (!stripeProductId) {
+                return;
+              }
               await deactivateStripeProductAndPrices(
                 stripe,
-                serviceExtraRequirement.stripeProductId!,
-                serviceExtraRequirement.stripePriceId ?? null,
-                serviceExtraRequirement.stripeServiceExtraRequirementPayments.map(
-                  (sp) => sp.priceId
+                stripeProductId,
+                stripePriceId ?? null,
+                serviceExtraRequirement.serviceExtraRequirementPrices.map(
+                  (sp) => sp.stripePriceId
                 )
               );
             } catch (error) {
@@ -351,32 +235,13 @@ export class StripeConnectionService {
               );
             }
 
-            return await tx.serviceExtraRequirement.update({
-              where: { id: serviceExtraRequirement.id },
+            await tx.serviceExtraRequirementPrice.updateMany({
+              where: { stripeProductId: stripeProductId },
               data: {
                 stripeProductId: null,
                 stripePriceId: null
-              },
-              include: {
-                stripeServiceExtraRequirementPayments: true
               }
             });
-          }
-        );
-
-        for (const stripeServiceExtraRequirementPayment of updatedExtraRequirement?.stripeServiceExtraRequirementPayments ??
-          []) {
-          await this.prisma.stripeServiceExtraRequirementPayment.update({
-            where: {
-              id: stripeServiceExtraRequirementPayment.id
-              // payment: {
-              //   status: PaymentStatus.NOT_PAID
-              // }
-            },
-            data: {
-              productId: null,
-              priceId: null
-            }
           });
         }
       }
@@ -406,29 +271,30 @@ export class StripeConnectionService {
       select: {
         id: true,
         name: true,
-        stripeProductId: true,
         unit: {
           select: {
             id: true,
             shortName: true,
-            stripePriceId: true,
             price: true
           }
         },
-        stripeServicePayments: true
+        servicePrices: true
       }
     });
 
     for (const service of companyServices ?? []) {
-      if (!service.stripeProductId) {
+      const { stripeProductId, stripePriceId } =
+        getDefaultServiceStripeData(service) ?? {};
+
+      if (!stripeProductId) {
         continue;
       }
 
       await deactivateStripeProductAndPrices(
         oldStripe,
-        service.stripeProductId,
-        service.unit?.stripePriceId ?? null,
-        service.stripeServicePayments.map((sp) => sp.priceId)
+        stripeProductId,
+        stripePriceId ?? null,
+        service.servicePrices.map((sp) => sp.stripePriceId)
       );
 
       const stripeProduct = await newStripe.products.create({
@@ -440,102 +306,56 @@ export class StripeConnectionService {
         }
       });
 
-      await this.prisma.service.update({
-        where: { id: service.id },
-        data: {
-          stripeProductId: stripeProduct.id,
-          unit: service.unit
-            ? {
-                update: {
-                  stripePriceId: stripeProduct.default_price?.toString() ?? null
-                }
-              }
-            : undefined
-        }
-      });
+      const servicePrices = service.servicePrices.toSorted(
+        (a, b) => b.version - a.version
+      );
 
-      const stripeServicePayments =
-        await this.prisma.stripeServicePayment.findMany({
-          where: {
-            serviceId: service.id
-            // payment: {
-            //   status: PaymentStatus.NOT_PAID
-            // }
-          }
+      for (const servicePrice of servicePrices.slice(1)) {
+        const createdPrice = await newStripe.prices.create({
+          product: stripeProduct.id,
+          unit_amount: servicePrice.unitPrice
+            ? servicePrice.unitPrice.toNumber() * 100
+            : undefined,
+          currency: 'pln'
         });
 
-      for (const stripeServicePayment of stripeServicePayments) {
-        if (
-          stripeServicePayment.unitPrice?.toString() ===
-          service.unit?.price.toString()
-        ) {
-          await this.prisma.stripeServicePayment.update({
-            where: {
-              id: stripeServicePayment.id
-              // payment: {
-              //   status: PaymentStatus.NOT_PAID
-              // }
-            },
-            data: {
-              productId: stripeProduct.id,
-              priceId: service.unit?.stripePriceId ?? null
-            }
-          });
-        } else if (
-          !(await isPriceSetForProduct(
-            newStripe,
-            stripeProduct.id,
-            stripeServicePayment.unitPrice?.toNumber() ?? 0
-          ))
-        ) {
-          await this.prisma.$transaction(async (tx) => {
-            // create a new price for the service
-            const stripePrice = await newStripe.prices.create({
-              product: stripeProduct.id,
-              unit_amount:
-                (stripeServicePayment.unitPrice?.toNumber() ?? 0) * 100,
-              currency: 'pln'
-            });
-
-            await tx.stripeServicePayment.update({
-              where: {
-                id: stripeServicePayment.id
-                // payment: {
-                //   status: PaymentStatus.NOT_PAID
-                // }
-              },
-              data: {
-                productId: stripeProduct.id,
-                priceId: stripePrice.id
-              }
-            });
-          });
-        }
+        await this.prisma.servicePrice.update({
+          where: { id: servicePrice.id },
+          data: {
+            stripeProductId: stripeProduct.id,
+            stripePriceId: createdPrice.id ?? null
+          }
+        });
       }
+
+      await this.prisma.servicePrice.update({
+        where: { id: servicePrices[0]!.id },
+        data: {
+          stripeProductId: stripeProduct.id,
+          stripePriceId: stripeProduct.default_price?.toString() ?? null
+        }
+      });
     }
 
     // update extra requirements with defined stripe product id
     const companyServiceExtraRequirements =
       await this.prisma.serviceExtraRequirement.findMany({
-        where: {
-          NOT: {
-            stripeProductId: {
-              equals: null
-            }
-          }
-        },
         include: {
-          stripeServiceExtraRequirementPayments: true
+          serviceExtraRequirementPrices: true
         }
       });
 
     for (const serviceExtraRequirement of companyServiceExtraRequirements) {
+      const { stripeProductId, stripePriceId } =
+        getDefaultServiceExtraRequirementStripeData(serviceExtraRequirement) ??
+        {};
+
       await deactivateStripeProductAndPrices(
         oldStripe,
-        serviceExtraRequirement.stripeProductId!,
-        serviceExtraRequirement.stripePriceId ?? null,
-        serviceExtraRequirement.stripeServiceExtraRequirementPayments.map(
-          (sp) => sp.priceId
+        stripeProductId!,
+        stripePriceId ?? null,
+        serviceExtraRequirement.serviceExtraRequirementPrices.map(
+          (sp) => sp.stripePriceId
         )
       );
 
@@ -547,73 +367,38 @@ export class StripeConnectionService {
         }
       });
 
-      await this.prisma.serviceExtraRequirement.update({
-        where: { id: serviceExtraRequirement.id },
+      const servicePrices =
+        serviceExtraRequirement.serviceExtraRequirementPrices.toSorted(
+          (a, b) => b.version - a.version
+        );
+
+      for (const serviceExtraRequirementPrice of servicePrices.slice(1)) {
+        const createdPrice = await newStripe.prices.create({
+          product: stripeProduct.id,
+          unit_amount: serviceExtraRequirementPrice.unitPrice
+            ? serviceExtraRequirementPrice.unitPrice.toNumber() * 100
+            : undefined,
+          currency: 'pln'
+        });
+
+        await this.prisma.serviceExtraRequirementPrice.update({
+          where: { id: serviceExtraRequirementPrice.id },
+          data: {
+            stripeProductId: stripeProduct.id,
+            stripePriceId: createdPrice.id ?? null
+          }
+        });
+      }
+
+      await this.prisma.serviceExtraRequirementPrice.update({
+        where: {
+          id: servicePrices[0]!.id
+        },
         data: {
           stripeProductId: stripeProduct.id,
           stripePriceId: stripeProduct.default_price?.toString() ?? null
         }
       });
-
-      const stripeServiceExtraRequirementPayments =
-        await this.prisma.stripeServiceExtraRequirementPayment.findMany({
-          where: {
-            serviceExtraRequirementId: serviceExtraRequirement.id
-            // payment: {
-            //   status: PaymentStatus.NOT_PAID
-            // }
-          }
-        });
-
-      for (const stripeServiceExtraRequirementPayment of stripeServiceExtraRequirementPayments) {
-        if (
-          stripeServiceExtraRequirementPayment.unitPrice?.toString() ===
-          serviceExtraRequirement.price?.toString()
-        ) {
-          await this.prisma.stripeServiceExtraRequirementPayment.update({
-            where: {
-              id: stripeServiceExtraRequirementPayment.id
-              // payment: {
-              //   status: PaymentStatus.NOT_PAID
-              // }
-            },
-            data: {
-              productId: stripeProduct.id,
-              priceId: serviceExtraRequirement.stripePriceId
-            }
-          });
-        } else if (
-          !(await isPriceSetForProduct(
-            newStripe,
-            stripeProduct.id,
-            stripeServiceExtraRequirementPayment.unitPrice?.toNumber() ?? 0
-          ))
-        ) {
-          await this.prisma.$transaction(async (tx) => {
-            // create a new price for the service extra requirement
-            const stripePrice = await newStripe.prices.create({
-              product: stripeProduct.id,
-              unit_amount:
-                (stripeServiceExtraRequirementPayment.unitPrice?.toNumber() ??
-                  0) * 100,
-              currency: 'pln'
-            });
-
-            await tx.stripeServiceExtraRequirementPayment.update({
-              where: {
-                id: stripeServiceExtraRequirementPayment.id
-                // payment: {
-                //   status: PaymentStatus.NOT_PAID
-                // }
-              },
-              data: {
-                productId: stripeProduct.id,
-                priceId: stripePrice.id
-              }
-            });
-          });
-        }
-      }
     }
   }
 }

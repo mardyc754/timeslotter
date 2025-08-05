@@ -7,10 +7,14 @@ import type {
 } from '@prisma/client';
 import { omit } from 'lodash';
 
+import { getDefaultServicePriceId } from './services';
 import type { EmployeeNested } from './timeslotUtils';
 
 type ReservationServiceNested = ReservationService & {
-  service: Service & { unit: Unit | null };
+  service: Service & {
+    unit: Unit | null;
+    servicePrices?: { id: number; version: number }[];
+  };
 };
 
 type VisitQueryResult = Visit & {
@@ -35,7 +39,8 @@ export function flattenNestedReservationServices(
 ) {
   return services.map((service) => ({
     ...omit(service, 'serviceId', 'service'),
-    ...service.service
+    ...omit(service.service, 'servicePrices'),
+    defaultPriceId: getDefaultServicePriceId(service.service)
   }));
 }
 

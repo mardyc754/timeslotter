@@ -14,6 +14,14 @@ export const serviceWithUnit = Prisma.validator<Prisma.ServiceDefaultArgs>()({
   include: serviceUnit
 });
 
+export const serviceWithUnitAndPrice =
+  Prisma.validator<Prisma.ServiceDefaultArgs>()({
+    include: {
+      unit: true,
+      servicePrices: true
+    }
+  });
+
 export const selectEmployee = Prisma.validator<Prisma.EmployeeDefaultArgs>()({
   select: prismaExclude('Employee', ['password'])
 });
@@ -60,10 +68,15 @@ export const getSingleServiceData = (id: Service['id']) => {
     where: { id },
     include: {
       ...serviceUnit,
-      primaryServices: serviceWithUnit,
-      secondaryServices: serviceWithUnit,
+      servicePrices: true,
+      primaryServices: serviceWithUnitAndPrice,
+      secondaryServices: serviceWithUnitAndPrice,
       frequencies: { select: { name: true, value: true } },
-      serviceExtraRequirements: true
+      serviceExtraRequirements: {
+        include: {
+          serviceExtraRequirementPrices: true
+        }
+      }
     }
   });
 };
@@ -94,7 +107,12 @@ export const visitPartWithEmployeeAndService = Prisma.validator<
 export const serviceInclude =
   Prisma.validator<Prisma.ReservationServiceDefaultArgs>()({
     include: {
-      service: serviceWithUnit
+      service: {
+        include: {
+          unit: true,
+          servicePrices: true
+        }
+      }
     }
   });
 
@@ -114,8 +132,8 @@ export const fullReservationDataInclude =
 export const includeFullPaymentData =
   Prisma.validator<Prisma.PaymentDefaultArgs>()({
     include: {
-      stripeServicePayments: true,
-      stripeServiceExtraRequirementPayments: true
+      servicePayments: true,
+      serviceExtraRequirementPayments: true
     }
   });
 
@@ -253,5 +271,12 @@ export const visitWithVisitPartWithEmployeeAndService =
       },
       visitExtraRequirements: true,
       payment: includeFullPaymentData
+    }
+  });
+
+export const includeServiceExtraRequirements =
+  Prisma.validator<Prisma.ServiceExtraRequirementDefaultArgs>()({
+    include: {
+      serviceExtraRequirementPrices: true
     }
   });

@@ -5,7 +5,7 @@ import type {
   VisitWithEmployees
 } from '@timeslotter/validation-schemas/api/reservation';
 import type {
-  BasicServiceData,
+  BasicServiceWithDefaultPrice,
   OrderedService,
   OrderedVisitPart,
   Service,
@@ -34,7 +34,7 @@ import {
  * @returns created or updated service with assigned employees
  */
 export const createOrUpdateOrderedService = (
-  service: BasicServiceData,
+  service: BasicServiceWithDefaultPrice,
   orderedServices: (OrderedService | undefined)[],
   isMainServiceForReservation: boolean,
   numberOfUnits: number,

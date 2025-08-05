@@ -12,6 +12,7 @@ import {
 import {
   employeeData,
   getSingleServiceData,
+  includeServiceExtraRequirements,
   serviceEmployees,
   serviceUnit,
   visitPartTimeframe
@@ -23,6 +24,8 @@ import {
   getEmployeesBusyHoursData,
   timeslotsIntersection
 } from '@/utils/timeslotUtils';
+
+import { getNewPriceVersion } from './utils/stripeUtils';
 
 export type AllServicesQueryOptions = {
   primaryOnly: boolean;
@@ -51,14 +54,14 @@ export class AdminServiceService {
           include: {
             ...serviceUnit,
             employees: serviceEmployees,
-            serviceExtraRequirements: true
+            serviceExtraRequirements: includeServiceExtraRequirements
           }
         })
       : await this.prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
-            serviceExtraRequirements: true
+            serviceExtraRequirements: includeServiceExtraRequirements
           }
         });
 
@@ -96,11 +99,20 @@ export class AdminServiceService {
           },
           serviceExtraRequirements: {
             connect: data.serviceExtraRequirements?.map((id) => ({ id })) ?? []
+          },
+          servicePrices: {
+            create: {
+              stripePriceId: null,
+              stripeProductId: null,
+              unitPrice: unit?.price ? unit.price.toString() : null,
+              version: 1
+            }
           }
         },
         include: {
           ...serviceUnit,
-          serviceExtraRequirements: true
+          serviceExtraRequirements: includeServiceExtraRequirements,
+          servicePrices: true
         }
       });
     });
@@ -134,7 +146,8 @@ export class AdminServiceService {
         ...serviceUnit,
         frequencies: true,
         secondaryServices: true,
-        serviceExtraRequirements: true
+        serviceExtraRequirements: includeServiceExtraRequirements,
+        servicePrices: true
       }
     });
 
@@ -177,6 +190,9 @@ export class AdminServiceService {
         ({ id }) => !data.serviceExtraRequirements?.includes(id)
       );
 
+    const servicePrices = existingService.servicePrices ?? [];
+    servicePrices.sort((a, b) => b.version - a.version);
+
     let service = await this.prisma.service.update({
       where: { id },
       data: {
@@ -200,11 +216,27 @@ export class AdminServiceService {
           disconnect: serviceExtraRequirementsToDisconnect.map(({ id }) => ({
             id
           }))
+        },
+        servicePrices: {
+          create:
+            existingService.unit?.price !== data.unit?.price
+              ? {
+                  stripePriceId: servicePrices[0]?.stripePriceId ?? null,
+                  stripeProductId: servicePrices[0]?.stripeProductId ?? null,
+                  unitPrice: data.unit?.price
+                    ? data.unit.price.toString()
+                    : null,
+                  version: getNewPriceVersion(
+                    existingService.servicePrices ?? []
+                  ) // Increment the version for the new price
+                }
+              : undefined
         }
       },
       include: {
         ...serviceUnit,
-        serviceExtraRequirements: true
+        serviceExtraRequirements: includeServiceExtraRequirements,
+        servicePrices: true
       }
     });
 
@@ -215,7 +247,10 @@ export class AdminServiceService {
       this.req.tenantId
     );
 
-    if (servicePaymentInfo) {
+    if (
+      servicePaymentInfo &&
+      servicePaymentInfo?.default_price !== servicePrices[0]?.stripePriceId
+    ) {
       service = await this.stripeProductService.updateServiceStripeProductId(
         service,
         servicePaymentInfo

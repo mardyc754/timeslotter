@@ -3,6 +3,7 @@ import { type StateCreator } from 'zustand';
 
 import type {
   BasicServiceData,
+  BasicServiceWithDefaultPrice,
   OrderedService,
   Service,
   ServiceExtraRequirement
@@ -70,7 +71,7 @@ export interface ServiceDetailsSlice extends ServiceDetailsSliceData {
   onChangeServiceNumberOfUnits: (
     numberOfUnits: number,
     isMainService: boolean,
-    serviceData: BasicServiceData,
+    serviceData: BasicServiceWithDefaultPrice,
     positionOnList: number
   ) => void;
   // onChangeDetergentsCost: (detergentsCost: number) => void;

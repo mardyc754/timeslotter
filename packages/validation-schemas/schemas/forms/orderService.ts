@@ -157,6 +157,7 @@ export const visitCreationDataSchema = z.object({
 });
 
 export const orderedServiceSchema = basicService.extend({
+  defaultPriceId: z.number().int().nullable(),
   isMainServiceForReservation: z.boolean(),
   numberOfUnits: z.number().int().max(500).min(1),
 });
@@ -178,12 +179,11 @@ export const reservationCreationSchema = z
     address: address.omit({ id: true }).or(z.number().int()),
     contactDetails: contactDetails,
     serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
-    // detergentsCost: z.number().min(0).optional(),
-
     services: z
       .array(
         orderedServiceSchema
           .pick({
+            defaultPriceId: true,
             id: true,
             isMainServiceForReservation: true,
             unit: true,
@@ -216,8 +216,8 @@ const FrequencySchema = z.nativeEnum(Frequency);
 
 export const reservationServiceSchema = z
   .object({
+    defaultPriceId: z.number().int().nullable(),
     serviceId: z.number().int(),
-    stripeProductId: z.string().nullable(),
     isMainServiceForReservation: z.boolean(),
     unit: unitSchema.nullish(),
   })

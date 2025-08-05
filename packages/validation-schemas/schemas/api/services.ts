@@ -14,13 +14,15 @@ export const basicService = z.object({
       fullName: z.string().max(60),
       price: z.string().transform((val) => parseFloat(val.replace(",", "."))),
       duration: z.number().max(480),
-      stripePriceId: z.string().nullable(),
     })
     .nullish(),
   minNumberOfUnitsIfPrimary: z.number().int().min(0).nullish(),
   minCostIfPrimary: decimalToFloat.nullish(),
-  stripeProductId: z.string().nullable(),
   isPrimary: z.boolean(),
+});
+
+export const basicServiceWithDefaultPrice = basicService.extend({
+  defaultPriceId: z.number().int().nullable(),
 });
 
 export const primaryBasicService = basicService.extend({
@@ -36,17 +38,17 @@ export const serviceExtraRequirementSchema = z.object({
   name: z.string().max(100),
   description: z.string().max(500).nullable(),
   price: decimalToFloat.nullable(),
-  stripePriceId: z.string().nullable(),
-  stripeProductId: z.string().nullable(),
+  defaultPriceId: z.number().int().nullable(),
 });
 
 export const service = basicService.extend({
+  defaultPriceId: z.number().int().nullable(),
   frequencies: z
     .array(z.object({ value: z.nativeEnum(Frequency), name: z.string() }))
     .optional(),
   isPrimary: z.boolean(),
-  secondaryServices: z.array(basicService).optional(),
-  primaryServices: z.array(basicService).optional(),
+  secondaryServices: z.array(basicServiceWithDefaultPrice).optional(),
+  primaryServices: z.array(basicServiceWithDefaultPrice).optional(),
   serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
 });
 
@@ -67,6 +69,7 @@ export const orderedVisitPart = z.object({
 
 // TODO: divide into main service and extra service
 export const orderedServiceSchema = basicService.extend({
+  defaultPriceId: z.number().int().nullable(),
   isMainServiceForReservation: z.boolean(),
   visitParts: z.array(orderedVisitPart),
 });
@@ -109,4 +112,8 @@ export type ServiceWithBusyHours = z.infer<typeof serviceWithBusyHours>;
 
 export type ServiceExtraRequirement = z.infer<
   typeof serviceExtraRequirementSchema
+>;
+
+export type BasicServiceWithDefaultPrice = z.infer<
+  typeof basicServiceWithDefaultPrice
 >;

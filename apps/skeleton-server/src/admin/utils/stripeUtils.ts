@@ -41,3 +41,7 @@ export async function deactivateStripeProductAndPrices(
     });
   }
 }
+
+export function getNewPriceVersion(servicePrices: { version?: number }[]) {
+  return Math.max(0, ...servicePrices.map((sp) => sp.version ?? 0)) + 1;
+}

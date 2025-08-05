@@ -1,4 +1,5 @@
 import {
+  PrimaryService,
   type Service,
   primaryServices,
   service,
@@ -27,7 +28,7 @@ export const getAllServices = (options?: AllServicesQueryOptions) => {
     path: `/services`,
     method: RequestMethod.GET,
     successSchema: primaryOnly
-      ? (primaryServices as ZodType<Service['primaryServices']>)
+      ? (primaryServices as unknown as ZodType<PrimaryService[]>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
     params: options

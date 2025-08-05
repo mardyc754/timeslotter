@@ -94,40 +94,42 @@ export class PaymentService {
     const lineItems: Array<Stripe.Checkout.SessionCreateParams.LineItem> = [];
 
     const payment = visits[0]!.payment;
-    const stripeServicePayments = payment.stripeServicePayments;
-    const stripeServiceExtraRequirementPayments =
-      payment.stripeServiceExtraRequirementPayments;
+    const servicePayments = payment.servicePayments;
+    const serviceExtraRequirementPayments =
+      payment.serviceExtraRequirementPayments;
 
+    // create line items for each service based on the quantity for a given service
+    // in visit parts
     for (const part of visits[0]!.visitParts) {
       const serviceId = part.serviceId;
 
-      const stripeServicePayment = stripeServicePayments.find(
+      const servicePayment = servicePayments.find(
         (payment) => payment.serviceId === serviceId
       );
 
-      if (!stripeServicePayment?.priceId) {
+      if (!servicePayment?.stripePriceId) {
         continue; // skip if no priceId
       }
 
       const lineItem = lineItems.find(
-        (item) => item.price === stripeServicePayment?.priceId
+        (item) => item.price === servicePayment?.stripePriceId
       );
 
       if (lineItem) {
         lineItem.quantity! += part.numberOfUnits;
       } else {
         lineItems.push({
-          price: stripeServicePayment?.priceId,
+          price: servicePayment?.stripePriceId,
           quantity: part.numberOfUnits
         });
       }
     }
 
     lineItems.push(
-      ...stripeServiceExtraRequirementPayments
-        .filter((payment) => payment.priceId)
+      ...serviceExtraRequirementPayments
+        .filter((payment) => payment.stripePriceId)
         .map((payment) => ({
-          price: payment.priceId!,
+          price: payment.stripePriceId!,
           quantity: 1 // each extra requirement is added once per visit
         }))
     );

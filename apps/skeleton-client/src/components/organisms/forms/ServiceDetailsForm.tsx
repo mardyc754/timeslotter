@@ -2,9 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
+import type { SetNonNullable } from 'type-fest';
 import { useShallow } from 'zustand/react/shallow';
 
-import { type Service } from '@timeslotter/validation-schemas/api/services';
+import {
+  type BasicServiceWithDefaultPrice,
+  type Service
+} from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -27,12 +31,7 @@ interface ServiceDetailsFormProps {
 }
 
 export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
-  const {
-    unit,
-    id,
-    serviceExtraRequirements
-    // detergentsCost
-  } = data;
+  const { unit, id, serviceExtraRequirements } = data;
   const { onChangeStep, returnToHomePage } = useOrderServiceFormNavigation();
 
   const [period, setPeriod] = useState<string | undefined>(undefined);
@@ -50,7 +49,6 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
   });
 
   const {
-    // onChangeDetergentsCost,
     onChangeServiceNumberOfUnits,
     onChangeFrequency,
     onChangeStartDate,
@@ -125,7 +123,11 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
       title="Select services"
       defaultValues={methods.watch('extraServices')}
       name="extraServices"
-      data={secondaryServicesWithUnit}
+      data={
+        secondaryServicesWithUnit.filter(
+          (service) => service.unit !== null
+        ) as SetNonNullable<BasicServiceWithDefaultPrice, 'unit'>[]
+      }
       onChangeNumberOfUnits={onChangeServiceNumberOfUnits}
     />
   ) : null;
@@ -192,7 +194,11 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
               title="Extra services"
               defaultValues={methods.watch('extraServices')}
               name="extraServices"
-              data={secondaryServicesWithUnit}
+              data={
+                secondaryServicesWithUnit.filter(
+                  (service) => service.unit !== null
+                ) as SetNonNullable<BasicServiceWithDefaultPrice, 'unit'>[]
+              }
               onChangeNumberOfUnits={onChangeServiceNumberOfUnits}
               serviceAvailabilityGetter={getAvailableEmployeesForService}
             />
