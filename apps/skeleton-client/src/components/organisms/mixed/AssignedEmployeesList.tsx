@@ -15,6 +15,8 @@ import { getVisitEmployeesWithStatuses } from '@/utils/visitUtils';
 
 import type { ReservationStatus } from '@/types/enums';
 
+import { EmployeeDetailsDialog } from '../dialogs/EmployeeDetailsDialog';
+
 type AssignedEmployeesListProps = {
   data: VisitWithEmployees;
 };
@@ -30,15 +32,12 @@ type AssignedEmployeePopoverProps = {
 
 export const EmployeeDetails = ({ data, children }: EmployeeDetailsProps) => {
   return (
-    <div className="flex">
+    <div className="flex items-center justify-between">
       <div
-        className="grid flex-1 text-left text-sm leading-tight"
+        className="flex items-center gap-2 text-sm"
         key={`AssignedEmployee-${convertToCamelCase(data.firstName)}-${data.id}`}
       >
-        <span className="truncate font-semibold">
-          {data.firstName} {data.lastName}
-        </span>
-        <span className="truncate text-xs">{data.email}</span>
+        <EmployeeDetailsDialog employeeData={data} />
         {children}
       </div>
       <EmployeeConfirmationIndicator status={data.status} />

@@ -1,5 +1,6 @@
 import type { DialogProps } from '@radix-ui/react-dialog';
 import clsx from 'clsx';
+import React from 'react';
 
 import { Button, type ButtonProps } from '@/components/atoms/buttons/Button';
 // import { Button } from '@/components/shadcn/ui/button';
@@ -13,7 +14,7 @@ import {
 } from '@/components/shadcn/ui/dialog';
 
 export interface DialogTriggerButtonProps extends ButtonProps {
-  buttonLabel: string;
+  buttonLabel: React.ReactNode;
   className?: string;
   dialogTitle?: string;
   dialogDescription?: string;

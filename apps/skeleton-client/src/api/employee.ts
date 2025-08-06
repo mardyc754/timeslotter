@@ -2,6 +2,10 @@ import type { RequireAtLeastOne, Stringified } from 'type-fest';
 import type { ZodType } from 'zod';
 
 import {
+  type EmployeeWithServicesAndRating,
+  employeeWithServicesAndRatingSchema
+} from '@timeslotter/validation-schemas/api/employee';
+import {
   type EmployeeReservation,
   type VisitPartWithServiceAndReservation,
   employeeReservationsSchema,
@@ -22,6 +26,16 @@ type EmployeeReservationQueryOptions = {
 export type AllEmployeesQueryOptions = RequireAtLeastOne<{
   includeVisits: boolean;
 }>;
+
+export const getEmployeeData = (employeeId: number) => {
+  return {
+    path: `/employees/${employeeId}?includeServices=true&includeRating=true`,
+    method: RequestMethod.GET,
+    successSchema:
+      employeeWithServicesAndRatingSchema as unknown as ZodType<EmployeeWithServicesAndRating>,
+    errorSchema: basicError
+  };
+};
 
 export const getEmployeeVisits = (employeeId: number) => {
   return {

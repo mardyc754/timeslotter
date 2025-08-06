@@ -118,7 +118,10 @@ export class EmployeeService {
     );
   }
 
-  public async getEmployeeWithServices(employeeId: Employee['id']) {
+  public async getEmployeeWithServices(
+    employeeId: Employee['id'],
+    includeRatings: boolean = false
+  ) {
     const employeeWithServices = await this.prisma.employee.findUnique({
       where: { id: employeeId },
       select: {
@@ -127,9 +130,23 @@ export class EmployeeService {
       }
     });
 
+    const employeeRating = includeRatings
+      ? await this.prisma.employeeRating.aggregate({
+          where: { employeeId },
+          _avg: { rating: true },
+          _count: { rating: true }
+        })
+      : null;
+
     return {
       ...omit(employeeWithServices, 'services'),
-      services: employeeWithServices?.services
+      services: employeeWithServices?.services,
+      employeeRating: employeeRating
+        ? {
+            avg: employeeRating._avg.rating ?? 0,
+            count: employeeRating._count.rating ?? 0
+          }
+        : null
     };
   }
 

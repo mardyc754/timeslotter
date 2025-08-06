@@ -9,11 +9,23 @@ import type {
 import { UserRole } from '@/types/enums';
 
 export function getUserFullName(
-  user: Omit<AuthenticatedUser, 'role' | 'oauthId' | 'authType'>
+  user: Pick<AuthenticatedUser, 'firstName' | 'lastName'>
 ) {
   return user.firstName && user.lastName
     ? `${user.firstName} ${user.lastName}`
     : null;
+}
+
+export function getUserInitials(
+  user: Pick<AuthenticatedUser, 'firstName' | 'lastName'>
+) {
+  const firstInitial = user.firstName
+    ? user.firstName.charAt(0).toUpperCase()
+    : '';
+  const lastInitial = user.lastName
+    ? user.lastName.charAt(0).toUpperCase()
+    : '';
+  return `${firstInitial}${lastInitial}`;
 }
 
 export function getUserDisplayName(user: AuthenticatedUser) {
@@ -25,13 +37,17 @@ export function getUserLabel(user: AuthenticatedUser) {
 }
 
 export const isClientUser = (user: User | undefined): user is ClientUser => {
-  return !!user && 'role' in user && user.role === UserRole.CLIENT;
+  return (
+    !!user && 'role' in user && (user.role as UserRole) === UserRole.CLIENT
+  );
 };
 
 export const isEmployeeUser = (
   user: User | undefined
 ): user is EmployeeUser => {
-  return !!user && 'role' in user && user.role === UserRole.EMPLOYEE;
+  return (
+    !!user && 'role' in user && (user.role as UserRole) === UserRole.EMPLOYEE
+  );
 };
 
 export const isAuthenticated = (

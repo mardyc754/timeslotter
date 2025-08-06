@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { ReservationStatus } from "../../types/enums";
 
-import { service } from "./services";
+import { basicService } from "./services";
 
 export const employeeSchema = z.object({
   id: z.number().int(),
@@ -26,8 +26,18 @@ export const employeeWithStatusSchema = z.object({
 });
 
 export const employeeWithServicesSchema = employeeSchema.extend({
-  services: z.array(service),
+  services: z.array(basicService),
 });
+
+export const employeeRatingSchema = z.object({
+  avg: z.number().min(0).max(5).nullable(),
+  count: z.number().int().min(0),
+});
+
+export const employeeWithServicesAndRatingSchema =
+  employeeWithServicesSchema.extend({
+    employeeRating: employeeRatingSchema,
+  });
 
 export type Employee = z.infer<typeof employeeSchema>;
 
@@ -36,3 +46,9 @@ export type Admin = z.infer<typeof adminSchema>;
 export type EmployeeWithStatus = z.infer<typeof employeeWithStatusSchema>;
 
 export type EmployeeWithServices = z.infer<typeof employeeWithServicesSchema>;
+
+export type EmployeeRating = z.infer<typeof employeeRatingSchema>;
+
+export type EmployeeWithServicesAndRating = z.infer<
+  typeof employeeWithServicesAndRatingSchema
+>;

@@ -46,11 +46,11 @@ model Client {
   authType                      AuthType                      @default(LOCAL)
   oauthId                       String?                       @db.VarChar(100)
   reservations                  Reservation[]                 
+  employeeRatings               EmployeeRating[]
 }
 
 model Visit {
   id                            Int                           @id @default(autoincrement())
-  // detergentsCost                Decimal                       @db.Money  // TODO: this should be handled differently since we want the admin to use custom additional costs
   reservation                   Reservation                   @relation(fields: [reservationId], references: [id], onDelete: Cascade)
   reservationId                 Int                          
   visitParts                    VisitPart[]  
@@ -103,8 +103,19 @@ model Employee {
   oauthId                       String?                       @db.VarChar(100)
   visitParts                    VisitPart[]
   services                      Service[]
+  employeeRatings               EmployeeRating[]
 }
 
+model EmployeeRating {
+  id                             Int                           @id @default(autoincrement())
+  rating                         Int                           // Rating from 1 to 5
+  employeeId                     Int
+  employee                       Employee                      @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  createdAt                      DateTime                      @default(now())
+  clientId                       Int
+  client                         Client                        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  // comment                        String?                       @db.VarChar(500)
+}
 model Service {
   id                            Int                           @id @default(autoincrement())
   name                          String                        @db.VarChar(100)
