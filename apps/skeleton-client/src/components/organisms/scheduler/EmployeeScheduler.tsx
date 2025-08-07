@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import type { Employee } from '@timeslotter/validation-schemas/api/employee';
 import type { EmployeeWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 
-import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
+import { useEmployeeVisits } from '@/hooks/employee/queries';
 
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 

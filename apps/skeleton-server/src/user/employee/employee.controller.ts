@@ -1,16 +1,22 @@
 import { Roles } from '@/user/auth/decorators/roles.decorator';
 import {
   BadRequestException,
+  Body,
   Controller,
   Get,
   Param,
   ParseBoolPipe,
   ParseIntPipe,
+  Post,
   Query,
   UseGuards,
   UsePipes
 } from '@nestjs/common';
 import { Employee, Status } from '@prisma/client';
+import {
+  type RateEmployeeData,
+  rateEmployeeSchema
+} from '@timeslotter/validation-schemas/api/employee';
 import {
   type EmployeeBusyHoursQueryType,
   employeeBusyHoursQuerySchema
@@ -90,5 +96,13 @@ export class EmployeeController {
     @Query('status') status: Status
   ) {
     return await this.employeeService.getEmployeeVisitParts(id, status);
+  }
+
+  @Post(':id/rate')
+  async rateEmployee(
+    @Param('id', ParseIntPipe) id: Employee['id'],
+    @Body(new ZodValidationPipe(rateEmployeeSchema)) rating: RateEmployeeData
+  ) {
+    return await this.employeeService.rateEmployee(id, rating);
   }
 }

@@ -9,15 +9,15 @@ import {
 import { getUserFullName, getUserInitials } from '@/utils/userUtils';
 
 type AvatarProps = {
-  user: Pick<AuthenticatedUser, 'firstName' | 'lastName'>;
+  data: Pick<AuthenticatedUser, 'firstName' | 'lastName'>;
 };
 
-export function Avatar({ user }: AvatarProps) {
+export function Avatar({ data }: AvatarProps) {
   return (
     <ShadcnAvatar className="border-rounded-full h-8 w-8">
-      <AvatarImage src="" alt={getUserFullName(user) ?? 'user avatar'} />
+      <AvatarImage src="" alt={getUserFullName(data) ?? 'user avatar'} />
       <AvatarFallback className="bg-border">
-        {getUserInitials(user)}
+        {getUserInitials(data)}
       </AvatarFallback>
     </ShadcnAvatar>
   );

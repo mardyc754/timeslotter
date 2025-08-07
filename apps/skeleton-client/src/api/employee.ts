@@ -1,8 +1,11 @@
-import type { RequireAtLeastOne, Stringified } from 'type-fest';
+import type { RequireAtLeastOne, SetOptional, Stringified } from 'type-fest';
 import type { ZodType } from 'zod';
 
 import {
+  type Employee,
   type EmployeeWithServicesAndRating,
+  type RateEmployeeData,
+  employeeRatingSchema,
   employeeWithServicesAndRatingSchema
 } from '@timeslotter/validation-schemas/api/employee';
 import {
@@ -84,5 +87,22 @@ export const getEmployeesBusyHours = (
     successSchema: busyHoursData,
     errorSchema: basicError,
     params: parsedParams
+  };
+};
+
+export const rateEmployee = (
+  employeeId: Employee['id'],
+  data: SetOptional<RateEmployeeData, 'clientId'>
+) => {
+  if (!data.clientId) {
+    throw new Error('Client ID is required to rate an employee');
+  }
+
+  return {
+    path: `/employees/${employeeId}/rate`,
+    method: RequestMethod.POST,
+    successSchema: employeeRatingSchema,
+    errorSchema: basicError,
+    data
   };
 };

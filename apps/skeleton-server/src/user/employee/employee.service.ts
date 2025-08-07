@@ -1,6 +1,7 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
 import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
+import { RateEmployeeData } from '@timeslotter/validation-schemas/api/employee';
 import {
   BackendEmployeeChangeData,
   EmployeeWorkingHoursOptions
@@ -232,5 +233,27 @@ export class EmployeeService {
 
       return updatedEmployee;
     });
+  }
+
+  public async rateEmployee(
+    employeeId: Employee['id'],
+    rateData: RateEmployeeData
+  ) {
+    await this.prisma.employeeRating.upsert({
+      where: { employeeId_clientId: { employeeId, clientId: 1 } }, // Assuming clientId is 1 for now
+      create: { employeeId, rating: rateData.rating, clientId: 1 },
+      update: { rating: rateData.rating }
+    });
+
+    const aggregatedRating = await this.prisma.employeeRating.aggregate({
+      where: { employeeId },
+      _avg: { rating: true },
+      _count: { rating: true }
+    });
+
+    return {
+      avg: aggregatedRating._avg.rating ?? 0,
+      count: aggregatedRating._count.rating ?? 0
+    };
   }
 }

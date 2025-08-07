@@ -10,7 +10,7 @@ import {
 import type { Employee } from '@timeslotter/validation-schemas/api/employee';
 import type { EmployeeReservation } from '@timeslotter/validation-schemas/api/reservation';
 
-import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
+import { useEmployeeVisits } from '@/hooks/employee/queries';
 
 import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
