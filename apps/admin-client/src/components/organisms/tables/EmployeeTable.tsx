@@ -2,24 +2,34 @@
 
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import type { Employee } from '@timeslotter/validation-schemas/api/employee';
+import type {
+  Employee,
+  EmployeeWithRating
+} from '@timeslotter/validation-schemas/api/employee';
 import * as React from 'react';
 
-import { useEmployeeListWithVisits } from '@/hooks/employee/queries';
+import { useEmployeesWithRating } from '@/hooks/employee/queries';
 
 import { Button } from '@/components/atoms/buttons/Button';
 
+import { StarRatingWithValue } from '../ratings/StarRatingWithValue';
 import { DataTable } from './DataTable';
 
-function createEmployeeRows(data: Employee[]) {
+function createEmployeeRows(data: EmployeeWithRating[]) {
   return data.map((employee) => {
     return {
       id: employee.id,
       employeeFullName: `${employee.firstName} ${employee.lastName}`,
       email: employee.email,
       phone: employee.phone ? employee.phone : '---',
-      // isAdmin: employee.isAdmin ? 'Yes' : 'No',
-      isAdmin: 'No',
+      rating: (
+        <StarRatingWithValue
+          rating={employee.employeeRating.avg}
+          numberOfRatings={employee.employeeRating.count}
+          size={16}
+          className="text-yellow-500"
+        />
+      ),
       actions: (
         <Button href={`/admin/employees/${employee.id}/change`}>Manage</Button>
       )
@@ -28,9 +38,9 @@ function createEmployeeRows(data: Employee[]) {
 }
 
 export const EmployeeTable = () => {
-  const columns = ['Id', 'Employee', 'Email', 'Phone', 'Is admin', 'Actions'];
+  const columns = ['Id', 'Employee', 'Email', 'Phone', 'Rating', 'Actions'];
 
-  const { employeeList } = useEmployeeListWithVisits();
+  const { employeeList } = useEmployeesWithRating();
 
   return (
     <DataTable

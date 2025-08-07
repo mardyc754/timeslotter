@@ -63,8 +63,8 @@ export class EmployeeController {
   @Get(':id')
   async getEmployeeById(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('includeServices', ParseBoolPipe) includeServices: boolean,
-    @Query('includeRating', ParseBoolPipe) includeRatings: boolean = false
+    @Query('includeServices', ParseBoolPipe) includeServices = false,
+    @Query('includeRating', ParseBoolPipe) includeRatings = false
   ) {
     if (includeServices) {
       return await this.employeeService.getEmployeeWithServices(

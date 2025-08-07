@@ -1,5 +1,11 @@
+'use client';
+
+import dynamic from 'next/dynamic';
 import React from 'react';
-import Select from 'react-select';
+
+const Select = dynamic(() => import('react-select'), {
+  ssr: false
+});
 
 type OptionType<T> = {
   value: T;
@@ -20,17 +26,15 @@ export const MultiSelect = <T,>({
   defaultValue,
   ...rest
 }: MultiSelectProps<T>) => {
-  // const [selectedOption, setSelectedOption] = useState<{
-  //   value: string;
-  //   label: string;
-  // } | null>(null);
-
   return (
     <Select
       {...rest}
       name={name}
       isMulti
       defaultValue={defaultValue}
+      // react-select incorrectly types the `onChange` prop
+      // there is an unknown type that should not be there,
+      // @ts-expect-error
       onChange={onChange}
       options={options}
     />

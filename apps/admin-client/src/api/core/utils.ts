@@ -12,6 +12,7 @@ export function handleTypeErrors(err: unknown, url?: string) {
       hasError: true
     };
   } else {
+    console.error(err);
     throw err;
   }
 }

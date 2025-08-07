@@ -131,23 +131,27 @@ export class EmployeeService {
       }
     });
 
-    const employeeRating = includeRatings
-      ? await this.prisma.employeeRating.aggregate({
-          where: { employeeId },
-          _avg: { rating: true },
-          _count: { rating: true }
-        })
-      : null;
+    const basicData = {
+      ...omit(employeeWithServices, 'services'),
+      services: employeeWithServices?.services
+    };
+
+    if (!includeRatings) {
+      return basicData;
+    }
+
+    const employeeRating = await this.prisma.employeeRating.aggregate({
+      where: { employeeId },
+      _avg: { rating: true },
+      _count: { rating: true }
+    });
 
     return {
-      ...omit(employeeWithServices, 'services'),
-      services: employeeWithServices?.services,
-      employeeRating: employeeRating
-        ? {
-            avg: employeeRating._avg.rating ?? 0,
-            count: employeeRating._count.rating ?? 0
-          }
-        : null
+      ...basicData,
+      employeeRating: {
+        avg: employeeRating?._avg.rating ?? 0,
+        count: employeeRating?._count.rating ?? 0
+      }
     };
   }
 

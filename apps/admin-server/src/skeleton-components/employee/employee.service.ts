@@ -21,7 +21,10 @@ export class EmployeeService {
   ) {
     const { data } = await this.apiService.get(
       `employees/${id}`,
-      undefined,
+      {
+        includeRating: false,
+        includeServices: true
+      },
       headers
     );
 
@@ -74,7 +77,8 @@ export class EmployeeService {
     const { data } = await this.apiService.get(
       `employees/${employeeId}`,
       {
-        includeServices: true
+        includeServices: true,
+        includeRating: false
       },
       headers
     );

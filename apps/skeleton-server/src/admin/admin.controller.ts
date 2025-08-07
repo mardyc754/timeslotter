@@ -240,13 +240,14 @@ export class AdminController {
   @Get('employees/:id')
   async getEmployeeById(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('includeServices', ParseBoolPipe) includeServices?: boolean
+    @Query('includeServices', ParseBoolPipe) includeServices?: boolean,
+    @Query('includeRating', ParseBoolPipe) includeRating?: boolean
   ) {
     if (includeServices) {
       return await this.adminEmployeeService.getEmployeeWithServices(id);
     }
 
-    return await this.adminEmployeeService.getEmployeeById(id);
+    return await this.adminEmployeeService.getEmployeeById(id, includeRating);
   }
 
   @Get('employees/:id/reservations')

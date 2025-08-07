@@ -2,6 +2,7 @@ import {
   type Employee,
   type EmployeeWithServices,
   employeeSchema,
+  employeeWithRatingSchema,
   employeeWithServicesSchema
 } from '@timeslotter/validation-schemas/api/employee';
 import {
@@ -66,7 +67,7 @@ export const getAllEmployees = () => {
   return {
     path: '/employees',
     method: RequestMethod.GET,
-    successSchema: employeeSchema.array(),
+    successSchema: employeeWithRatingSchema.array(),
     errorSchema: basicError
   };
 };

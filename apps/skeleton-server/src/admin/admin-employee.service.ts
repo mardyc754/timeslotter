@@ -11,7 +11,6 @@ import { omit, without } from 'lodash';
 
 import {
   employeeData,
-  includeServiceVisitPartsAndReservation,
   includeVisitParts,
   selectEmployee,
   serviceWithUnit,
@@ -33,7 +32,7 @@ type EmployeeReservationQueryOptions = {
 export class AdminEmployeeService {
   constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
-  public async getEmployeeById(id: Employee['id']) {
+  public async getEmployeeById(id: Employee['id'], includeRating = false) {
     const employee = await this.prisma.employee.findUnique({
       where: { id },
       ...selectEmployee
@@ -45,7 +44,31 @@ export class AdminEmployeeService {
       });
     }
 
-    return employee;
+    if (!includeRating) {
+      return {
+        employee,
+        employeeRating: null
+      };
+    }
+
+    const employeeRating = await this.prisma.employeeRating.aggregate({
+      where: { employeeId: id },
+      _avg: { rating: true },
+      _count: { rating: true }
+    });
+
+    return {
+      employee,
+      employeeRating: employeeRating
+        ? {
+            avg: employeeRating._avg.rating ?? 0,
+            count: employeeRating._count.rating ?? 0
+          }
+        : {
+            avg: 0,
+            count: 0
+          }
+    };
   }
 
   public async getEmployeeByEmail(email: Employee['email']) {
@@ -64,18 +87,41 @@ export class AdminEmployeeService {
 
   public async getAllEmployees() {
     const employees = await this.prisma.employee.findMany({
-      ...includeServiceVisitPartsAndReservation,
+      ...selectEmployee,
       orderBy: { id: 'asc' }
     });
 
-    return employees.map((employee) => ({
-      ...omit(employee, 'services', 'password'),
-      visitParts: employee.visitParts.map((visitPart) => ({
-        ...omit(visitPart, 'visit'),
-        reservation: visitPart.visit.reservation,
-        service: visitPart.service
-      }))
-    }));
+    const employeesRatings = await this.prisma.employeeRating.groupBy({
+      by: ['employeeId'],
+      _avg: { rating: true },
+      _count: { rating: true },
+      where: {
+        employeeId: { in: employees.map((employee) => employee.id) }
+      }
+    });
+
+    return employees.map((employee) => {
+      const employeeRating = employeesRatings.find(
+        (rating) => rating.employeeId === employee.id
+      );
+
+      return {
+        ...omit(employee, 'password'),
+        employeeRating: {
+          avg: employeeRating?._avg.rating ?? 0,
+          count: employeeRating?._count.rating ?? 0
+        }
+      };
+    });
+
+    // return employees.map((employee) => ({
+    //   ...omit(employee, 'services', 'password'),
+    //   visitParts: employee.visitParts.map((visitPart) => ({
+    //     ...omit(visitPart, 'visit'),
+    //     reservation: visitPart.visit.reservation,
+    //     service: visitPart.service
+    //   }))
+    // }));
   }
 
   public async getEmployeeVisitParts(

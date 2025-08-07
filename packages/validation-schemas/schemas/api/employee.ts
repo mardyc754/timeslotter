@@ -30,8 +30,12 @@ export const employeeWithServicesSchema = employeeSchema.extend({
 });
 
 export const employeeRatingSchema = z.object({
-  avg: z.number().min(0).max(5).nullable(),
+  avg: z.number().min(0).max(5),
   count: z.number().int().min(0),
+});
+
+export const employeeWithRatingSchema = employeeSchema.extend({
+  employeeRating: employeeRatingSchema,
 });
 
 export const employeeWithServicesAndRatingSchema =
@@ -59,3 +63,5 @@ export type EmployeeWithServicesAndRating = z.infer<
 >;
 
 export type RateEmployeeData = z.infer<typeof rateEmployeeSchema>;
+
+export type EmployeeWithRating = z.infer<typeof employeeWithRatingSchema>;
