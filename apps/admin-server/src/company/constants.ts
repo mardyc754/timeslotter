@@ -8,5 +8,6 @@ export const defaultBookingRules = {
   percentageToPayOnCancellation: 50,
   addressRequired: false,
   maximumBookingDaysAhead: 180,
-  changed: false
+  changed: false,
+  freeWeekdays: []
 } satisfies Omit<BookingRules, 'companyId' | 'id'>;

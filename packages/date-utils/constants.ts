@@ -13,3 +13,20 @@ export const frequencyToPrefixMap = new Map([
   [Frequency.EVERY_TWO_WEEKS, "Every second "],
   [Frequency.ONCE_A_MONTH, "Once a month on "],
 ]);
+
+export const weekdayNumberToName = new Map<number, string>([
+  [0, "Sunday"],
+  [1, "Monday"],
+  [2, "Tuesday"],
+  [3, "Wednesday"],
+  [4, "Thursday"],
+  [5, "Friday"],
+  [6, "Saturday"],
+]);
+
+export const weekdayOptions = Array.from(weekdayNumberToName.entries()).map(
+  ([value, label]) => ({
+    value,
+    label,
+  }),
+);

@@ -50,10 +50,16 @@ export const useChangeEmployeeData = ({
       services: {
         primaryServices: employeeData.services
           .filter((service) => service.isPrimary)
-          .map((service) => service.id),
+          .map((service) => ({
+            value: service.id,
+            label: service.name
+          })),
         secondaryServices: employeeData.services
           .filter((service) => !service.isPrimary)
-          .map((service) => service.id)
+          .map((service) => ({
+            value: service.id,
+            label: service.name
+          }))
       }
     },
 
@@ -116,12 +122,6 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
   const { services } = useServices();
 
   const methods = useForm<CreateEmployeeData>({
-    defaultValues: {
-      services: Object.fromEntries(
-        (services ?? []).map((service) => [`${service.id}`, false])
-      )
-    },
-
     resolver: createEmployeeResolver
   });
 
@@ -140,20 +140,11 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
       clientRequestHandler({
         'x-tenant-id': tenantId ?? null
       }).handle(createEmployee(data)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: employee.filters({ includeVisits: true })
-          });
-          onSuccess?.();
-        })(),
-        {
-          loading: 'Creating employee',
-          success: 'Employee created',
-          error: 'Failed to create employee'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: employee.all
+      });
+      onSuccess?.();
     },
     onError: (error) => {
       // need to throw an error or at least reject the promise
@@ -166,7 +157,12 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
 
   const onSubmit = handleSubmit((formData, e) => {
     e?.preventDefault();
-    mutation.mutate(formData);
+
+    toast.promise(mutation.mutateAsync(formData), {
+      loading: 'Creating employee...',
+      success: 'Employee created successfully!',
+      error: 'Failed to create employee'
+    });
   });
 
   return {

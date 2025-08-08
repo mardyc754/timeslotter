@@ -127,17 +127,19 @@ export class CompanyService {
     );
   }
 
-  public async changeBookingRules(data: Omit<BookingRules, 'id' | 'changed'>) {
-    const { companyId, ...creationData } = data;
+  public async changeBookingRules(
+    companyId: Company['id'],
+    data: Omit<BookingRules, 'id' | 'changed' | 'companyId'>
+  ) {
     return parseCompanyData(
       await this.prisma.company.update({
-        where: { id: data.companyId },
+        where: { id: companyId },
         data: {
           bookingRules: {
             upsert: {
               where: { companyId: companyId },
-              create: creationData,
-              update: { ...creationData, changed: true }
+              create: data,
+              update: { ...data, changed: true }
             }
           }
         },

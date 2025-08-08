@@ -4,18 +4,22 @@ import { z } from "zod";
 import { Frequency } from "../../types/enums";
 
 import { basicError, price, validPriceString } from "../common";
-import { service, serviceExtraRequirementSchema } from "../api/services";
-
 const primarySecondaryServiceChangeSchema = z.object({
   primaryServices: z
-    .number()
-    .int()
-    .array()
+    .array(
+      z.object({
+        value: z.number().int(),
+        label: z.string().min(2).max(100),
+      }),
+    )
     .default(() => []),
   secondaryServices: z
-    .number()
-    .int()
-    .array()
+    .array(
+      z.object({
+        value: z.number().int(),
+        label: z.string().min(2).max(100),
+      }),
+    )
     .default(() => []),
 });
 
@@ -65,12 +69,29 @@ export const createServiceDataSchema = z
       .string()
       .transform((val) => parseFloat(val))
       .optional(),
-    secondaryServices: primarySecondaryServiceChangeSchema,
-    frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+    secondaryServices: z
+      .array(
+        z.object({
+          value: z.number().int(),
+          label: z.string(),
+        }),
+      )
+      .default(() => []),
+    frequencies: z
+      .array(
+        z.object({
+          label: z.string().min(2).max(100),
+          value: z.nativeEnum(Frequency),
+        }),
+      )
+      .default(() => []),
     serviceExtraRequirements: z
-      .number()
-      .int()
-      .array()
+      .array(
+        z.object({
+          value: z.number().int(),
+          label: z.string().min(2).max(100),
+        }),
+      )
       .default(() => []),
   })
   .refine(
@@ -147,7 +168,6 @@ export const changeServiceDataSchema = z
       .strict()
       .optional(),
     isPrimary: z.boolean(),
-    // detergentsCost: validPriceString,
     minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()
@@ -157,9 +177,30 @@ export const changeServiceDataSchema = z
       .string()
       .transform((val) => parseFloat(val))
       .optional(),
-    secondaryServices: primarySecondaryServiceChangeSchema,
-    frequencies: z.array(z.nativeEnum(Frequency)).optional(),
-    serviceExtraRequirements: z.array(z.number().int()).default(() => []),
+    secondaryServices: z
+      .array(
+        z.object({
+          value: z.number().int(),
+          label: z.string(),
+        }),
+      )
+      .default(() => []),
+    frequencies: z
+      .array(
+        z.object({
+          label: z.string().min(2).max(100),
+          value: z.nativeEnum(Frequency),
+        }),
+      )
+      .default(() => []),
+    serviceExtraRequirements: z
+      .array(
+        z.object({
+          value: z.number().int(),
+          label: z.string().min(2).max(100),
+        }),
+      )
+      .default(() => []),
   })
   .refine(
     (data) => {
@@ -210,7 +251,6 @@ export const backendChangeServiceDataSchema = z
       })
       .optional(),
     secondaryServices: z.number().int().array().optional(),
-    // detergentsCost: z.number().optional(),
     frequencies: z.array(z.nativeEnum(Frequency)).optional(),
     minNumberOfUnitsIfPrimary: z.coerce
       .number()

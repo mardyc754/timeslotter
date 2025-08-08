@@ -8,7 +8,7 @@ import {
 import { basicError } from '@timeslotter/validation-schemas/common';
 import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
 import {
-  ChangeServiceData,
+  type ChangeServiceData,
   type CreateServiceData,
   createServiceErrorSchema
 } from '@timeslotter/validation-schemas/forms/service';
@@ -73,14 +73,15 @@ export const changeServiceData = (
   id: Service['id'],
   data: ChangeServiceData
 ) => {
-  const secondaryServices = [
-    ...(data.secondaryServices?.primaryServices ?? []),
-    ...(data.secondaryServices?.secondaryServices ?? [])
-  ];
+  const secondaryServices =
+    data.secondaryServices?.map((service) => service.value) ?? [];
+
   return {
     path: `/services/${id}`,
     method: RequestMethod.PUT,
-    successSchema: service as ZodType<Service>,
+    successSchema: service.omit({ defaultPriceId: true }) as ZodType<
+      Omit<Service, 'defaultPriceId'>
+    >,
     errorSchema: createServiceErrorSchema,
     data: {
       ...data,
@@ -88,33 +89,42 @@ export const changeServiceData = (
         ...data.unit,
         price: data.unit?.price ? parseFloat(data.unit?.price) : undefined
       },
-      // detergentsCost: data.detergentsCost
-      //   ? parseFloat(data.detergentsCost)
-      //   : undefined,
       secondaryServices:
         data.isPrimary && secondaryServices.length > 0
           ? secondaryServices
-          : undefined
+          : undefined,
+      serviceExtraRequirements:
+        data.serviceExtraRequirements?.map(
+          (requirement) => requirement.value
+        ) ?? [],
+      frequencies: data.frequencies?.map((frequency) => frequency.value) ?? []
     }
   };
 };
 
 export const createService = (data: CreateServiceData) => {
-  const secondaryServices = Object.values(data.secondaryServices ?? {})
-    .filter((service) => service.length > 0)
-    .flat();
+  const secondaryServices = data.secondaryServices.map(
+    (service) => service.value
+  );
 
   return {
     path: '/services',
     method: RequestMethod.POST,
-    successSchema: service as ZodType<Service>,
+    successSchema: service.omit({ defaultPriceId: true }) as ZodType<
+      Omit<Service, 'defaultPriceId'>
+    >,
     errorSchema: createServiceErrorSchema,
     data: {
       ...data,
       secondaryServices:
         data.isPrimary && secondaryServices.length > 0
           ? [...new Set(secondaryServices)]
-          : undefined
+          : undefined,
+      serviceExtraRequirements:
+        data.serviceExtraRequirements?.map(
+          (requirement) => requirement.value
+        ) ?? [],
+      frequencies: data.frequencies?.map((frequency) => frequency.value) ?? []
     }
   };
 };

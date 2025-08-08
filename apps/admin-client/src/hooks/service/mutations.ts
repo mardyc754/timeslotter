@@ -17,6 +17,8 @@ import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 import { changeServiceData, createService } from '@/api/services';
 
+import { Frequency } from '@/types/enums';
+
 import { useAuth } from '../auth/useAuth';
 import { useServiceExtraRequirements } from '../service-extra-requirements/queries';
 import { useServices } from './queries';
@@ -49,20 +51,26 @@ export const useChangeServiceData = ({
         price: `${data.unit?.price ?? 0}`,
         duration: data.unit?.duration ?? 0
       },
-
-      secondaryServices: {
-        primaryServices: (data.primaryServices ?? [])
-          .filter((service) => service.isPrimary)
-          .map((service) => service.id),
-        secondaryServices: (data.secondaryServices ?? [])
-          .filter((service) => !service.isPrimary)
-          .map((service) => service.id)
-      },
-      frequencies: frequencyValues.map((frequency) => frequency.value),
+      secondaryServices: (data.secondaryServices ?? []).map((service) => ({
+        value: service.id,
+        label: service.name
+      })),
+      frequencies:
+        data.frequencies?.map((f) => ({
+          value: f.value,
+          label: f.name
+        })) ?? [],
       serviceExtraRequirements:
-        data.serviceExtraRequirements?.map(
-          (extraRequirement) => extraRequirement.id
-        ) ?? []
+        data.serviceExtraRequirements?.map((extraRequirement) => ({
+          value: extraRequirement.id,
+          label: extraRequirement.name
+        })) ?? [],
+      minCostIfPrimary: !data.minNumberOfUnitsIfPrimary
+        ? (data.minCostIfPrimary ?? undefined)
+        : undefined,
+      minNumberOfUnitsIfPrimary: !data.minCostIfPrimary
+        ? (data.minNumberOfUnitsIfPrimary ?? undefined)
+        : undefined
     },
     resolver: changeServiceDataResolver
   });
@@ -75,7 +83,7 @@ export const useChangeServiceData = ({
   } = methods;
 
   const mutation = useMutation<
-    Service,
+    Omit<Service, 'defaultPriceId'>,
     ResponseError<CreateServiceError>,
     ChangeServiceData
   >({
@@ -84,20 +92,12 @@ export const useChangeServiceData = ({
       clientRequestHandler({
         'x-tenant-id': tenantId ?? null
       }).handle(changeServiceData(data.id, changedService)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: service.all
-          });
-          onSuccess?.();
-        })(),
-        {
-          loading: 'Changing service data...',
-          success: 'Service data changed successfully',
-          error: 'Failed to change service data'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: service.all
+      });
+
+      onSuccess?.();
     },
     onError: (error) => {
       // need to throw an error or at least reject the promise
@@ -108,10 +108,14 @@ export const useChangeServiceData = ({
     }
   });
 
-  const onSubmit = handleSubmit(async (formData, e) => {
+  const onSubmit = handleSubmit((formData, e) => {
     e?.preventDefault();
 
-    mutation.mutate(formData);
+    toast.promise(mutation.mutateAsync(formData), {
+      loading: 'Changing service data...',
+      success: 'Service data changed successfully',
+      error: 'Failed to change service data'
+    });
   });
 
   return {
@@ -133,18 +137,20 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
   const { services } = useServices();
   const { servicesExtraRequirements } = useServiceExtraRequirements();
 
+  const defaultFrequency = frequencyValues.find(
+    (frequency) => frequency.value === Frequency.ONCE
+  );
+
   const methods = useForm<CreateServiceData>({
     defaultValues: {
-      secondaryServices: {
-        primaryServices: (services ?? [])
-          .filter((service) => service.isPrimary)
-          .map((service) => service.id),
-        secondaryServices: (services ?? [])
-          .filter((service) => !service.isPrimary)
-          .map((service) => service.id)
-      },
-      frequencies: frequencyValues.map((frequency) => frequency.value),
-      serviceExtraRequirements: []
+      frequencies: defaultFrequency
+        ? [
+            {
+              value: defaultFrequency.value,
+              label: defaultFrequency.name
+            }
+          ]
+        : []
     },
 
     resolver: createServiceResolver
@@ -157,7 +163,7 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
   } = methods;
 
   const mutation = useMutation<
-    Service,
+    Omit<Service, 'defaultPriceId'>,
     ResponseError<CreateServiceError>,
     CreateServiceData
   >({
@@ -165,20 +171,11 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
       clientRequestHandler({
         'x-tenant-id': tenantId ?? null
       }).handle(createService(data)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: service.all
-          });
-          onSuccess?.();
-        })(),
-        {
-          loading: 'Creating service',
-          success: 'Service created',
-          error: 'Failed to create service'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: service.all
+      });
+      onSuccess?.();
     },
     onError: (error) => {
       console.error('Error creating service:', error);
@@ -190,10 +187,14 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
     }
   });
 
-  const onSubmit = handleSubmit(async (formData, e) => {
+  const onSubmit = handleSubmit((formData, e) => {
     e?.preventDefault();
 
-    mutation.mutate(formData);
+    toast.promise(mutation.mutateAsync(formData), {
+      loading: 'Creating service...',
+      success: 'Service created successfully!',
+      error: 'Failed to create service'
+    });
   });
 
   return {

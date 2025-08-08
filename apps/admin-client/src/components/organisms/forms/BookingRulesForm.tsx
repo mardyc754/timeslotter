@@ -1,5 +1,6 @@
 'use client';
 
+import { weekdayNumberToName } from '@timeslotter/date-utils/constants';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 import { FormProvider } from 'react-hook-form';
 
@@ -7,6 +8,7 @@ import { useChangeBookingRules } from '@/hooks/bookingRules/mutations';
 
 import { Button } from '@/components/atoms/buttons/Button';
 import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
+import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -79,6 +81,16 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
               step={1}
               required
               errorLabel={errors.maximumBookingDaysAhead?.message}
+            />
+            <MultiSelect
+              caption="Select free weekdays"
+              name="freeWeekdays"
+              options={Array.from(
+                weekdayNumberToName.entries().map(([key, value]) => ({
+                  value: key,
+                  label: value
+                }))
+              )}
             />
             <FormCheckbox name="addressRequired" caption="Require address" />
           </CardContent>

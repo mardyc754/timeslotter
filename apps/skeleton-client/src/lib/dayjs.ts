@@ -1,6 +1,6 @@
 import { dayjsLocalizer } from 'react-big-calendar';
 
-import { dayjs } from '@timeslotter/date-utils';
+import { dayjs } from '@timeslotter/date-utils/dayjs';
 
 // Note that the dayjsLocalizer extends Day.js with the following plugins:
 // - IsBetween

@@ -76,7 +76,6 @@ export const ChangeEmployeeDataForm = ({
             <CardContent>
               <ServicesMultiSelect
                 allServices={allServices ?? []}
-                defaultServices={employeeData.services}
                 name="services"
               />
               <CardFooter className="py-4">

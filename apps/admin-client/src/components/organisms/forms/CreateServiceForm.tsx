@@ -20,8 +20,6 @@ import {
   CardHeader
 } from '@/components/ui/card';
 
-import { ServicesMultiSelect } from '../form-fields/ServicesMultiSelect';
-
 export const CreateServiceForm = () => {
   const router = useRouter();
 
@@ -75,12 +73,6 @@ export const CreateServiceForm = () => {
                 step={1}
                 errorLabel={errors.unit?.duration?.message}
               />
-
-              {/* <Textfield
-                name="detergentsCost"
-                label="Detergents cost"
-                errorLabel={errors.detergentsCost?.message}
-              /> */}
               <FormCheckbox name="isPrimary" caption="Is primary service?" />
               <Textfield
                 type="number"
@@ -103,45 +95,37 @@ export const CreateServiceForm = () => {
             <CardHeader>
               <Heading2>Select extra services</Heading2>
             </CardHeader>
-            <CardContent>
-              <ServicesMultiSelect
-                allServices={services?.filter((service) => service.unit) ?? []}
+            <CardContent className="flex flex-col gap-4">
+              <MultiSelect
+                caption="Extra services"
+                options={
+                  services
+                    ?.filter((service) => service.unit)
+                    .map((service) => ({
+                      value: service.id,
+                      label: service.name
+                    })) ?? []
+                }
                 name="secondaryServices"
               />
-              <div className="pt-4">
-                <p>Available frequencies:</p>
-                <MultiSelect
-                  {...methods.register(`frequencies`)}
-                  options={frequencyValues.map((f) => ({
-                    value: f.value,
+              <MultiSelect
+                caption="Available frequencies"
+                name="frequencies"
+                options={frequencyValues.map((f) => ({
+                  value: f.value,
+                  label: f.name
+                }))}
+              />
+              <MultiSelect
+                caption="Available extra requirements"
+                name="serviceExtraRequirements"
+                options={
+                  servicesExtraRequirements?.map((f) => ({
+                    value: f.id,
                     label: f.name
-                  }))}
-                  onChange={(value) => {
-                    methods.setValue(
-                      'frequencies',
-                      value.map((v) => v.value)
-                    );
-                  }}
-                />
-              </div>
-              <div className="pt-4">
-                <p>Available extra requirements:</p>
-                <MultiSelect
-                  {...methods.register(`serviceExtraRequirements`)}
-                  options={
-                    servicesExtraRequirements?.map((f) => ({
-                      value: f.id,
-                      label: f.name
-                    })) ?? []
-                  }
-                  onChange={(value) => {
-                    methods.setValue(
-                      'serviceExtraRequirements',
-                      value.map((v) => v.value)
-                    );
-                  }}
-                />
-              </div>
+                  })) ?? []
+                }
+              />
               <CardFooter className="py-4">
                 {errors.secondaryServices?.root?.message && (
                   <ErrorLabel>

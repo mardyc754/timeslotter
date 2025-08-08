@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { weekdayOptions } from '@timeslotter/date-utils/constants';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import {
@@ -34,7 +35,10 @@ export const useChangeBookingRules = ({
       percentageToPayOnCancellation:
         bookingRules?.percentageToPayOnCancellation,
       addressRequired: bookingRules?.addressRequired ?? false,
-      maximumBookingDaysAhead: bookingRules?.maximumBookingDaysAhead
+      maximumBookingDaysAhead: bookingRules?.maximumBookingDaysAhead,
+      freeWeekdays: weekdayOptions.filter((weekday) =>
+        bookingRules?.freeWeekdays?.includes(weekday.value)
+      )
     },
     resolver: changeBookingRulesResolver
   });

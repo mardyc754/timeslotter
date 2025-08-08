@@ -66,6 +66,7 @@ model BookingRules {
   addressRequired                 Boolean                       @default(false)
   maximumBookingDaysAhead         Int                           @default(30)
   companyId                       Int                           @unique
+  freeWeekdays                    Int[]                         @default([])
   company                         Company?                      @relation(fields: [companyId], references: [id])  
 }
 

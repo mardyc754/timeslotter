@@ -55,6 +55,9 @@ export class AdminServiceService {
             ...serviceUnit,
             employees: serviceEmployees,
             serviceExtraRequirements: includeServiceExtraRequirements
+          },
+          orderBy: {
+            id: 'desc'
           }
         })
       : await this.prisma.service.findMany({
@@ -62,6 +65,9 @@ export class AdminServiceService {
           include: {
             ...serviceUnit,
             serviceExtraRequirements: includeServiceExtraRequirements
+          },
+          orderBy: {
+            id: 'desc'
           }
         });
 

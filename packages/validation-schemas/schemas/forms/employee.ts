@@ -7,14 +7,20 @@ import { Frequency } from "../../types/enums";
 
 const primarySecondaryServiceChangeSchema = z.object({
   primaryServices: z
-    .number()
-    .int()
-    .array()
+    .array(
+      z.object({
+        value: z.number().int(),
+        label: z.string(),
+      }),
+    )
     .default(() => []),
   secondaryServices: z
-    .number()
-    .int()
-    .array()
+    .array(
+      z.object({
+        value: z.number().int(),
+        label: z.string(),
+      }),
+    )
     .default(() => []),
 });
 

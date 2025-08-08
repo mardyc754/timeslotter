@@ -31,6 +31,12 @@ export const changeBookingRulesSchema = z.object({
     .max(365, {
       message: "Maximum booking days ahead must be at most 365",
     }),
+  freeWeekdays: z.array(
+    z.object({
+      value: z.number().min(0).max(6),
+      label: z.string(),
+    }),
+  ),
 });
 
 export type ChangeBookingRules = z.infer<typeof changeBookingRulesSchema>;

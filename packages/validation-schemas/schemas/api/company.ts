@@ -14,6 +14,7 @@ export const bookingRulesSchema = z.object({
   addressRequired: z.boolean(),
   maximumBookingDaysAhead: z.number().int(),
   changed: z.boolean(),
+  freeWeekdays: z.array(z.number().int()),
 });
 
 export const companySchema = z.object({

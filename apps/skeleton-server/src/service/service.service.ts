@@ -44,6 +44,9 @@ export class ServiceService {
             servicePrices: true,
             employees: serviceEmployees,
             serviceExtraRequirements: includeServiceExtraRequirements
+          },
+          orderBy: {
+            id: 'asc'
           }
         })
       : await this.prisma.service.findMany({
@@ -51,6 +54,9 @@ export class ServiceService {
           include: {
             ...serviceUnit,
             serviceExtraRequirements: includeServiceExtraRequirements
+          },
+          orderBy: {
+            id: 'asc'
           }
         });
     return services.map((service) => getResponseServiceData(service));

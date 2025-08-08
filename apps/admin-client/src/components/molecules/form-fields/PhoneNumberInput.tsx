@@ -1,7 +1,7 @@
 'use client';
 
-import { type InputHTMLAttributes, useEffect } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { type InputHTMLAttributes } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
 import { PhoneInput } from 'react-international-phone';
 import 'react-international-phone/style.css';
 import type { SetRequired } from 'type-fest';
@@ -35,14 +35,7 @@ export const PhoneNumberInput = ({
   className,
   ...props
 }: TextfieldProps) => {
-  const { register, setValue } = useFormContext();
-
-  useEffect(() => {
-    if (defaultValue) {
-      setValue(name, defaultValue);
-      onChange?.(defaultValue);
-    }
-  }, [defaultValue, name, setValue]);
+  const { control } = useFormContext();
 
   return (
     <div
@@ -52,32 +45,44 @@ export const PhoneNumberInput = ({
         wrapperProps
       )}
     >
-      <Label htmlFor={name}>{label}</Label>
-
-      <PhoneInput
-        defaultCountry="pl"
-        placeholder={label}
-        {...register(name)}
-        onChange={(newValue) => {
-          setValue(name, newValue);
-          onChange?.(newValue);
-        }}
-        inputProps={{
-          className: cn(
-            'rounded-r-lg p-2 focus:outline-none w-full',
-            className
-          ),
-          ...props
-        }}
-        className={cn(
-          'rounded-lg border-2 border-muted shadow-sm',
-          className,
-          errorLabel && 'border-red-500'
+      <Label htmlFor={`phone-input-${name}`}>{label}</Label>
+      <Controller
+        name={name}
+        control={control}
+        render={({ field }) => (
+          <PhoneInput
+            {...field}
+            defaultCountry="pl"
+            placeholder={label}
+            inputProps={{
+              className: cn(
+                'flex h-10 w-full rounded-y-md rounded-r-md border-y border-r border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+                className
+              ),
+              id: `phone-input-${name}`,
+              ...props
+            }}
+            className={cn(
+              // 'rounded-y-md flex h-10 w-full rounded-r-md border-y border-r border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+              // 'rounded-lg border-2 border-muted shadow-sm',
+              className,
+              errorLabel && 'border-red-500'
+            )}
+            countrySelectorStyleProps={{
+              // className:
+              //   'border border-input bg-background pl-2 rounded-l-lg placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+              buttonClassName: '!border-none bg-background',
+              flagClassName: 'bg-background',
+              buttonContentWrapperClassName: 'bg-background',
+              className:
+                'bg-background border-l border-input border-y rounded-l-md pl-2'
+            }}
+            onChange={(value) => {
+              field.onChange(value);
+              onChange?.(value);
+            }}
+          />
         )}
-        countrySelectorStyleProps={{
-          className: 'bg-white pl-2 rounded-l-lg',
-          buttonClassName: '!border-none'
-        }}
       />
       <ErrorLabel>{errorLabel ?? ''}</ErrorLabel>
     </div>

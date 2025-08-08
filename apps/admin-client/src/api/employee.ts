@@ -74,7 +74,7 @@ export const getAllEmployees = () => {
 
 export const getAllEmployeesWithVisits = () => {
   return {
-    path: '/employees',
+    path: '/employees?includeVisits=true',
     method: RequestMethod.GET,
     successSchema: employeeWithVisitsSchema.array() as unknown as ZodType<
       EmployeeWithVisits[]
@@ -88,19 +88,20 @@ export const changeEmployeeData = (
   employeeId: Employee['id'],
   data: Partial<EmployeeChangeData>
 ) => {
-  const changeData = {
-    ...data,
-    services: [
-      ...(data.services?.primaryServices ?? []),
-      ...(data.services?.secondaryServices ?? [])
-    ]
-  };
   return {
     path: `/employees/${employeeId}`,
     method: RequestMethod.PUT,
     successSchema: employeeSchema,
     errorSchema: basicError,
-    data: changeData
+    data: {
+      ...data,
+      services: [
+        ...(data.services?.primaryServices.map((service) => service.value) ??
+          []),
+        ...(data.services?.secondaryServices.map((service) => service.value) ??
+          [])
+      ]
+    }
   };
 };
 
@@ -139,8 +140,10 @@ export const createEmployee = (data: CreateEmployeeData) => {
       //   .filter(([, value]) => value)
       //   .map(([key]) => parseInt(key))
       services: [
-        ...(data.services?.primaryServices ?? []),
-        ...(data.services?.secondaryServices ?? [])
+        ...(data.services?.primaryServices.map((service) => service.value) ??
+          []),
+        ...(data.services?.secondaryServices.map((service) => service.value) ??
+          [])
       ]
     }
   };

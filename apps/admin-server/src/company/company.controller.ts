@@ -80,9 +80,9 @@ export class CompanyController {
     @Param('id', ParseIntPipe) id: Company['id'],
     @Body() body: ChangeBookingRules
   ) {
-    return await this.companyService.changeBookingRules({
-      companyId: id,
-      ...body
+    return await this.companyService.changeBookingRules(id, {
+      ...body,
+      freeWeekdays: body.freeWeekdays.map((day) => day.value)
     });
   }
 }
