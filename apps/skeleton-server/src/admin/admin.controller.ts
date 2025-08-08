@@ -233,7 +233,12 @@ export class AdminController {
   }
 
   @Get('employees')
-  async getAllEmployees() {
+  async getAllEmployees(
+    @Query('includeVisits', ParseBoolPipe) includeVisits?: boolean
+  ) {
+    if (includeVisits) {
+      return await this.adminEmployeeService.getAllEmployeesWithVisitParts();
+    }
     return await this.adminEmployeeService.getAllEmployees();
   }
 

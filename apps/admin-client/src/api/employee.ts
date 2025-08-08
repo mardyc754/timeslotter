@@ -74,7 +74,7 @@ export const getAllEmployees = () => {
 
 export const getAllEmployeesWithVisits = () => {
   return {
-    path: '/employees?includeVisits=true',
+    path: '/employees',
     method: RequestMethod.GET,
     successSchema: employeeWithVisitsSchema.array() as unknown as ZodType<
       EmployeeWithVisits[]

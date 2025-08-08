@@ -29,7 +29,7 @@ export class EmployeeController {
 
   @Get()
   async getAllEmployees(
-    @Param() params: Record<string, string>,
+    @Query() params: Record<string, string>,
     @Headers() headers: Record<string, string>
   ) {
     return await this.employeeService.getAllEmployees(params, headers);

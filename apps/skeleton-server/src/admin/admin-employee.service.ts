@@ -11,6 +11,7 @@ import { omit, without } from 'lodash';
 
 import {
   employeeData,
+  includeServiceVisitPartsAndReservation,
   includeVisitParts,
   selectEmployee,
   serviceWithUnit,
@@ -113,15 +114,22 @@ export class AdminEmployeeService {
         }
       };
     });
+  }
 
-    // return employees.map((employee) => ({
-    //   ...omit(employee, 'services', 'password'),
-    //   visitParts: employee.visitParts.map((visitPart) => ({
-    //     ...omit(visitPart, 'visit'),
-    //     reservation: visitPart.visit.reservation,
-    //     service: visitPart.service
-    //   }))
-    // }));
+  public async getAllEmployeesWithVisitParts() {
+    const employees = await this.prisma.employee.findMany({
+      ...includeServiceVisitPartsAndReservation,
+      orderBy: { id: 'asc' }
+    });
+
+    return employees.map((employee) => ({
+      ...omit(employee, 'services', 'password'),
+      visitParts: employee.visitParts.map((visitPart) => ({
+        ...omit(visitPart, 'visit'),
+        reservation: visitPart.visit.reservation,
+        service: visitPart.service
+      }))
+    }));
   }
 
   public async getEmployeeVisitParts(

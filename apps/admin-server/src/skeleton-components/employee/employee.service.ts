@@ -1,5 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
+import {
+  type Employee,
+  Status,
+  VisitPart,
+  includeVisitParts
+} from '@timeslotter/skeleton-db';
 import {
   type BackendCreateEmployeeData,
   BackendEmployeeChangeData
