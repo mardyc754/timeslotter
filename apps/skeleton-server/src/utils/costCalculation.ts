@@ -1,4 +1,4 @@
-import type { VisitPart } from '@prisma/client';
+import type { VisitPart } from '@timeslotter/skeleton-db';
 import { ReservationService } from '@timeslotter/validation-schemas/forms/orderService';
 import { CreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 

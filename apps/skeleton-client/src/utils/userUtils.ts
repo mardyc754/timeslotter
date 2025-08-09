@@ -57,6 +57,6 @@ export const isAuthenticated = (
 };
 
 export const generateAddressAsString = (address: Address) => {
-  const { street, houseNumber, postCode } = address;
-  return `${street} ${houseNumber}, ${postCode} Kraków`;
+  const { street, houseNumber, postCode, city } = address;
+  return `${street} ${houseNumber}, ${postCode} ${city}`;
 };

@@ -4,7 +4,7 @@ import type {
   Unit,
   Visit,
   VisitPart
-} from '@prisma/client';
+} from '@timeslotter/skeleton-db';
 import { omit } from 'lodash';
 
 import { getDefaultServicePriceId } from './services';

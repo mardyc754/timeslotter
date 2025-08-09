@@ -1,11 +1,4 @@
 import {
-  type Employee,
-  FrequencyValue,
-  Service,
-  Status,
-  type VisitPart
-} from '@prisma/client';
-import {
   advanceDateByDays,
   advanceDateByMinutes,
   advanceDateByMonths,
@@ -27,6 +20,13 @@ import {
   startOfMonth,
   startOfWeek
 } from '@timeslotter/date-utils';
+import {
+  type Employee,
+  FrequencyValue,
+  Service,
+  Status,
+  type VisitPart
+} from '@timeslotter/skeleton-db';
 import { ConfigType } from 'dayjs';
 
 import { getHolidayBusyHours } from './holidays';

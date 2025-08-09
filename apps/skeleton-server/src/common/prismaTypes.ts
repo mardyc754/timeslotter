@@ -1,4 +1,4 @@
-import { Prisma, Reservation, Visit } from '@prisma/client';
+import { Prisma, Reservation, Visit } from '@timeslotter/skeleton-db';
 
 export type VisitWithDetailedVisitParts = Visit &
   Prisma.VisitGetPayload<{

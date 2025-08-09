@@ -2,7 +2,11 @@ import { StripeProductService } from '@/admin/stripe-product.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
-import { FrequencyValue, PrismaClient, type Service } from '@prisma/client';
+import {
+  FrequencyValue,
+  PrismaClient,
+  type Service
+} from '@timeslotter/skeleton-db';
 import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
 import {
   BackendChangeServiceData,

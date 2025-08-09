@@ -1,6 +1,6 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
-import { PrismaClient, type Service } from '@prisma/client';
+import { PrismaClient, type Service } from '@timeslotter/skeleton-db';
 import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
 
 import {

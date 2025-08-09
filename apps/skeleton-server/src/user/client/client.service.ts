@@ -1,6 +1,11 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
-import { AuthType, Client, PrismaClient, Status } from '@prisma/client';
+import {
+  AuthType,
+  Client,
+  PrismaClient,
+  Status
+} from '@timeslotter/skeleton-db';
 import {
   ChangeUserData,
   GoogleUser,

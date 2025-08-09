@@ -1,6 +1,11 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable } from '@nestjs/common';
-import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
+import {
+  type Employee,
+  PrismaClient,
+  Status,
+  VisitPart
+} from '@timeslotter/skeleton-db';
 import { RateEmployeeData } from '@timeslotter/validation-schemas/api/employee';
 import {
   BackendEmployeeChangeData,

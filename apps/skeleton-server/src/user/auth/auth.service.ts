@@ -6,8 +6,8 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { Client, Employee } from '@prisma/client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
+import { Client, Employee } from '@timeslotter/skeleton-db';
 import type {
   ChangeUserData,
   GoogleUser,

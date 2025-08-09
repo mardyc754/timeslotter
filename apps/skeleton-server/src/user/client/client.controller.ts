@@ -12,7 +12,7 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common';
-import { Status } from '@prisma/client';
+import { Status } from '@timeslotter/skeleton-db';
 import {
   type CreateAnonymousClientData,
   createAnonymousClientSchema

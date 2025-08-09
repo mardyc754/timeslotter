@@ -6,7 +6,7 @@ import {
   ParseIntPipe
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
-import { FrequencyValue } from '@prisma/client';
+import { FrequencyValue } from '@timeslotter/skeleton-db';
 import {
   type GetAllServicesQueryType,
   type ServiceBusyHoursQueryType,

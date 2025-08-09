@@ -1,6 +1,6 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { FrequencyValue, PrismaClient } from '@prisma/client';
+import { FrequencyValue, PrismaClient } from '@timeslotter/skeleton-db';
 
 @Injectable()
 export class LookupTableService {

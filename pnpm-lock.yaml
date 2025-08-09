@@ -765,6 +765,9 @@ importers:
       '@timeslotter/email-templates':
         specifier: workspace:*
         version: link:../../packages/email-templates
+      '@timeslotter/skeleton-db':
+        specifier: workspace:*
+        version: link:../../packages/skeleton-db
       '@timeslotter/validation-schemas':
         specifier: workspace:*
         version: link:../../packages/validation-schemas

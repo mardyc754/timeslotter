@@ -22,7 +22,7 @@ import {
   ServiceExtraRequirement,
   Status,
   VisitPart
-} from '@prisma/client';
+} from '@timeslotter/skeleton-db';
 import {
   type UpdateStripeServicesForNewGatewayConfigData,
   updateStripeServicesForNewGatewayConfigSchema

@@ -10,13 +10,18 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaClient, Status, type Visit, VisitPart } from '@prisma/client';
 import {
   advanceDateByMinutes,
   isAtLeastOneDayBetween,
   isNewStartDateValid,
   minutesBetween
 } from '@timeslotter/date-utils';
+import {
+  PrismaClient,
+  Status,
+  type Visit,
+  VisitPart
+} from '@timeslotter/skeleton-db';
 import { BackendChangeVisitData } from '@timeslotter/validation-schemas/forms/visit';
 
 import {

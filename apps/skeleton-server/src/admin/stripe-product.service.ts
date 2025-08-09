@@ -5,7 +5,7 @@ import {
   PrismaClient,
   ServiceExtraRequirement,
   ServiceExtraRequirementPrice
-} from '@prisma/client';
+} from '@timeslotter/skeleton-db';
 import stripeModule, { Stripe } from 'stripe';
 
 import { includeServiceExtraRequirements } from '@/common/prismaQuery';

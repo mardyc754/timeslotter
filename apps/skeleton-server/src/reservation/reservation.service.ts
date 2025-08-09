@@ -12,13 +12,13 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import { isAfter, isAtLeastOneDayBetween } from '@timeslotter/date-utils';
 import {
   Employee,
   PrismaClient,
   type Reservation,
   Status
-} from '@prisma/client';
-import { isAfter, isAtLeastOneDayBetween } from '@timeslotter/date-utils';
+} from '@timeslotter/skeleton-db';
 import type { BackendReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 import type { RequireAtLeastOne } from 'type-fest';
 

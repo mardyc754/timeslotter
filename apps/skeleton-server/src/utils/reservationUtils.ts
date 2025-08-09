@@ -1,14 +1,14 @@
 import {
-  FrequencyValue,
-  PaymentStatus,
-  Status,
-  type Visit
-} from '@prisma/client';
-import {
   advanceDateByDays,
   advanceDateByOneYear,
   isTheSameDay
 } from '@timeslotter/date-utils';
+import {
+  FrequencyValue,
+  PaymentStatus,
+  Status,
+  type Visit
+} from '@timeslotter/skeleton-db';
 import {
   BackendReservationCreationData,
   ReservationService

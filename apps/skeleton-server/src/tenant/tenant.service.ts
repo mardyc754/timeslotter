@@ -1,8 +1,8 @@
 import { CompanyService } from '@/company/company.service';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
-import { PrismaClient } from '@prisma/client';
 import { decrypt } from '@timeslotter/cryptography';
+import { PrismaClient } from '@timeslotter/skeleton-db';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 import type { Cache } from 'cache-manager';
 

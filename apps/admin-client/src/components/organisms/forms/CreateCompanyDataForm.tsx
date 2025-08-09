@@ -54,6 +54,41 @@ export const CreateCompanyDataForm = () => {
               errorLabel={errors.email?.message}
             />
           </CardContent>
+          <CardContent className="max-w-xxl grid grid-cols-2 grid-rows-4 gap-4 md:grid-rows-2">
+            <Textfield
+              wrapperProps="md:col-span-1 col-span-2"
+              label="Street"
+              name="companyAddress.street"
+              required
+              className="w-full"
+              errorLabel={errors.companyAddress?.street?.message}
+            />
+            <Textfield
+              wrapperProps="md:col-span-1 col-span-2"
+              label="House number"
+              name="companyAddress.houseNumber"
+              required
+              className="w-full"
+              errorLabel={errors.companyAddress?.houseNumber?.message}
+            />
+
+            <Textfield
+              wrapperProps="md:col-span-1 col-span-2"
+              label="Postcode"
+              name="companyAddress.postCode"
+              required
+              className="w-full"
+              errorLabel={errors.companyAddress?.postCode?.message}
+            />
+            <Textfield
+              wrapperProps="md:col-span-1 col-span-2"
+              label="City"
+              name="companyAddress.city"
+              required
+              className="w-full"
+              errorLabel={errors.companyAddress?.city?.message}
+            />
+          </CardContent>
           <CardHeader>
             <CardTitle>Home page settings</CardTitle>
           </CardHeader>

@@ -40,7 +40,11 @@ export class EmployeeService {
     params?: Record<string, string>,
     headers?: Record<string, string>
   ) {
-    const { data } = await this.apiService.get(`employees`, params, headers);
+    const { data } = await this.apiService.get(
+      `employees`,
+      { includeVisits: false },
+      headers
+    );
 
     return data;
   }

@@ -1,4 +1,4 @@
-import { SmsNotification } from '@prisma/client';
+import { SmsNotification } from '@timeslotter/skeleton-db';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 
 export type SmsNotificationData = Pick<

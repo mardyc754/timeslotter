@@ -3,7 +3,7 @@ import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancel
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaClient, Status, VisitPart } from '@prisma/client';
+import { PrismaClient, Status, VisitPart } from '@timeslotter/skeleton-db';
 import { omit } from 'lodash';
 
 import {

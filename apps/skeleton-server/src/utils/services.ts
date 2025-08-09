@@ -6,7 +6,7 @@ import {
   ServiceExtraRequirementPrice,
   ServicePrice,
   type Unit
-} from '@prisma/client';
+} from '@timeslotter/skeleton-db';
 import { omit } from 'lodash';
 
 export type ServiceWithUnitAndExtraRequirements = Service & {

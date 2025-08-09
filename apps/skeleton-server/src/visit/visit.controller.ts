@@ -11,7 +11,7 @@ import {
   Put,
   UseGuards
 } from '@nestjs/common';
-import { Visit } from '@prisma/client';
+import { Visit } from '@timeslotter/skeleton-db';
 import {
   type BackendChangeVisitData,
   changeVisitDataSchema

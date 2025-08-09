@@ -5,14 +5,14 @@ type AddressDataFieldProps = {
 };
 
 export const AddressDataField = ({ data }: AddressDataFieldProps) => {
-  const { street, houseNumber, postCode } = data;
+  const { street, houseNumber, postCode, city } = data;
 
   return (
     <>
       <p>
         {street} {houseNumber}
       </p>
-      <p>{`${postCode} Kraków`}</p>
+      <p>{`${postCode} ${city}`}</p>
     </>
   );
 };

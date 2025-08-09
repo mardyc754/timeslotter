@@ -12,7 +12,7 @@ import {
   UseGuards,
   UsePipes
 } from '@nestjs/common';
-import { Employee, Status } from '@prisma/client';
+import { Employee, Status } from '@timeslotter/skeleton-db';
 import {
   type RateEmployeeData,
   rateEmployeeSchema

@@ -1,4 +1,4 @@
-import { Reservation } from '@prisma/client';
+import { Reservation } from '@timeslotter/skeleton-db';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { ClientData, NotificationVisit } from '@/common/prismaTypes';
