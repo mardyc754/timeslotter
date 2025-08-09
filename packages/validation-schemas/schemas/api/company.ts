@@ -3,6 +3,7 @@ import { z } from "zod";
 import { emailServerDataSchema } from "../forms/email";
 import { paymentGatewayConfigSchema } from "../forms/payment";
 import { smsGatewaySchema } from "../forms/sms";
+import { addressSchema } from "./address";
 
 export const bookingRulesSchema = z.object({
   id: z.number().int(),
@@ -26,6 +27,7 @@ export const companySchema = z.object({
   homepageMainTitle: z.string(),
   homepageSubTitle: z.string(),
   bookingRules: bookingRulesSchema.nullable(),
+  companyAddress: addressSchema.nullable(),
 });
 
 export const companyWithGatewaySchema = companySchema.extend({

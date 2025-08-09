@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import {
   type Address,
-  address
+  addressSchema
 } from '@timeslotter/validation-schemas/api/address';
 import {
   type GetHolidaysQueryType,
@@ -40,7 +40,7 @@ export class SkeletonController {
   }
 
   @Post('addresses/check')
-  @UsePipes(new ZodValidationPipe(address.omit({ id: true })))
+  @UsePipes(new ZodValidationPipe(addressSchema.omit({ id: true, city: true })))
   async validateAddress(@Body() body: Omit<Address, 'id'>) {
     // const address = krakowPostcodes.includes(body.postCode) ? body : null;
     const address = body;

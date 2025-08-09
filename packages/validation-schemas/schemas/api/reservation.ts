@@ -3,7 +3,7 @@ import { z } from "zod";
 import { Frequency, PaymentStatus, ReservationStatus } from "../../types/enums";
 
 import { decimalToFloat } from "../common";
-import { address } from "../api/address";
+import { addressSchema } from "../api/address";
 import { employeeSchema } from "./employee";
 import { basicService, serviceForVisitPart } from "./services";
 
@@ -106,7 +106,7 @@ export const employeeReservationsSchema = reservationSchema.extend({
 export const reservationWithVisitsSchema = reservationSchema.extend({
   visits: z.array(visitSchema),
   services: z.array(serviceForVisitPart),
-  address: address.optional(),
+  address: addressSchema.optional(),
 });
 
 export const reservationWithExtendedVisitsSchema =
@@ -134,7 +134,7 @@ export const visitPartWithService = visitPartSchema.extend({
 
 export const visitPartWithServiceAndReservation = visitPartWithService.extend({
   reservation: reservationSchema.extend({
-    address: address.optional(),
+    address: addressSchema.optional(),
   }),
 });
 
@@ -181,13 +181,13 @@ export const createdVisitSchema = visitSchema.extend({
   visitParts: z.array(createdVisitPartSchema),
   visitExtraRequirements: z.array(visitExtraRequirementSchema),
   payment: paymentSchema,
-  address: address.optional(),
+  address: addressSchema.optional(),
 });
 
 export const createdReservationSchema = reservationSchema.extend({
   visits: z.array(createdVisitSchema),
   services: z.array(serviceForVisitPart),
-  address: address.optional(),
+  address: addressSchema.optional(),
 });
 
 export type CreatedVisitPart = z.infer<typeof createdVisitPartSchema>;

@@ -7,7 +7,10 @@ import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
 
-import { includeFullCompanyDetails } from '@/queries/serviceQuery';
+import {
+  companyInclude,
+  includeFullCompanyDetails
+} from '@/queries/serviceQuery';
 
 @Injectable()
 export class SkeletonCompanyService {
@@ -17,11 +20,11 @@ export class SkeletonCompanyService {
     if (includeManagers) {
       return await this.prisma.company.findUnique({
         where: { id },
+        omit: {
+          databaseConfigId: true
+        },
         include: {
-          emailServerConfig: true,
-          smsGatewayConfig: true,
-          bookingRules: true,
-          stripeGatewayConfig: true,
+          ...companyInclude,
           managers: {
             select: {
               id: true,
@@ -45,11 +48,11 @@ export class SkeletonCompanyService {
     if (includeManagers) {
       return await this.prisma.company.findFirst({
         where: { managers: { some: { id: userId } } },
+        omit: {
+          databaseConfigId: true
+        },
         include: {
-          emailServerConfig: true,
-          smsGatewayConfig: true,
-          bookingRules: true,
-          stripeGatewayConfig: true,
+          ...companyInclude,
           managers: {
             select: {
               id: true,

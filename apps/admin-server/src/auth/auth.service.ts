@@ -182,8 +182,12 @@ export class AuthService {
       where: { id: userId },
       include: {
         company: {
+          omit: {
+            databaseConfigId: true
+          },
           include: {
-            bookingRules: true
+            bookingRules: true,
+            companyAddress: true
           }
         }
       }

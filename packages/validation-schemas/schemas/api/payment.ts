@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { address } from "./address";
+import { addressSchema } from "./address";
 import { Frequency, ReservationStatus } from "../../types/enums";
 import { visitExtraRequirementSchema } from "./reservation";
 
@@ -91,7 +91,7 @@ export const createdVisitSchema = z.object({
   paymentId: z.number().int().nullable(),
   payment: paymentSchema,
   visitParts: z.array(createdVisitPartSchema),
-  address: address.optional(),
+  address: addressSchema.optional(),
   visitExtraRequirements: z.array(
     visitExtraRequirementSchema.extend({
       price: z.number().nullable(),
@@ -117,7 +117,7 @@ export const createdReservationSchema = z.object({
       })
       .merge(orderedBasicService),
   ),
-  address: address.optional(),
+  address: addressSchema.optional(),
 });
 
 export type CreatedVisitPart = z.infer<typeof createdVisitPartSchema>;

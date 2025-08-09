@@ -10,7 +10,7 @@ import {
 import { ISOString, price } from "@timeslotter/validation-schemas/common";
 
 import { employeeSchema } from "../api/employee";
-import { address } from "../api/address";
+import { addressSchema } from "../api/address";
 import { unitSchema } from "../api/payment";
 
 // CLEANING DETAILS PAGE
@@ -136,8 +136,8 @@ export const extraInfoDataSchema = z.object({
     .nullable(),
 });
 
-export const contactDetailsForm = address
-  .omit({ id: true })
+export const contactDetailsForm = addressSchema
+  .omit({ id: true, city: true })
   .merge(contactDetails)
   .merge(extraInfoDataSchema);
 
@@ -176,7 +176,7 @@ export const reservationCreationSchema = z
         cost: z.number().min(0),
       }),
     ),
-    address: address.omit({ id: true }).or(z.number().int()),
+    address: addressSchema.omit({ id: true, city: true }).or(z.number().int()),
     contactDetails: contactDetails,
     serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
     services: z
@@ -244,7 +244,7 @@ export const backendReservationCreationSchema = z
         price: z.number().nullable(),
       }),
     ),
-    address: address.omit({ id: true }),
+    address: addressSchema.omit({ id: true, city: true }),
     contactDetails,
     extraInfo: z.string().max(500).nullish(),
     services: z.array(reservationServiceSchema).refine(

@@ -67,15 +67,18 @@ export const includeServiceVisitPartsAndReservation =
     }
   });
 
+export const companyInclude = Prisma.validator<Prisma.CompanyInclude>()({
+  emailServerConfig: true,
+  smsGatewayConfig: true,
+  bookingRules: true,
+  stripeGatewayConfig: true,
+  companyAddress: true
+});
+
 export const includeFullCompanyDetails =
   Prisma.validator<Prisma.CompanyDefaultArgs>()({
     omit: {
       databaseConfigId: true
     },
-    include: {
-      emailServerConfig: true,
-      smsGatewayConfig: true,
-      bookingRules: true,
-      stripeGatewayConfig: true
-    }
+    include: companyInclude
   });

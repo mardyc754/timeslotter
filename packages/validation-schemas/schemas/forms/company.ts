@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { addressSchema } from "../api/address";
 
 export const createCompanySchema = z.object({
   name: z.string().min(1, { message: "Company name is required" }),
@@ -23,6 +24,7 @@ export const createCompanySchema = z.object({
   homepageSubTitle: z
     .string()
     .max(100, { message: "Homepage sub title is too long" }),
+  companyAddress: addressSchema.omit({ id: true }),
 });
 
 export type CreateCompanyData = z.infer<typeof createCompanySchema>;

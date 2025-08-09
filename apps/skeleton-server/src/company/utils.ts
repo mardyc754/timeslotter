@@ -40,6 +40,7 @@ export function getEssentialCompanyData(company: FullCompany) {
     subdomain: company.subdomain,
     email: company.email,
     bookingRules: company.bookingRules,
+    companyAddress: company.companyAddress,
     homepageMainTitle: company.homepageMainTitle,
     homepageSubTitle: company.homepageSubTitle,
     hasPaymentGateway: !!company.stripeGatewayConfig

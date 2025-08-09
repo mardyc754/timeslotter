@@ -4,6 +4,7 @@ import { BookingRules, Company, Manager } from '@prisma/admin-client';
 import { CreateCompanyData } from '@timeslotter/validation-schemas/forms/company';
 
 import { PrismaService } from '@/common/prisma.service';
+import { CompanyWithAddress } from '@/common/prismaTypes';
 
 import { includeFullCompanyDetails } from '@/queries/serviceQuery';
 
@@ -37,7 +38,8 @@ export class CompanyService {
         bookingRules: null,
         emailServerConfig: null,
         smsGatewayConfig: null,
-        stripeGatewayConfig: null
+        stripeGatewayConfig: null,
+        companyAddress: null
       };
     }
 
@@ -63,7 +65,8 @@ export class CompanyService {
         bookingRules: null,
         emailServerConfig: null,
         smsGatewayConfig: null,
-        stripeGatewayConfig: null
+        stripeGatewayConfig: null,
+        companyAddress: null
       };
     }
 
@@ -88,6 +91,9 @@ export class CompanyService {
       await this.prisma.company.create({
         data: {
           ...data,
+          companyAddress: {
+            create: data.companyAddress
+          },
           bookingRules: {
             create: defaultBookingRules
           },
@@ -115,13 +121,22 @@ export class CompanyService {
     return createdCompany;
   }
 
-  public async changeCompanyData(
-    data: Partial<Omit<Company, 'subdomain' | 'databaseUrl'>>
-  ) {
+  public async changeCompanyData(data: Partial<CompanyWithAddress>) {
     return parseCompanyData(
       await this.prisma.company.update({
         where: { id: data.id },
-        data,
+        data: {
+          ...data,
+          companyAddress: data.companyAddress
+            ? {
+                upsert: {
+                  where: { companyId: data.id },
+                  create: data.companyAddress,
+                  update: data.companyAddress
+                }
+              }
+            : undefined
+        },
         ...includeFullCompanyDetails
       })
     );

@@ -27,6 +27,12 @@ export const useChangeCompanyData = ({
 
   const methods = useForm<CompanyChangeData>({
     defaultValues: {
+      companyAddress: initialCompanyData.companyAddress ?? {
+        street: '',
+        city: '',
+        houseNumber: '',
+        postCode: ''
+      },
       subdomain: initialCompanyData.subdomain,
       name: initialCompanyData.name,
       phone: initialCompanyData.phone,
