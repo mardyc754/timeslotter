@@ -88,13 +88,10 @@ export const ReservationDetails = ({
 
   return (
     <>
-      <div
-        className={cn(
-          'md:column-re md: flex flex-col-reverse py-16 md:flex-row md:space-x-4 md:space-y-0'
-        )}
-      >
+      {/* <div className={cn('flex flex-col-reverse gap-4 py-16 md:flex-row')}> */}
+      <div className={cn('grid gap-4 py-16 md:grid-cols-2')}>
         <ReservationGeneralDetailsCard
-          className="grow"
+          // className="grow"
           data={data}
           manageable={manageable}
         />

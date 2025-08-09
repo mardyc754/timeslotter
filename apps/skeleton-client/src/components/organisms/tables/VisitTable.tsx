@@ -48,7 +48,9 @@ function createVisitRows(
               </li>
             ))}
           </ul>
-        ) : null,
+        ) : (
+          'None'
+        ),
       ...(withPayments && {
         paymentStatus:
           (visit.payment.status as PaymentStatus) === PaymentStatus.NOT_PAID &&

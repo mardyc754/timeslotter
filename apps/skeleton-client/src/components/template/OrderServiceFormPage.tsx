@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServicePageLoading } from '@/hooks/orderServiceForm/useOrderServicePageLoading';
@@ -22,12 +23,18 @@ type OrderServiceFormPageProps = {
   currentStep: number;
   data: Service;
   withPaymentForm?: boolean;
+  requireAddress?: boolean;
+  companyAddress: Address | null;
 };
 
 function getCurrentStepComponent(
   index: number,
   data: Service,
-  withPaymentForm: boolean
+  extraData: {
+    withPaymentForm?: boolean;
+    requireAddress?: boolean;
+    companyAddress: Address | null;
+  }
 ) {
   let componentData;
 
@@ -37,12 +44,15 @@ function getCurrentStepComponent(
         heading: 'Contact details',
         stepColorClasses: ['bg-secondary', 'bg-primary', 'bg-muted'],
         stepComponent: () => (
-          <ContactDetailsForm createReservationOnSubmit={withPaymentForm} />
+          <ContactDetailsForm
+            createReservationOnSubmit={extraData?.withPaymentForm}
+            requireAddress={extraData?.requireAddress}
+          />
         )
       };
       break;
     case 3:
-      componentData = withPaymentForm
+      componentData = extraData?.withPaymentForm
         ? {
             heading: 'Payment',
             stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
@@ -51,7 +61,12 @@ function getCurrentStepComponent(
         : {
             heading: 'Summary',
             stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
-            stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
+            stepComponent: () => (
+              <SummaryForm
+                serviceName={data?.name ?? ''}
+                companyAddress={extraData?.companyAddress}
+              />
+            )
           };
       break;
     case 1:
@@ -63,7 +78,7 @@ function getCurrentStepComponent(
       };
   }
 
-  const stepNames = withPaymentForm
+  const stepNames = extraData?.withPaymentForm
     ? ['Select service', 'Contact details', 'Payment']
     : ['Select service', 'Contact details', 'Summary'];
 
@@ -80,7 +95,9 @@ function getCurrentStepComponent(
 export const OrderServiceFormPage = ({
   currentStep,
   data,
-  withPaymentForm = false
+  withPaymentForm = false,
+  requireAddress = false,
+  companyAddress
 }: OrderServiceFormPageProps) => {
   const { serviceIdChecked } = useOrderServicePageLoading({
     data,
@@ -92,19 +109,25 @@ export const OrderServiceFormPage = ({
     stepIndicatorData,
     stepComponent: StepComponent
   } = useMemo(
-    () => getCurrentStepComponent(currentStep, data, withPaymentForm),
+    () =>
+      getCurrentStepComponent(currentStep, data, {
+        withPaymentForm,
+        requireAddress,
+        companyAddress
+      }),
     [currentStep, data]
   );
 
   const { totalCost, summaryData } = useSummaryData(
-    data?.name ?? EMPTY_DATA_PLACEHOLDER
+    data?.name ?? EMPTY_DATA_PLACEHOLDER,
+    companyAddress
   );
 
   return (
     <div className="flex flex-col px-8 py-16 md:px-16">
       <MultiStepFormIndicator stepIndicatorData={stepIndicatorData} />
       <div className="flex flex-col justify-evenly lg:flex-row">
-        <div className={`flex flex-1 flex-col py-16 md:px-16`}>
+        <div className="flex flex-1 flex-col py-16 md:px-16">
           <Heading1>{heading}</Heading1>
           {serviceIdChecked && <StepComponent />}
         </div>

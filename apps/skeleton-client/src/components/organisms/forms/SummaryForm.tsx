@@ -1,5 +1,7 @@
 'use client';
 
+import type { Address } from '@timeslotter/validation-schemas/api/address';
+
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
 import { useOrderServiceFormSubmit } from '@/hooks/orderServiceForm/useOrderServiceFormSubmit';
 import { useSummaryData } from '@/hooks/useSummaryData';
@@ -13,9 +15,13 @@ import { StepButtons } from '../form-fields/StepButtons';
 
 interface SummaryFormProps {
   serviceName: string;
+  companyAddress: Address | null;
 }
 
-export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
+export const SummaryForm = ({
+  serviceName,
+  companyAddress
+}: SummaryFormProps) => {
   const { onChangeStep } = useOrderServiceFormNavigation();
   const { onSubmit } = useOrderServiceFormSubmit({
     redirectOnSubmit: true,
@@ -24,11 +30,12 @@ export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
 
   const {
     summaryData,
+    addressData,
     totalCost,
     contactDetails,
     extraInfo,
     extraRequirements
-  } = useSummaryData(serviceName);
+  } = useSummaryData(serviceName, companyAddress);
 
   return (
     <form className="pt-16" onSubmit={onSubmit}>
@@ -64,7 +71,16 @@ export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
       <div className="py-8">
         <Heading2>Address data</Heading2>
         <div className="pt-8">
-          <AddressDataField data={contactDetails} />
+          <p>
+            {contactDetails.firstName} {contactDetails.lastName}
+          </p>
+          {addressData && (
+            <>
+              <AddressDataField data={addressData} />
+              <br />
+            </>
+          )}
+          <p>Phone: {contactDetails.phone}</p>
         </div>
       </div>
       {extraInfo && (

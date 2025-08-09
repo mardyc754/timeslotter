@@ -1,4 +1,4 @@
-import type { ValueOf } from 'type-fest';
+import type { Merge, ValueOf } from 'type-fest';
 import { type StateCreator } from 'zustand';
 
 import type { Address } from '@timeslotter/validation-schemas/api/address';
@@ -9,7 +9,7 @@ import type {
 
 export interface ContactDetailsSlice {
   clientData: ContactDetails;
-  addressData: Omit<Address, 'id' | 'city'>;
+  addressData: Partial<Omit<Address, 'id' | 'city'>> | null;
   extraInfo: string | null;
   onChangeClientData: (
     fieldName: keyof ContactDetails,
@@ -19,7 +19,12 @@ export interface ContactDetailsSlice {
     fieldName: keyof Address,
     value: ValueOf<typeof fieldName>
   ) => void;
-  contactDetailsFormData: () => ContactDetailsFormData;
+  contactDetailsFormData: () => Merge<
+    ContactDetailsFormData,
+    {
+      address: Partial<Omit<Address, 'id' | 'city'>> | null;
+    }
+  >;
   onChangeExtraInfo: (value: string) => void;
 }
 
@@ -30,11 +35,12 @@ export const initialContactDetailsState = {
     email: '',
     phone: ''
   },
-  addressData: {
-    street: '',
-    houseNumber: '',
-    postCode: ''
-  },
+  // addressData: {
+  //   street: '',
+  //   houseNumber: '',
+  //   postCode: ''
+  // },
+  addressData: null,
   extraInfo: null
 };
 
@@ -50,12 +56,12 @@ export const createContactDetailsSlice: StateCreator<ContactDetailsSlice> = (
   },
   onChangeAddressData: (fieldName, value) => {
     set(() => ({
-      addressData: { ...get().addressData, [fieldName]: value }
+      addressData: { ...(get().addressData ?? null), [fieldName]: value }
     }));
   },
   contactDetailsFormData: () => ({
     ...get().clientData,
-    ...get().addressData,
+    address: get().addressData,
     extraInfo: get().extraInfo
   }),
   onChangeExtraInfo: (value) => {

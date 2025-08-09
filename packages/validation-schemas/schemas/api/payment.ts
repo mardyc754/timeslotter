@@ -91,7 +91,7 @@ export const createdVisitSchema = z.object({
   paymentId: z.number().int().nullable(),
   payment: paymentSchema,
   visitParts: z.array(createdVisitPartSchema),
-  address: addressSchema.optional(),
+  address: addressSchema.nullish(),
   visitExtraRequirements: z.array(
     visitExtraRequirementSchema.extend({
       price: z.number().nullable(),
@@ -104,7 +104,7 @@ export const createdReservationSchema = z.object({
   name: z.string().max(100),
   frequency: z.nativeEnum(Frequency),
   bookerId: z.number().int(),
-  addressId: z.number().int(),
+  addressId: z.number().int().nullable(),
   bookerFirstName: z.string().max(50),
   bookerLastName: z.string().max(50),
   extraInfo: z.string().max(500).nullish(),
@@ -117,7 +117,7 @@ export const createdReservationSchema = z.object({
       })
       .merge(orderedBasicService),
   ),
-  address: addressSchema.optional(),
+  address: addressSchema.nullish(),
 });
 
 export type CreatedVisitPart = z.infer<typeof createdVisitPartSchema>;

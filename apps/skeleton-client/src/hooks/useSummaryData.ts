@@ -1,6 +1,9 @@
+import type { SetNonNullable } from 'type-fest';
 import { useShallow } from 'zustand/react/shallow';
 
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
+
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -11,10 +14,12 @@ import {
   displayTimeInHours
 } from '@timeslotter/date-utils';
 
-export const useSummaryData = (serviceName: string) => {
+export const useSummaryData = (
+  serviceName: string,
+  companyAddress: Address | null
+) => {
   const {
     totalCost: visitCost,
-    // detergentsCost,
     totalDuration,
     frequency,
     startDate,
@@ -62,7 +67,12 @@ export const useSummaryData = (serviceName: string) => {
     extraInfo,
     summaryData,
     extraRequirements: serviceExtraRequirements,
-    contactDetails: { ...clientData, ...addressData, city: 'Kraków' },
+    contactDetails: { ...clientData },
+    addressData: addressData
+      ? ({ ...addressData, city: companyAddress?.city ?? '' } as SetNonNullable<
+          Omit<Address, 'id'>
+        >)
+      : undefined,
     assignedEmployees: getAssignedEmployees()
   };
 };

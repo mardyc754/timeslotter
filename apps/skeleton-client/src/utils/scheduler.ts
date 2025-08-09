@@ -67,7 +67,10 @@ export const getEventsForEmployee = (
   visits: VisitPartWithServiceAndReservation[]
 ) => {
   return visits
-    .filter((visit) => visit.status !== ReservationStatus.CANCELLED)
+    .filter(
+      (visit) =>
+        (visit.status as ReservationStatus) !== ReservationStatus.CANCELLED
+    )
     .map((visit) => {
       return {
         title: createReservationTitleForEmployee(
@@ -168,7 +171,7 @@ export const generateIcsForClient = async (
   );
 };
 
-export const generateIscFileForEmployee = async (
+export const generateIcsFileForEmployee = async (
   visitEvents: VisitPartWithServiceAndReservation[],
   owner: Employee,
   extraOptions?: Partial<{
@@ -183,8 +186,9 @@ export const generateIscFileForEmployee = async (
   const events = visitEvents
     .filter(
       (visit) =>
-        visit.status !== ReservationStatus.CLOSED &&
-        visit.status !== ReservationStatus.CANCELLED
+        ![ReservationStatus.CLOSED, ReservationStatus.CANCELLED].includes(
+          visit.status
+        )
     )
     .map((visitEvent) => {
       const { reservation, service, startDate, endDate } = visitEvent;

@@ -41,6 +41,10 @@ export const ReservationGeneralDetailsCard = ({
     ['End date', displayDateWithHours(getReservationEndDate(data))]
   ]);
 
+  if (address === null) {
+    reservationDetailsData.delete('Address');
+  }
+
   return (
     <Card className={cn('flex flex-col', className)}>
       <CardHeader>

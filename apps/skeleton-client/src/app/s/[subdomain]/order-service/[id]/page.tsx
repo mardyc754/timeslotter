@@ -42,6 +42,8 @@ const OrderServicePage = async ({
         data={data}
         currentStep={currentStep}
         withPaymentForm={!!companyData?.hasPaymentGateway}
+        requireAddress={!!companyData?.bookingRules?.addressRequired}
+        companyAddress={companyData?.companyAddress ?? null}
       />
     </HydrationBoundary>
   );

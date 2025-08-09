@@ -11,6 +11,7 @@ import { reservation } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { createReservation } from '@/api/reservation';
 
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 import type { ReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
@@ -43,7 +44,6 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
   } = useOrderServiceFormStore(
     useShallow((state) => ({
       frequency: state.frequencyDisplayData?.value,
-      // detergentsCost: state.detergentsCost,
       address: state.addressData,
       clientData: state.clientData,
       services: state.orderedServices,
@@ -109,7 +109,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
       serviceExtraRequirements,
       visitParts: prepareVisitParts(services),
       bookerEmail: clientData.email,
-      address,
+      address: address as Omit<Address, 'id' | 'city'> | null,
       contactDetails: clientData,
       services: services
         .filter((service) => !!service)

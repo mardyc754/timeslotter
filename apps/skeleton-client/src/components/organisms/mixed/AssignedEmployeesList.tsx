@@ -32,7 +32,8 @@ type AssignedEmployeePopoverProps = {
 
 export const EmployeeDetails = ({ data, children }: EmployeeDetailsProps) => {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center gap-2">
+      <EmployeeConfirmationIndicator status={data.status} />
       <div
         className="flex items-center gap-2 text-sm"
         key={`AssignedEmployee-${convertToCamelCase(data.firstName)}-${data.id}`}
@@ -40,7 +41,6 @@ export const EmployeeDetails = ({ data, children }: EmployeeDetailsProps) => {
         <EmployeeDetailsDialog employeeData={data} />
         {children}
       </div>
-      <EmployeeConfirmationIndicator status={data.status} />
     </div>
   );
 };

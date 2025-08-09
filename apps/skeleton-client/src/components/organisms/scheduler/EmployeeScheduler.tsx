@@ -10,7 +10,7 @@ import { useEmployeeVisits } from '@/hooks/employee/queries';
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 
 import {
-  generateIscFileForEmployee,
+  generateIcsFileForEmployee,
   getMaxEndDateFromReservationVisits
 } from '@/utils/scheduler';
 
@@ -50,7 +50,7 @@ export const EmployeeScheduler = ({
       {...props}
       userRole="employee"
       onClickDownloadIcs={() =>
-        generateIscFileForEmployee(visitList ?? [], employeeData)
+        generateIcsFileForEmployee(visitList ?? [], employeeData)
       }
       className="w-full"
       events={visitEvents}

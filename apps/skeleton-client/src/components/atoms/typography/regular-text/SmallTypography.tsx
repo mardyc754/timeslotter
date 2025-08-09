@@ -3,5 +3,5 @@ type SmallTypographyProps = {
 };
 
 export const SmallTypography = ({ children }: SmallTypographyProps) => {
-  return <p className="text-xs text-ring">{children}</p>;
+  return <p className="text-xs">{children}</p>;
 };

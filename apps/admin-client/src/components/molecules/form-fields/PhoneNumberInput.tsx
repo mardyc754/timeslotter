@@ -16,7 +16,6 @@ type TextfieldProps = {
   wrapperProps?: string;
   errorLabel?: string;
   onChange?: (value: string) => void;
-  defaultValue?: string;
 } & SetRequired<
   Omit<
     InputHTMLAttributes<HTMLInputElement>,
@@ -30,7 +29,6 @@ export const PhoneNumberInput = ({
   label,
   wrapperProps = '',
   errorLabel,
-  defaultValue,
   onChange,
   className,
   ...props

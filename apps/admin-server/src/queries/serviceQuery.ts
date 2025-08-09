@@ -39,34 +39,6 @@ export const getSingleServiceData = (id: Service['id']) => {
   });
 };
 
-export const includeVisitParts = Prisma.validator<
-  SkeletonPrisma.VisitPartAggregateArgs & SkeletonPrisma.VisitPartDefaultArgs
->()({
-  include: {
-    service: serviceWithUnit,
-    visit: {
-      include: {
-        reservation: {
-          include: {
-            address: true
-          }
-        }
-      }
-    }
-  },
-  orderBy: {
-    startDate: 'asc'
-  }
-});
-
-export const includeServiceVisitPartsAndReservation =
-  SkeletonPrisma.validator<SkeletonPrisma.EmployeeDefaultArgs>()({
-    include: {
-      services: serviceWithUnit,
-      visitParts: includeVisitParts
-    }
-  });
-
 export const companyInclude = Prisma.validator<Prisma.CompanyInclude>()({
   emailServerConfig: true,
   smsGatewayConfig: true,

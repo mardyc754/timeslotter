@@ -136,22 +136,22 @@ export const extraInfoDataSchema = z.object({
     .nullable(),
 });
 
-export const contactDetailsForm = addressSchema
-  .omit({ id: true, city: true })
-  .merge(contactDetails)
-  .merge(extraInfoDataSchema);
+export const contactDetailsFormSchema = contactDetails
+  .merge(extraInfoDataSchema)
+  .extend({
+    address: addressSchema.omit({ id: true, city: true }).nullable(),
+  });
 
 export type ContactDetails = z.infer<typeof contactDetails>;
 
-export type ContactDetailsFormData = z.infer<typeof contactDetailsForm>;
+export type ContactDetailsFormData = z.infer<typeof contactDetailsFormSchema>;
 
-export const contactDetailsResolver = zodResolver(contactDetailsForm);
+export const contactDetailsResolver = zodResolver(contactDetailsFormSchema);
 
 // SUMMARY PAGE
 export const visitCreationDataSchema = z.object({
   endDate: ISOString,
   startDate: ISOString,
-  // includeDetergents: z.boolean(),
   cost: z.number(),
   employeeIds: z.array(z.number().int()),
 });
@@ -176,7 +176,10 @@ export const reservationCreationSchema = z
         cost: z.number().min(0),
       }),
     ),
-    address: addressSchema.omit({ id: true, city: true }).or(z.number().int()),
+    address: addressSchema
+      .omit({ id: true, city: true })
+      .or(z.number().int())
+      .nullable(),
     contactDetails: contactDetails,
     serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
     services: z
@@ -244,7 +247,7 @@ export const backendReservationCreationSchema = z
         price: z.number().nullable(),
       }),
     ),
-    address: addressSchema.omit({ id: true, city: true }),
+    address: addressSchema.omit({ id: true, city: true }).nullable(),
     contactDetails,
     extraInfo: z.string().max(500).nullish(),
     services: z.array(reservationServiceSchema).refine(

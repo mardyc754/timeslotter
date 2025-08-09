@@ -92,7 +92,7 @@ export const reservationSchema = z.object({
   name: z.string().max(100),
   frequency: z.nativeEnum(Frequency),
   bookerId: z.number().int(),
-  addressId: z.number().int(),
+  addressId: z.number().int().nullable(),
   bookerFirstName: z.string().max(50),
   bookerLastName: z.string().max(50),
   extraInfo: z.string().max(500).nullish(),
@@ -106,7 +106,7 @@ export const employeeReservationsSchema = reservationSchema.extend({
 export const reservationWithVisitsSchema = reservationSchema.extend({
   visits: z.array(visitSchema),
   services: z.array(serviceForVisitPart),
-  address: addressSchema.optional(),
+  address: addressSchema.nullish(),
 });
 
 export const reservationWithExtendedVisitsSchema =
@@ -134,7 +134,7 @@ export const visitPartWithService = visitPartSchema.extend({
 
 export const visitPartWithServiceAndReservation = visitPartWithService.extend({
   reservation: reservationSchema.extend({
-    address: addressSchema.optional(),
+    address: addressSchema.nullish(),
   }),
 });
 
@@ -181,13 +181,13 @@ export const createdVisitSchema = visitSchema.extend({
   visitParts: z.array(createdVisitPartSchema),
   visitExtraRequirements: z.array(visitExtraRequirementSchema),
   payment: paymentSchema,
-  address: addressSchema.optional(),
+  address: addressSchema.nullish(),
 });
 
 export const createdReservationSchema = reservationSchema.extend({
   visits: z.array(createdVisitSchema),
   services: z.array(serviceForVisitPart),
-  address: addressSchema.optional(),
+  address: addressSchema.nullish(),
 });
 
 export type CreatedVisitPart = z.infer<typeof createdVisitPartSchema>;

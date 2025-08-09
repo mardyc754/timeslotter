@@ -283,9 +283,11 @@ export class ReservationService {
             }
           }))
         },
-        address: {
-          create: address
-        },
+        address: address
+          ? {
+              create: address
+            }
+          : undefined,
         client: {
           connectOrCreate: {
             where: {
