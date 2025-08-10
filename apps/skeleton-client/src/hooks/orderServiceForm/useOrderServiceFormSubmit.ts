@@ -109,7 +109,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
       serviceExtraRequirements,
       visitParts: prepareVisitParts(services),
       bookerEmail: clientData.email,
-      address: address as Omit<Address, 'id' | 'city'> | null,
+      address: address as Omit<Address, 'id'> | null,
       contactDetails: clientData,
       services: services
         .filter((service) => !!service)

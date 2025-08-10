@@ -101,7 +101,9 @@ export const OrderServiceFormPage = ({
 }: OrderServiceFormPageProps) => {
   const { serviceIdChecked } = useOrderServicePageLoading({
     data,
-    currentStep
+    currentStep,
+    companyAddress,
+    requireAddress
   });
 
   const {

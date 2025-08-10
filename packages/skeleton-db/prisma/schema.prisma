@@ -89,6 +89,7 @@ model ReservationAddress {
   street                        String                        @db.VarChar(100)
   houseNumber                   String                        @db.VarChar(6)        
   postCode                      String                        @db.VarChar(6)
+  city                          String                        @db.VarChar(50)
   reservation                   Reservation                   @relation(fields: [reservationId], references: [id], onDelete: Cascade)
   reservationId                 Int                           @unique
 }
@@ -201,7 +202,6 @@ model EmailNotification {
   notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
   enabledForClient                Boolean                       @default(false)
   enabledForEmployee              Boolean                       @default(false)
-
 }
 
 

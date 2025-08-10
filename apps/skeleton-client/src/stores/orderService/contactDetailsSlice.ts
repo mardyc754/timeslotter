@@ -9,7 +9,7 @@ import type {
 
 export interface ContactDetailsSlice {
   clientData: ContactDetails;
-  addressData: Partial<Omit<Address, 'id' | 'city'>> | null;
+  addressData: Partial<Omit<Address, 'id'>> | null;
   extraInfo: string | null;
   onChangeClientData: (
     fieldName: keyof ContactDetails,
@@ -22,7 +22,7 @@ export interface ContactDetailsSlice {
   contactDetailsFormData: () => Merge<
     ContactDetailsFormData,
     {
-      address: Partial<Omit<Address, 'id' | 'city'>> | null;
+      address: Partial<Omit<Address, 'id'>> | null;
     }
   >;
   onChangeExtraInfo: (value: string) => void;

@@ -176,10 +176,7 @@ export const reservationCreationSchema = z
         cost: z.number().min(0),
       }),
     ),
-    address: addressSchema
-      .omit({ id: true, city: true })
-      .or(z.number().int())
-      .nullable(),
+    address: addressSchema.omit({ id: true }).or(z.number().int()).nullable(),
     contactDetails: contactDetails,
     serviceExtraRequirements: z.array(serviceExtraRequirementSchema),
     services: z
@@ -247,7 +244,7 @@ export const backendReservationCreationSchema = z
         price: z.number().nullable(),
       }),
     ),
-    address: addressSchema.omit({ id: true, city: true }).nullable(),
+    address: addressSchema.omit({ id: true }).nullable(),
     contactDetails,
     extraInfo: z.string().max(500).nullish(),
     services: z.array(reservationServiceSchema).refine(

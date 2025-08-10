@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
@@ -8,21 +9,34 @@ import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceForm
 type UseOrderServicePageLoadingProps = {
   data: Service | null;
   currentStep: number;
+  companyAddress: Address | null;
+  requireAddress?: boolean;
 };
 
 export const useOrderServicePageLoading = ({
   data,
-  currentStep
+  currentStep,
+  companyAddress,
+  requireAddress = false
 }: UseOrderServicePageLoadingProps) => {
   const [serviceIdChecked, setServiceIdChecked] = useState(false);
 
-  const { initializeWithNewServiceId, onChangeFrequency } =
+  const { initializeWithNewServiceId, onChangeFrequency, onChangeAddressData } =
     useOrderServiceFormStore(
       useShallow((state) => ({
         initializeWithNewServiceId: state.initializeWithNewServiceId,
-        onChangeFrequency: state.onChangeFrequency
+        onChangeFrequency: state.onChangeFrequency,
+        onChangeAddressData: state.onChangeAddressData
       }))
     );
+
+  // if address is required, set the city
+  // because it is not possible to select it later in the form
+  useEffect(() => {
+    if (requireAddress && companyAddress) {
+      onChangeAddressData('city', companyAddress.city);
+    }
+  }, [requireAddress, companyAddress]);
 
   useEffect(() => {
     if (data) {
