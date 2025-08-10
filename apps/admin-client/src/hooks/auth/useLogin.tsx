@@ -37,18 +37,10 @@ export const useLogin = ({ redirectOnSuccessTo }: useLoginProps) => {
   >({
     mutationFn: (data: LoginData) =>
       clientRequestHandler().handle(loginCSR(data)),
-    onSuccess: () =>
-      toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({ queryKey: user });
-          router.push(redirectOnSuccessTo ?? '/admin');
-        })(),
-        {
-          loading: 'Loading...',
-          success: 'Login success',
-          error: 'Login failed'
-        }
-      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: user });
+      router.push(redirectOnSuccessTo ?? '/admin');
+    },
     onError: (error) => {
       // need to throw an error or at least reject the promise
       if (error.data.affectedField) {
@@ -58,10 +50,14 @@ export const useLogin = ({ redirectOnSuccessTo }: useLoginProps) => {
     }
   });
 
-  const onSubmit = handleSubmit((values, e) => {
+  const onSubmit = handleSubmit(async (values, e) => {
     e?.preventDefault();
 
-    mutation.mutate(values);
+    await toast.promise(mutation.mutateAsync(values), {
+      loading: 'Loading...',
+      success: 'Login success',
+      error: 'Login failed'
+    });
   });
 
   return { onSubmit, methods };

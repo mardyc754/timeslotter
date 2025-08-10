@@ -1,5 +1,5 @@
-import { AdminUser } from '@timeslotter/validation-schemas/api/auth';
-import { Company } from '@timeslotter/validation-schemas/api/company';
+import { type AdminUser } from '@timeslotter/validation-schemas/api/auth';
+import { type Company } from '@timeslotter/validation-schemas/api/company';
 import {
   Banknote,
   Calendar,
@@ -14,6 +14,8 @@ import {
   Users
 } from 'lucide-react';
 
+import { getCurrentUserSsr } from '@/server/user';
+
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -27,6 +29,8 @@ import {
   SidebarMenu,
   SidebarSeparator
 } from '@/components/ui/sidebar';
+
+import { isAuthenticated } from '@/utils/userUtils';
 
 import { AppLogo } from './AppLogo';
 import { SidebarButton } from './SidebarButton';
@@ -132,12 +136,14 @@ const data = {
   ]
 };
 
-type AppSidebarProps = {
-  companyData: Company | null;
-  userData: AdminUser;
-};
+export async function AppSidebar() {
+  const userData = await getCurrentUserSsr();
 
-export function AppSidebar({ companyData, userData }: AppSidebarProps) {
+  let companyData: Company | null = null;
+  if (Object.keys(userData).length > 0) {
+    companyData = (userData as AdminUser).company;
+  }
+
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
@@ -202,7 +208,7 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <UserDropdown userData={userData} />
+        {isAuthenticated(userData) && <UserDropdown userData={userData} />}
       </SidebarFooter>
     </Sidebar>
   );

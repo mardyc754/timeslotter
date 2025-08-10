@@ -1,4 +1,6 @@
-import { LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+import { cn } from '@/lib/shadcn';
 
 import { SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 
@@ -17,7 +19,10 @@ export const SidebarButton = ({
 }: SidebarButtonProps) => {
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild disabled={disabled}>
+      <SidebarMenuButton
+        asChild
+        className={cn(disabled ? 'pointer-events-none opacity-50' : '')}
+      >
         <a href={url}>
           <Icon />
           <span>{title}</span>
