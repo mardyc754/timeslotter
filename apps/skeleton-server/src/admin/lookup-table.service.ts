@@ -1,6 +1,6 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { FrequencyValue, PrismaClient } from '@timeslotter/skeleton-db';
+import { PrismaClient, ReoccurrenceType } from '@timeslotter/skeleton-db';
 
 @Injectable()
 export class LookupTableService {
@@ -22,19 +22,23 @@ export class LookupTableService {
       data: [
         {
           name: 'Once',
-          value: FrequencyValue.ONCE
+          reoccurrence: 1,
+          reoccurrenceType: null
         },
         {
           name: 'Once a week',
-          value: FrequencyValue.ONCE_A_WEEK
+          reoccurrence: 1,
+          reoccurrenceType: ReoccurrenceType.WEEK
         },
         {
           name: 'Every 2 weeks',
-          value: FrequencyValue.EVERY_TWO_WEEKS
+          reoccurrence: 2,
+          reoccurrenceType: ReoccurrenceType.WEEK
         },
         {
           name: 'Once a month',
-          value: FrequencyValue.ONCE_A_MONTH
+          reoccurrence: 1,
+          reoccurrenceType: ReoccurrenceType.MONTH
         }
       ]
     });

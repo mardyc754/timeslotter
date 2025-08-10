@@ -22,7 +22,6 @@ import { DialogFooter } from '@/components/shadcn/ui/dialog';
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 import { getVisitDuration } from '@/utils/visitUtils';
 
-import { Frequency } from '@/types/enums';
 import type { NullableDate } from '@/types/forms';
 
 import {
@@ -119,7 +118,8 @@ export const ChangeVisitDateForm = () => {
     excludeFrom: visitStartDate,
     excludeTo: visitEndDate,
     period,
-    frequency: Frequency.ONCE
+    reoccurrence: 1,
+    reoccurrenceType: undefined
   });
 
   const isNewDateAvailable = () => {

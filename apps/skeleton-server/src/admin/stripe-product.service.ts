@@ -104,7 +104,8 @@ export class StripeProductService {
       include: {
         unit: true,
         serviceExtraRequirements: includeServiceExtraRequirements,
-        servicePrices: true
+        servicePrices: true,
+        frequencies: true
       }
     });
   }

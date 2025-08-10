@@ -1,6 +1,7 @@
 import { omit } from 'lodash';
 import { type StateCreator } from 'zustand';
 
+import type { Frequency } from '@timeslotter/validation-schemas/api/frequency';
 import type {
   BasicServiceData,
   BasicServiceWithDefaultPrice,
@@ -16,8 +17,7 @@ import type {
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 
-import type { Frequency } from '@/types/enums';
-import type { FrequencyData, ValidDate } from '@/types/forms';
+import type { ValidDate } from '@/types/forms';
 
 import {
   advanceByMinutes,
@@ -48,7 +48,7 @@ interface ServiceDetailsSliceData {
   hourDate: StoredDate;
   serviceExtraRequirements: ServiceExtraRequirement[];
   orderedServices: (OrderedService | undefined)[];
-  frequencyDisplayData: FrequencyData | null;
+  frequencyDisplayData: Frequency | null;
 }
 
 const initialServiceDetailsFormData = {
@@ -81,8 +81,8 @@ export interface ServiceDetailsSlice extends ServiceDetailsSliceData {
   getServiceById: (id: BasicServiceData['id']) => OrderedService | undefined;
   removeService: (id: BasicServiceData['id']) => void;
   onChangeFrequency: (
-    frequency: Frequency,
-    availableFrequencies: FrequencyData[]
+    frequency: Frequency['id'],
+    availableFrequencies: Frequency[]
   ) => void;
   endDate: () => ValidDate;
   getInitialServiceDetailsFormData: () => OrderServiceInputData;
@@ -244,7 +244,7 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
       return {
         frequencyDisplayData:
           availableFrequencies.find(
-            (frequency) => newFrequency === frequency.value
+            (frequency) => newFrequency === frequency.id
           ) ?? null,
         hourDate: null,
         orderedServices: resetAssignedEmployees(state.orderedServices),
@@ -317,7 +317,7 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
       numberOfUnits: calculateServiceNumberOfUnits(
         orderedServices.find((service) => service?.isMainServiceForReservation)
       ),
-      frequency: frequencyDisplayData?.value ?? null,
+      frequency: frequencyDisplayData?.id ?? null,
       startDate: startDate ? new Date(startDate) : null,
       hourDate: hourDate ? new Date(hourDate) : null,
       extraServices:

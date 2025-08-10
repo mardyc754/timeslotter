@@ -43,7 +43,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     serviceExtraRequirements
   } = useOrderServiceFormStore(
     useShallow((state) => ({
-      frequency: state.frequencyDisplayData?.value,
+      frequency: state.frequencyDisplayData?.id,
       address: state.addressData,
       clientData: state.clientData,
       services: state.orderedServices,
@@ -105,7 +105,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     }
 
     mutation.mutate({
-      frequency: frequency,
+      frequency,
       serviceExtraRequirements,
       visitParts: prepareVisitParts(services),
       bookerEmail: clientData.email,

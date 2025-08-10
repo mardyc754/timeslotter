@@ -12,6 +12,7 @@ export function useServices() {
   const tenantId = currentUser?.company?.subdomain;
 
   const { data: services, isLoading } = useQuery({
+    // eslint-disable-next-line @tanstack/query/exhaustive-deps
     queryKey: service.all,
     queryFn: tenantId
       ? () =>

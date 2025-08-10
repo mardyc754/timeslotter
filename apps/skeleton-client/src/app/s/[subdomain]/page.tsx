@@ -29,7 +29,7 @@ const Home = async ({ params }: PagePropsWithSubdomain) => {
   let companyData: Company | null = null;
   try {
     [serviceData, companyData] = await Promise.all([
-      getAllServicesSsr(),
+      getAllServicesSsr({ primaryOnly: true }),
       getCurrentCompanySsr()
     ]);
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

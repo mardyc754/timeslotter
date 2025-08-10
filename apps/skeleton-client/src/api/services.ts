@@ -1,4 +1,4 @@
-import type { Stringified } from 'type-fest';
+import type { Merge } from 'type-fest';
 import type { ZodType } from 'zod';
 
 import {
@@ -43,15 +43,16 @@ export const getServiceById = (id: Service['id']) => {
     }
   };
 };
-
 export const getServicesBusyHours = (params?: ServiceBusyHoursQueryOptions) => {
-  let parsedParams: Stringified<ServiceBusyHoursQueryOptions> | undefined =
-    undefined;
+  let parsedParams:
+    | Merge<ServiceBusyHoursQueryOptions, { serviceIds?: string }>
+    | undefined = undefined;
 
   if (params) {
     parsedParams = {
       ...params,
-      frequency: params.frequency as string | undefined,
+      reoccurrence: params.reoccurrence,
+      reoccurrenceType: params.reoccurrenceType,
       serviceIds: params.serviceIds?.join(',')
     };
   }

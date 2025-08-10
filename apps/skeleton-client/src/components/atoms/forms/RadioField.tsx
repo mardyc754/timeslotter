@@ -19,7 +19,7 @@ export const RadioField = <T extends RadioFieldOption>({
     <HeadlessRadioGroupOption
       key={data.name}
       typeof="button"
-      value={data.value}
+      value={data.id}
       className={`relative flex cursor-pointer rounded-lg px-5 py-4 shadow-md focus:outline-none ui-checked:bg-primary ui-checked:bg-opacity-75 ui-checked:text-white ui-not-checked:bg-secondary`}
     >
       {({ checked }) => (

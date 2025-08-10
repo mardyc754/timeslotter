@@ -53,7 +53,8 @@ export class EmployeeController {
       visitIds: query.visitIds
         ? query.visitIds.split(',').map((id) => parseInt(id))
         : undefined,
-      frequency: query.frequency,
+      reoccurrence: parseInt(query.reoccurrence ?? '1'),
+      reoccurrenceType: query.reoccurrenceType,
       period: query.period,
       excludeFrom: query.excludeFrom,
       excludeTo: query.excludeTo

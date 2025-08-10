@@ -1,6 +1,7 @@
-import type { RequireAtLeastOne } from 'type-fest';
+import type { Merge, RequireAtLeastOne } from 'type-fest';
 
-import type { Frequency } from '@/types/enums';
+import type { EmployeeWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
+import type { ServiceBusyHoursQueryType } from '@timeslotter/validation-schemas/forms/service';
 
 export type AllServicesQueryOptions = RequireAtLeastOne<{
   primaryOnly: boolean;
@@ -23,18 +24,10 @@ export type VisitQueryOptions = RequireAtLeastOne<{
   includeEmployee: boolean;
 }>;
 
-export type ServiceBusyHoursQueryOptions = Partial<{
-  period: string;
-  serviceIds: number[];
-  frequency: Omit<Frequency, 'ONCE'>;
-  excludeFrom?: string;
-  excludeTo?: string;
-}>;
+export type ServiceBusyHoursQueryOptions = Partial<
+  Merge<ServiceBusyHoursQueryType, { serviceIds: number[] }>
+>;
 
-export type EmployeeBusyHoursQueryOptions = Partial<{
-  period: string;
-  visitIds: number[];
-  frequency: Omit<Frequency, 'ONCE'>;
-  excludeFrom?: string;
-  excludeTo?: string;
-}>;
+export type EmployeeBusyHoursQueryOptions = Partial<
+  Merge<EmployeeWorkingHoursOptions, { visitIds: number[] }>
+>;

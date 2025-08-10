@@ -4,7 +4,7 @@ import { ClientDataSection } from "../components/ClientDataSection";
 import { CreateAccountSection } from "../components/CreateAccountSection";
 
 import { EmailWrapper } from "../components/EmailWrapper";
-import { Client, Company, FrequencyValue, Visit } from "../utils/types";
+import { Client, Company, Frequency, Visit } from "../utils/types";
 import { extractServiceDataFromVisits } from "../utils/serviceUtils";
 import {
   getFrequencyDescription,
@@ -18,7 +18,7 @@ import {
 
 type ReservationCreatedProps = {
   reservationName: string;
-  frequency: FrequencyValue;
+  frequency: Frequency;
   visits: Visit[];
   clientData: Client;
   companyData: Company;
@@ -60,7 +60,13 @@ export const ReservationCreated = ({
 
 ReservationCreated.PreviewProps = {
   reservationName: "123456",
-  frequency: "ONCE",
+  frequency: {
+    id: 1,
+    reoccurrence: 1,
+    name: "Monthly",
+    reoccurrenceType: "MONTH",
+    discountPercentage: 10,
+  },
   visits: [
     {
       id: 1,

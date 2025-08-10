@@ -13,7 +13,7 @@ const OrderServicePage = async ({ params }: PagePropsWithSubdomain) => {
 
   let data: BasicServiceData[] = [];
   try {
-    data = await getAllServicesSsr();
+    data = await getAllServicesSsr({ primaryOnly: true });
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
     data = [];

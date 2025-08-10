@@ -19,14 +19,12 @@ import {
   type EmployeeChangeData,
   createEmployeeErrorSchema
 } from '@timeslotter/validation-schemas/forms/employee';
-import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
-import type { RequireAtLeastOne, Stringified } from 'type-fest';
+import type { RequireAtLeastOne } from 'type-fest';
 import type { ZodType } from 'zod';
 
 import type { ReservationStatus } from '@/types/enums';
 
 import { RequestMethod } from './core/constants';
-import type { EmployeeBusyHoursQueryOptions } from './types';
 
 type EmployeeReservationQueryOptions = {
   status: ReservationStatus;
@@ -102,29 +100,6 @@ export const changeEmployeeData = (
           [])
       ]
     }
-  };
-};
-
-export const getEmployeesBusyHours = (
-  params?: EmployeeBusyHoursQueryOptions
-) => {
-  let parsedParams: Stringified<EmployeeBusyHoursQueryOptions> | undefined =
-    undefined;
-
-  if (params) {
-    parsedParams = {
-      ...params,
-      frequency: params.frequency as string | undefined,
-      visitIds: params.visitIds?.join(',')
-    };
-  }
-
-  return {
-    path: `/employees/busy-hours`,
-    method: RequestMethod.GET,
-    successSchema: busyHoursData,
-    errorSchema: basicError,
-    params: parsedParams
   };
 };
 

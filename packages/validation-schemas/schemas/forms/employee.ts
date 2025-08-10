@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { basicError, stringifiedBoolean } from "../common";
 import { loginDataValidator } from "./auth";
-import { Frequency } from "../../types/enums";
+import { Frequency, ReoccurrenceType } from "../../types/enums";
 
 const primarySecondaryServiceChangeSchema = z.object({
   primaryServices: z
@@ -172,7 +172,8 @@ export const servicesWorkingHours = z.object({
     })
     .optional(),
   serviceIds: z.array(z.number()).optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  reoccurrence: z.number().int().optional(),
+  reoccurrenceType: z.nativeEnum(ReoccurrenceType).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional(),
 });
@@ -190,7 +191,8 @@ export const employeeWorkingHours = z.object({
       );
     })
     .optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  reoccurrence: z.number().int().optional(),
+  reoccurrenceType: z.nativeEnum(ReoccurrenceType).optional(),
   visitIds: z.array(z.number()).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional(),
@@ -201,7 +203,8 @@ export type EmployeeWorkingHoursOptions = z.infer<typeof employeeWorkingHours>;
 export const employeeBusyHoursQuerySchema = z.object({
   period: z.string().optional(),
   visitIds: z.string().optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  reoccurrence: z.string().optional(),
+  reoccurrenceType: z.nativeEnum(ReoccurrenceType).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional(),
 });

@@ -10,12 +10,16 @@ export const getCurrentCompanySsr = async () => {
   return await requestHandler.handle(getCurrentCompany());
 };
 
-export const getAllServicesSsr = async () => {
+export const getAllServicesSsr = async ({
+  primaryOnly
+}: {
+  primaryOnly: boolean;
+}) => {
   // I couldn't resist because two awaits next to each other look sooo ugly
   // This is due to Next.js async headers() function used under the hood :P
   const requestHandler = await ssrRequestHandler();
 
-  return await requestHandler.handle(getAllServices());
+  return await requestHandler.handle(getAllServices({ primaryOnly }));
 };
 
 export const getServiceByIdSsr = async (serviceId: Service['id']) => {

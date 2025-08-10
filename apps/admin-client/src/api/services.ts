@@ -1,5 +1,5 @@
 import {
-  PrimaryService,
+  type PrimaryService,
   type Service,
   primaryServices,
   service,
@@ -10,16 +10,13 @@ import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderServic
 import {
   type ChangeServiceData,
   type CreateServiceData,
+  type ServiceBusyHoursQueryType,
   createServiceErrorSchema
 } from '@timeslotter/validation-schemas/forms/service';
-import type { Stringified } from 'type-fest';
 import type { ZodType } from 'zod';
 
 import { RequestMethod } from './core/constants';
-import type {
-  AllServicesQueryOptions,
-  ServiceBusyHoursQueryOptions
-} from './types';
+import type { AllServicesQueryOptions } from './types';
 
 export const getAllServices = (options?: AllServicesQueryOptions) => {
   const primaryOnly = options?.primaryOnly ?? false;
@@ -48,14 +45,16 @@ export const getServiceById = (id: Service['id']) => {
   };
 };
 
-export const getServicesBusyHours = (params?: ServiceBusyHoursQueryOptions) => {
-  let parsedParams: Stringified<ServiceBusyHoursQueryOptions> | undefined =
-    undefined;
+export const getServicesBusyHours = (
+  params?: ServiceBusyHoursQueryType & { serviceIds: number[] }
+) => {
+  let parsedParams: ServiceBusyHoursQueryType | undefined = undefined;
 
   if (params) {
     parsedParams = {
       ...params,
-      frequency: params.frequency as string | undefined,
+      reoccurrence: params.reoccurrence,
+      reoccurrenceType: params.reoccurrenceType,
       serviceIds: params.serviceIds?.join(',')
     };
   }

@@ -1,9 +1,8 @@
 import { type SetNonNullable } from "type-fest";
 import { z } from "zod";
 
-import { Frequency } from "../../types/enums";
-
 import { decimalToFloat } from "../common";
+import { frequencySchema } from "./frequency";
 
 export const basicService = z.object({
   id: z.number().int(),
@@ -43,9 +42,7 @@ export const serviceExtraRequirementSchema = z.object({
 
 export const service = basicService.extend({
   defaultPriceId: z.number().int().nullable(),
-  frequencies: z
-    .array(z.object({ value: z.nativeEnum(Frequency), name: z.string() }))
-    .optional(),
+  frequencies: z.array(frequencySchema),
   isPrimary: z.boolean(),
   secondaryServices: z.array(basicServiceWithDefaultPrice).optional(),
   primaryServices: z.array(basicServiceWithDefaultPrice).optional(),

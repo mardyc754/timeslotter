@@ -3,8 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { FormProvider } from 'react-hook-form';
 
-import { frequencyValues } from '@/constants/mappings';
-
 import { useCreateService } from '@/hooks/service/mutations';
 
 import { Button } from '@/components/atoms/buttons/Button';
@@ -23,12 +21,18 @@ import {
 export const CreateServiceForm = () => {
   const router = useRouter();
 
-  const { services, servicesExtraRequirements, methods, errors, onSubmit } =
-    useCreateService({
-      onSuccess: () => {
-        router.push('/admin/services');
-      }
-    });
+  const {
+    services,
+    frequencies,
+    servicesExtraRequirements,
+    methods,
+    errors,
+    onSubmit
+  } = useCreateService({
+    onSuccess: () => {
+      router.push('/admin/services');
+    }
+  });
 
   return (
     <FormProvider {...methods}>
@@ -111,8 +115,8 @@ export const CreateServiceForm = () => {
               <MultiSelect
                 caption="Available frequencies"
                 name="frequencies"
-                options={frequencyValues.map((f) => ({
-                  value: f.value,
+                options={frequencies.map((f) => ({
+                  value: f.id,
                   label: f.name
                 }))}
               />

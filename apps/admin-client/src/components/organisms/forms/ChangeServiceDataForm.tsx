@@ -7,8 +7,6 @@ import type {
 import { useRouter } from 'next/navigation';
 import { FormProvider } from 'react-hook-form';
 
-import { frequencyValues } from '@/constants/mappings';
-
 import { useChangeServiceData } from '@/hooks/service/mutations';
 
 import { Button } from '@/components/atoms/buttons/Button';
@@ -37,7 +35,7 @@ export const ChangeServiceDataForm = ({
 }: ChangeServiceDataFormProps) => {
   const router = useRouter();
 
-  const { methods, errors, onSubmit } = useChangeServiceData({
+  const { methods, errors, frequencies, onSubmit } = useChangeServiceData({
     data,
     onSuccess: () => {
       router.push('/admin/services');
@@ -124,8 +122,8 @@ export const ChangeServiceDataForm = ({
               <MultiSelect
                 caption="Available frequencies"
                 name="frequencies"
-                options={frequencyValues.map((f) => ({
-                  value: f.value,
+                options={frequencies.map((f) => ({
+                  value: f.id,
                   label: f.name
                 }))}
               />

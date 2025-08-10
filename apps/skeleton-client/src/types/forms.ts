@@ -1,7 +1,7 @@
 import type { Frequency } from './enums';
 
 export type RadioFieldOption = {
-  value: string;
+  id: number;
   name: string;
   details?: string;
 };

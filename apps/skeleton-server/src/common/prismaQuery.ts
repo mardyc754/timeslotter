@@ -71,7 +71,7 @@ export const getSingleServiceData = (id: Service['id']) => {
       servicePrices: true,
       primaryServices: serviceWithUnitAndPrice,
       secondaryServices: serviceWithUnitAndPrice,
-      frequencies: { select: { name: true, value: true } },
+      frequencies: true,
       serviceExtraRequirements: {
         include: {
           serviceExtraRequirementPrices: true
@@ -155,7 +155,8 @@ export const includeVisitParts = Prisma.validator<
       include: {
         reservation: {
           include: {
-            address: true
+            address: true,
+            frequency: true
           }
         }
       }
@@ -234,6 +235,7 @@ export const includeFullReservationDetails =
     include: {
       visits: includeAllVisitData,
       address: true,
+      frequency: true,
       services: serviceInclude,
       client: {
         select: {

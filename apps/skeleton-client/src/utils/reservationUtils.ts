@@ -1,9 +1,10 @@
-import { frequencyToDescriptionMap } from '@/constants/mappings';
-
-import type { ReservationWithVisits } from '@timeslotter/validation-schemas/api/reservation';
+import { Frequency } from '@timeslotter/validation-schemas/api/frequency';
+import type {
+  Reservation,
+  ReservationWithVisits
+} from '@timeslotter/validation-schemas/api/reservation';
 import type {
   EmployeeReservation,
-  Reservation,
   ReservationWithExtendedVisits
 } from '@timeslotter/validation-schemas/api/reservation';
 import type { BasicServiceData } from '@timeslotter/validation-schemas/api/services';
@@ -32,7 +33,7 @@ export const createReservationTitle = (
   reservation: ReservationWithExtendedVisits | EmployeeReservation
 ) => {
   const mainServiceName = getMainServiceForReservation(reservation)?.name;
-  const frequencyName = frequencyToDescriptionMap.get(reservation.frequency);
+  const frequencyName = reservation.frequency.name;
 
   return `${mainServiceName}, ${frequencyName}, from ${displayDateWithHours(
     getVisitStartEndDates(reservation.visits[0]!).startDate
@@ -40,14 +41,14 @@ export const createReservationTitle = (
 };
 
 export const createReservationTitleForEmployee = (
-  reservation: Reservation,
+  reservation: Reservation & { frequency: Frequency },
   service?: BasicServiceData
 ) => {
   const { bookerFirstName, bookerLastName } = reservation;
 
   const serviceName = service?.name ?? 'Service';
 
-  const frequencyName = frequencyToDescriptionMap.get(reservation.frequency);
+  const frequencyName = reservation.frequency.name;
 
   return `${bookerFirstName} ${bookerLastName}, ${serviceName}, ${frequencyName}`;
 };

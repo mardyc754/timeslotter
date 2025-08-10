@@ -1,25 +1,23 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Service } from '@timeslotter/validation-schemas/api/services';
+import { type Service } from '@timeslotter/validation-schemas/api/services';
 import {
-  ChangeServiceData,
-  CreateServiceData,
-  CreateServiceError,
+  type ChangeServiceData,
+  type CreateServiceData,
+  type CreateServiceError,
   changeServiceDataResolver,
   createServiceResolver
 } from '@timeslotter/validation-schemas/forms/service';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
-import { frequencyValues } from '@/constants/mappings';
 import { service } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { ResponseError } from '@/api/errors/ResponseError';
+import { type ResponseError } from '@/api/errors/ResponseError';
 import { changeServiceData, createService } from '@/api/services';
 
-import { Frequency } from '@/types/enums';
-
 import { useAuth } from '../auth/useAuth';
+import { useFrequencies } from '../frequency/queries';
 import { useServiceExtraRequirements } from '../service-extra-requirements/queries';
 import { useServices } from './queries';
 
@@ -38,6 +36,7 @@ export const useChangeServiceData = ({
 }: useChangeServiceDataProps) => {
   const { currentUser } = useAuth();
   const tenantId = currentUser?.company?.subdomain;
+  const { frequencies } = useFrequencies();
 
   const queryClient = useQueryClient();
 
@@ -57,7 +56,7 @@ export const useChangeServiceData = ({
       })),
       frequencies:
         data.frequencies?.map((f) => ({
-          value: f.value,
+          value: f.id,
           label: f.name
         })) ?? [],
       serviceExtraRequirements:
@@ -108,10 +107,10 @@ export const useChangeServiceData = ({
     }
   });
 
-  const onSubmit = handleSubmit((formData, e) => {
+  const onSubmit = handleSubmit(async (formData, e) => {
     e?.preventDefault();
 
-    toast.promise(mutation.mutateAsync(formData), {
+    await toast.promise(mutation.mutateAsync(formData), {
       loading: 'Changing service data...',
       success: 'Service data changed successfully',
       error: 'Failed to change service data'
@@ -123,6 +122,7 @@ export const useChangeServiceData = ({
     errors,
     onSubmit,
     watch,
+    frequencies: frequencies ?? [],
     isError: mutation.isError,
     error: mutation.error,
     isSuccess: mutation.isSuccess
@@ -135,10 +135,11 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
   const tenantId = currentUser?.company?.subdomain;
 
   const { services } = useServices();
+  const { frequencies } = useFrequencies();
   const { servicesExtraRequirements } = useServiceExtraRequirements();
 
-  const defaultFrequency = frequencyValues.find(
-    (frequency) => frequency.value === Frequency.ONCE
+  const defaultFrequency = frequencies?.find(
+    (frequency) => frequency.reoccurrenceType === null
   );
 
   const methods = useForm<CreateServiceData>({
@@ -146,7 +147,7 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
       frequencies: defaultFrequency
         ? [
             {
-              value: defaultFrequency.value,
+              value: defaultFrequency.id,
               label: defaultFrequency.name
             }
           ]
@@ -187,10 +188,10 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
     }
   });
 
-  const onSubmit = handleSubmit((formData, e) => {
+  const onSubmit = handleSubmit(async (formData, e) => {
     e?.preventDefault();
 
-    toast.promise(mutation.mutateAsync(formData), {
+    await toast.promise(mutation.mutateAsync(formData), {
       loading: 'Creating service...',
       success: 'Service created successfully!',
       error: 'Failed to create service'
@@ -203,6 +204,7 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
     methods,
     errors,
     onSubmit,
+    frequencies: frequencies ?? [],
     isError: mutation.isError,
     error: mutation.error,
     isSuccess: mutation.isSuccess

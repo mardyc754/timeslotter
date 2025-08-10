@@ -163,7 +163,7 @@ export class AuthService {
       return {
         id: user.id,
         email: user.email,
-        message: 'Client created succesfully'
+        message: 'User created succesfully'
       };
     } else {
       throw new BadRequestException({

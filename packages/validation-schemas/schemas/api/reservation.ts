@@ -6,6 +6,7 @@ import { decimalToFloat } from "../common";
 import { addressSchema } from "../api/address";
 import { employeeSchema } from "./employee";
 import { basicService, serviceForVisitPart } from "./services";
+import { frequencySchema } from "./frequency";
 
 export const visitPartSchema = z.object({
   id: z.number().int(),
@@ -90,7 +91,6 @@ export type VisitExtraRequirement = z.infer<typeof visitExtraRequirementSchema>;
 export const reservationSchema = z.object({
   id: z.number().int(),
   name: z.string().max(100),
-  frequency: z.nativeEnum(Frequency),
   bookerId: z.number().int(),
   addressId: z.number().int().nullable(),
   bookerFirstName: z.string().max(50),
@@ -99,11 +99,13 @@ export const reservationSchema = z.object({
 });
 
 export const employeeReservationsSchema = reservationSchema.extend({
+  frequency: frequencySchema,
   visits: z.array(visitSchema),
   services: z.array(serviceForVisitPart),
 });
 
 export const reservationWithVisitsSchema = reservationSchema.extend({
+  frequency: frequencySchema,
   visits: z.array(visitSchema),
   services: z.array(serviceForVisitPart),
   address: addressSchema.nullish(),
@@ -135,6 +137,7 @@ export const visitPartWithService = visitPartSchema.extend({
 export const visitPartWithServiceAndReservation = visitPartWithService.extend({
   reservation: reservationSchema.extend({
     address: addressSchema.nullish(),
+    frequency: frequencySchema,
   }),
 });
 

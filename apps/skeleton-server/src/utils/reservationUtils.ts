@@ -1,9 +1,12 @@
 import {
+  advanceDateBy,
   advanceDateByDays,
   advanceDateByOneYear,
-  isTheSameDay
+  isTheSameDay,
+  numberOfBetween
 } from '@timeslotter/date-utils';
 import {
+  Frequency,
   FrequencyValue,
   PaymentStatus,
   Status,
@@ -16,7 +19,7 @@ import {
 
 import { calculateVisitCostAndDuration } from './costCalculation';
 import { getHolidayBusyHours } from './holidays';
-import { getFrequencyHelpers, timeslotsIntersection } from './timeslotUtils';
+import { timeslotsIntersection } from './timeslotUtils';
 import { flattenNestedVisits } from './visits';
 
 /**
@@ -27,11 +30,12 @@ import { flattenNestedVisits } from './visits';
 export function prepareVisits(
   visitData: Pick<
     BackendReservationCreationData,
-    'visitParts' | 'frequency' | 'serviceExtraRequirements'
+    'visitParts' | 'serviceExtraRequirements'
   >,
+  frequency: Frequency,
   services: ReservationService[]
 ) {
-  const { visitParts, frequency, serviceExtraRequirements } = visitData;
+  const { visitParts, serviceExtraRequirements } = visitData;
 
   const visitPartTimeslots = visitParts.map(
     ({ startDate, endDate, ...other }) => ({
@@ -43,10 +47,9 @@ export function prepareVisits(
 
   const lastEndDate = visitPartTimeslots.at(-1)!.endDate;
 
-  const endDate =
-    frequency !== FrequencyValue.ONCE
-      ? new Date(advanceDateByOneYear(lastEndDate))
-      : lastEndDate;
+  const endDate = frequency.reoccurrenceType
+    ? new Date(advanceDateByOneYear(lastEndDate))
+    : lastEndDate;
 
   const startDate = visitParts[0]?.startDate;
   const lastVisitPartEndDate = visitParts.at(-1)?.endDate;
@@ -55,8 +58,8 @@ export function prepareVisits(
     throw new Error('Missing startDate or endDate');
   }
 
-  const { step, advanceDateCallback, numberOfUnitsBetweenStartEndCallback } =
-    getFrequencyHelpers(frequency);
+  // const { step, advanceDateCallback, numberOfUnitsBetweenStartEndCallback } =
+  //   getFrequencyHelpers(frequency);
 
   const firstVisitPartStartDate = visitParts[0]?.startDate;
 
@@ -69,22 +72,37 @@ export function prepareVisits(
       ])
     : [];
 
-  const numberOfVisits = numberOfUnitsBetweenStartEndCallback
-    ? numberOfUnitsBetweenStartEndCallback(endDate, firstVisitPartStartDate) + 1
-    : 1;
+  const numberOfVisits =
+    frequency.reoccurrenceType !== null
+      ? numberOfBetween(
+          endDate,
+          firstVisitPartStartDate,
+          frequency.reoccurrenceType
+        ) + 1
+      : 1;
 
   const unitSteps = [
-    ...Array<unknown>(Math.ceil(numberOfVisits / (step || 1)))
-  ].map((_, i) => i * step);
+    ...Array<unknown>(Math.ceil(numberOfVisits / (frequency.reoccurrence || 1)))
+  ].map((_, i) => i * frequency.reoccurrence);
 
   return unitSteps.map((unit) => {
     const createdVisitParts = visitParts.map((visitPart) => {
-      let visitPartStartDate = advanceDateCallback
-        ? new Date(advanceDateCallback(visitPart.startDate, unit))
-        : new Date(visitPart.startDate);
-      let visitPartEndDate = advanceDateCallback
-        ? new Date(advanceDateCallback(visitPart.endDate, unit))
-        : new Date(visitPart.endDate);
+      let visitPartStartDate =
+        frequency.reoccurrenceType !== null
+          ? new Date(
+              advanceDateBy(
+                visitPart.startDate,
+                unit,
+                frequency.reoccurrenceType
+              )
+            )
+          : new Date(visitPart.startDate);
+      let visitPartEndDate =
+        frequency.reoccurrenceType !== null
+          ? new Date(
+              advanceDateBy(visitPart.endDate, unit, frequency.reoccurrenceType)
+            )
+          : new Date(visitPart.endDate);
 
       // if the visit part is on a holiday, move it to the closest non-holiday day
       while (

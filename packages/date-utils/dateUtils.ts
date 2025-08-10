@@ -38,6 +38,17 @@ export function numberOfDaysBetween(
   return dayjs(endDate).diff(dayjs(startDate), "day");
 }
 
+export function numberOfBetween(
+  endDate: ConfigType,
+  startDate: ConfigType,
+  unit: "DAY" | "WEEK" | "MONTH",
+) {
+  return dayjs(endDate).diff(
+    dayjs(startDate),
+    unit.toLowerCase() as ManipulateType,
+  );
+}
+
 export function numberOfWeeksBetween(
   endDate: ConfigType,
   startDate: ConfigType,
@@ -50,6 +61,16 @@ export function numberOfMonthsBetween(
   startDate: ConfigType,
 ) {
   return dayjs(endDate).diff(dayjs(startDate), "month");
+}
+
+export function advanceDateBy(
+  date: ConfigType,
+  n: number,
+  unit: "DAY" | "WEEK" | "MONTH",
+) {
+  return dayjs(date)
+    .add(n, unit.toLowerCase() as ManipulateType)
+    .toDate();
 }
 
 export function advanceDateByDays(date: ConfigType, days: number) {

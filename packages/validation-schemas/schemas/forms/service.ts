@@ -1,27 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-import { Frequency } from "../../types/enums";
+import { ReoccurrenceType } from "../../types/enums";
 
 import { basicError, price, validPriceString } from "../common";
-const primarySecondaryServiceChangeSchema = z.object({
-  primaryServices: z
-    .array(
-      z.object({
-        value: z.number().int(),
-        label: z.string().min(2).max(100),
-      }),
-    )
-    .default(() => []),
-  secondaryServices: z
-    .array(
-      z.object({
-        value: z.number().int(),
-        label: z.string().min(2).max(100),
-      }),
-    )
-    .default(() => []),
-});
 
 export const updateServiceSchema = z.object({
   unit: z.object({
@@ -81,7 +63,7 @@ export const createServiceDataSchema = z
       .array(
         z.object({
           label: z.string().min(2).max(100),
-          value: z.nativeEnum(Frequency),
+          value: z.number().int(),
         }),
       )
       .default(() => []),
@@ -189,7 +171,7 @@ export const changeServiceDataSchema = z
       .array(
         z.object({
           label: z.string().min(2).max(100),
-          value: z.nativeEnum(Frequency),
+          value: z.number().int(),
         }),
       )
       .default(() => []),
@@ -251,7 +233,7 @@ export const backendChangeServiceDataSchema = z
       })
       .optional(),
     secondaryServices: z.number().int().array().optional(),
-    frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+    frequencies: z.array(z.number().int()).optional(),
     minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()
@@ -286,8 +268,7 @@ export const backendCreateServiceSchema = z.object({
     })
     .optional(),
   secondaryServices: z.number().int().array().optional(),
-  // detergentsCost: z.number().optional(),
-  frequencies: z.array(z.nativeEnum(Frequency)).optional(),
+  frequencies: z.array(z.number().int()).optional(),
   minNumberOfUnitsIfPrimary: z
     .number()
     .int()
@@ -330,7 +311,8 @@ export type GetAllServicesQueryType = z.infer<typeof getAllServicesQuerySchema>;
 export const serviceBusyHoursQuerySchema = z.object({
   period: z.string().optional(),
   serviceIds: z.string().optional(),
-  frequency: z.nativeEnum(Frequency).optional(),
+  reoccurrence: z.string().optional(),
+  reoccurrenceType: z.nativeEnum(ReoccurrenceType).optional(),
   excludeFrom: z.string().datetime().optional(),
   excludeTo: z.string().datetime().optional(),
 });

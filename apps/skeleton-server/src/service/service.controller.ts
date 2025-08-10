@@ -6,7 +6,6 @@ import {
   ParseIntPipe
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
-import { FrequencyValue } from '@timeslotter/skeleton-db';
 import {
   type GetAllServicesQueryType,
   type ServiceBusyHoursQueryType,
@@ -40,14 +39,22 @@ export class ServiceController {
     @Query(new ZodValidationPipe(serviceBusyHoursQuerySchema))
     query: ServiceBusyHoursQueryType
   ) {
-    const { period, serviceIds, frequency, excludeFrom, excludeTo } = query;
+    const {
+      period,
+      serviceIds,
+      reoccurrence,
+      reoccurrenceType,
+      excludeFrom,
+      excludeTo
+    } = query;
 
     const services = await this.serviceService.getAllServicesBusyHours({
       period: period,
       serviceIds: serviceIds
         ? serviceIds.split(',').map((id) => parseInt(id))
         : undefined,
-      frequency: frequency,
+      reoccurrence: parseInt(reoccurrence ?? '1'),
+      reoccurrenceType: reoccurrenceType ?? undefined,
       excludeFrom: excludeFrom,
       excludeTo: excludeTo
     });

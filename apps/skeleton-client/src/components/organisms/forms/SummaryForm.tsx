@@ -69,7 +69,7 @@ export const SummaryForm = ({
         />
       </div>
       <div className="py-8">
-        <Heading2>Address data</Heading2>
+        <Heading2>{`Contact ${addressData ? ' and Address ' : ' '}data`}</Heading2>
         <div className="pt-8">
           <p>
             {contactDetails.firstName} {contactDetails.lastName}

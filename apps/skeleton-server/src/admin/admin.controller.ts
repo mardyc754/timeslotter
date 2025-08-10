@@ -57,8 +57,8 @@ import { omit } from 'lodash';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
-// import { AdminDatabaseInterceptor } from './admin-database-info.interceptor';
 import { AdminEmployeeService } from './admin-employee.service';
+import { AdminFrequencyService } from './admin-frequency.service';
 import { AdminServiceExtraRequirementsService } from './admin-service-extra-requirements.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
@@ -78,7 +78,8 @@ export class AdminController {
     private adminServiceService: AdminServiceService,
     private adminEmployeeService: AdminEmployeeService,
     private adminVisitPartService: AdminVisitPartService,
-    private adminServiceExtraRequirementsService: AdminServiceExtraRequirementsService
+    private adminServiceExtraRequirementsService: AdminServiceExtraRequirementsService,
+    private adminFrequencyService: AdminFrequencyService
   ) {}
 
   @Get('email-notification-config/:notificationEventId')
@@ -308,5 +309,10 @@ export class AdminController {
     @Headers() headers: Record<string, string>
   ) {
     return await this.adminVisitPartService.cancelVisitPart(id, headers);
+  }
+
+  @Get('frequencies')
+  async getAllFrequencies() {
+    return await this.adminFrequencyService.getAllFrequencies();
   }
 }

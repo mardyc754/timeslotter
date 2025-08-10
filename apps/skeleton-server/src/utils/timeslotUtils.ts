@@ -1,9 +1,8 @@
 import {
+  advanceDateBy,
   advanceDateByDays,
   advanceDateByMinutes,
-  advanceDateByMonths,
   advanceDateByOneYear,
-  advanceDateByWeeks,
   dateFromMonthAndYear,
   endOfDay,
   endOfMonth,
@@ -14,20 +13,18 @@ import {
   isBeforeOrSame,
   isTheSameDay,
   minutesBetween,
-  numberOfMonthsBetween,
-  numberOfWeeksBetween,
+  numberOfBetween,
   startOfDay,
   startOfMonth,
   startOfWeek
 } from '@timeslotter/date-utils';
 import {
   type Employee,
-  FrequencyValue,
+  ReoccurrenceType,
   Service,
   Status,
   type VisitPart
 } from '@timeslotter/skeleton-db';
-import { ConfigType } from 'dayjs';
 
 import { getHolidayBusyHours } from './holidays';
 
@@ -46,46 +43,6 @@ type EmployeeWithServicesAndVisitParts = Omit<Employee, 'password'> & {
       visitParts: VisitPart[];
     }
   >;
-};
-
-export const getFrequencyHelpers = (frequency: FrequencyValue | undefined) => {
-  let step: number;
-  let unit: 'week' | 'month' | undefined = undefined;
-  let numberOfUnitsBetweenStartEndCallback:
-    | ((endDate: ConfigType, startDate: ConfigType) => number)
-    | undefined = undefined;
-  let advanceDateCallback:
-    | ((date: ConfigType, step: number) => Date)
-    | undefined = undefined;
-  switch (frequency) {
-    case FrequencyValue.ONCE_A_WEEK:
-      step = 1;
-      unit = 'week';
-      numberOfUnitsBetweenStartEndCallback = numberOfWeeksBetween;
-      advanceDateCallback = advanceDateByWeeks;
-      break;
-    case FrequencyValue.ONCE_A_MONTH:
-      step = 1;
-      unit = 'month';
-      numberOfUnitsBetweenStartEndCallback = numberOfMonthsBetween;
-      advanceDateCallback = advanceDateByMonths;
-      break;
-    case FrequencyValue.EVERY_TWO_WEEKS:
-      step = 2;
-      unit = 'week';
-      numberOfUnitsBetweenStartEndCallback = numberOfWeeksBetween;
-      advanceDateCallback = advanceDateByWeeks;
-      break;
-    default:
-      step = 0;
-  }
-
-  return {
-    step,
-    unit,
-    numberOfUnitsBetweenStartEndCallback,
-    advanceDateCallback
-  };
 };
 
 const numberOfWorkingHours = (workingHours: Timeslot[]) => {
@@ -253,9 +210,9 @@ const normalizeBusyHoursFromSingleCycle = (
   range: Timeslot,
   rangeIndex: number,
   employeeWorkingHours: Timeslot[],
-  frequency: FrequencyValue
+  step = 0,
+  reoccurrenceType: ReoccurrenceType | null = null
 ) => {
-  const { step, advanceDateCallback } = getFrequencyHelpers(frequency);
   const { startDate, endDate } = range;
 
   const employeeVisitsInTimeRange = employeeWorkingHours.filter(
@@ -311,25 +268,32 @@ const normalizeBusyHoursFromSingleCycle = (
     });
   });
 
-  return employeeBusyHoursInTimeRange.map((visitPart) =>
+  return employeeBusyHoursInTimeRange.map((visitPart) => {
     // flatten visit parts to single range
-    advanceDateCallback
-      ? {
-          startDate: new Date(
-            advanceDateCallback(visitPart.startDate, -rangeIndex * step)
-          ),
-          endDate: new Date(
-            advanceDateCallback(visitPart.endDate, -rangeIndex * step)
+    if (reoccurrenceType) {
+      return {
+        startDate: new Date(
+          advanceDateBy(
+            visitPart.startDate,
+            -rangeIndex * step,
+            reoccurrenceType
           )
-        }
-      : visitPart
-  );
+        ),
+        endDate: new Date(
+          advanceDateBy(visitPart.endDate, -rangeIndex * step, reoccurrenceType)
+        )
+      };
+    }
+
+    return visitPart;
+  });
 };
 
 const getSingleEmployeeBusyHours = (
   employee: EmployeeWithServicesAndVisitParts,
   cyclicRanges: Timeslot[] | null,
-  frequency: FrequencyValue = FrequencyValue.ONCE
+  reoccurrence = 0,
+  reoccurrenceType: ReoccurrenceType | null = null
 ) => {
   // add half an hour before and after the visit
   // and include holidays as busy hours
@@ -355,7 +319,8 @@ const getSingleEmployeeBusyHours = (
         range,
         i,
         employeeWorkingHours,
-        frequency
+        reoccurrence,
+        reoccurrenceType
       )
     ) ?? employeeWorkingHours.map((visitPart) => [visitPart]);
 
@@ -386,7 +351,8 @@ const getSingleEmployeeBusyHours = (
 export const getCyclicDateRanges = (
   year?: number,
   month?: number,
-  frequency?: FrequencyValue
+  step = 0,
+  reoccurrenceType: ReoccurrenceType | null = null
 ) => {
   if (month === undefined || year === undefined) {
     return null;
@@ -395,10 +361,8 @@ export const getCyclicDateRanges = (
   const queryDate = dateFromMonthAndYear(month, year);
   const start = new Date(startOfMonth(queryDate));
   const end = new Date(endOfMonth(queryDate));
-  const { step, advanceDateCallback, numberOfUnitsBetweenStartEndCallback } =
-    getFrequencyHelpers(frequency);
 
-  if (!advanceDateCallback || !numberOfUnitsBetweenStartEndCallback) {
+  if (!reoccurrenceType) {
     return [
       {
         startDate: start,
@@ -409,9 +373,10 @@ export const getCyclicDateRanges = (
 
   const finalDate = advanceDateByOneYear(end);
 
-  const numberOfUnitsBetweenStartEnd = numberOfUnitsBetweenStartEndCallback(
+  const numberOfUnitsBetweenStartEnd = numberOfBetween(
     finalDate,
-    start
+    start,
+    reoccurrenceType
   );
 
   const unitIndices = [
@@ -419,8 +384,8 @@ export const getCyclicDateRanges = (
   ].map((_, i) => i * step);
 
   return unitIndices.map((unitIndex) => ({
-    startDate: new Date(advanceDateCallback(start, unitIndex)),
-    endDate: new Date(advanceDateCallback(end, unitIndex))
+    startDate: new Date(advanceDateBy(start, unitIndex, reoccurrenceType)),
+    endDate: new Date(advanceDateBy(end, unitIndex, reoccurrenceType))
   }));
 };
 
@@ -522,11 +487,17 @@ export const sumOfTimeslots = (busyHours: Timeslot[][]) => {
 export const getEmployeesBusyHoursData = (
   employees: EmployeeWithServicesAndVisitParts[],
   cyclicRanges: Timeslot[] | null,
-  frequency: FrequencyValue = FrequencyValue.ONCE
+  reoccurrence?: number,
+  reoccurrenceType?: ReoccurrenceType
 ) => {
   // employees working hours calculation
   const employeesWithWorkingHours = employees.map((employee) =>
-    getSingleEmployeeBusyHours(employee, cyclicRanges, frequency)
+    getSingleEmployeeBusyHours(
+      employee,
+      cyclicRanges,
+      reoccurrence,
+      reoccurrenceType
+    )
   );
 
   // flatten visit parts to single range

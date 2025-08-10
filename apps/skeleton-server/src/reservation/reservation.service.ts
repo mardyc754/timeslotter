@@ -70,7 +70,8 @@ export class ReservationService {
             }
           },
           services: serviceInclude,
-          address: true
+          address: true,
+          frequency: true
         }
       });
 
@@ -198,7 +199,6 @@ export class ReservationService {
 
     const {
       bookerEmail,
-      frequency,
       address,
       contactDetails,
       visitParts: firstVisitParts,
@@ -215,10 +215,20 @@ export class ReservationService {
       where: { email: bookerEmail }
     });
 
+    const selectedFrequency = await this.prisma.frequency.findUnique({
+      where: { id: data.frequency }
+    });
+
+    if (!selectedFrequency) {
+      throw new BadRequestException({
+        message: `Error when creating new reservation: Provided frequency with id=${data.frequency} not found`
+      });
+    }
+
     const { firstName: bookerFirstName, lastName: bookerLastName } =
       contactDetails;
 
-    const newVisits = prepareVisits(data, services);
+    const newVisits = prepareVisits(data, selectedFrequency, services);
 
     const conflicts = checkReservationConflict(
       newVisits,
@@ -245,7 +255,11 @@ export class ReservationService {
     const createdReservation = await this.prisma.reservation.create({
       data: {
         name: formatSixDigitNumber((highestIdReservation?.id ?? 0) + 1),
-        frequency,
+        frequency: {
+          connect: {
+            id: data.frequency
+          }
+        },
         bookerFirstName,
         bookerLastName,
         extraInfo,
@@ -313,7 +327,8 @@ export class ReservationService {
       include: {
         visits: visitWithVisitPartWithEmployeeAndService,
         client: selectClientWithCompany,
-        services: serviceInclude
+        services: serviceInclude,
+        frequency: true
       }
     });
 

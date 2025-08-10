@@ -6,8 +6,6 @@ import {
 import type { ReservationWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 import * as React from 'react';
 
-import { frequencyToDescriptionMap } from '@/constants/mappings';
-
 import { Button } from '@/components/atoms/buttons/Button';
 import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
@@ -34,9 +32,9 @@ function createReservationRows(data: ReservationWithVisits[]) {
     return {
       id: reservation.id,
       mainServiceName: getMainServiceForReservation(reservation)?.name,
-      frequencyName: frequencyToDescriptionMap.get(reservation.frequency),
+      frequencyName: reservation.frequency.id,
       firstVisitDate: displayDateWithHours(
-        getVisitStartEndDates(reservation.visits[0]!).startDate
+        getVisitStartEndDates(reservation.visits[0]).startDate
       ),
       upcomingVisitDate: getClosestDateFromNow(
         reservation.visits?.flatMap((visit) => visit?.visitParts[0]?.startDate)

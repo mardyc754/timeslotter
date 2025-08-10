@@ -7,6 +7,7 @@ import { AdminJwtModule } from '@/user/auth/admin-jwt/admin-jwt.module';
 import { Module } from '@nestjs/common';
 
 import { AdminEmployeeService } from './admin-employee.service';
+import { AdminFrequencyService } from './admin-frequency.service';
 import { AdminServiceExtraRequirementsService } from './admin-service-extra-requirements.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
@@ -35,7 +36,8 @@ import { StripeService } from './stripe.service';
     AdminEmployeeService,
     AdminVisitPartService,
     StripeService,
-    AdminServiceExtraRequirementsService
+    AdminServiceExtraRequirementsService,
+    AdminFrequencyService
   ],
   controllers: [AdminController]
 })

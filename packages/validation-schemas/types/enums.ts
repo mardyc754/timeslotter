@@ -5,6 +5,12 @@ export enum Frequency {
   ONCE_A_MONTH = "ONCE_A_MONTH",
 }
 
+export enum ReoccurrenceType {
+  DAY = "DAY",
+  WEEK = "WEEK",
+  MONTH = "MONTH",
+}
+
 export enum ReservationStatus {
   TO_BE_CONFIRMED = "TO_BE_CONFIRMED",
   ACTIVE = "ACTIVE",

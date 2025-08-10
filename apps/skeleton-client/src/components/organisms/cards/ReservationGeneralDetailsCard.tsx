@@ -1,5 +1,3 @@
-import { frequencyToDescriptionMap } from '@/constants/mappings';
-
 import { cn } from '@/lib/shadcn';
 
 import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
@@ -37,7 +35,7 @@ export const ReservationGeneralDetailsCard = ({
     // TODO: add email info and phone number
     ['Booker', `${bookerFirstName} ${bookerLastName}`],
     ['Address', `${address ? generateAddressAsString(address) : '---'}`],
-    ['Frequency', `${frequencyToDescriptionMap.get(frequency)}`],
+    ['Frequency', `${frequency.name}`],
     ['End date', displayDateWithHours(getReservationEndDate(data))]
   ]);
 

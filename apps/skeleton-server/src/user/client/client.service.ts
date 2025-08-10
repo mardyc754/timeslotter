@@ -99,7 +99,8 @@ export class ClientService {
               }
             },
             services: serviceInclude,
-            address: true
+            address: true,
+            frequency: true
           }
         }
       }

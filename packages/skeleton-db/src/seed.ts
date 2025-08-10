@@ -1,4 +1,4 @@
-import { FrequencyValue, PrismaClient } from "../prisma/generated/prisma";
+import { PrismaClient, ReoccurrenceType } from "../prisma/generated/prisma";
 
 const prisma = new PrismaClient();
 async function main() {
@@ -13,19 +13,23 @@ async function main() {
       data: [
         {
           name: "Once",
-          value: FrequencyValue.ONCE,
+          reoccurrence: 1,
+          reoccurrenceType: null,
         },
         {
           name: "Once a week",
-          value: FrequencyValue.ONCE_A_WEEK,
+          reoccurrence: 1,
+          reoccurrenceType: ReoccurrenceType.WEEK,
         },
         {
           name: "Every 2 weeks",
-          value: FrequencyValue.EVERY_TWO_WEEKS,
+          reoccurrence: 2,
+          reoccurrenceType: ReoccurrenceType.WEEK,
         },
         {
           name: "Once a month",
-          value: FrequencyValue.ONCE_A_MONTH,
+          reoccurrence: 1,
+          reoccurrenceType: ReoccurrenceType.MONTH,
         },
       ],
     });

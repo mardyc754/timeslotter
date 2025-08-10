@@ -1,4 +1,4 @@
-import type { RequireAtLeastOne, SetOptional, Stringified } from 'type-fest';
+import type { Merge, RequireAtLeastOne, SetOptional } from 'type-fest';
 import type { ZodType } from 'zod';
 
 import {
@@ -70,13 +70,15 @@ export const getEmployeeReservations = (
 export const getEmployeesBusyHours = (
   params?: EmployeeBusyHoursQueryOptions
 ) => {
-  let parsedParams: Stringified<EmployeeBusyHoursQueryOptions> | undefined =
-    undefined;
+  let parsedParams:
+    | Merge<EmployeeBusyHoursQueryOptions, { visitIds?: string }>
+    | undefined = undefined;
 
   if (params) {
     parsedParams = {
       ...params,
-      frequency: params.frequency as string | undefined,
+      reoccurrence: params.reoccurrence,
+      reoccurrenceType: params.reoccurrenceType,
       visitIds: params.visitIds?.join(',')
     };
   }

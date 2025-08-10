@@ -7,11 +7,12 @@ import {
   basicService,
   serviceExtraRequirementSchema,
 } from "@timeslotter/validation-schemas/api/services";
-import { ISOString, price } from "@timeslotter/validation-schemas/common";
+import { ISOString } from "@timeslotter/validation-schemas/common";
 
 import { employeeSchema } from "../api/employee";
 import { addressSchema } from "../api/address";
 import { unitSchema } from "../api/payment";
+import { frequencySchema } from "../api/frequency";
 
 // CLEANING DETAILS PAGE
 export const orderServiceSubmitDataSchema = z.object({
@@ -20,10 +21,12 @@ export const orderServiceSubmitDataSchema = z.object({
     .int()
     .max(500, { message: "Must be less than 500" })
     .min(1, { message: `Must be atleast 1` }),
-  frequency: z.nativeEnum(Frequency, {
-    required_error: "Frequency is required",
-    invalid_type_error: "Frequency is required",
-  }),
+  frequency: z
+    .number({
+      required_error: "Frequency is required",
+      invalid_type_error: "Frequency must be a number",
+    })
+    .int(),
   startDate: z.date({
     required_error: "Select a date",
     invalid_type_error: "Select a date",
@@ -70,7 +73,7 @@ export function createOrderServiceSubmitDataSchema(
 }
 
 export const orderServiceInputDataSchema = orderServiceSubmitDataSchema.extend({
-  frequency: z.nativeEnum(Frequency).nullable(),
+  frequency: z.number().int().nullable(),
   startDate: z.date().nullable(),
   hourDate: z.date().nullable(),
 });
@@ -164,7 +167,7 @@ export const orderedServiceSchema = basicService.extend({
 
 export const reservationCreationSchema = z
   .object({
-    frequency: z.nativeEnum(Frequency),
+    frequency: z.number().int(),
     bookerEmail: z.string().email(),
     visitParts: z.array(
       z.object({
@@ -212,8 +215,6 @@ export type ReservationConfirmationData = z.infer<
   typeof reservationConfirmationSchema
 >;
 
-const FrequencySchema = z.nativeEnum(Frequency);
-
 export const reservationServiceSchema = z
   .object({
     defaultPriceId: z.number().int().nullable(),
@@ -225,7 +226,7 @@ export const reservationServiceSchema = z
 
 export const backendReservationCreationSchema = z
   .object({
-    frequency: FrequencySchema,
+    frequency: z.number().int(),
     bookerEmail: z.string().email(),
     // detergentsCost: z.number(),
     // detergentsCost: z.number().int().min(0),

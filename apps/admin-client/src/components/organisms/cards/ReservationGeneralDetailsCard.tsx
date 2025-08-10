@@ -1,8 +1,6 @@
 import { displayDateWithHours } from '@timeslotter/date-utils';
 import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
-import { frequencyToDescriptionMap } from '@/constants/mappings';
-
 import { cn } from '@/lib/shadcn';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
@@ -30,7 +28,7 @@ export const ReservationGeneralDetailsCard = ({
   const reservationDetailsData = new Map([
     ['Booker', `${bookerFirstName} ${bookerLastName}`],
     ['Address', `${address ? generateAddressAsString(address) : '---'}`],
-    ['Frequency', `${frequencyToDescriptionMap.get(frequency)}`],
+    ['Frequency', `${frequency.name}`],
     ['End date', displayDateWithHours(getReservationEndDate(data))]
   ]);
 

@@ -47,7 +47,7 @@ export const useOrderServicePageLoading = ({
 
   useEffect(() => {
     if (data?.frequencies?.length == 1 && currentStep === 1) {
-      onChangeFrequency(data.frequencies[0]!.value, data.frequencies);
+      onChangeFrequency(data.frequencies[0]!.id, data.frequencies);
     }
   }, [data?.frequencies, onChangeFrequency, currentStep]);
 

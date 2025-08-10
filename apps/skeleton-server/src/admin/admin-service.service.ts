@@ -2,11 +2,7 @@ import { StripeProductService } from '@/admin/stripe-product.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
-import {
-  FrequencyValue,
-  PrismaClient,
-  type Service
-} from '@timeslotter/skeleton-db';
+import { PrismaClient, type Service } from '@timeslotter/skeleton-db';
 import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
 import {
   BackendChangeServiceData,
@@ -58,7 +54,8 @@ export class AdminServiceService {
           include: {
             ...serviceUnit,
             employees: serviceEmployees,
-            serviceExtraRequirements: includeServiceExtraRequirements
+            serviceExtraRequirements: includeServiceExtraRequirements,
+            frequencies: true
           },
           orderBy: {
             id: 'desc'
@@ -68,7 +65,8 @@ export class AdminServiceService {
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
-            serviceExtraRequirements: includeServiceExtraRequirements
+            serviceExtraRequirements: includeServiceExtraRequirements,
+            frequencies: true
           },
           orderBy: {
             id: 'desc'
@@ -92,7 +90,7 @@ export class AdminServiceService {
 
     let createdService = await this.prisma.$transaction(async (tx) => {
       const selectedFrequencies = await this.prisma.frequency.findMany({
-        where: { value: { in: frequencies } }
+        where: { id: { in: frequencies } }
       });
 
       return await tx.service.create({
@@ -122,7 +120,8 @@ export class AdminServiceService {
         include: {
           ...serviceUnit,
           serviceExtraRequirements: includeServiceExtraRequirements,
-          servicePrices: true
+          servicePrices: true,
+          frequencies: true
         }
       });
     });
@@ -167,14 +166,11 @@ export class AdminServiceService {
 
     const frequenciesToConnect = data.frequencies?.filter(
       (value) =>
-        !existingService.frequencies.map(({ value }) => value).includes(value)
+        !existingService.frequencies.map(({ id }) => id).includes(value)
     );
 
     const frequenciesToDisconnect = existingService.frequencies.filter(
-      (value) =>
-        !(data.frequencies as FrequencyValue[] | undefined)?.includes(
-          value.value
-        )
+      (value) => !(data.frequencies as number[] | undefined)?.includes(value.id)
     );
 
     const secondaryServicesToConnect = data.secondaryServices?.filter(
@@ -211,7 +207,7 @@ export class AdminServiceService {
         minCostIfPrimary: data.minCostIfPrimary,
         minNumberOfUnitsIfPrimary: data.minNumberOfUnitsIfPrimary,
         frequencies: {
-          connect: frequenciesToConnect?.map((value) => ({ value })),
+          connect: frequenciesToConnect?.map((id) => ({ id })),
           disconnect: frequenciesToDisconnect.map(({ id }) => ({ id }))
         },
         unit: {
@@ -246,7 +242,8 @@ export class AdminServiceService {
       include: {
         ...serviceUnit,
         serviceExtraRequirements: includeServiceExtraRequirements,
-        servicePrices: true
+        servicePrices: true,
+        frequencies: true
       }
     });
 
@@ -276,7 +273,12 @@ export class AdminServiceService {
     const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
     const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
 
-    const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
+    const cyclicRanges = getCyclicDateRanges(
+      year,
+      month,
+      options?.reoccurrence,
+      options?.reoccurrenceType
+    );
 
     const employees = await this.prisma.employee.findMany({
       where: {
@@ -295,7 +297,12 @@ export class AdminServiceService {
     });
 
     const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
+      getEmployeesBusyHoursData(
+        employees,
+        cyclicRanges,
+        options?.reoccurrence,
+        options?.reoccurrenceType
+      );
 
     return {
       employees: employeesWithWorkingHours,

@@ -19,8 +19,8 @@ type RadioGroupProps<T extends RadioFieldOption> = {
   label: string;
   optionList: T[];
   errorLabel?: string;
-  defaultValue: T['value'] | null;
-  onChange?: (value: T['value'], availableOptions: T[]) => void;
+  defaultValue: T['id'] | null;
+  onChange?: (value: T['id'], availableOptions: T[]) => void;
 };
 
 export const RadioGroup = <T extends RadioFieldOption>({
@@ -37,7 +37,7 @@ export const RadioGroup = <T extends RadioFieldOption>({
     register(name);
   }, [name, register]);
 
-  const handleChange = (value: T['value']) => {
+  const handleChange = (value: T['id']) => {
     setValue(name, value);
     onChange?.(value, optionList);
   };

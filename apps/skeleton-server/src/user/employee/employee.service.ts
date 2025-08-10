@@ -112,7 +112,8 @@ export class EmployeeService {
           include: {
             service: serviceWithUnit
           }
-        }
+        },
+        frequency: true
       }
     });
 
@@ -169,7 +170,12 @@ export class EmployeeService {
     const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
     const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
 
-    const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
+    const cyclicRanges = getCyclicDateRanges(
+      year,
+      month,
+      options?.reoccurrence,
+      options?.reoccurrenceType
+    );
 
     const employees = await this.prisma.employee.findMany({
       where: {
@@ -194,7 +200,12 @@ export class EmployeeService {
     });
 
     const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
+      getEmployeesBusyHoursData(
+        employees,
+        cyclicRanges,
+        options?.reoccurrence,
+        options?.reoccurrenceType
+      );
 
     return {
       employees: employeesWithWorkingHours,

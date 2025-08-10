@@ -1,4 +1,4 @@
-import { Reservation } from '@timeslotter/skeleton-db';
+import { Frequency, Reservation } from '@timeslotter/skeleton-db';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { ClientData, NotificationVisit } from '@/common/prismaTypes';
@@ -9,11 +9,11 @@ import { NotificationEvent } from './notification.event';
 export class ReservationCreatedEvent extends NotificationEvent {
   reservationName: Reservation['name'];
   visits: NotificationVisit[];
-  frequency: Reservation['frequency'];
+  frequency: Frequency;
 
   constructor(
     reservationName: Reservation['name'],
-    frequency: Reservation['frequency'],
+    frequency: Frequency,
     visits: NotificationVisit[],
     clientData: ClientData,
     companyData: Company

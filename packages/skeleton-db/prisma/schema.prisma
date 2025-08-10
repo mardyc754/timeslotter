@@ -27,6 +27,12 @@ enum FrequencyValue {
   ONCE_A_MONTH
 }
 
+enum ReoccurrenceType {
+  DAY
+  WEEK
+  MONTH
+}
+
 enum AuthType {
   LOCAL
   GOOGLE
@@ -72,7 +78,8 @@ model VisitExtraRequirement {
 model Reservation {
   id                            Int                           @id @default(autoincrement())
   name                          String                        @db.VarChar(100) @unique
-  frequency                     FrequencyValue
+  frequencyId                   Int
+  frequency                     Frequency                     @relation(fields: [frequencyId], references: [id])
   client                        Client                        @relation(fields: [bookerId], references: [id])
   bookerId                      Int                          
   visits                        Visit[]
@@ -162,8 +169,13 @@ model Unit {
 model Frequency {
   id                            Int                           @id @default(autoincrement())
   name                          String 
-  value                         FrequencyValue                @unique
+  reoccurrence                  Int
+  reoccurrenceType              ReoccurrenceType?
+  discountPercentage            Int                           @default(0)
   services                      Service[]
+  reservations                  Reservation[]                 // Link to reservations that use this frequency
+
+  @@unique([reoccurrence, reoccurrenceType]) // Ensure unique frequency combinations
 }
 
 model ReservationService {

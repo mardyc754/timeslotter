@@ -91,7 +91,8 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
         ? Array.from(new Set([id, ...orderedServicesIds]))
         : [id],
     period,
-    frequency: frequencyDisplayData?.value
+    reoccurrence: `${frequencyDisplayData?.reoccurrence ?? '1'}`,
+    reoccurrenceType: frequencyDisplayData?.reoccurrenceType ?? undefined
   });
 
   useEffect(() => {
@@ -147,18 +148,6 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
               errorLabel={errors.frequency?.message}
             />
           )}
-          {/* {detergentsCost && detergentsCost > 0 && (
-            <FormCheckbox
-              name="includeDetergents"
-              label="Detergents"
-              caption={`Include detergents (+${detergentsCost} PLN)`}
-              onChange={(newValue: boolean) =>
-                onChangeDetergentsCost(
-                  newValue ? detergentsCost : -detergentsCost
-                )
-              }
-            />
-          )} */}
           <CalendarWithHours
             calendarInputName="startDate"
             hourInputName="hourDate"
