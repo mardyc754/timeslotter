@@ -3,27 +3,19 @@ import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 import { PrismaClient, type Service } from '@timeslotter/skeleton-db';
-import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
 import {
   BackendChangeServiceData,
   BackendCreateServiceData
 } from '@timeslotter/validation-schemas/forms/service';
 
 import {
-  employeeData,
   getSingleServiceData,
   includeServiceExtraRequirements,
   serviceEmployees,
-  serviceUnit,
-  visitPartTimeframe
+  serviceUnit
 } from '@/common/prismaQuery';
 
 import { getResponseServiceData } from '@/utils/services';
-import { getCyclicDateRanges } from '@/utils/timeslotUtils';
-import {
-  getEmployeesBusyHoursData,
-  timeslotsIntersection
-} from '@/utils/timeslotUtils';
 
 import { getNewPriceVersion } from './utils/stripeUtils';
 
@@ -265,49 +257,6 @@ export class AdminServiceService {
     }
 
     return getResponseServiceData(service);
-  }
-
-  public async getAllServicesBusyHours(options?: ServicesWorkingHoursOptions) {
-    const periodParams = options?.period?.split('-');
-
-    const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
-    const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
-
-    const cyclicRanges = getCyclicDateRanges(
-      year,
-      month,
-      options?.reoccurrence,
-      options?.reoccurrenceType
-    );
-
-    const employees = await this.prisma.employee.findMany({
-      where: {
-        services: { some: { id: { in: options?.serviceIds } } }
-      },
-      select: {
-        ...employeeData,
-        services: {
-          include: {
-            visitParts: {
-              ...visitPartTimeframe(cyclicRanges)
-            }
-          }
-        }
-      }
-    });
-
-    const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(
-        employees,
-        cyclicRanges,
-        options?.reoccurrence,
-        options?.reoccurrenceType
-      );
-
-    return {
-      employees: employeesWithWorkingHours,
-      busyHours: timeslotsIntersection(flattenedEmployeeVisitParts)
-    };
   }
 
   public async deleteService(id: Service['id']) {

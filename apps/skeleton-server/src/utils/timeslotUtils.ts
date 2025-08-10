@@ -25,6 +25,7 @@ import {
   Status,
   type VisitPart
 } from '@timeslotter/skeleton-db';
+import { BookingRules } from '@timeslotter/validation-schemas/api/company';
 
 import { getHolidayBusyHours } from './holidays';
 
@@ -36,6 +37,15 @@ export type Timeslot = {
 export type EmployeeNested = {
   employee: Omit<Employee, 'password'>;
 };
+
+type BookingRulesTimeParams = Pick<
+  BookingRules,
+  | 'availableSlotOffset'
+  | 'workingFrom'
+  | 'workingTo'
+  | 'maximumBookingDaysAhead'
+  | 'freeWeekdays'
+>;
 
 type EmployeeWithServicesAndVisitParts = Omit<Employee, 'password'> & {
   services: Array<
@@ -54,14 +64,18 @@ const numberOfWorkingHours = (workingHours: Timeslot[]) => {
 
 /**
  * Calculate employees working hours by adding breaks between visit parts
- * where the break is at least 30 minutes
+ * where the break is at least `availableSlotOffset` minutes
  * @param timeslots timeslots for which we want to calculate working hours
  * @returns calculated working hours
  *
  * NOTE: for the days where the total number of working hours is greater than 8,
  * then the whole day is marked as a working day
  */
-const calculateEmployeeWorkingHours = (timeslots: Timeslot[]) => {
+const calculateEmployeeWorkingHours = (
+  timeslots: Timeslot[],
+  bookingRules: BookingRulesTimeParams
+) => {
+  const { availableSlotOffset } = bookingRules;
   const uniqueDays = Array.from(
     new Set(timeslots.map((timeslot) => startOfDay(timeslot.startDate)))
   );
@@ -88,7 +102,7 @@ const calculateEmployeeWorkingHours = (timeslots: Timeslot[]) => {
       if (i === 0) {
         currentTimeslot.startDate = advanceDateByMinutes(
           timeslot.startDate,
-          -30
+          -availableSlotOffset
         );
         currentTimeslot.endDate = timeslot.endDate;
       }
@@ -97,14 +111,15 @@ const calculateEmployeeWorkingHours = (timeslots: Timeslot[]) => {
 
       if (
         nextTimeslot &&
-        minutesBetween(nextTimeslot?.startDate, currentTimeslot.endDate) <= 30
+        minutesBetween(nextTimeslot?.startDate, currentTimeslot.endDate) <=
+          availableSlotOffset
       ) {
         currentTimeslot.endDate = nextTimeslot.endDate;
       } else {
         workingHoursForDay.push({ ...currentTimeslot });
 
         currentTimeslot.startDate = nextTimeslot
-          ? advanceDateByMinutes(nextTimeslot.startDate, -30)
+          ? advanceDateByMinutes(nextTimeslot.startDate, -availableSlotOffset)
           : timeslot.startDate;
         currentTimeslot.endDate = nextTimeslot
           ? nextTimeslot.endDate
@@ -132,7 +147,11 @@ const calculateEmployeeWorkingHours = (timeslots: Timeslot[]) => {
  * NOTE: for the days where the total number of working hours is greater than 8,
  * then the whole day is marked as busy
  */
-const calculateEmployeeBusyHours = (timeslots: Timeslot[]) => {
+const calculateEmployeeBusyHours = (
+  timeslots: Timeslot[],
+  bookingRules: BookingRulesTimeParams
+) => {
+  const { availableSlotOffset } = bookingRules;
   const uniqueDays = Array.from(
     new Set(timeslots.map((timeslot) => startOfDay(timeslot.startDate)))
   );
@@ -143,8 +162,11 @@ const calculateEmployeeBusyHours = (timeslots: Timeslot[]) => {
 
   const workingHours = sumOfTimeslots([
     timeslots.map((workingHour) => ({
-      startDate: advanceDateByMinutes(workingHour.startDate, -30),
-      endDate: advanceDateByMinutes(workingHour.endDate, 30)
+      startDate: advanceDateByMinutes(
+        workingHour.startDate,
+        -availableSlotOffset
+      ),
+      endDate: advanceDateByMinutes(workingHour.endDate, availableSlotOffset)
     }))
   ]);
 
@@ -292,6 +314,7 @@ const normalizeBusyHoursFromSingleCycle = (
 const getSingleEmployeeBusyHours = (
   employee: EmployeeWithServicesAndVisitParts,
   cyclicRanges: Timeslot[] | null,
+  bookingRules: BookingRulesTimeParams,
   reoccurrence = 0,
   reoccurrenceType: ReoccurrenceType | null = null
 ) => {
@@ -309,7 +332,8 @@ const getSingleEmployeeBusyHours = (
           startDate: visitPart.startDate,
           endDate: visitPart.endDate
         }))
-    )
+    ),
+    bookingRules
   );
 
   // flatten visit parts to single range
@@ -335,7 +359,8 @@ const getSingleEmployeeBusyHours = (
     // only before the visit
     numberOfWorkingHours: numberOfWorkingHours(
       calculateEmployeeWorkingHours(
-        employee.services.flatMap((service) => service.visitParts)
+        employee.services.flatMap((service) => service.visitParts),
+        bookingRules
       )
     )
   };
@@ -487,6 +512,7 @@ export const sumOfTimeslots = (busyHours: Timeslot[][]) => {
 export const getEmployeesBusyHoursData = (
   employees: EmployeeWithServicesAndVisitParts[],
   cyclicRanges: Timeslot[] | null,
+  bookingRules: BookingRulesTimeParams,
   reoccurrence?: number,
   reoccurrenceType?: ReoccurrenceType
 ) => {
@@ -495,6 +521,7 @@ export const getEmployeesBusyHoursData = (
     getSingleEmployeeBusyHours(
       employee,
       cyclicRanges,
+      bookingRules,
       reoccurrence,
       reoccurrenceType
     )

@@ -18,6 +18,8 @@ export const bookingRulesSchema = z.object({
   freeWeekdays: z.array(z.number().int()),
 });
 
+export type BookingRules = z.infer<typeof bookingRulesSchema>;
+
 export const companySchema = z.object({
   id: z.number().int(),
   subdomain: z.string(),

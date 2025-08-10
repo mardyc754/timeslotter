@@ -1,5 +1,7 @@
+import { BookingRulesService } from '@/company/booking-rules/booking-rules.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
-import { Inject, Injectable } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
+import { REQUEST } from '@nestjs/core';
 import {
   type Employee,
   PrismaClient,
@@ -36,7 +38,11 @@ type EmployeeReservationQueryOptions = {
 
 @Injectable()
 export class EmployeeService {
-  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
+  constructor(
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
+    private bookingRulesService: BookingRulesService,
+    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
+  ) {}
 
   public async getEmployeeById(id: Employee['id']) {
     return await this.prisma.employee.findUnique({
@@ -164,6 +170,17 @@ export class EmployeeService {
   public async getEmployeesBusyHoursForVisit(
     options?: EmployeeWorkingHoursOptions
   ) {
+    const bookingRules =
+      await this.bookingRulesService.getBookingRulesByTenantId(
+        this.req.tenantId
+      );
+
+    if (!bookingRules) {
+      throw new BadRequestException(
+        'Cannot determine busy hours - booking rules not defined'
+      );
+    }
+
     const periodParams = options?.period?.split('-');
     // not sure if there should be added 1 to the month
     // in order not to count it from 0
@@ -203,6 +220,7 @@ export class EmployeeService {
       getEmployeesBusyHoursData(
         employees,
         cyclicRanges,
+        bookingRules,
         options?.reoccurrence,
         options?.reoccurrenceType
       );

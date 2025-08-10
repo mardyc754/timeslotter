@@ -8,8 +8,7 @@ import {
 } from '@timeslotter/skeleton-db';
 import {
   BackendCreateEmployeeData,
-  BackendEmployeeChangeData,
-  EmployeeWorkingHoursOptions
+  BackendEmployeeChangeData
 } from '@timeslotter/validation-schemas/forms/employee';
 import * as bcrypt from 'bcryptjs';
 import { omit, without } from 'lodash';
@@ -19,15 +18,9 @@ import {
   includeServiceVisitPartsAndReservation,
   includeVisitParts,
   selectEmployee,
-  serviceWithUnit,
-  visitPartTimeframe
+  serviceWithUnit
 } from '@/common/prismaQuery';
 
-import { getCyclicDateRanges } from '@/utils/timeslotUtils';
-import {
-  getEmployeesBusyHoursData,
-  sumOfTimeslots
-} from '@/utils/timeslotUtils';
 import { flattenNestedReservationServices } from '@/utils/visits';
 
 type EmployeeReservationQueryOptions = {
@@ -249,58 +242,6 @@ export class AdminEmployeeService {
 
       return updatedEmployee;
     });
-  }
-
-  public async getEmployeesBusyHoursForVisit(
-    options?: EmployeeWorkingHoursOptions
-  ) {
-    const periodParams = options?.period?.split('-');
-    // not sure if there should be added 1 to the month
-    // in order not to count it from 0
-    const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
-    const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
-
-    const cyclicRanges = getCyclicDateRanges(
-      year,
-      month,
-      options?.reoccurrence,
-      options?.reoccurrenceType
-    );
-
-    const employees = await this.prisma.employee.findMany({
-      where: {
-        visitParts: {
-          some: { visitId: { in: options?.visitIds } }
-        }
-      },
-      select: {
-        ...employeeData,
-        services: {
-          include: {
-            visitParts: {
-              ...visitPartTimeframe(
-                cyclicRanges,
-                options?.excludeFrom,
-                options?.excludeTo
-              )
-            }
-          }
-        }
-      }
-    });
-
-    const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(
-        employees,
-        cyclicRanges,
-        options?.reoccurrence,
-        options?.reoccurrenceType
-      );
-
-    return {
-      employees: employeesWithWorkingHours,
-      busyHours: sumOfTimeslots(flattenedEmployeeVisitParts)
-    };
   }
 
   public async createEmployee(

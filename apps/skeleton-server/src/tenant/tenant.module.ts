@@ -2,6 +2,8 @@ import { CompanyModule } from '@/company/company.module';
 import { BadRequestException, Logger, Module, Scope } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 
+import { SkeletonCacheModule } from '@/common/cache/cache.module';
+
 import { TenantService } from './tenant.service';
 
 export const PRISMA_CLIENT = 'PRISMA_CLIENT';
@@ -43,7 +45,7 @@ const prismaClientProvider = {
 };
 
 @Module({
-  imports: [CompanyModule],
+  imports: [CompanyModule, SkeletonCacheModule],
   providers: [TenantService, prismaClientProvider],
   exports: [TenantService, PRISMA_CLIENT]
 })

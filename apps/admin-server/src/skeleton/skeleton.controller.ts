@@ -10,6 +10,7 @@ import {
 import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
 
 import { TenantGuard } from './guards/tenant.guard';
+import { SkeletonBookingRulesService } from './skeleton-booking-rules.service';
 import { SkeletonCompanyService } from './skeleton-company.service';
 import { SkeletonStripeService } from './stripe.service';
 
@@ -18,7 +19,8 @@ import { SkeletonStripeService } from './stripe.service';
 export class SkeletonController {
   constructor(
     private readonly skeletonCompanyService: SkeletonCompanyService,
-    private readonly skeletonStripeService: SkeletonStripeService
+    private readonly skeletonStripeService: SkeletonStripeService,
+    private readonly skeletonBookingRulesService: SkeletonBookingRulesService
   ) {}
 
   @Get('companies/:id')
@@ -72,5 +74,12 @@ export class SkeletonController {
   @Get('stripe-gateway-config')
   async getStripeGatewayConfig(@Query('tenantId') tenantId: string) {
     return await this.skeletonStripeService.getStripeGatewayConfig(tenantId);
+  }
+
+  @Get('booking-rules/:tenantId')
+  async getBookingRulesByTenantId(@Param('tenantId') tenantId: string) {
+    return await this.skeletonBookingRulesService.getBookingRulesByTenantId(
+      tenantId
+    );
   }
 }
