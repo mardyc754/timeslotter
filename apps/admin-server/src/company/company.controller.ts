@@ -56,10 +56,9 @@ export class CompanyController {
   async createCompany(
     @Body(new ZodValidationPipe(createCompanySchema))
     body: CreateCompanyData,
-    @Headers() headers: Record<string, string>,
     @User('id') managerId: Manager['id'] // Assuming managerId is the id of the user creating the company
   ) {
-    return await this.companyService.createCompany(body, managerId, headers);
+    return await this.companyService.createCompany(body, managerId);
   }
 
   @Put(':id')

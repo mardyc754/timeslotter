@@ -12,9 +12,11 @@
     "db:deploy": "prisma migrate deploy"
   },
   "devDependencies": {
-    "prisma": "^6.9.0",
     "@timeslotter/eslint-config": "workspace:*",
-    "@timeslotter/typescript-config": "workspace:*"
+    "@timeslotter/typescript-config": "workspace:*",
+    "@types/node": "^24.2.1",
+    "prisma": "^6.9.0",
+    "ts-node": "^10.9.2"
   },
   "dependencies": {
     "@prisma/client": "^6.9.0",
@@ -26,5 +28,8 @@
   ],
   "exports": {
     ".": "./dist/index.js"
+  },
+  "prisma": {
+    "seed": "ts-node src/seed.ts"
   }
 }

@@ -84,8 +84,7 @@ export class CompanyService {
 
   public async createCompany(
     data: CreateCompanyData,
-    managerId: Manager['id'],
-    headers?: Record<string, string>
+    managerId: Manager['id']
   ) {
     const createdCompany = parseCompanyData(
       await this.prisma.company.create({
@@ -111,11 +110,7 @@ export class CompanyService {
 
     await this.databaseService.createSkeletonDatabase(
       data.subdomain,
-      createdCompany.id,
-      {
-        ...headers,
-        'x-tenant-id': data.subdomain
-      }
+      createdCompany.id
     );
 
     return createdCompany;
