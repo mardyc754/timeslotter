@@ -41,6 +41,7 @@ export type EmployeeNested = {
 type BookingRulesTimeParams = Pick<
   BookingRules,
   | 'availableSlotOffset'
+  | 'minGapBetweenVisits'
   | 'workingFrom'
   | 'workingTo'
   | 'maximumBookingDaysAhead'
@@ -64,7 +65,7 @@ const numberOfWorkingHours = (workingHours: Timeslot[]) => {
 
 /**
  * Calculate employees working hours by adding breaks between visit parts
- * where the break is at least `availableSlotOffset` minutes
+ * where the break is at least `minGapBetweenVisits` minutes
  * @param timeslots timeslots for which we want to calculate working hours
  * @returns calculated working hours
  *
@@ -75,7 +76,7 @@ const calculateEmployeeWorkingHours = (
   timeslots: Timeslot[],
   bookingRules: BookingRulesTimeParams
 ) => {
-  const { availableSlotOffset } = bookingRules;
+  const { minGapBetweenVisits } = bookingRules;
   const uniqueDays = Array.from(
     new Set(timeslots.map((timeslot) => startOfDay(timeslot.startDate)))
   );
@@ -102,7 +103,7 @@ const calculateEmployeeWorkingHours = (
       if (i === 0) {
         currentTimeslot.startDate = advanceDateByMinutes(
           timeslot.startDate,
-          -availableSlotOffset
+          -minGapBetweenVisits
         );
         currentTimeslot.endDate = timeslot.endDate;
       }
@@ -112,14 +113,14 @@ const calculateEmployeeWorkingHours = (
       if (
         nextTimeslot &&
         minutesBetween(nextTimeslot?.startDate, currentTimeslot.endDate) <=
-          availableSlotOffset
+          minGapBetweenVisits
       ) {
         currentTimeslot.endDate = nextTimeslot.endDate;
       } else {
         workingHoursForDay.push({ ...currentTimeslot });
 
         currentTimeslot.startDate = nextTimeslot
-          ? advanceDateByMinutes(nextTimeslot.startDate, -availableSlotOffset)
+          ? advanceDateByMinutes(nextTimeslot.startDate, -minGapBetweenVisits)
           : timeslot.startDate;
         currentTimeslot.endDate = nextTimeslot
           ? nextTimeslot.endDate
@@ -151,7 +152,7 @@ const calculateEmployeeBusyHours = (
   timeslots: Timeslot[],
   bookingRules: BookingRulesTimeParams
 ) => {
-  const { availableSlotOffset } = bookingRules;
+  const { minGapBetweenVisits } = bookingRules;
   const uniqueDays = Array.from(
     new Set(timeslots.map((timeslot) => startOfDay(timeslot.startDate)))
   );
@@ -164,9 +165,9 @@ const calculateEmployeeBusyHours = (
     timeslots.map((workingHour) => ({
       startDate: advanceDateByMinutes(
         workingHour.startDate,
-        -availableSlotOffset
+        -minGapBetweenVisits
       ),
-      endDate: advanceDateByMinutes(workingHour.endDate, availableSlotOffset)
+      endDate: advanceDateByMinutes(workingHour.endDate, minGapBetweenVisits)
     }))
   ]);
 

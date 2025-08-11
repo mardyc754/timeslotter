@@ -16,6 +16,7 @@ export const bookingRulesSchema = z.object({
   maximumBookingDaysAhead: z.number().int(),
   changed: z.boolean(),
   freeWeekdays: z.array(z.number().int()),
+  minGapBetweenVisits: z.number().min(0).max(120),
 });
 
 export type BookingRules = z.infer<typeof bookingRulesSchema>;

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { weekdayOptions } from '@timeslotter/date-utils/constants';
-import { Company } from '@timeslotter/validation-schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import {
   type ChangeBookingRules,
@@ -29,6 +29,7 @@ export const useChangeBookingRules = ({
   const methods = useForm<ChangeBookingRules>({
     defaultValues: {
       availableSlotOffset: bookingRules?.availableSlotOffset,
+      minGapBetweenVisits: bookingRules?.minGapBetweenVisits ?? 0,
       workingFrom: bookingRules?.workingFrom,
       workingTo: bookingRules?.workingTo,
       hoursWithoutFreeCancellation: bookingRules?.hoursWithoutFreeCancellation,

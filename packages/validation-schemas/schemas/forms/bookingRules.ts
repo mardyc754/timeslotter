@@ -37,6 +37,7 @@ export const changeBookingRulesSchema = z.object({
       label: z.string(),
     }),
   ),
+  minGapBetweenVisits: z.number({ coerce: true }).int().min(0).max(120),
 });
 
 export type ChangeBookingRules = z.infer<typeof changeBookingRulesSchema>;

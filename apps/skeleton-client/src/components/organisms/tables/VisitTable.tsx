@@ -127,7 +127,7 @@ export const VisitTable = ({
 
   return (
     <DataTable
-      rowsPerPage={data.visits.length}
+      rowsPerPage={Math.min(data.visits.length, 5)}
       name="visitTable"
       columns={columns}
       rows={createVisitRows(data, manageable, withPayments)}

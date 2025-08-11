@@ -1,7 +1,7 @@
 'use client';
 
 import { weekdayNumberToName } from '@timeslotter/date-utils/constants';
-import { Company } from '@timeslotter/validation-schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import { FormProvider } from 'react-hook-form';
 
 import { useChangeBookingRules } from '@/hooks/bookingRules/mutations';
@@ -40,6 +40,16 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
               step={1}
               required
               errorLabel={errors.availableSlotOffset?.message}
+            />
+            <Textfield
+              type="number"
+              name="minGapBetweenVisits"
+              label="Minimum gap between visits (minutes)"
+              min={1}
+              max={120}
+              step={1}
+              required
+              errorLabel={errors.minGapBetweenVisits?.message}
             />
             <Textfield
               type="time"

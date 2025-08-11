@@ -68,6 +68,7 @@ model BookingRules {
   maximumBookingDaysAhead         Int                           @default(30)
   companyId                       Int                           @unique
   freeWeekdays                    Int[]                         @default([])
+  minGapBetweenVisits             Int                           @default(0)
   company                         Company?                      @relation(fields: [companyId], references: [id])  
 }
 
