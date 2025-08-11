@@ -28,7 +28,7 @@ type CalendarWithLabelProps = {
   onChangeDate?: (value: ValidDate) => void;
   dateErrorLabel?: string;
   hourErrorLabel?: string;
-} & Omit<CalendarProps, 'name'>;
+} & Omit<CalendarProps, 'name' | 'freeWeekdays'>;
 
 export const CalendarWithHours = ({
   label,
@@ -63,6 +63,7 @@ export const CalendarWithHours = ({
           onChange={onChangeDate}
           errorLabel={dateErrorLabel}
           defaultValue={currentDate}
+          freeWeekdays={companyData?.bookingRules?.freeWeekdays ?? []}
         />
         {companyData?.bookingRules && (
           <HourSelection

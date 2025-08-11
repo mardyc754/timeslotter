@@ -1,3 +1,4 @@
+import { BookingRulesService } from '@/company/booking-rules/booking-rules.service';
 import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitCancelledEvent } from '@/notification/events/visit-cancelled.event';
@@ -12,7 +13,6 @@ import {
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   advanceDateByMinutes,
-  isAtLeastOneDayBetween,
   isNewStartDateValid,
   minutesBetween
 } from '@timeslotter/date-utils';
@@ -30,12 +30,15 @@ import {
   visitPartWithEmployeeAndService
 } from '@/common/prismaQuery';
 
+import { calculateVisitPartCancellationCost } from '@/utils/reservationUtils';
+
 @Injectable()
 export class VisitService {
   constructor(
     private companyService: CompanyService,
     private eventEmitter: EventEmitter2,
-    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
+    private readonly bookingRulesService: BookingRulesService
   ) {}
 
   public async getAllVisits() {
@@ -170,6 +173,9 @@ export class VisitService {
   }
 
   public async cancelVisit(id: Visit['id'], headers: Record<string, string>) {
+    const bookingRules =
+      await this.bookingRulesService.getBookingRules(headers);
+
     const oldVisit = await this.prisma.visit.findUnique({
       where: { id },
       include: {
@@ -200,9 +206,10 @@ export class VisitService {
               where: { id: visitPart.id },
               data: {
                 status: Status.CANCELLED,
-                cost: isAtLeastOneDayBetween(new Date(), visitPart.startDate)
-                  ? 0
-                  : visitPart.cost.toNumber() / 2
+                cost: calculateVisitPartCancellationCost(
+                  visitPart,
+                  bookingRules
+                )
               }
             };
           })

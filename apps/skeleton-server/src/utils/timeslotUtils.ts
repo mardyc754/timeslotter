@@ -63,6 +63,50 @@ const numberOfWorkingHours = (workingHours: Timeslot[]) => {
   );
 };
 
+export const getFreeWeekdaysBusyHours = (
+  timeslots: Timeslot[],
+  bookingRules: BookingRulesTimeParams
+) => {
+  const { freeWeekdays } = bookingRules;
+
+  const busyHours: Timeslot[] = [];
+
+  timeslots.forEach((timeslot) => {
+    const startDay = startOfDay(timeslot.startDate);
+    const endDay = endOfDay(timeslot.endDate);
+
+    if (freeWeekdays.includes(startDay.getDay())) {
+      busyHours.push({ startDate: startDay, endDate: endDay });
+    }
+  });
+
+  return busyHours;
+};
+
+export const getFreeWeekdaysInTimeframe = (
+  timeframe: Timeslot,
+  bookingRules: BookingRulesTimeParams
+) => {
+  const { freeWeekdays } = bookingRules;
+
+  const freeDaysInTimeframe: Timeslot[] = [];
+
+  for (
+    let d = startOfDay(timeframe.startDate);
+    d <= endOfDay(timeframe.endDate);
+    d.setDate(d.getDate() + 1)
+  ) {
+    if (freeWeekdays.includes(d.getDay())) {
+      freeDaysInTimeframe.push({
+        startDate: startOfDay(d),
+        endDate: endOfDay(d)
+      });
+    }
+  }
+
+  return freeDaysInTimeframe;
+};
+
 /**
  * Calculate employees working hours by adding breaks between visit parts
  * where the break is at least `minGapBetweenVisits` minutes
@@ -141,7 +185,7 @@ const calculateEmployeeWorkingHours = (
 };
 
 /**
- * Calculate employee busy hours by adding extra half an hour before and after visit parts
+ * Calculate employee busy hours by adding extra `minGapBetweenVisits` minutes before and after visit parts
  * @param timeslots original working hours timeslots for which we want to calculate busy hours
  * @returns calculated busy hours
  *
@@ -226,13 +270,23 @@ const calculateEmployeeBusyHours = (
   });
 
   const holidayBusyHours = getHolidayBusyHours(busyHours);
-  return sumOfTimeslots([busyHoursForWeeks, holidayBusyHours]);
+  const freeWeekdaysBusyHours = getFreeWeekdaysBusyHours(
+    busyHours,
+    bookingRules
+  );
+
+  return sumOfTimeslots([
+    busyHoursForWeeks,
+    holidayBusyHours,
+    freeWeekdaysBusyHours
+  ]);
 };
 
 const normalizeBusyHoursFromSingleCycle = (
   range: Timeslot,
   rangeIndex: number,
   employeeWorkingHours: Timeslot[],
+  bookingRules: BookingRulesTimeParams,
   step = 0,
   reoccurrenceType: ReoccurrenceType | null = null
 ) => {
@@ -244,31 +298,43 @@ const normalizeBusyHoursFromSingleCycle = (
       isBeforeOrSame(visitPart.endDate, endDate)
   );
 
+  const freeWeekdaysInTimeRange = getFreeWeekdaysBusyHours(
+    employeeVisitsInTimeRange,
+    bookingRules
+  ).map((busyHour) => busyHour.startDate);
+
   const holidaysInTimeRange = getHolidayBusyHours(
     employeeVisitsInTimeRange
   ).map((holiday) => holiday.startDate);
+
+  const freeDaysInTimeRange = [
+    ...freeWeekdaysInTimeRange,
+    ...holidaysInTimeRange
+  ];
+
+  freeDaysInTimeRange.sort((a, b) => getTime(a) - getTime(b));
 
   const employeeBusyHoursInTimeRange: Timeslot[] = [];
 
   employeeVisitsInTimeRange.forEach((visitPart) => {
     const visitPartStartDate = visitPart.startDate;
-    const isHoliday = holidaysInTimeRange.some((holiday) =>
+    const isFreeDay = freeDaysInTimeRange.some((holiday) =>
       isTheSameDay(holiday, visitPart.startDate)
     );
 
-    if (!isHoliday) {
+    if (!isFreeDay) {
       employeeBusyHoursInTimeRange.push(visitPart);
       return;
     }
 
-    // if the visit part starts on a holiday, then consider visit part from the next day which is not a holiday
+    // if the visit part starts on a free day, then consider visit part from the next day which is not a holiday
     // and then treat the visit part as if it started on the previous day
     let dayIncrement = 1;
     let nextDay = startOfDay(
       advanceDateByDays(visitPartStartDate, dayIncrement)
     );
     while (
-      holidaysInTimeRange.some((holiday) => isTheSameDay(holiday, nextDay))
+      freeDaysInTimeRange.some((freeDay) => isTheSameDay(freeDay, nextDay))
     ) {
       dayIncrement++;
       nextDay = startOfDay(advanceDateByDays(visitPartStartDate, dayIncrement));
@@ -344,6 +410,7 @@ const getSingleEmployeeBusyHours = (
         range,
         i,
         employeeWorkingHours,
+        bookingRules,
         reoccurrence,
         reoccurrenceType
       )

@@ -1,7 +1,6 @@
 import { BookingRulesService } from '@/company/booking-rules/booking-rules.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
-import { BadRequestException, Inject, Injectable } from '@nestjs/common';
-import { REQUEST } from '@nestjs/core';
+import { Inject, Injectable } from '@nestjs/common';
 import { PrismaClient, type Service } from '@timeslotter/skeleton-db';
 import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
 
@@ -30,8 +29,7 @@ export type AllServicesQueryOptions = {
 export class ServiceService {
   constructor(
     @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
-    private bookingRulesService: BookingRulesService,
-    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
+    private readonly bookingRulesService: BookingRulesService
   ) {}
 
   public async getServiceById(id: Service['id']) {
@@ -69,16 +67,7 @@ export class ServiceService {
   }
 
   public async getAllServicesBusyHours(options?: ServicesWorkingHoursOptions) {
-    const bookingRules =
-      await this.bookingRulesService.getBookingRulesByTenantId(
-        this.req.tenantId
-      );
-
-    if (!bookingRules) {
-      throw new BadRequestException(
-        'Cannot determine busy hours - booking rules not defined'
-      );
-    }
+    const bookingRules = await this.bookingRulesService.getBookingRules();
 
     const periodParams = options?.period?.split('-');
     const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;

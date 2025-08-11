@@ -17,3 +17,5 @@ export type DatabaseInfo = {
 export type DatabaseInfoWithSubdomain = DatabaseInfo & {
   subdomain: Company['subdomain'];
 };
+
+export type AggregatedByTenantIdRequest = { tenantId: string; url: string };

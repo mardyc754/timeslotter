@@ -1,7 +1,6 @@
 import { BookingRulesService } from '@/company/booking-rules/booking-rules.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
-import { REQUEST } from '@nestjs/core';
 import {
   type Employee,
   PrismaClient,
@@ -40,8 +39,7 @@ type EmployeeReservationQueryOptions = {
 export class EmployeeService {
   constructor(
     @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
-    private bookingRulesService: BookingRulesService,
-    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
+    private readonly bookingRulesService: BookingRulesService
   ) {}
 
   public async getEmployeeById(id: Employee['id']) {
@@ -170,10 +168,7 @@ export class EmployeeService {
   public async getEmployeesBusyHoursForVisit(
     options?: EmployeeWorkingHoursOptions
   ) {
-    const bookingRules =
-      await this.bookingRulesService.getBookingRulesByTenantId(
-        this.req.tenantId
-      );
+    const bookingRules = await this.bookingRulesService.getBookingRules();
 
     if (!bookingRules) {
       throw new BadRequestException(

@@ -1,3 +1,4 @@
+import { BookingRulesService } from '@/company/booking-rules/booking-rules.service';
 import { CompanyService } from '@/company/company.service';
 import { reservationEvent } from '@/notification/base/constants';
 import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
@@ -12,7 +13,7 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { isAfter, isAtLeastOneDayBetween } from '@timeslotter/date-utils';
+import { isAfter } from '@timeslotter/date-utils';
 import {
   Employee,
   PrismaClient,
@@ -35,6 +36,7 @@ import {
 } from '@/common/prismaQuery';
 
 import {
+  calculateVisitPartCancellationCost,
   checkReservationConflict,
   formatSixDigitNumber,
   prepareVisits
@@ -53,6 +55,7 @@ export class ReservationService {
   constructor(
     private companyService: CompanyService,
     private eventEmitter: EventEmitter2,
+    private readonly bookingRulesService: BookingRulesService,
     @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
@@ -193,6 +196,9 @@ export class ReservationService {
     data: BackendReservationCreationData,
     headers: Record<string, string>
   ) {
+    const bookingRules =
+      await this.bookingRulesService.getBookingRules(headers);
+
     const allPendingVisits = (
       await this.getAllPendingReservations(data)
     ).flatMap((reservation) => reservation.visits);
@@ -228,7 +234,12 @@ export class ReservationService {
     const { firstName: bookerFirstName, lastName: bookerLastName } =
       contactDetails;
 
-    const newVisits = prepareVisits(data, selectedFrequency, services);
+    const newVisits = prepareVisits(
+      data,
+      selectedFrequency,
+      services,
+      bookingRules
+    );
 
     const conflicts = checkReservationConflict(
       newVisits,
@@ -367,6 +378,9 @@ export class ReservationService {
     name: Reservation['name'],
     headers: Record<string, string>
   ) {
+    const bookingRules =
+      await this.bookingRulesService.getBookingRules(headers);
+
     // return await this.prisma.$transaction(async (tx) => {
     const oldReservation = await this.getReservationByName(name);
     if (!oldReservation) {
@@ -406,12 +420,10 @@ export class ReservationService {
                   where: { id: { in: visitPartsAfterNow } },
                   data: {
                     status: Status.CANCELLED,
-                    cost: isAtLeastOneDayBetween(
-                      new Date(),
-                      visitPart.startDate
+                    cost: calculateVisitPartCancellationCost(
+                      visitPart,
+                      bookingRules
                     )
-                      ? 0
-                      : visitPart.cost.toNumber() / 2
                   }
                 }))
               }

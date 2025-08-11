@@ -347,3 +347,11 @@ export const getYearFromDate = (date: ConfigType) => dayjs(date).year();
 export const isAtLeastOneDayBetween = (start: ConfigType, end: ConfigType) => {
   return dayjs(end).diff(start, "hours") >= 24;
 };
+
+export const isAtLeastHoursBetween = (
+  start: ConfigType,
+  end: ConfigType,
+  hours: number,
+) => {
+  return dayjs(end).diff(start, "hours") >= hours;
+};

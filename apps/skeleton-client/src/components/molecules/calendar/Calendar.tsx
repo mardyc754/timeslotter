@@ -5,6 +5,7 @@ import { useFormContext } from 'react-hook-form';
 
 import { cn } from '@/lib/shadcn';
 
+import type { BookingRules } from '@timeslotter/validation-schemas/api/company';
 import type { Timeslot } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { useHolidays } from '@/hooks/dates/useHolidays';
@@ -24,6 +25,7 @@ export type CalendarProps = {
   errorLabel?: string;
   defaultValue?: ValidDate;
   busyDays?: Timeslot[];
+  freeWeekdays: BookingRules['freeWeekdays'];
   onChange?: (value: ValidDate) => void;
 } & Omit<ShadcnCalendarProps, 'selected' | 'onDayClick' | 'mode' | 'disabled'>;
 
@@ -34,6 +36,7 @@ export const Calendar = ({
   defaultValue,
   busyDays,
   startMonth,
+  freeWeekdays,
   ...props
 }: CalendarProps) => {
   const { register, setValue, getValues } = useFormContext();
@@ -61,7 +64,8 @@ export const Calendar = ({
         disabled={[
           { before: startMonth ? new Date(startMonth) : nextDay(new Date()) },
           ...holidayDates,
-          ...(busyDays ?? []).map((busyDay) => new Date(busyDay.startDate))
+          ...(busyDays ?? []).map((busyDay) => new Date(busyDay.startDate)),
+          { dayOfWeek: freeWeekdays }
         ]}
         modifiers={{
           holidays: holidayDates

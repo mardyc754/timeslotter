@@ -14,6 +14,7 @@ import {
   serviceEmployees,
   serviceUnit
 } from '@/common/prismaQuery';
+import type { AggregatedByTenantIdRequest } from '@/common/types';
 
 import { getResponseServiceData } from '@/utils/services';
 
@@ -29,7 +30,7 @@ export class AdminServiceService {
   constructor(
     private readonly stripeProductService: StripeProductService,
     @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
-    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
+    @Inject(REQUEST) private readonly req: AggregatedByTenantIdRequest
   ) {}
 
   public async getServiceById(id: Service['id']) {

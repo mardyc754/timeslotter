@@ -2,6 +2,8 @@ import {
   advanceDateBy,
   advanceDateByDays,
   advanceDateByOneYear,
+  getTime,
+  isAtLeastHoursBetween,
   isTheSameDay,
   numberOfBetween
 } from '@timeslotter/date-utils';
@@ -10,8 +12,10 @@ import {
   FrequencyValue,
   PaymentStatus,
   Status,
-  type Visit
+  type Visit,
+  VisitPart
 } from '@timeslotter/skeleton-db';
+import { BookingRules } from '@timeslotter/validation-schemas/api/company';
 import {
   BackendReservationCreationData,
   ReservationService
@@ -19,7 +23,10 @@ import {
 
 import { calculateVisitCostAndDuration } from './costCalculation';
 import { getHolidayBusyHours } from './holidays';
-import { timeslotsIntersection } from './timeslotUtils';
+import {
+  getFreeWeekdaysInTimeframe,
+  timeslotsIntersection
+} from './timeslotUtils';
 import { flattenNestedVisits } from './visits';
 
 /**
@@ -33,7 +40,8 @@ export function prepareVisits(
     'visitParts' | 'serviceExtraRequirements'
   >,
   frequency: Frequency,
-  services: ReservationService[]
+  services: ReservationService[],
+  bookingRules: BookingRules
 ) {
   const { visitParts, serviceExtraRequirements } = visitData;
 
@@ -58,9 +66,6 @@ export function prepareVisits(
     throw new Error('Missing startDate or endDate');
   }
 
-  // const { step, advanceDateCallback, numberOfUnitsBetweenStartEndCallback } =
-  //   getFrequencyHelpers(frequency);
-
   const firstVisitPartStartDate = visitParts[0]?.startDate;
 
   const holidayBusyHours = firstVisitPartStartDate
@@ -71,6 +76,19 @@ export function prepareVisits(
         }
       ])
     : [];
+
+  const freeWeekdaysBusyHours = firstVisitPartStartDate
+    ? getFreeWeekdaysInTimeframe(
+        {
+          startDate: new Date(firstVisitPartStartDate),
+          endDate: new Date(endDate)
+        },
+        bookingRules
+      )
+    : [];
+
+  const freeDaysBusyHours = [...holidayBusyHours, ...freeWeekdaysBusyHours];
+  freeDaysBusyHours.sort((a, b) => getTime(a.startDate) - getTime(b.startDate));
 
   const numberOfVisits =
     frequency.reoccurrenceType !== null
@@ -106,7 +124,7 @@ export function prepareVisits(
 
       // if the visit part is on a holiday, move it to the closest non-holiday day
       while (
-        holidayBusyHours.some(({ startDate }) =>
+        freeDaysBusyHours.some(({ startDate }) =>
           isTheSameDay(startDate, visitPartStartDate)
         )
       ) {
@@ -142,7 +160,6 @@ export function prepareVisits(
     };
 
     return {
-      // detergentsCost,
       visitParts: createdVisitParts,
       payment
     };
@@ -210,3 +227,17 @@ export function formatSixDigitNumber(num: number) {
 
   return intNum.toString().padStart(6, '0');
 }
+
+export const calculateVisitPartCancellationCost = (
+  visitPart: VisitPart,
+  bookingRules: BookingRules
+) => {
+  return isAtLeastHoursBetween(
+    new Date(),
+    visitPart.startDate,
+    bookingRules.hoursWithoutFreeCancellation
+  )
+    ? 0
+    : visitPart.cost.toNumber() /
+        (bookingRules.percentageToPayOnCancellation * 0.01);
+};

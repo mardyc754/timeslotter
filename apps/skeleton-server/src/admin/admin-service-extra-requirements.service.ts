@@ -8,6 +8,7 @@ import {
 import { type ParsedCreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
 import { includeServiceExtraRequirements } from '@/common/prismaQuery';
+import type { AggregatedByTenantIdRequest } from '@/common/types';
 
 import { simplifyServiceExtraRequirement } from '@/utils/services';
 
@@ -23,7 +24,7 @@ export class AdminServiceExtraRequirementsService {
   constructor(
     private readonly stripeProductService: StripeProductService,
     @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
-    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
+    @Inject(REQUEST) private readonly req: AggregatedByTenantIdRequest
   ) {}
 
   public async getAllServiceExtraRequirements() {
