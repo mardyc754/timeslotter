@@ -1,3 +1,4 @@
+import { CompanyProvider } from '@/providers/CompanyProvider';
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -35,13 +36,15 @@ export default async function ReservationPage({
 
   return (
     <HydrationBoundary state={dehydratedState}>
-      <div className="p-16">
-        <Heading1>Reservation details</Heading1>
-        <AuthenticatedReservationDetails
-          reservationData={reservationData}
-          withPayments={!!companyData?.hasPaymentGateway}
-        />
-      </div>
+      <CompanyProvider companyData={companyData}>
+        <div className="p-16">
+          <Heading1>Reservation details</Heading1>
+          <AuthenticatedReservationDetails
+            reservationData={reservationData}
+            withPayments={!!companyData?.hasPaymentGateway}
+          />
+        </div>
+      </CompanyProvider>
     </HydrationBoundary>
   );
 }

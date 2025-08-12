@@ -12,18 +12,18 @@ type FooterProps = {
 
 export const Footer = ({ companyData }: FooterProps) => {
   return (
-    <footer className="flex flex-col bg-ring p-0 text-white shadow-md">
+    <footer className="flex flex-col bg-accent-foreground p-0 text-white shadow-md">
       <div className="flex items-center justify-between px-16 py-10">
         <Logo data={companyData} />
-        {companyData ? (
-          <span className="text-sm">
-            {extractContactDataFromCompany(companyData)}
-          </span>
-        ) : null}
       </div>
       {/* <FooterButtons /> */}
-      <div className="border-t-2 border-white px-16 py-4">
+      <div className="flex justify-between border-t-2 border-white px-16 py-4">
         <SmallTypography>&copy; 2024 All rights reserved</SmallTypography>
+        {companyData && (
+          <SmallTypography>
+            {extractContactDataFromCompany(companyData)}
+          </SmallTypography>
+        )}
       </div>
     </footer>
   );

@@ -1,3 +1,5 @@
+import { CompanyContext } from '@/providers/CompanyProvider';
+import { use } from 'react';
 import type { SetNonNullable } from 'type-fest';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -14,10 +16,9 @@ import {
   displayTimeInHours
 } from '@timeslotter/date-utils';
 
-export const useSummaryData = (
-  serviceName: string,
-  companyAddress: Address | null
-) => {
+export const useSummaryData = (serviceName: string) => {
+  const { companyData } = use(CompanyContext);
+
   const {
     totalCost: visitCost,
     totalDuration,
@@ -69,9 +70,10 @@ export const useSummaryData = (
     extraRequirements: serviceExtraRequirements,
     contactDetails: { ...clientData },
     addressData: addressData
-      ? ({ ...addressData, city: companyAddress?.city ?? '' } as SetNonNullable<
-          Omit<Address, 'id'>
-        >)
+      ? ({
+          ...addressData,
+          city: companyData?.companyAddress?.city ?? ''
+        } as SetNonNullable<Omit<Address, 'id'>>)
       : undefined,
     assignedEmployees: getAssignedEmployees()
   };

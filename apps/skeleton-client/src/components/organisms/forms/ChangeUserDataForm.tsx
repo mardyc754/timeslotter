@@ -28,7 +28,7 @@ export const ChangeUserDataForm = () => {
     defaultValues: {
       firstName: currentUser?.firstName ?? '',
       lastName: currentUser?.lastName ?? '',
-      phone: currentUser?.phone
+      phone: currentUser?.phone ?? ''
     },
     resolver: changeUserDataResolver
   });

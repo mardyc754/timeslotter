@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { CompanyContext } from '@/providers/CompanyProvider';
+import { use, useEffect, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
 import type { SetNonNullable } from 'type-fest';
 import { useShallow } from 'zustand/react/shallow';
+
+import { defaultBookingRules } from '@/constants/defaults';
 
 import {
   type BasicServiceWithDefaultPrice,
@@ -31,6 +34,7 @@ interface ServiceDetailsFormProps {
 }
 
 export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
+  const { companyData } = use(CompanyContext);
   const { unit, id, serviceExtraRequirements } = data;
   const { onChangeStep, returnToHomePage } = useOrderServiceFormNavigation();
 
@@ -160,6 +164,7 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
             currentDuration={duration}
             direction="column"
             disableHourSelection={!busyHoursData?.employees.length}
+            bookingRules={companyData?.bookingRules ?? defaultBookingRules}
           />
           {serviceExtraRequirements.length > 0 && (
             <div className="flex flex-col space-y-2">

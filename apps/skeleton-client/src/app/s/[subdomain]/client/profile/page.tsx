@@ -1,7 +1,10 @@
+import { CompanyProvider } from '@/providers/CompanyProvider';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
-import { getCurrentUserSsr } from '@/server/api';
+import { getCurrentCompanySsr, getCurrentUserSsr } from '@/server/api';
+
+import type { CompanyWithGateway } from '@timeslotter/validation-schemas/api/company';
 
 import { ClientScheduler } from '@/components/organisms/scheduler/ClientScheduler';
 import { ClientReservationTable } from '@/components/organisms/tables/ClientReservationTable';
@@ -25,19 +28,29 @@ const ClientProfilePage = async ({ params }: PagePropsWithSubdomain) => {
     return redirect(`/s/${subdomain}/sign-in`);
   }
 
+  let companyData: CompanyWithGateway | null = null;
+  try {
+    companyData = await getCurrentCompanySsr();
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (error) {
+    companyData = null;
+  }
+
   return (
-    <ProfilePageTemplate
-      slots={[
-        {
-          name: 'Your Reservations',
-          content: () => <ClientReservationTable clientId={userData.id} />
-        },
-        {
-          name: 'Visit calendar',
-          content: () => <ClientScheduler clientId={userData.id} />
-        }
-      ]}
-    />
+    <CompanyProvider companyData={companyData}>
+      <ProfilePageTemplate
+        slots={[
+          {
+            name: 'Your Reservations',
+            content: () => <ClientReservationTable clientId={userData.id} />
+          },
+          {
+            name: 'Visit calendar',
+            content: () => <ClientScheduler clientId={userData.id} />
+          }
+        ]}
+      />
+    </CompanyProvider>
   );
 };
 

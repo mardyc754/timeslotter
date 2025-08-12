@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useFormContext, useWatch } from 'react-hook-form';
+import { Controller, useFormContext, useWatch } from 'react-hook-form';
 
 import { cn } from '@/lib/shadcn';
 
@@ -11,7 +10,7 @@ import { HourTile } from '@/components/atoms/forms/HourTile';
 import type { ValidDate } from '@/types/forms';
 import type { HourAvailability } from '@/types/service';
 
-import { isAfter, isSame, minutesBetween } from '@timeslotter/date-utils';
+import { isAfterOrSame, minutesBetween } from '@timeslotter/date-utils';
 
 type HourSelectionProps = {
   name: string;
@@ -36,46 +35,50 @@ export const HourSelection = ({
   selectedDuration = 0,
   onChange
 }: HourSelectionProps) => {
-  const { register, setValue } = useFormContext();
-
-  useEffect(() => {
-    register(name);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name]);
+  const { control } = useFormContext();
 
   const currentValue = useWatch({ name }) as Date;
 
   return (
     <div className={cn(!errorLabel && 'mb-4', className)}>
-      {/* // it will be grid probably with gaps */}
-      <div
-        className={cn(
-          'grid',
-          direction === 'column'
-            ? 'grid-flow-col grid-cols-2 grid-rows-6'
-            : 'grid-cols-5 grid-rows-2',
-          'gap-1'
-        )}
-      >
-        {hourAvailabilityData.map(({ hour, available }) => (
-          <HourTile
-            key={`HourTile-${hour}`}
-            value={hour}
-            available={available && !disableHours}
-            disabled={disableSelection}
-            selected={isSame(currentValue, hour)}
-            included={
-              minutesBetween(currentValue, hour) < selectedDuration &&
-              isAfter(hour, currentValue)
-            }
-            onSelect={(stringifiedHourDate) => {
-              const hourDate = new Date(stringifiedHourDate);
-              setValue(name, hourDate);
-              onChange?.(hourDate);
-            }}
-          />
-        ))}
-      </div>
+      <Controller
+        name={name}
+        control={control}
+        render={({ field }) => {
+          return (
+            <div
+              className={cn(
+                'grid',
+                direction === 'column'
+                  ? 'grid-flow-col grid-cols-2 grid-rows-6'
+                  : 'grid-cols-5 grid-rows-2',
+                'gap-1'
+              )}
+            >
+              {hourAvailabilityData.map(({ hour, available }) => {
+                return (
+                  <HourTile
+                    key={`HourTile-${hour}`}
+                    value={hour}
+                    available={available && !disableHours}
+                    disabled={disableSelection}
+                    selected={minutesBetween(currentValue, hour) === 0}
+                    included={
+                      minutesBetween(currentValue, hour) <= selectedDuration &&
+                      isAfterOrSame(hour, currentValue)
+                    }
+                    onSelect={(stringifiedHourDate) => {
+                      const hourDate = new Date(stringifiedHourDate);
+                      field.onChange(hourDate);
+                      onChange?.(hourDate);
+                    }}
+                  />
+                );
+              })}
+            </div>
+          );
+        }}
+      />
       <ErrorLabel>{errorLabel ?? ''}</ErrorLabel>
     </div>
   );

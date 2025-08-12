@@ -1,5 +1,7 @@
 'use client';
 
+import { CompanyContext } from '@/providers/CompanyProvider';
+import { use } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -18,13 +20,13 @@ import { StepButtons } from '../form-fields/StepButtons';
 
 type ContactDetailsFormProps = {
   createReservationOnSubmit?: boolean;
-  requireAddress?: boolean;
 };
 
 export const ContactDetailsForm = ({
-  createReservationOnSubmit = false,
-  requireAddress = false
+  createReservationOnSubmit = false
 }: ContactDetailsFormProps) => {
+  const { companyData } = use(CompanyContext);
+
   const { currentUser } = useAuth();
   const { onChangeStep } = useOrderServiceFormNavigation();
 
@@ -95,7 +97,7 @@ export const ContactDetailsForm = ({
             }}
             errorLabel={errors.phone?.message}
           />
-          {requireAddress && (
+          {companyData?.bookingRules?.addressRequired && (
             <>
               <div className="col-span-3 row-span-1 self-end md:col-span-8">
                 <Heading3>Address</Heading3>

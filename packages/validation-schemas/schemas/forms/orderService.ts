@@ -12,7 +12,6 @@ import { ISOString } from "@timeslotter/validation-schemas/common";
 import { employeeSchema } from "../api/employee";
 import { addressSchema } from "../api/address";
 import { unitSchema } from "../api/payment";
-import { frequencySchema } from "../api/frequency";
 
 // CLEANING DETAILS PAGE
 export const orderServiceSubmitDataSchema = z.object({

@@ -1,3 +1,4 @@
+import { CompanyProvider } from '@/providers/CompanyProvider';
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
@@ -38,13 +39,9 @@ const OrderServicePage = async ({
 
   return (
     <HydrationBoundary state={dehydratedState}>
-      <OrderServiceFormPage
-        data={data}
-        currentStep={currentStep}
-        withPaymentForm={!!companyData?.hasPaymentGateway}
-        requireAddress={!!companyData?.bookingRules?.addressRequired}
-        companyAddress={companyData?.companyAddress ?? null}
-      />
+      <CompanyProvider companyData={companyData}>
+        <OrderServiceFormPage data={data} currentStep={currentStep} />
+      </CompanyProvider>
     </HydrationBoundary>
   );
 };

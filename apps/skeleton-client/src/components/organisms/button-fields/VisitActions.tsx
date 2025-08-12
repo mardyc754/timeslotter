@@ -1,7 +1,8 @@
 'use client';
 
+import { CompanyContext } from '@/providers/CompanyProvider';
 import { VisitDataContext } from '@/providers/VisitDataProvider';
-import { useContext } from 'react';
+import { use, useContext } from 'react';
 
 import { getPaymentStatus, getStatusFromVisitParts } from '@/utils/visitUtils';
 
@@ -13,6 +14,9 @@ import { PayForVisitDialog } from '../dialogs/PayForVisitDialog';
 
 export const VisitActions = () => {
   const { visitData } = useContext(VisitDataContext);
+
+  const { companyData } = use(CompanyContext);
+  const hasPaymentGateway = companyData?.hasPaymentGateway ?? false;
 
   const visitStatus = getStatusFromVisitParts(visitData?.visitParts ?? []);
   const paymentStatus = visitData
@@ -31,9 +35,9 @@ export const VisitActions = () => {
     <>
       <ChangeVisitDateButton disabled={!visitData?.canDateBeChanged} />
       <CancelVisitButton disabled={canChangeVisitData} />
-      {paymentStatus !== PaymentStatus.PAID && canChangeVisitData && (
-        <PayForVisitDialog />
-      )}
+      {hasPaymentGateway &&
+        paymentStatus !== PaymentStatus.PAID &&
+        canChangeVisitData && <PayForVisitDialog />}
     </>
   );
 };

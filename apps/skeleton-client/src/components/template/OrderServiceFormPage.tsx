@@ -1,10 +1,10 @@
 'use client';
 
-import { useMemo } from 'react';
+import { CompanyContext } from '@/providers/CompanyProvider';
+import { use, useMemo } from 'react';
 
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
-import type { Address } from '@timeslotter/validation-schemas/api/address';
 import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServicePageLoading } from '@/hooks/orderServiceForm/useOrderServicePageLoading';
@@ -22,9 +22,6 @@ import { SummaryForm } from '../organisms/forms/SummaryForm';
 type OrderServiceFormPageProps = {
   currentStep: number;
   data: Service;
-  withPaymentForm?: boolean;
-  requireAddress?: boolean;
-  companyAddress: Address | null;
 };
 
 function getCurrentStepComponent(
@@ -32,8 +29,6 @@ function getCurrentStepComponent(
   data: Service,
   extraData: {
     withPaymentForm?: boolean;
-    requireAddress?: boolean;
-    companyAddress: Address | null;
   }
 ) {
   let componentData;
@@ -46,7 +41,6 @@ function getCurrentStepComponent(
         stepComponent: () => (
           <ContactDetailsForm
             createReservationOnSubmit={extraData?.withPaymentForm}
-            requireAddress={extraData?.requireAddress}
           />
         )
       };
@@ -61,12 +55,7 @@ function getCurrentStepComponent(
         : {
             heading: 'Summary',
             stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
-            stepComponent: () => (
-              <SummaryForm
-                serviceName={data?.name ?? ''}
-                companyAddress={extraData?.companyAddress}
-              />
-            )
+            stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
           };
       break;
     case 1:
@@ -94,11 +83,13 @@ function getCurrentStepComponent(
 
 export const OrderServiceFormPage = ({
   currentStep,
-  data,
-  withPaymentForm = false,
-  requireAddress = false,
-  companyAddress
+  data
 }: OrderServiceFormPageProps) => {
+  const { companyData } = use(CompanyContext);
+
+  const requireAddress = companyData?.bookingRules?.addressRequired ?? false;
+  const companyAddress = companyData?.companyAddress ?? null;
+  const withPaymentForm = companyData?.hasPaymentGateway ?? false;
   const { serviceIdChecked } = useOrderServicePageLoading({
     data,
     currentStep,
@@ -113,16 +104,13 @@ export const OrderServiceFormPage = ({
   } = useMemo(
     () =>
       getCurrentStepComponent(currentStep, data, {
-        withPaymentForm,
-        requireAddress,
-        companyAddress
+        withPaymentForm
       }),
     [currentStep, data]
   );
 
   const { totalCost, summaryData } = useSummaryData(
-    data?.name ?? EMPTY_DATA_PLACEHOLDER,
-    companyAddress
+    data?.name ?? EMPTY_DATA_PLACEHOLDER
   );
 
   return (

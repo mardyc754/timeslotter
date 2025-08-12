@@ -1,11 +1,13 @@
 'use client';
 
+import { CompanyContext } from '@/providers/CompanyProvider';
 import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useContext, useEffect, useRef, useState } from 'react';
+import { use, useContext, useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
+import { defaultBookingRules } from '@/constants/defaults';
 import { reservation, visit } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
@@ -37,6 +39,8 @@ import { CalendarWithHours } from '../form-fields/CalendarWithHours';
 
 export const ChangeVisitDateForm = () => {
   const { visitData, reservationName } = useContext(VisitDataContext);
+  const { companyData } = use(CompanyContext);
+
   const { currentUser } = useAuth();
   const queryClient = useQueryClient();
   const visitStartDate = visitData?.visitParts[0]!.startDate;
@@ -169,6 +173,7 @@ export const ChangeVisitDateForm = () => {
                 Date.now()
             )
           }
+          bookingRules={companyData?.bookingRules ?? defaultBookingRules}
           toDate={advanceDateByWeeks(visitStartDate, 1)}
           onChangeDate={onChangeStartDate}
           dateErrorLabel={errors.startDate?.message}
