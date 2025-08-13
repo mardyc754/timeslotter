@@ -191,7 +191,7 @@ export const Scheduler = ({
         {actionsSlot}
         <Button onClick={onClickDownloadIcs}>Export to .ics</Button>
       </div>
-      <div className={clsx('h-[100vh]', className)}>
+      <div className={clsx('h-screen', className)}>
         <Calendar
           {...props}
           events={events}

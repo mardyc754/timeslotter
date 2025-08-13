@@ -13,7 +13,7 @@ export const Input = ({ className = '', ref, ...props }: InputProps) => {
     // <ShadcnInput
     <ShadcnInput
       {...props}
-      className={cn('rounded-lg outline-none', className)}
+      className={cn('rounded-lg outline-hidden', className)}
       ref={ref}
     />
   );

@@ -31,10 +31,15 @@ type EmployeeReservationQueryOptions = {
 export class AdminEmployeeService {
   constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
-  public async getEmployeeById(id: Employee['id'], includeRating = false) {
+  public async getEmployeeById(
+    id: Employee['id'],
+    includeRating = false,
+    includeVisits = false
+  ) {
     const employee = await this.prisma.employee.findUnique({
       where: { id },
-      ...selectEmployee
+      ...selectEmployee,
+      ...(includeVisits ? includeServiceVisitPartsAndReservation : {})
     });
 
     if (!employee) {
@@ -167,15 +172,22 @@ export class AdminEmployeeService {
             visitParts: { some: { employeeId: id } }
           },
           include: {
+            visitExtraRequirements: true,
             visitParts: { where: { employeeId: id } },
-            payment: true
+            payment: {
+              include: {
+                serviceExtraRequirementPayments: true,
+                servicePayments: true
+              }
+            }
           }
         },
         services: {
           include: {
             service: serviceWithUnit
           }
-        }
+        },
+        frequency: true
       }
     });
 

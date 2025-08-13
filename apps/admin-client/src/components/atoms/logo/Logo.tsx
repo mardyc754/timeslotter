@@ -6,7 +6,7 @@ type LogoProps = {
   color?: string;
 };
 
-export const Logo = ({ color = 'ring' }: LogoProps) => {
+export const Logo = ({ color = 'ring-3' }: LogoProps) => {
   return (
     <p className={`${robotoBold.className} text-${color}`}>
       <Link href="/">Timeslotter</Link>

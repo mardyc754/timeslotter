@@ -72,7 +72,7 @@ export const NumericInput = ({
       <div
         className={clsx(
           'flex rounded-lg',
-          variant === 'outlined' && 'border-2 border-muted bg-secondary',
+          variant === 'outlined' && 'border-muted bg-secondary border-2',
           variant === 'contained-controls' && 'bg-transparent',
           variant === 'outlined' && errorLabel && 'border-red-500',
           className
@@ -88,7 +88,7 @@ export const NumericInput = ({
           })}
           className={clsx(
             'text-center',
-            variant === 'outlined' ? 'p-2 shadow-sm' : 'p-1'
+            variant === 'outlined' ? 'p-2 shadow-xs' : 'p-1'
           )}
           onChange={handleValueChange}
           {...props}

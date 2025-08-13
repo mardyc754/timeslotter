@@ -1,10 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import {
-  type Employee,
-  Status,
-  VisitPart,
-  includeVisitParts
-} from '@timeslotter/skeleton-db';
+import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
 import {
   type BackendCreateEmployeeData,
   BackendEmployeeChangeData
@@ -22,13 +17,16 @@ export class EmployeeService {
 
   public async getEmployeeById(
     id: Employee['id'],
+    query?: Record<string, string>,
     headers?: Record<string, string>
   ) {
     const { data } = await this.apiService.get(
       `employees/${id}`,
       {
         includeRating: false,
-        includeServices: true
+        includeServices: true,
+        includeVisits: true,
+        ...query
       },
       headers
     );
@@ -42,7 +40,11 @@ export class EmployeeService {
   ) {
     const { data } = await this.apiService.get(
       `employees`,
-      { includeVisits: false },
+      {
+        includeRating: true,
+        includeVisits: false,
+        ...params
+      },
       headers
     );
 
@@ -76,22 +78,6 @@ export class EmployeeService {
       },
       headers
     );
-    return data;
-  }
-
-  public async getEmployeeWithServices(
-    employeeId: Employee['id'],
-    headers?: Record<string, string>
-  ) {
-    const { data } = await this.apiService.get(
-      `employees/${employeeId}`,
-      {
-        includeServices: true,
-        includeRating: false
-      },
-      headers
-    );
-
     return data;
   }
 

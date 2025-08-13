@@ -16,7 +16,7 @@ export const RadioField = <T extends RadioFieldOption>({
       key={data.name}
       typeof="button"
       value={data.value}
-      className={`relative flex cursor-pointer rounded-lg px-5 py-4 shadow-md focus:outline-none ui-checked:bg-cyan-500 ui-checked:bg-opacity-75 ui-checked:text-white ui-not-checked:bg-secondary`}
+      className={`ui-checked:bg-cyan-500 ui-checked:bg-opacity-75 ui-checked:text-white ui-not-checked:bg-secondary relative flex cursor-pointer rounded-lg px-5 py-4 shadow-md focus:outline-hidden`}
     >
       {({ checked }) => (
         <>
@@ -25,13 +25,13 @@ export const RadioField = <T extends RadioFieldOption>({
               <div className="text-sm">
                 <HeadlessRadioGroup.Label
                   as="p"
-                  className={`font-medium ui-checked:text-white ui-not-checked:text-slate-900`}
+                  className={`ui-checked:text-white ui-not-checked:text-slate-900 font-medium`}
                 >
                   {data.name}
                 </HeadlessRadioGroup.Label>
                 <HeadlessRadioGroup.Description
                   as="span"
-                  className={`inline ui-checked:text-cyan-100 ui-not-checked:text-slate-500`}
+                  className={`ui-checked:text-cyan-100 ui-not-checked:text-slate-500 inline`}
                 >
                   {data.details && <span>{data.details}</span>}
                 </HeadlessRadioGroup.Description>

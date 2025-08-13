@@ -55,7 +55,7 @@ export const TextArea = ({
       <Textarea
         placeholder={placeholder ?? label}
         className={cn(
-          'resize-none rounded-lg border-2 border-muted p-2 shadow-sm outline-none',
+          'border-muted resize-none rounded-lg border-2 p-2 shadow-xs outline-hidden',
           className
         )}
         {...register(name)}

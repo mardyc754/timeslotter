@@ -23,7 +23,9 @@ export const serviceWithUnitAndPrice =
   });
 
 export const selectEmployee = Prisma.validator<Prisma.EmployeeDefaultArgs>()({
-  select: prismaExclude('Employee', ['password'])
+  omit: {
+    password: true
+  }
 });
 
 export const employeeData = Prisma.validator<Prisma.EmployeeSelect>()(

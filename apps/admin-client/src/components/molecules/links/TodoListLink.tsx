@@ -18,14 +18,14 @@ export const TodoListLink = ({
   return (
     <Link
       href={href}
-      className="flex items-start items-center gap-3 rounded-lg border p-3 hover:bg-accent/50 has-[[aria-checked=true]]:border-blue-600 has-[[aria-checked=true]]:bg-blue-50 dark:has-[[aria-checked=true]]:border-blue-900 dark:has-[[aria-checked=true]]:bg-blue-950"
+      className="hover:bg-accent/50 flex items-center items-start gap-3 rounded-lg border p-3 has-aria-checked:border-blue-600 has-aria-checked:bg-blue-50 dark:has-aria-checked:border-blue-900 dark:has-aria-checked:bg-blue-950"
     >
       <div className="flex">
         <TodoStatusIndicator status={status} />
       </div>
       <div className="grid gap-1.5 font-normal">
-        <p className="text-sm font-medium leading-none">{title}</p>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="text-sm leading-none font-medium">{title}</p>
+        <p className="text-muted-foreground text-sm">{description}</p>
       </div>
     </Link>
   );

@@ -60,7 +60,7 @@ export const Textfield = ({
           onChange?.(newValue);
         }}
         className={cn(
-          'border-2 border-muted p-2 shadow-sm',
+          'border-muted border-2 p-2 shadow-xs',
           className,
           errorLabel && 'border-red-500'
         )}

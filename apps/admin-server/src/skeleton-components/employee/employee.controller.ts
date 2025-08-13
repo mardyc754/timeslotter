@@ -5,7 +5,6 @@ import {
   Headers,
   HttpCode,
   Param,
-  ParseBoolPipe,
   ParseIntPipe,
   Post,
   Put,
@@ -48,14 +47,10 @@ export class EmployeeController {
   @Get(':id')
   async getEmployeeById(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('includeServices', ParseBoolPipe) includeServices: boolean,
-    @Headers() headers: Record<string, string>
+    @Query() query: Record<string, string>,
+    @Headers() headers?: Record<string, string>
   ) {
-    if (includeServices) {
-      return await this.employeeService.getEmployeeWithServices(id, headers);
-    }
-
-    return await this.employeeService.getEmployeeById(id, headers);
+    return await this.employeeService.getEmployeeById(id, query, headers);
   }
 
   @Get(':id/reservations')
