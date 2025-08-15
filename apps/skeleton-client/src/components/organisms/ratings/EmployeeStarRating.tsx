@@ -1,5 +1,6 @@
 import type { Employee } from '@timeslotter/validation-schemas/api/employee';
 
+import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeeRatingMutation } from '@/hooks/employee/mutations';
 
 import {
@@ -19,9 +20,12 @@ export const EmployeeStarRating = ({
 }: EmployeeStarRatingProps) => {
   const { rateEmployee } = useEmployeeRatingMutation(employeeId);
 
+  const { currentUser } = useAuth();
+
   return (
     <StarRatingWithValue
       {...props}
+      disabled={!currentUser?.id}
       numberOfRatings={numberOfRatings ?? 0}
       rating={rating ?? 0}
       size={30}

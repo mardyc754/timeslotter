@@ -49,12 +49,12 @@ function getCurrentStepComponent(
       componentData = extraData?.withPaymentForm
         ? {
             heading: 'Payment',
-            stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
+            stepColorClasses: ['bg-secondary/50', 'bg-secondary', 'bg-primary'],
             stepComponent: () => <OrderServiceCheckoutForm />
           }
         : {
             heading: 'Summary',
-            stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
+            stepColorClasses: ['bg-secondary/50', 'bg-secondary', 'bg-primary'],
             stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
           };
       break;
@@ -62,7 +62,7 @@ function getCurrentStepComponent(
     default:
       componentData = {
         heading: 'Configure details',
-        stepColorClasses: ['bg-primary', 'bg-muted', 'bg-muted'],
+        stepColorClasses: ['bg-primary', 'bg-secondary', 'bg-secondary'],
         stepComponent: () => (data ? <ServiceDetailsForm data={data} /> : <></>)
       };
   }

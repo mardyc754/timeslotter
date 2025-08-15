@@ -1,5 +1,5 @@
-import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import clsx from 'clsx';
+import { Minus, Plus } from 'lucide-react';
 import React, { type ChangeEvent, type InputHTMLAttributes } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import type { SetRequired } from 'type-fest';
@@ -73,14 +73,14 @@ export const NumericInput = ({
         className={clsx(
           'flex rounded-lg',
           variant === 'outlined' && 'border-2 border-muted bg-secondary',
-          variant === 'contained-controls' && 'bg-transparent',
-          variant === 'outlined' && errorLabel && 'border-red-500',
+          variant === 'contained-controls' && 'bg-background',
+          variant === 'outlined' && errorLabel && 'border-destructive',
           className
         )}
       >
         <NumericInputControl
           variant={variant}
-          icon={faMinus}
+          icon={Minus}
           onClick={() => {
             const newValue = currentValue - step;
             if (newValue < min) return;
@@ -106,7 +106,8 @@ export const NumericInput = ({
         <NumericInputControl
           disabled={incrementDisabled}
           variant={variant}
-          icon={faPlus}
+          // icon={faPlus}
+          icon={Plus}
           onClick={() => {
             const newValue = currentValue + step;
             if (newValue > max) return;

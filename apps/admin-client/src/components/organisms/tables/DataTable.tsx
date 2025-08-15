@@ -52,7 +52,7 @@ export const DataTable = ({
         {leftButtonSlot}
       </div>
       <div className="rounded-md border">
-        <Table className="bg-secondary">
+        <Table className="bg-card">
           <TableHeader>
             <TableRow>
               {columns.map((columnName, i) => {

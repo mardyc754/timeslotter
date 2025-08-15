@@ -11,7 +11,7 @@ import {
   type EventProps,
   Views
 } from 'react-big-calendar';
-import { ValueOf } from 'type-fest';
+import type { ValueOf } from 'type-fest';
 
 import { localizer } from '@/lib/dayjs';
 
@@ -199,12 +199,12 @@ export const Scheduler = ({
           // eventPropGetter={(event) => ({
           //   className: colorClassesMap.get(event.resource.groupId)
           // })}
-          eventPropGetter={() => ({ className: 'bg-cyan-500' })}
+          eventPropGetter={() => ({ className: 'bg-primary' })}
           // dayPropGetter={() => ({ className: 'overflow-visible' })}
           localizer={localizer}
           startAccessor="start"
           endAccessor="end"
-          className="bg-secondary"
+          className="bg-card"
           // culture='pl'
           min={dateWithHour(undefined, 6)}
           max={dateWithHour(undefined, 22)}

@@ -1,13 +1,15 @@
 'use client';
 
 import clsx from 'clsx';
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   Calendar,
   type Event as CalendarEvent,
   type CalendarProps,
-  type EventProps
+  type EventProps,
+  Views
 } from 'react-big-calendar';
+import type { ValueOf } from 'type-fest';
 
 import { localizer } from '@/lib/dayjs';
 
@@ -157,6 +159,19 @@ export const Scheduler = ({
     []
   );
 
+  const [date, setDate] = useState(new Date());
+  const [view, setView] = useState<ValueOf<typeof Views>>(Views.MONTH);
+  // We need to explicitly define the current date and view
+  // due react-big-calendar not working with SSR:
+  // https://github.com/jquense/react-big-calendar/issues/2455#issuecomment-1767020587
+  const onNavigate = useCallback(
+    (newDate: Date) => setDate(newDate),
+    [setDate]
+  );
+  const onView = useCallback(
+    (newView: ValueOf<typeof Views>) => setView(newView),
+    [setView]
+  );
   // const colorClassesMap = useMemo(() => {
   //   const colorMap = new Map<number, string | undefined>();
 
@@ -183,15 +198,21 @@ export const Scheduler = ({
           // eventPropGetter={(event) => ({
           //   className: colorClassesMap.get(event.resource.groupId)
           // })}
-          eventPropGetter={() => ({ className: 'bg-primary' })}
+          eventPropGetter={() => ({
+            className: 'bg-primary text-primary-foreground'
+          })}
           // dayPropGetter={() => ({ className: 'overflow-visible' })}
           localizer={localizer}
           startAccessor="start"
           endAccessor="end"
-          className="bg-secondary"
+          className="bg-card"
           // culture='pl'
           min={dateWithHour(undefined, 6)}
           // max={dateWithHour(undefined, 22)}
+          onNavigate={onNavigate}
+          onView={onView}
+          view={view}
+          date={date}
         />
       </div>
     </>

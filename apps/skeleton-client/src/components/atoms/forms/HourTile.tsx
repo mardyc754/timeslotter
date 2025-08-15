@@ -2,8 +2,6 @@ import { cn } from '@/lib/shadcn';
 
 import { extractHourStringFromDate } from '@timeslotter/date-utils';
 
-import { MediumTypography } from '../typography/regular-text/MediumTypography';
-
 type HourTileProps = {
   value: string;
   selected?: boolean;
@@ -22,23 +20,25 @@ const getHourTileStyle = (
   if (disabled) {
     // disabled hour tile is lighter than enabled
     // return available ? 'bg-accent-foreground' : 'bg-muted-foreground';
-    return available ? 'bg-secondary' : 'bg-muted-foreground';
+    return available
+      ? 'bg-secondary/50 text-secondary-foreground/50'
+      : 'bg-muted-foreground/50 text-muted-foreground/50';
   }
 
   if (available) {
     if (selected) {
-      return 'bg-primary';
+      return 'bg-primary text-primary-foreground';
     }
 
     if (included) {
-      return 'bg-accent';
+      return 'bg-primary/50 text-primary-foreground';
     }
 
     return 'bg-secondary';
   }
 
   // if the hour is inavailable
-  return 'bg-muted';
+  return 'bg-muted/50 text-muted-foreground/50';
 };
 
 /**
@@ -78,22 +78,22 @@ export const HourTile = ({
       onClick={onClick}
       data-value={value}
       className={cn(
-        `flex items-center justify-center px-4 py-2`,
+        `flex items-center justify-center px-4 py-2 font-emphasize`,
         hourTileBackgroundStyle,
         cursorStyle
       )}
       aria-checked={selected}
     >
-      <MediumTypography
-        className={cn(
-          `font-emphasize`,
-          'text-accent-foreground',
-          selected && !disabled && 'text-card',
-          !available && 'text-secondary-foreground'
-        )}
+      <p
+        className={
+          cn()
+          //   'text-accent-foreground',
+          //   selected && !disabled && 'text-card',
+          //   !available && 'text-secondary-foreground'
+        }
       >
         {extractHourStringFromDate(value)}
-      </MediumTypography>
+      </p>
     </div>
   );
 };

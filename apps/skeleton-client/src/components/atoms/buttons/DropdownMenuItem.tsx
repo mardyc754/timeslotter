@@ -22,7 +22,7 @@ export const DropdownMenuItem = ({
     <Menu.Item>
       <button
         className={clsx(
-          'ui-active:text-primary-500',
+          'ui-active:text-primary',
           'text-gray-900',
           'group flex w-full items-center space-x-2 rounded-b-md px-2 py-2 font-link text-sm',
           position === 'top' && 'rounded-t-md',

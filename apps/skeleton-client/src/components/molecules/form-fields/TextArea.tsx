@@ -46,6 +46,7 @@ export const TextArea = ({
       <Label htmlFor={name}>{label}</Label>
       {sublabel && <p className="pb-2 text-xs">{sublabel}</p>}
       <Textarea
+        id={name}
         placeholder={placeholder ?? label}
         className={`resize-none rounded-lg p-4 outline-none ${className}`}
         {...register(name)}

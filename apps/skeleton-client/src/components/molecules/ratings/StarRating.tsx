@@ -8,6 +8,7 @@ export type StarRatingProps = {
   size?: number;
   numberOfStars?: number;
   className?: string;
+  disabled?: boolean;
   onClickStar?: (rating: number) => void;
 };
 
@@ -16,6 +17,7 @@ export const StarRating = ({
   size = 24,
   numberOfStars = 5,
   className = '',
+  disabled = false,
   onClickStar
 }: StarRatingProps) => {
   const [hoveredStar, setHoveredStar] = useState<number | null>(null);
@@ -34,7 +36,7 @@ export const StarRating = ({
               size={size}
               key={`background-star-${index}`}
               className={className}
-              onMouseEnter={() => setHoveredStar(index)}
+              onMouseEnter={() => !disabled && setHoveredStar(index)}
             />
           ))}
         </div>
@@ -53,8 +55,8 @@ export const StarRating = ({
                   hoveredStar && 'cursor-pointer'
                 )}
                 strokeWidth={0}
-                onMouseEnter={() => setHoveredStar(index)}
-                onClick={() => onClickStar?.(index + 1)}
+                onMouseEnter={() => !disabled && setHoveredStar(index)}
+                onClick={() => !disabled && onClickStar?.(index + 1)}
               />
             )
           )}
@@ -63,7 +65,9 @@ export const StarRating = ({
               size={size}
               className={cn('fill-current', className)}
               strokeWidth={0}
-              onMouseEnter={() => setHoveredStar(numberOfFullStars)}
+              onMouseEnter={() =>
+                !disabled && setHoveredStar(numberOfFullStars)
+              }
             />
           )}
         </div>

@@ -34,7 +34,7 @@ const Success = async ({ params, searchParams }: SuccessPageProps) => {
     >
       <div className="flex flex-col space-y-8">
         <p>The code of your reservation is</p>
-        <div className="my-4 flex justify-center rounded-lg bg-primary p-4 text-sky-50">
+        <div className="my-4 flex justify-center rounded-lg bg-primary p-4">
           <p className="font-bold">{reservationName ?? ''}</p>
         </div>
 

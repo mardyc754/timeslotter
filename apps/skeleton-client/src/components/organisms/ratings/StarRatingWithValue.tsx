@@ -11,21 +11,19 @@ export type StarRatingWithValueProps = StarRatingProps & {
 export const StarRatingWithValue = ({
   rating,
   numberOfRatings,
-  size = 24,
   numberOfStars = 5,
-  className = '',
-  onClickStar
+  onClickStar,
+  ...props
 }: StarRatingWithValueProps) => {
   return (
     <div className="flex items-center gap-1">
       <StarRating
+        {...props}
         rating={rating}
-        size={size}
         numberOfStars={numberOfStars}
-        className={className}
         onClickStar={onClickStar}
       />
-      <span className="ml">
+      <span>
         {rating.toFixed(1)} / {numberOfStars} ({numberOfRatings}{' '}
         {numberOfRatings === 1 ? 'rating' : 'ratings'})
       </span>

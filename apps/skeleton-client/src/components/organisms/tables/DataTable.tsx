@@ -49,7 +49,7 @@ export const DataTable = ({
   return (
     <div className="w-full">
       <div className="rounded-md border">
-        <Table className="bg-secondary">
+        <Table className="bg-card">
           <TableHeader>
             <TableRow>
               {columns.map((columnName, i) => {
