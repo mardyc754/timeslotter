@@ -40,7 +40,9 @@ export const useLogin = ({ redirectOnSuccessTo }: useLoginProps) => {
     LoginData
   >({
     mutationFn: () =>
-      clientRequestHandler().handle(loginCSR(methods.getValues())),
+      clientRequestHandler(undefined, { baseURL: '/api' }).handle(
+        loginCSR(methods.getValues())
+      ),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: user });
       router.push(redirectOnSuccessTo ?? `${basePath}/`);

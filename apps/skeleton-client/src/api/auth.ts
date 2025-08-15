@@ -59,9 +59,18 @@ export const getCurrentUser = () => {
 
 // similar to login, logout path is handled by proxy (app/api/logout/route.ts)
 // that's why it is different from the other paths in this file
-export const logout = () => {
+export const logoutCSR = () => {
   return {
     path: '/logout',
+    method: RequestMethod.POST
+    // successSchema: logoutSuccess,
+    // errorSchema: basicError
+  };
+};
+
+export const logout = () => {
+  return {
+    path: '/auth/logout',
     method: RequestMethod.POST
     // successSchema: logoutSuccess,
     // errorSchema: basicError

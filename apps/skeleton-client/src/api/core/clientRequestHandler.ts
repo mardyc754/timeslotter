@@ -10,7 +10,6 @@ const rootDomain =
  * to the backend API.
  */
 const csrClient = axios.create({
-  baseURL: '/api',
   withCredentials: true
 });
 
@@ -39,5 +38,9 @@ export function clientRequestHandler(
     ...headers,
     'x-tenant-id': tenantId
   };
-  return new RequestHandler(headersWithCsr, axiosOptions, csrClient);
+  return new RequestHandler(
+    headersWithCsr,
+    { baseURL: `/s/${tenantId}/api`, ...axiosOptions },
+    csrClient
+  );
 }

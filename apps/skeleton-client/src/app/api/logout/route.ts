@@ -1,16 +1,33 @@
-import { deleteCookie } from 'cookies-next/server';
-import { type NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
-export async function POST(req: NextRequest) {
-  const res = new NextResponse(JSON.stringify({ message: 'Logged out' }), {
-    status: 200,
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  });
+import { logout } from '@/api/auth';
+import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 
-  // reset authToken cookie
-  await deleteCookie('authToken', { req, res });
+import type { LoginSuccessData } from '@timeslotter/validation-schemas/api/auth';
 
-  return res;
+export async function POST() {
+  try {
+    const requestHandler = await ssrRequestHandler(undefined, {
+      maxRedirects: 0 // not to lose cookies on redirect
+    });
+
+    const backendRes = await requestHandler.handleWithFullDetails(logout());
+    const setCookie = backendRes.headers['set-cookie'];
+
+    const res = new NextResponse<LoginSuccessData>(
+      JSON.stringify(backendRes.data),
+      {
+        status: backendRes.status,
+        headers: {
+          'Content-Type': 'application/json',
+          'set-cookie': setCookie?.join('; ') ?? ''
+        }
+      }
+    );
+
+    return res;
+  } catch (error: unknown) {
+    console.error('Logout proxy error:', (error as Error).message);
+    return new NextResponse('Internal Server Error', { status: 500 });
+  }
 }

@@ -5,6 +5,7 @@ import {
   Injectable,
   NotFoundException
 } from '@nestjs/common';
+import { REQUEST } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { advanceDateByHours } from '@timeslotter/date-utils';
 import { Client, Employee } from '@timeslotter/skeleton-db';
@@ -20,6 +21,7 @@ import { JwtPayload } from 'jsonwebtoken';
 import { omit } from 'lodash';
 
 import { UserRole } from '@/common/constants';
+import type { AggregatedByTenantIdRequest } from '@/common/types';
 
 import { ClientService } from '../client/client.service';
 import { EmployeeService } from '../employee/employee.service';
@@ -28,6 +30,7 @@ import { EmployeeService } from '../employee/employee.service';
 export class AuthService {
   constructor(
     @Inject('SKELETON_JWT') private jwtService: JwtService,
+    @Inject(REQUEST) private readonly req: AggregatedByTenantIdRequest,
     private clientService: ClientService,
     private employeeService: EmployeeService
   ) {}
@@ -45,7 +48,8 @@ export class AuthService {
 
     const cookieOptions: CookieOptions = {
       httpOnly: true,
-      path: '/',
+      // path: '/',
+      path: `/s/${this.req.tenantId}`,
       sameSite: 'none',
       secure: true, // set to true in production
       expires: new Date(expirationDateInMilliseconds)
@@ -173,7 +177,7 @@ export class AuthService {
   }
 
   logout(res: Response) {
-    res.clearCookie('authToken');
+    res.clearCookie('authToken', { path: `/s/${this.req.tenantId}` });
     return { message: 'Logged out successfully', isAuthenticated: false };
   }
 
