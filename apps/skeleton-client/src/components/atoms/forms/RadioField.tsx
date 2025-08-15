@@ -20,7 +20,7 @@ export const RadioField = <T extends RadioFieldOption>({
       key={data.name}
       typeof="button"
       value={data.id}
-      className={`relative flex cursor-pointer rounded-lg px-5 py-4 shadow-md focus:outline-none ui-checked:bg-primary ui-checked:bg-opacity-75 ui-checked:text-white ui-not-checked:bg-secondary`}
+      className={`ui-checked:bg-primary ui-checked:bg-opacity-75 ui-checked:text-primary-foreground ui-not-checked:bg-secondary relative flex cursor-pointer rounded-lg px-5 py-4 shadow-md focus:outline-hidden`}
     >
       {({ checked }) => (
         <>
@@ -36,7 +36,7 @@ export const RadioField = <T extends RadioFieldOption>({
               </div>
             </div>
             {checked && (
-              <div className="shrink-0 text-white">
+              <div className="text-primary-foreground shrink-0">
                 <CircularCheckIcon className="h-6 w-6" />
               </div>
             )}

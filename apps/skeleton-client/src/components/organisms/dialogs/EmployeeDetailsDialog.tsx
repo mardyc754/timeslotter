@@ -32,7 +32,7 @@ export const EmployeeDetailsDialog = ({
       buttonLabel={
         <>
           <Avatar data={employeeData} />
-          <span className="truncate font-semibold">
+          <span className="cursor-pointer truncate font-semibold">
             {getUserFullName(employeeData) ?? 'Unknown User'}
           </span>
         </>

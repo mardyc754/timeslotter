@@ -50,23 +50,23 @@ export const PhoneNumberInput = ({
             placeholder={label}
             inputProps={{
               className: cn(
-                'flex h-10 w-full border-none bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+                'flex h-10 w-full border-none bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
                 className
               ),
               id: `phone-input-${name}`,
               ...props
             }}
             className={cn(
-              // 'rounded-y-md flex h-10 w-full rounded-r-md border-y border-r border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+              // 'rounded-y-md flex h-10 w-full rounded-r-md border-y border-r border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
               // 'rounded-lg border-2 border-muted shadow-sm',
               className,
-              'rounded-y-md rounded-r-md border-2 border-y border-r border-input shadow-sm',
+              'rounded-y-md border-input rounded-r-md border-2 border-y border-r shadow-sm',
               errorLabel && 'border-destructive'
             )}
             countrySelectorStyleProps={{
               // className:
-              //   'border border-input bg-background pl-2 rounded-l-lg placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
-              buttonClassName: '!border-none bg-background',
+              //   'border border-input bg-background pl-2 rounded-l-lg placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+              buttonClassName: 'border-none! bg-background',
               flagClassName: 'bg-background',
               buttonContentWrapperClassName: 'bg-background',
               className: 'bg-background  pl-2'

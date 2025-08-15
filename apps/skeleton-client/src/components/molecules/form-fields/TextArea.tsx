@@ -48,7 +48,7 @@ export const TextArea = ({
       <Textarea
         id={name}
         placeholder={placeholder ?? label}
-        className={`resize-none rounded-lg p-4 outline-none ${className}`}
+        className={`resize-none rounded-lg p-4 outline-hidden ${className}`}
         {...register(name)}
         onChange={(e) => {
           const newValue = e.target.value;

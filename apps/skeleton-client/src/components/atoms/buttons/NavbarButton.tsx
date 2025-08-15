@@ -8,7 +8,9 @@ type NavbarButtonProps = {
 export const NavbarButton = ({ href = '', children }: NavbarButtonProps) => {
   return (
     <Link href={href}>
-      <button className={'py-2 font-link text-base'}>{children}</button>
+      <button className={'font-link cursor-pointer py-2 text-base'}>
+        {children}
+      </button>
     </Link>
   );
 };

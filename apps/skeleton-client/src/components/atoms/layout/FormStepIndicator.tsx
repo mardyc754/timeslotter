@@ -13,7 +13,7 @@ export const FormStepIndicator = ({
     <div className="flex w-full md:w-1/3">
       {/* rectangle */}
       <div
-        className={`relative flex h-[4rem] w-full items-center justify-center ${rectangleColorClass}`}
+        className={`relative flex h-16 w-full items-center justify-center ${rectangleColorClass}`}
       >
         <p className={`font-emphasize text-${fontColor}`}>{stepName}</p>
       </div>

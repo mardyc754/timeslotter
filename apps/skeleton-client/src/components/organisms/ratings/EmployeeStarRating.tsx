@@ -3,6 +3,8 @@ import type { Employee } from '@timeslotter/validation-schemas/api/employee';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeeRatingMutation } from '@/hooks/employee/mutations';
 
+import { UserRole } from '@/types/enums';
+
 import {
   StarRatingWithValue,
   type StarRatingWithValueProps
@@ -25,7 +27,7 @@ export const EmployeeStarRating = ({
   return (
     <StarRatingWithValue
       {...props}
-      disabled={!currentUser?.id}
+      disabled={currentUser?.role !== UserRole.CLIENT}
       numberOfRatings={numberOfRatings ?? 0}
       rating={rating ?? 0}
       size={30}

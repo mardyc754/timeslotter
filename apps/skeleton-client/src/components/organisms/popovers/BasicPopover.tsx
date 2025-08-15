@@ -25,9 +25,9 @@ export function BasicPopover({
         className={buttonClasses}
         ref={refs.setReference}
         // className={clsx(
-        //   'text-white/90 ui-open:text-white',
+        //   'text-primary-foreground/90 ui-open:text-primary-foreground',
         //   'group inline-flex items-center rounded-md bg-orange-700 px-3 py-2 text-base font-medium',
-        //   'hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75'
+        //   'hover:text-primary-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white/75'
         // )}
       >
         {buttonComponent}
@@ -58,7 +58,7 @@ export function BasicPopover({
           className="z-10"
           // className="absolute z-10 mt-3 w-96 max-w-sm px-4 sm:px-0 lg:max-w-3xl"
         >
-          <div className="rounded-lg bg-secondary px-8 py-4 text-black shadow-lg ring-1 ring-black/5">
+          <div className="bg-secondary rounded-lg px-8 py-4 text-black shadow-lg ring-1 ring-black/5">
             {children}
           </div>
           {/* </div> */}

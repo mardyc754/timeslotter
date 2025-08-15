@@ -38,8 +38,8 @@ export const useLogout = () => {
     }
   });
 
-  const logoutFn = () =>
-    toast.promise(mutation.mutateAsync(), {
+  const logoutFn = async () =>
+    await toast.promise(mutation.mutateAsync(), {
       loading: 'Logging out...',
       success: 'Logout success',
       error: 'Logout failed'

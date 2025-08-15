@@ -1,38 +1,38 @@
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Menu } from '@headlessui/react';
-import clsx from 'clsx';
+import { MenuItem } from '@headlessui/react';
+import type { LucideIcon } from 'lucide-react';
 import type { ButtonHTMLAttributes } from 'react';
+
+import { cn } from '@/lib/shadcn';
 
 interface DropdownButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   position?: 'top' | 'middle' | 'bottom';
   children?: React.ReactNode;
-  icon?: IconDefinition;
+  icon?: LucideIcon;
   href?: string;
 }
 
 export const DropdownMenuItem = ({
   position,
   children,
-  icon,
+  icon: Icon,
   href,
   ...props
 }: DropdownButtonProps) => {
   return (
-    <Menu.Item>
+    <MenuItem>
       <button
-        className={clsx(
-          'ui-active:text-primary',
-          'text-gray-900',
-          'group flex w-full items-center space-x-2 rounded-b-md px-2 py-2 font-link text-sm',
+        className={cn(
+          'ui-active:text-primary cursor-pointer',
+          'bg-secondary text-secondary-foreground',
+          'group font-link flex w-full items-center space-x-2 p-2 text-sm',
           position === 'top' && 'rounded-t-md',
           position === 'bottom' && 'rounded-b-md'
         )}
         {...props}
       >
-        {icon && <FontAwesomeIcon icon={icon} />}
+        {Icon && <Icon />}
         {children}
       </button>
-    </Menu.Item>
+    </MenuItem>
   );
 };

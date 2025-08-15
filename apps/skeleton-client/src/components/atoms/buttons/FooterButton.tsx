@@ -8,7 +8,7 @@ type FooterButtonProps = {
 export const FooterButton = ({ name, onClick }: FooterButtonProps) => {
   return (
     <button
-      className={`${robotoBold.className} text-base text-white`}
+      className={`${robotoBold.className} text-primary-foreground text-base`}
       onClick={onClick}
     >
       {name}

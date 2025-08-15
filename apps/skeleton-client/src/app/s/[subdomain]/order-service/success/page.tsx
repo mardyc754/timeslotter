@@ -34,7 +34,7 @@ const Success = async ({ params, searchParams }: SuccessPageProps) => {
     >
       <div className="flex flex-col space-y-8">
         <p>The code of your reservation is</p>
-        <div className="my-4 flex justify-center rounded-lg bg-primary p-4">
+        <div className="text-primary-foreground bg-primary my-4 flex justify-center rounded-lg p-4">
           <p className="font-bold">{reservationName ?? ''}</p>
         </div>
 
@@ -49,9 +49,6 @@ const Success = async ({ params, searchParams }: SuccessPageProps) => {
           >
             Check reservation status
           </Button>
-          <p>
-            Payment status: {(await searchParams).paymentStatus ?? 'Not paid'}
-          </p>
         </div>
         {/* The lines below may be hidden for logged in user 
       and the link to the profile page can be seen instead */}

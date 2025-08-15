@@ -13,7 +13,7 @@ export const PageLoader = ({ isSuccess, children }: QueryLoaderProps) => {
     <Spinner
       size="medium"
       caption="Loading..."
-      className="h-[100vh] justify-center"
+      className="h-screen justify-center"
     />
   );
 };
