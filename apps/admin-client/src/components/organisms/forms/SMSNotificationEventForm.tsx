@@ -1,9 +1,9 @@
 'use client';
 
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
-import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import { type FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { type NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 import {
-  SmsNotificationData,
+  type SmsNotificationData,
   smsNotificationEventResolver
 } from '@timeslotter/validation-schemas/forms/sms';
 import { useForm } from 'react-hook-form';

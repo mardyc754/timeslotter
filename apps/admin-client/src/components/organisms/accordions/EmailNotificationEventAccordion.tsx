@@ -1,6 +1,7 @@
 'use client';
 
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { useState } from 'react';
 
 import { useEmailNotificationEvent } from '@/hooks/email-notifcation/emailNotificationQueries';
 
@@ -20,11 +21,29 @@ export const EmailNotificationAccordion = ({
   name,
   notificationEventId
 }: EmailNotificationAccordionProps) => {
-  const { data: emailNotificationEventsData, isLoading } =
-    useEmailNotificationEvent(companyData.subdomain, notificationEventId);
+  const [enabled, setEnabled] = useState(false);
+
+  const {
+    data: emailNotificationEventsData,
+    isLoading,
+    refetch
+  } = useEmailNotificationEvent(
+    companyData.subdomain,
+    notificationEventId,
+    enabled
+  );
 
   return (
-    <Accordion key={name} title={name}>
+    <Accordion
+      key={name}
+      title={name}
+      onValueChange={async () => {
+        if (!enabled) {
+          await refetch();
+          setEnabled(true);
+        }
+      }}
+    >
       {isLoading ? (
         <Spinner />
       ) : (

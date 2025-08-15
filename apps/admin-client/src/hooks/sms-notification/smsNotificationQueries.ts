@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import type { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 
 import { emailNotificationEvent } from '@/constants/queryKeys';
 
@@ -8,14 +8,18 @@ import { getSmsNotificationConfigByTenantAndEventId } from '@/api/smsNotificatio
 
 export const useSmsNotificationEvent = (
   tenantId: string,
-  notificationEventId: NotificationEvent['id']
+  notificationEventId: NotificationEvent['id'],
+  enabled = false
 ) => {
   const query = useQuery({
     queryKey: emailNotificationEvent.find(tenantId, notificationEventId),
     queryFn: () =>
       clientRequestHandler({
         'x-tenant-id': tenantId
-      }).handle(getSmsNotificationConfigByTenantAndEventId(notificationEventId))
+      }).handle(
+        getSmsNotificationConfigByTenantAndEventId(notificationEventId)
+      ),
+    enabled
   });
 
   return query;

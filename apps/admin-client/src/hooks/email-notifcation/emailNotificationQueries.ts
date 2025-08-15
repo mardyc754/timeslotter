@@ -1,5 +1,5 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
-import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import type { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 
 import { emailNotificationEvent } from '@/constants/queryKeys';
 
@@ -8,7 +8,8 @@ import { getEmailNotificationConfigByTenantAndEventId } from '@/api/emailNotific
 
 export const useEmailNotificationEvent = (
   tenantId: string,
-  notificationEventId: NotificationEvent['id']
+  notificationEventId: NotificationEvent['id'],
+  enabled = false
 ) => {
   const query = useQuery({
     queryKey: emailNotificationEvent.find(tenantId, notificationEventId),
@@ -20,7 +21,8 @@ export const useEmailNotificationEvent = (
             getEmailNotificationConfigByTenantAndEventId(notificationEventId)
           )
       : skipToken,
-    enabled: !!tenantId && !!notificationEventId
+    // enabled: !!tenantId && !!notificationEventId
+    enabled
   });
 
   return query;

@@ -1,10 +1,10 @@
-import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import type { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 
 import { smsParameters } from '@/constants/mappings';
 
 export const filterSmsParametersByNotificationEventType = (
   notificationEventType: NotificationEvent['name']
-) => {
+): Record<string, string> => {
   switch (notificationEventType) {
     case 'Reservation created':
       return {

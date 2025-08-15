@@ -26,7 +26,8 @@ export class SkeletonController {
   @Get('companies/:id')
   async getCompanyById(
     @Param('id', ParseIntPipe) id: Company['id'],
-    @Query('includeManagers', ParseBoolPipe) includeManagers?: boolean
+    @Query('includeManagers', new ParseBoolPipe({ optional: true }))
+    includeManagers?: boolean
   ) {
     return await this.skeletonCompanyService.getCompanyById(
       id,
@@ -37,7 +38,8 @@ export class SkeletonController {
   @Get('companies/user/:userId')
   async getCompanyByUserId(
     @Param('userId', ParseIntPipe) userId: Manager['id'],
-    @Query('includeManagers', ParseBoolPipe) includeManagers?: boolean
+    @Query('includeManagers', new ParseBoolPipe({ optional: true }))
+    includeManagers?: boolean
   ) {
     const company = await this.skeletonCompanyService.getCompanyByUserId(
       userId,
