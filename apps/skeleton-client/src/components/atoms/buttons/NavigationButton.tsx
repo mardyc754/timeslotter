@@ -14,7 +14,7 @@ export const NavigationButton = ({
   return (
     <Link href={href} passHref>
       <button
-        className={`bg-primary font-emphasize text-primary-foreground rounded-full px-10 py-2 text-base shadow-md ${className}`}
+        className={`bg-primary text-primary-foreground rounded-full px-10 py-2 text-base font-semibold shadow-md ${className}`}
       >
         {name}
       </button>

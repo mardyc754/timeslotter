@@ -35,7 +35,7 @@ const OrderErrorPage = async ({
     >
       <p>Error when adding a new order service:</p>
       <p>
-        <span className="font-emphasize">Error message:</span>{' '}
+        <span className="font-semibold">Error message:</span>{' '}
         {(await searchParams).message}
       </p>
     </ResultPageWrapper>

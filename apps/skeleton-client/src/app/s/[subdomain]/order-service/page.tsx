@@ -28,8 +28,8 @@ const OrderServicePage = async ({ params }: PagePropsWithSubdomain) => {
             href={`/s/${subdomain}/order-service/${service.id}`}
             key={`OrderService-${service.id}`}
           >
-            <div className="my-8 flex items-center justify-between gap-16 rounded-xl bg-secondary p-8 shadow-md">
-              <p className="font-emphasize text-xl">{service.name}</p>
+            <div className="bg-secondary my-8 flex items-center justify-between gap-16 rounded-xl p-8 shadow-md">
+              <p className="text-xl font-semibold">{service.name}</p>
             </div>
           </Link>
         ))}

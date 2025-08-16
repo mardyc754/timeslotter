@@ -2,7 +2,13 @@ import type { Metadata } from 'next';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Toaster } from 'react-hot-toast';
 
-import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
+import {
+  inter,
+  jetBrainsMono,
+  merriweather,
+  outfitSemiBold,
+  robotoBold
+} from '@/settings/fontSetting';
 
 import '@/styles/globals.css';
 
@@ -30,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${outfitSemiBold.variable} ${robotoBold.variable}`}
+        className={`${outfitSemiBold.variable} ${robotoBold.variable} ${inter.variable} ${merriweather.variable} ${jetBrainsMono.variable}`}
         suppressHydrationWarning
       >
         <Providers>

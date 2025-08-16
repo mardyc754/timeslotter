@@ -116,7 +116,7 @@ export const OrderServiceFormPage = ({
   return (
     <div className="flex flex-col px-8 py-16 md:px-16">
       <MultiStepFormIndicator stepIndicatorData={stepIndicatorData} />
-      <div className="flex flex-col justify-evenly lg:flex-row">
+      <div className="flex flex-col justify-evenly gap-16 lg:flex-row">
         <div className="flex flex-1 flex-col py-16 md:px-16">
           <Heading1>{heading}</Heading1>
           {serviceIdChecked && <StepComponent />}

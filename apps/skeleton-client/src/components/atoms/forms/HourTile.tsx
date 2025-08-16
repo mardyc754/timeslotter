@@ -78,7 +78,7 @@ export const HourTile = ({
       onClick={onClick}
       data-value={value}
       className={cn(
-        `flex items-center justify-center px-4 py-2 font-emphasize`,
+        `flex items-center justify-center px-4 py-2 font-semibold`,
         hourTileBackgroundStyle,
         cursorStyle
       )}

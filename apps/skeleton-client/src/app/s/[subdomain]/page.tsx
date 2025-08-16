@@ -17,9 +17,9 @@ const Home = async ({ params }: PagePropsWithSubdomain) => {
   const { subdomain } = await params;
   const { dehydratedState, userData } = await fetchUserData();
 
-  if (isClientUser(userData)) {
-    return redirect(`/s/${subdomain}/client/profile`);
-  }
+  // if (isClientUser(userData)) {
+  //   return redirect(`/s/${subdomain}/client/profile`);
+  // }
 
   if (isEmployeeUser(userData)) {
     return redirect(`/s/${subdomain}/employee/profile`);

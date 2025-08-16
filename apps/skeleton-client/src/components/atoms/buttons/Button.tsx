@@ -29,7 +29,7 @@ export const Button = ({
           'cursor-pointer',
           // 'rounded-full',
 
-          // 'px-10 py-2 font-emphasize text-base text-primary-foreground shadow-md',
+          // 'px-10 py-2 font-semibold text-base text-primary-foreground shadow-md',
           className
         )}
         onClick={onClick}

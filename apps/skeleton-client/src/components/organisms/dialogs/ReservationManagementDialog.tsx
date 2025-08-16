@@ -47,7 +47,7 @@ export const ReservationManagementDialog = ({
       )}
     >
       <div className="grow-1 overflow-y-auto">
-        <p className="font-link text-2xl">{name}</p>
+        <p className="text-2xl font-bold">{name}</p>
         <LabeledTypography
           label="Date"
           contentDistribution="stretch"

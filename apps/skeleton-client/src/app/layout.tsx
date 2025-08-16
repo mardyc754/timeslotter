@@ -4,7 +4,24 @@ import { fas } from '@fortawesome/free-solid-svg-icons';
 import type { Metadata } from 'next';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 
-import { outfitSemiBold, robotoBold } from '@/settings/fontSetting';
+import {
+  deliusSwashCaps,
+  dmSans,
+  gabriela,
+  geist,
+  geistMono,
+  inter,
+  jetBrainsMono,
+  libreBaskerville,
+  lora,
+  merriweather,
+  montserrat,
+  outfitSemiBold,
+  poppins,
+  robotoBold,
+  robotoMono,
+  sourceCodePro
+} from '@/settings/fontSetting';
 
 import '@/styles/globals.css';
 
@@ -25,7 +42,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
       suppressHydrationWarning // recommended by next-themes documentation
     >
       <body
-        className={`${outfitSemiBold.variable} ${robotoBold.variable}`}
+        className={`${outfitSemiBold.variable} ${robotoBold.variable} ${deliusSwashCaps.variable} ${inter.variable} ${merriweather.variable} ${jetBrainsMono.variable} ${gabriela.variable} ${geist.variable} ${geistMono.variable} ${montserrat.variable} ${sourceCodePro.variable} ${robotoMono.variable} ${libreBaskerville.variable} ${lora.variable} ${poppins.variable} ${dmSans.variable}`}
         suppressHydrationWarning // to ignore grammarly extension adding tags
       >
         <Providers>

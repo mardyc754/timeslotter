@@ -29,13 +29,13 @@ export const DialogBase = ({
         {/* dialog wrapper */}
         <DialogPanel
           className={clsx(
-            'fixed left-1/2 top-1/2 z-10 flex max-h-[90vh] min-w-[40vw] translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden rounded-xl bg-secondary p-0',
+            'bg-secondary fixed top-1/2 left-1/2 z-10 flex max-h-[90vh] min-w-[40vw] translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden rounded-xl p-0',
             className
           )}
         >
           {/* dialog title */}
           <div className="flex items-center justify-between border-b-2 px-8 py-4">
-            <DialogTitle className="font-emphasize text-2xl">
+            <DialogTitle className="text-2xl font-semibold">
               {title}
             </DialogTitle>
             <FontAwesomeIcon

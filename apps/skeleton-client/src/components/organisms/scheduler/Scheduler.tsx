@@ -195,9 +195,6 @@ export const Scheduler = ({
           {...props}
           events={events}
           components={components}
-          // eventPropGetter={(event) => ({
-          //   className: colorClassesMap.get(event.resource.groupId)
-          // })}
           eventPropGetter={() => ({
             className: 'bg-primary text-primary-foreground'
           })}

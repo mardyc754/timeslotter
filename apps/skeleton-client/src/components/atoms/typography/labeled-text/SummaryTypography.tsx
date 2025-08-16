@@ -21,7 +21,7 @@ export const SummaryTypography = ({
     <div className={`border-t-4 ${sizeClass?.wrapperClasses}`}>
       <p className={`flex flex-col text-2xl ${sizeClass?.textClasses}`}>
         {label}
-        <span className={`font-emphasize text-accent-foreground`}>{value}</span>
+        <span className={`text-accent-foreground font-semibold`}>{value}</span>
       </p>
     </div>
   );

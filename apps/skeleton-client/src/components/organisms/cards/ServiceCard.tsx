@@ -53,8 +53,8 @@ export const ServiceCard = ({ data, units }: UserProfileCardProps) => {
                 : ''
             }
             contentDistribution="horizontal"
-            labelClasses={'text-xl font-emphasize'}
-            valueClasses={'text-xl font-emphasize'}
+            labelClasses={'text-xl font-semibold'}
+            valueClasses={'text-xl font-semibold'}
           />
         )}
         {secondaryServices.map(({ service, numberOfUnits }, i) => (

@@ -21,7 +21,7 @@ export const ButtonWithDropdown = ({
 }: ButtonWithDropdownProps) => {
   return (
     <Menu as="div" className="relative">
-      <MenuButton className="font-link flex items-center space-x-2 py-2 text-base">
+      <MenuButton className="flex items-center space-x-2 py-2 text-base font-semibold">
         <span>{label}</span>
         <FontAwesomeIcon
           icon={faChevronDown}

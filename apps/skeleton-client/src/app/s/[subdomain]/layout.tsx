@@ -52,7 +52,7 @@ const SubdomainLayout = async ({ children }: { children: React.ReactNode }) => {
       {/* <ClientProviders isSsrMobile={isSsrMobile}> */}
       <ClientProviders isSsrMobile={false}>
         <Navbar companyData={companyData} />
-        <main className="flex min-h-screen flex-col bg-background">
+        <main className="bg-background flex min-h-screen flex-col">
           {children}
         </main>
         <Footer companyData={companyData} />

@@ -28,7 +28,7 @@ export const FindReservationForm = () => {
   return (
     <>
       <div className="flex flex-col items-center py-8">
-        <p className="my-4 font-emphasize text-2xl">
+        <p className="my-4 text-2xl font-semibold">
           {"Enter a reservation's name to check its details"}
         </p>
         <FormProvider {...methods}>

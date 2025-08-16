@@ -24,7 +24,7 @@ export const DropdownMenuItem = ({
         className={cn(
           'ui-active:text-primary cursor-pointer',
           'bg-secondary text-secondary-foreground',
-          'group font-link flex w-full items-center space-x-2 p-2 text-sm',
+          'group flex w-full items-center space-x-2 p-2 text-sm font-semibold',
           position === 'top' && 'rounded-t-md',
           position === 'bottom' && 'rounded-b-md'
         )}
