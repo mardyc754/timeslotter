@@ -18,6 +18,7 @@ import { ContactDetailsForm } from '../organisms/forms/ContactDetailsForm';
 import { OrderServiceCheckoutForm } from '../organisms/forms/OrderServiceCheckoutForm';
 import { ServiceDetailsForm } from '../organisms/forms/ServiceDetailsForm';
 import { SummaryForm } from '../organisms/forms/SummaryForm';
+import { Card, CardContent, CardHeader } from '../shadcn/ui/card';
 
 type OrderServiceFormPageProps = {
   currentStep: number;
@@ -116,13 +117,15 @@ export const OrderServiceFormPage = ({
   return (
     <div className="flex flex-col px-8 py-16 md:px-16">
       <MultiStepFormIndicator stepIndicatorData={stepIndicatorData} />
-      <div className="flex flex-col justify-evenly gap-16 lg:flex-row">
-        <div className="flex flex-1 flex-col py-16 md:px-16">
-          <Heading1>{heading}</Heading1>
-          {serviceIdChecked && <StepComponent />}
-        </div>
+      <div className="flex flex-col justify-evenly py-16 md:gap-12 lg:flex-row">
+        <Card className="flex flex-1 flex-col py-4 md:px-8">
+          <CardHeader>
+            <Heading1>{heading}</Heading1>
+          </CardHeader>
+          <CardContent>{serviceIdChecked && <StepComponent />}</CardContent>
+        </Card>
         {(currentStep < 3 || (currentStep === 3 && withPaymentForm)) && (
-          <div className="py-16 md:min-w-[24rem]">
+          <div className="md:min-w-[24rem]">
             <SummarySection data={summaryData} totalCost={totalCost} />
           </div>
         )}

@@ -36,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${outfitSemiBold.variable} ${robotoBold.variable} ${inter.variable} ${merriweather.variable} ${jetBrainsMono.variable}`}
+        className={`${inter.variable} ${merriweather.variable} ${jetBrainsMono.variable} ${outfitSemiBold.variable} ${robotoBold.variable}`}
         suppressHydrationWarning
       >
         <Providers>
