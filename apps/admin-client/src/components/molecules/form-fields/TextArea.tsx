@@ -1,5 +1,7 @@
 'use client';
 
+import { Label } from '@timeslotter/ui/components/ui/label';
+import { Textarea } from '@timeslotter/ui/components/ui/textarea';
 import type { TextareaHTMLAttributes } from 'react';
 import { useFormContext } from 'react-hook-form';
 import type { SetRequired } from 'type-fest';
@@ -7,8 +9,6 @@ import type { SetRequired } from 'type-fest';
 import { cn } from '@/lib/shadcn';
 
 import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 
 export type TextAreaProps = {
   label: string;
@@ -54,10 +54,7 @@ export const TextArea = ({
       </div>
       <Textarea
         placeholder={placeholder ?? label}
-        className={cn(
-          'border-muted resize-none rounded-lg border-2 p-2 shadow-xs outline-hidden',
-          className
-        )}
+        className={cn('resize-none rounded-lg p-2 outline-hidden', className)}
         {...register(name)}
         onChange={(e) => {
           const newValue = e.target.value;

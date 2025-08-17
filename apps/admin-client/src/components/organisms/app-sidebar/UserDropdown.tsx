@@ -1,13 +1,10 @@
 'use client';
 
-import { AdminUser } from '@timeslotter/validation-schemas/api/auth';
-import { BadgeCheck, ChevronsUpDown, LogOut } from 'lucide-react';
-import Link from 'next/link';
-import { useMemo } from 'react';
-
-import { useLogout } from '@/hooks/auth/useLogout';
-
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage
+} from '@timeslotter/ui/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,13 +13,19 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
+} from '@timeslotter/ui/components/ui/dropdown-menu';
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar
-} from '@/components/ui/sidebar';
+} from '@timeslotter/ui/components/ui/sidebar';
+import type { AdminUser } from '@timeslotter/validation-schemas/api/auth';
+import { BadgeCheck, ChevronsUpDown, LogOut } from 'lucide-react';
+import Link from 'next/link';
+import { useMemo } from 'react';
+
+import { useLogout } from '@/hooks/auth/useLogout';
 
 import { getUserFullName } from '@/utils/userUtils';
 

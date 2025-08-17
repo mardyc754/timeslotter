@@ -3,7 +3,7 @@ import {
   AccordionItem,
   AccordionTrigger,
   Accordion as ShadcnAccordion
-} from '@/components/ui/accordion';
+} from '@timeslotter/ui/components/ui/accordion';
 
 type AccordionProps = {
   title: string;

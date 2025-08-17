@@ -89,37 +89,38 @@ export const CreateServiceForm = () => {
       <div className="py-8">
         <Heading2>Select extra services</Heading2>
       </div>
-
-      <MultiSelect
-        caption="Extra services"
-        options={
-          services
-            ?.filter((service) => service.unit)
-            .map((service) => ({
-              value: service.id,
-              label: service.name
-            })) ?? []
-        }
-        name="secondaryServices"
-      />
-      <MultiSelect
-        caption="Available frequencies"
-        name="frequencies"
-        options={frequencies.map((f) => ({
-          value: f.id,
-          label: f.name
-        }))}
-      />
-      <MultiSelect
-        caption="Available extra requirements"
-        name="serviceExtraRequirements"
-        options={
-          servicesExtraRequirements?.map((f) => ({
+      <div className="flex flex-col gap-4">
+        <MultiSelect
+          caption="Extra services"
+          options={
+            services
+              ?.filter((service) => service.unit)
+              .map((service) => ({
+                value: service.id,
+                label: service.name
+              })) ?? []
+          }
+          name="secondaryServices"
+        />
+        <MultiSelect
+          caption="Available frequencies"
+          name="frequencies"
+          options={frequencies.map((f) => ({
             value: f.id,
             label: f.name
-          })) ?? []
-        }
-      />
+          }))}
+        />
+        <MultiSelect
+          caption="Available extra requirements"
+          name="serviceExtraRequirements"
+          options={
+            servicesExtraRequirements?.map((f) => ({
+              value: f.id,
+              label: f.name
+            })) ?? []
+          }
+        />
+      </div>
       {errors.secondaryServices?.root?.message && (
         <ErrorLabel>{errors.secondaryServices.root?.message}</ErrorLabel>
       )}

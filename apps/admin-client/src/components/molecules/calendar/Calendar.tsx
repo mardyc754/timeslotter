@@ -1,6 +1,10 @@
 'use client';
 
 import { nextDay } from '@timeslotter/date-utils';
+import {
+  Calendar as ShadcnCalendar,
+  type CalendarProps as ShadcnCalendarProps
+} from '@timeslotter/ui/components/ui/calendar';
 import type { Timeslot } from '@timeslotter/validation-schemas/forms/orderService';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -10,10 +14,6 @@ import { cn } from '@/lib/shadcn';
 import { useHolidays } from '@/hooks/dates/useHolidays';
 
 import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
-import {
-  Calendar as ShadcnCalendar,
-  type CalendarProps as ShadcnCalendarProps
-} from '@/components/ui/calendar';
 
 import type { ValidDate } from '@/types/forms';
 
@@ -53,7 +53,7 @@ export const Calendar = ({
   return (
     <div className={cn('flex flex-col', !errorLabel && 'mb-4')}>
       <ShadcnCalendar
-        className="rounded-xl bg-secondary"
+        className="bg-secondary rounded-xl"
         ISOWeek
         startMonth={startMonth ?? nextDay(new Date())}
         disabled={[

@@ -1,8 +1,5 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-
-import { Button } from '@/components/atoms/buttons/Button';
 import {
   Table,
   TableBody,
@@ -10,7 +7,10 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/ui/table';
+} from '@timeslotter/ui/components/ui/table';
+import React, { useEffect, useState } from 'react';
+
+import { Button } from '@/components/atoms/buttons/Button';
 
 type RowType = { id: number } & Record<string, React.ReactNode>;
 

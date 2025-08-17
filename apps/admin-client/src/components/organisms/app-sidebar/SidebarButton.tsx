@@ -1,8 +1,10 @@
+import {
+  SidebarMenuButton,
+  SidebarMenuItem
+} from '@timeslotter/ui/components/ui/sidebar';
 import type { LucideIcon } from 'lucide-react';
 
 import { cn } from '@/lib/shadcn';
-
-import { SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 
 type SidebarButtonProps = {
   title: string;

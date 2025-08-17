@@ -1,5 +1,6 @@
 'use client';
 
+import { CardFooter } from '@timeslotter/ui/components/ui/card';
 import type {
   Service,
   ServiceExtraRequirement
@@ -13,7 +14,6 @@ import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
 import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
-import { CardFooter } from '@/components/ui/card';
 
 import { FormCard } from '../layout/FormCard';
 
@@ -96,34 +96,36 @@ export const ChangeServiceDataForm = ({
       <div className="py-8">
         <Heading2>Select extra services</Heading2>
       </div>
-      <MultiSelect
-        options={
-          allServices
-            ?.filter((service) => service.unit)
-            .map((service) => ({
-              value: service.id,
-              label: service.name
-            })) ?? []
-        }
-        name="secondaryServices"
-        caption="Extra services"
-      />
-      <MultiSelect
-        caption="Available frequencies"
-        name="frequencies"
-        options={frequencies.map((f) => ({
-          value: f.id,
-          label: f.name
-        }))}
-      />
-      <MultiSelect
-        caption="Available extra requirements"
-        name="serviceExtraRequirements"
-        options={allServiceExtraRequirements.map((extraRequirement) => ({
-          value: extraRequirement.id,
-          label: extraRequirement.name
-        }))}
-      />
+      <div className="flex flex-col gap-4">
+        <MultiSelect
+          options={
+            allServices
+              ?.filter((service) => service.unit)
+              .map((service) => ({
+                value: service.id,
+                label: service.name
+              })) ?? []
+          }
+          name="secondaryServices"
+          caption="Extra services"
+        />
+        <MultiSelect
+          caption="Available frequencies"
+          name="frequencies"
+          options={frequencies.map((f) => ({
+            value: f.id,
+            label: f.name
+          }))}
+        />
+        <MultiSelect
+          caption="Available extra requirements"
+          name="serviceExtraRequirements"
+          options={allServiceExtraRequirements.map((extraRequirement) => ({
+            value: extraRequirement.id,
+            label: extraRequirement.name
+          }))}
+        />
+      </div>
       <CardFooter className="py-4">
         {errors.secondaryServices?.root?.message && (
           <ErrorLabel>{errors.secondaryServices.root?.message}</ErrorLabel>

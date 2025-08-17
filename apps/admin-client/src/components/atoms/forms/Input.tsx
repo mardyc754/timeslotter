@@ -1,20 +1,15 @@
-import { type InputHTMLAttributes } from 'react';
+import {
+  Input as ShadcnInput,
+  type InputProps as ShadcnInputProps
+} from '@timeslotter/ui/components/ui/input';
 
 import { cn } from '@/lib/shadcn';
 
-import { Input as ShadcnInput } from '@/components/ui/input';
-
-type InputProps = InputHTMLAttributes<HTMLInputElement> & {
-  ref: React.Ref<HTMLInputElement>;
-};
-
-export const Input = ({ className = '', ref, ...props }: InputProps) => {
+export const Input = ({ className = '', ...props }: ShadcnInputProps) => {
   return (
-    // <ShadcnInput
     <ShadcnInput
       {...props}
       className={cn('rounded-lg outline-hidden', className)}
-      ref={ref}
     />
   );
 };

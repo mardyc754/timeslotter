@@ -1,12 +1,14 @@
-import { cn } from '@/lib/shadcn';
-
-import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader
-} from '@/components/ui/card';
+} from '@timeslotter/ui/components/ui/card';
+
+import { cn } from '@/lib/shadcn';
+
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
+import { CardTitle } from '@/components/ui/card';
 
 export type CardWrapperProps = {
   cardTitle: string;
@@ -35,7 +37,7 @@ export const CardWrapper = ({
     ContentWrapper ??
     (({ children }: { children: React.ReactNode }) => <>{children}</>);
   return (
-    <Card className={cn('space-y-1 px-4', cardWrapperClassName)}>
+    <Card className={cn('space-y-8 px-4', cardWrapperClassName)}>
       <CardHeader>
         <Heading2>{cardTitle}</Heading2>
       </CardHeader>

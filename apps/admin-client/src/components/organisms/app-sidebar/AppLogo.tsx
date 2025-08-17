@@ -1,17 +1,16 @@
 'use client';
 
+import { Separator } from '@timeslotter/ui/components/ui/separator';
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem
+} from '@timeslotter/ui/components/ui/sidebar';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 import { GalleryVerticalEnd, Store } from 'lucide-react';
 import Link from 'next/link';
 
 import { useCompany } from '@/hooks/company/queries';
-
-import { Separator } from '@/components/ui/separator';
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem
-} from '@/components/ui/sidebar';
 
 type AppLogoProps = {
   companyData?: Company | null;
@@ -25,7 +24,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
       <SidebarMenuItem>
         <SidebarMenuButton size="lg" asChild>
           <Link href="/">
-            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+            <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
               {/* TODO: Replace this icon with actual one or replace logo as png */}
               <GalleryVerticalEnd className="size-4" />
             </div>
@@ -41,7 +40,7 @@ export const AppLogo = ({ companyData }: AppLogoProps) => {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/admin">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
                   {/* TODO: Replace this icon with actual one or replace logo as png */}
                   <Store className="size-4" />
                 </div>

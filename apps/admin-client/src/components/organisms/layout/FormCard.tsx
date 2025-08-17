@@ -1,10 +1,10 @@
-import { FormEventHandler } from 'react';
-import { FieldValues, UseFormReturn } from 'react-hook-form';
+import type { FormEventHandler } from 'react';
+import type { FieldValues, UseFormReturn } from 'react-hook-form';
 
 import { Button } from '@/components/atoms/buttons/Button';
 
 import { FormWrapper } from '../wrappers/FormWrapper';
-import { CardWrapper, CardWrapperProps } from './CardWrapper';
+import { CardWrapper, type CardWrapperProps } from './CardWrapper';
 
 type FormCardProps<T extends FieldValues> = {
   onSubmit: FormEventHandler<HTMLFormElement>;

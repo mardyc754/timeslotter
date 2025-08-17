@@ -1,6 +1,5 @@
+import { Checkbox as ShadcnCheckbox } from '@timeslotter/ui/components/ui/checkbox';
 import React, { type InputHTMLAttributes } from 'react';
-
-import { Checkbox as ShadcnCheckbox } from '@/components/ui/checkbox';
 
 interface CheckboxProps
   extends Omit<
@@ -25,7 +24,7 @@ export const Checkbox = ({
   return (
     <div className={`flex flex-col gap-1.5 py-4 ${className}`}>
       {label && (
-        <p className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+        <p className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
           {label}
         </p>
       )}

@@ -1,5 +1,6 @@
 'use client';
 
+import { Label } from '@timeslotter/ui/components/ui/label';
 import { type InputHTMLAttributes } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { PhoneInput } from 'react-international-phone';
@@ -9,7 +10,6 @@ import type { SetRequired } from 'type-fest';
 import { cn } from '@/lib/shadcn';
 
 import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
-import { Label } from '@/components/ui/label';
 
 type TextfieldProps = {
   label: string;

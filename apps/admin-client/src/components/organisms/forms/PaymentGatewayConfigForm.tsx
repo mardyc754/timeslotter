@@ -1,6 +1,6 @@
 'use client';
 
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 import { usePaymentGatewayFormReset } from '@/hooks/payment/usePaymentGatewayFormReset';
 import { usePaymentGatewayFormSubmit } from '@/hooks/payment/usePaymentGatewayFormSubmit';

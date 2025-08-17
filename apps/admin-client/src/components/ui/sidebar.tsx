@@ -1,6 +1,17 @@
 'use client';
 
 import { Slot } from '@radix-ui/react-slot';
+import { Button } from '@timeslotter/ui/components/ui/button';
+import { Input } from '@timeslotter/ui/components/ui/input';
+import { Separator } from '@timeslotter/ui/components/ui/separator';
+import { Sheet, SheetContent } from '@timeslotter/ui/components/ui/sheet';
+import { Skeleton } from '@timeslotter/ui/components/ui/skeleton';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger
+} from '@timeslotter/ui/components/ui/tooltip';
 import { VariantProps, cva } from 'class-variance-authority';
 import { PanelLeft } from 'lucide-react';
 import * as React from 'react';
@@ -8,18 +19,6 @@ import * as React from 'react';
 import { cn } from '@/lib/shadcn';
 
 import { useIsMobile } from '@/hooks/use-mobile';
-
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
-import { Sheet, SheetContent } from '@/components/ui/sheet';
-import { Skeleton } from '@/components/ui/skeleton';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger
-} from '@/components/ui/tooltip';
 
 const SIDEBAR_COOKIE_NAME = 'sidebar:state';
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;

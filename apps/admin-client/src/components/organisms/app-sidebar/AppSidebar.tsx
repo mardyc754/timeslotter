@@ -1,3 +1,15 @@
+import { Separator } from '@timeslotter/ui/components/ui/separator';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarSeparator
+} from '@timeslotter/ui/components/ui/sidebar';
 import { type AdminUser } from '@timeslotter/validation-schemas/api/auth';
 import { type Company } from '@timeslotter/validation-schemas/api/company';
 import {
@@ -17,18 +29,6 @@ import {
 import { getCurrentUserSsr } from '@/server/user';
 
 import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
-import { Separator } from '@/components/ui/separator';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarSeparator
-} from '@/components/ui/sidebar';
 
 import { isAuthenticated } from '@/utils/userUtils';
 

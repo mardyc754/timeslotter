@@ -1,10 +1,15 @@
 import { displayDateWithHours } from '@timeslotter/date-utils';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle
+} from '@timeslotter/ui/components/ui/card';
 import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { cn } from '@/lib/shadcn';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { getReservationEndDate } from '@/utils/reservationUtils';
 import { convertToCamelCase } from '@/utils/stringUtils';

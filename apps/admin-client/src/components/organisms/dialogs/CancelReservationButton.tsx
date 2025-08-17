@@ -1,6 +1,7 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { DialogFooter } from '@timeslotter/ui/components/ui/dialog';
 import type { Reservation } from '@timeslotter/validation-schemas/api/reservation';
 import toast from 'react-hot-toast';
 
@@ -10,7 +11,6 @@ import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelReservation } from '@/api/reservation';
 
 import { Button } from '@/components/atoms/buttons/Button';
-import { DialogFooter } from '@/components/ui/dialog';
 
 import {
   DialogTriggerButton,
