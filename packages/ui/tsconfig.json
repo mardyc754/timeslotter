@@ -4,9 +4,10 @@
     "module": "esnext",
     "moduleResolution": "Bundler",
     "outDir": "dist",
+    "rootDir": ".",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@timeslotter/ui/*": ["./src/*"]
     }
   },
   "include": ["src"],
