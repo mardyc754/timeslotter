@@ -1,12 +1,12 @@
 import type { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
 
+import { getUserFullName, getUserInitials } from '@/utils/userUtils';
+
 import {
   AvatarFallback,
   AvatarImage,
   Avatar as ShadcnAvatar
-} from '@/components/shadcn/ui/avatar';
-
-import { getUserFullName, getUserInitials } from '@/utils/userUtils';
+} from '@timeslotter/ui/components/ui/avatar';
 
 type AvatarProps = {
   data: Pick<AuthenticatedUser, 'firstName' | 'lastName'>;

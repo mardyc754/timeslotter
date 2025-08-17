@@ -1,7 +1,8 @@
 import type * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 
 import { Label } from '@/components/atoms/forms/Label';
-import { Checkbox as ShadcnCheckbox } from '@/components/shadcn/ui/checkbox';
+
+import { Checkbox as ShadcnCheckbox } from '@timeslotter/ui/components/ui/checkbox';
 
 interface CheckboxProps
   // extends Omit<

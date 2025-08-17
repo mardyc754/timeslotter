@@ -1,11 +1,11 @@
 import { DotsHorizontalIcon } from '@radix-ui/react-icons';
 
-import { Button } from '@/components/shadcn/ui/button';
+import { Button } from '@timeslotter/ui/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger
-} from '@/components/shadcn/ui/dropdown-menu';
+} from '@timeslotter/ui/components/ui/dropdown-menu';
 
 interface TableRowDropdownProps {
   children: React.ReactNode;

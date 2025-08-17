@@ -1,2 +1,3 @@
 @import 'tailwindcss';
 @import '@timeslotter/tailwind-config';
+@import '@timeslotter/ui/styles.css';

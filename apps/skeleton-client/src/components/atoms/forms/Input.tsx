@@ -2,7 +2,7 @@ import { type InputHTMLAttributes } from 'react';
 
 import { cn } from '@/lib/shadcn';
 
-import { Input as ShadcnInput } from '@/components/shadcn/ui/input';
+import { Input as ShadcnInput } from '@timeslotter/ui/components/ui/input';
 
 type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   ref?: React.Ref<HTMLInputElement>;

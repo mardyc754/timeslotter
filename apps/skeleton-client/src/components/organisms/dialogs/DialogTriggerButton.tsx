@@ -3,7 +3,8 @@ import clsx from 'clsx';
 import React from 'react';
 
 import { Button, type ButtonProps } from '@/components/atoms/buttons/Button';
-// import { Button } from '@/components/shadcn/ui/button';
+
+// import { Button } from '@timeslotter/ui/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -11,7 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger as DialogTriggerBase
-} from '@/components/shadcn/ui/dialog';
+} from '@timeslotter/ui/components/ui/dialog';
 
 export interface DialogTriggerButtonProps extends ButtonProps {
   buttonLabel: React.ReactNode;

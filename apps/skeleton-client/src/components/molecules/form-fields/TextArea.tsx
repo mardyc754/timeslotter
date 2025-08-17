@@ -8,7 +8,8 @@ import { cn } from '@/lib/shadcn';
 
 import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
 import { Label } from '@/components/atoms/forms/Label';
-import { Textarea } from '@/components/shadcn/ui/textarea';
+
+import { Textarea } from '@timeslotter/ui/components/ui/textarea';
 
 type TextAreaProps = {
   label: string;

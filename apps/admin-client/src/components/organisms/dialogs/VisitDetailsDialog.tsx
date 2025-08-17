@@ -1,13 +1,14 @@
 'use client';
 
 import { VisitDataContext } from '@/providers/VisitDataProvider';
-import { DialogPortal, DialogTrigger } from '@radix-ui/react-dialog';
 import { useQuery } from '@tanstack/react-query';
 import {
   Dialog,
   DialogContent,
   DialogFooter,
-  DialogTitle
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger
 } from '@timeslotter/ui/components/ui/dialog';
 import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 import { useMemo } from 'react';

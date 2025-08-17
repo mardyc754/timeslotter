@@ -13,7 +13,8 @@ import { cancelReservation } from '@/api/reservation';
 import type { Reservation } from '@timeslotter/validation-schemas/api/reservation';
 
 import { Button } from '@/components/atoms/buttons/Button';
-import { DialogFooter } from '@/components/shadcn/ui/dialog';
+
+import { DialogFooter } from '@timeslotter/ui/components/ui/dialog';
 
 import {
   DialogTriggerButton,

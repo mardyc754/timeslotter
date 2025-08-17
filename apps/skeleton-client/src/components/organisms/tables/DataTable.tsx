@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { Button } from '@/components/atoms/buttons/Button';
+
 import {
   Table,
   TableBody,
@@ -10,7 +11,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/shadcn/ui/table';
+} from '@timeslotter/ui/components/ui/table';
 
 type RowType = { id: number } & Record<string, React.ReactNode>;
 

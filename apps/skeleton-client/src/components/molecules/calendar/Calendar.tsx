@@ -11,14 +11,14 @@ import type { Timeslot } from '@timeslotter/validation-schemas/forms/orderServic
 import { useHolidays } from '@/hooks/dates/useHolidays';
 
 import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
-import {
-  Calendar as ShadcnCalendar,
-  type CalendarProps as ShadcnCalendarProps
-} from '@/components/shadcn/ui/calendar';
 
 import type { ValidDate } from '@/types/forms';
 
 import { advanceDateByDays, nextDay } from '@timeslotter/date-utils';
+import {
+  Calendar as ShadcnCalendar,
+  type CalendarProps as ShadcnCalendarProps
+} from '@timeslotter/ui/components/ui/calendar';
 
 export type CalendarProps = {
   name: string;
@@ -55,7 +55,7 @@ export const Calendar = ({
         control={control}
         render={({ field }) => (
           <ShadcnCalendar
-            className="rounded-xl bg-secondary"
+            className="bg-secondary rounded-xl"
             ISOWeek
             startMonth={startMonth ?? nextDay(new Date())}
             endMonth={

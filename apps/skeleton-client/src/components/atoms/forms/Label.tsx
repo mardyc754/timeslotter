@@ -1,4 +1,4 @@
-import { Label as ShadcnLabel } from '@/components/shadcn/ui/label';
+import { Label as ShadcnLabel } from '@timeslotter/ui/components/ui/label';
 
 type LabelProps = {
   htmlFor: string;

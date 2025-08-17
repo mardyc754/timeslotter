@@ -6,9 +6,10 @@ import { useEmployeeServiceAndRatingDetails } from '@/hooks/employee/queries';
 
 import { Avatar } from '@/components/atoms/avatars/Avatar';
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
-import { Separator } from '@/components/shadcn/ui/separator';
 
 import { getUserFullName } from '@/utils/userUtils';
+
+import { Separator } from '@timeslotter/ui/components/ui/separator';
 
 import { EmployeeStarRating } from '../ratings/EmployeeStarRating';
 

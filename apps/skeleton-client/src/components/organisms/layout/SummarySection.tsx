@@ -1,8 +1,13 @@
 import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { SummaryTypography } from '@/components/atoms/typography/labeled-text/SummaryTypography';
-import { Card, CardContent, CardHeader } from '@/components/shadcn/ui/card';
 
 import type { SummaryData } from '@/types/forms';
+
+import {
+  Card,
+  CardContent,
+  CardHeader
+} from '@timeslotter/ui/components/ui/card';
 
 import { LabeledTypographyList } from './LabeledTypographyList';
 

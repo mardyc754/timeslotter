@@ -4,16 +4,17 @@ import type { Employee } from '@timeslotter/validation-schemas/api/employee';
 import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 
 import { EmployeeConfirmationIndicator } from '@/components/molecules/status-indicators/EmployeeConfirmationIndicator';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger
-} from '@/components/shadcn/ui/popover';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { getVisitEmployeesWithStatuses } from '@/utils/visitUtils';
 
 import type { ReservationStatus } from '@/types/enums';
+
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger
+} from '@timeslotter/ui/components/ui/popover';
 
 import { EmployeeDetailsDialog } from '../dialogs/EmployeeDetailsDialog';
 

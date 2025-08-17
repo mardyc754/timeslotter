@@ -1,6 +1,5 @@
 'use client';
 
-import { DialogPortal, DialogTrigger } from '@radix-ui/react-dialog';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
@@ -15,12 +14,15 @@ import { useAuth } from '@/hooks/auth/useAuth';
 
 import { Button } from '@/components/atoms/buttons/Button';
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
+
 import {
   Dialog,
   DialogContent,
   DialogFooter,
-  DialogTitle
-} from '@/components/shadcn/ui/dialog';
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger
+} from '@timeslotter/ui/components/ui/dialog';
 
 import { VisitPartDetailsList } from '../lists/VisitPartDetailsList';
 

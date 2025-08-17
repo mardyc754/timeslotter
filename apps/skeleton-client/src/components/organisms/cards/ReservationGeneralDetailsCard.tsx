@@ -3,18 +3,18 @@ import { cn } from '@/lib/shadcn';
 import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle
-} from '@/components/shadcn/ui/card';
 
 import { getReservationEndDate } from '@/utils/reservationUtils';
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { generateAddressAsString } from '@/utils/userUtils';
 
 import { displayDateWithHours } from '@timeslotter/date-utils';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle
+} from '@timeslotter/ui/components/ui/card';
 
 import { ReservationActions } from '../button-fields/ReservationActions';
 

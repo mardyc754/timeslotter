@@ -5,14 +5,15 @@ import type { ServiceForVisitPart } from '@timeslotter/validation-schemas/api/se
 import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
+
+import { convertToCamelCase } from '@/utils/stringUtils';
+
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle
-} from '@/components/shadcn/ui/card';
-
-import { convertToCamelCase } from '@/utils/stringUtils';
+} from '@timeslotter/ui/components/ui/card';
 
 type ServiceWithNumberOfUnits = {
   id: Service['id'];

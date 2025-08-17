@@ -3,7 +3,7 @@ import { cn } from '@/lib/shadcn';
 import {
   Button as ShadcnButton,
   type ButtonProps as ShadcnButtonProps
-} from '@/components/shadcn/ui/button';
+} from '@timeslotter/ui/components/ui/button';
 
 import { OptionalLink } from '../links/OptionalLink';
 

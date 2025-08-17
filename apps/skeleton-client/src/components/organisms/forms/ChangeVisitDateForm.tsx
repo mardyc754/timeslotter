@@ -19,7 +19,6 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeesBusyHours } from '@/hooks/orderServiceForm/useEmployeesBusyHours';
 
 import { Button } from '@/components/atoms/buttons/Button';
-import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 import { getVisitDuration } from '@/utils/visitUtils';
@@ -34,6 +33,7 @@ import {
   extractYearAndMonthFromDateToString,
   mergeDayDateAndHourDate
 } from '@timeslotter/date-utils';
+import { DialogFooter } from '@timeslotter/ui/components/ui/dialog';
 
 import { CalendarWithHours } from '../form-fields/CalendarWithHours';
 
