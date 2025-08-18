@@ -1,11 +1,8 @@
 import * as React from 'react';
 
-import {
-  frequencyToDescriptionMap,
-  reservationStatusMap
-} from '@/constants/mappings';
+import { reservationStatusMap } from '@/constants/mappings';
 
-import type { ReservationWithVisits } from '@/schemas/api/reservation';
+import type { ReservationWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
 
@@ -44,7 +41,7 @@ function createReservationRows(
     return {
       id: reservation.id,
       mainServiceName: getMainServiceForReservation(reservation)?.name,
-      frequencyName: frequencyToDescriptionMap.get(reservation.frequency),
+      frequencyName: reservation.frequency.name,
       firstVisitDate: displayDateWithHours(
         getVisitStartEndDates(reservation.visits[0]!).startDate
       ),

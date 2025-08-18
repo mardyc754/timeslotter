@@ -9,7 +9,7 @@ import {
   Status,
   type Visit,
   VisitPart
-} from '@prisma/client';
+} from '@timeslotter/skeleton-db';
 import { omit } from 'lodash';
 
 import {

@@ -1,7 +1,5 @@
-import type { Frequency } from './enums';
-
 export type RadioFieldOption = {
-  value: string;
+  id: number;
   name: string;
   details?: string;
 };
@@ -28,11 +26,6 @@ export type AddressData = {
 };
 
 export type ChangeDataMode = 'once' | 'permanently';
-
-export type FrequencyData = {
-  name: string;
-  value: Frequency;
-};
 
 export type NullableDate = Date | null;
 // export type ValidDate = NullableDate | [NullableDate, NullableDate];

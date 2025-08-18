@@ -1,10 +1,7 @@
-import {
-  faCircleUser,
-  faRightFromBracket
-} from '@fortawesome/free-solid-svg-icons';
+import { CircleUser, LogOut } from 'lucide-react';
 import Link from 'next/link';
 
-import type { AuthenticatedUser } from '@/schemas/api/auth';
+import type { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
 
 import { useLogout } from '@/hooks/auth/useLogout';
 import { useSubdomainBase } from '@/hooks/routes/useSubdomain';
@@ -25,7 +22,7 @@ export const UserOptionsButton = ({ userData }: UserOptionsButtonProps) => {
 
   let profileHref = `${basePath}/`;
 
-  switch (userData.role) {
+  switch (userData.role as UserRole) {
     case UserRole.CLIENT:
       profileHref = `${basePath}/client/profile`;
       break;
@@ -42,11 +39,11 @@ export const UserOptionsButton = ({ userData }: UserOptionsButtonProps) => {
       dropdownItemsData={[
         {
           label: <Link href={profileHref}>Your profile</Link>,
-          icon: faCircleUser
+          icon: CircleUser
         },
         {
           label: <span onClick={logout}>Log out</span>,
-          icon: faRightFromBracket
+          icon: LogOut
         }
       ]}
     />

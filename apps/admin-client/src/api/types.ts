@@ -1,7 +1,5 @@
 import type { RequireAtLeastOne } from 'type-fest';
 
-import { Frequency } from '@/types/enums';
-
 export type AllServicesQueryOptions = RequireAtLeastOne<{
   primaryOnly: boolean;
   includeEmployee: boolean;
@@ -21,20 +19,4 @@ export type ReservationQueryOptions = RequireAtLeastOne<{
 
 export type VisitQueryOptions = RequireAtLeastOne<{
   includeEmployee: boolean;
-}>;
-
-export type ServiceBusyHoursQueryOptions = Partial<{
-  period: string;
-  serviceIds: number[];
-  frequency: Omit<Frequency, 'ONCE'>;
-  excludeFrom?: string;
-  excludeTo?: string;
-}>;
-
-export type EmployeeBusyHoursQueryOptions = Partial<{
-  period: string;
-  visitIds: number[];
-  frequency: Omit<Frequency, 'ONCE'>;
-  excludeFrom?: string;
-  excludeTo?: string;
 }>;

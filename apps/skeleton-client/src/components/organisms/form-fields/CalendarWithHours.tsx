@@ -1,9 +1,8 @@
 import clsx from 'clsx';
 import { useWatch } from 'react-hook-form';
 
-import type { TimeInterval } from '@/schemas/api/services';
-
-import { useCompany } from '@/hooks/company/useCompany';
+import type { BookingRules } from '@timeslotter/validation-schemas/api/company';
+import type { TimeInterval } from '@timeslotter/validation-schemas/api/services';
 
 import { MediumTypography } from '@/components/atoms/typography/regular-text/MediumTypography';
 import {
@@ -28,7 +27,15 @@ type CalendarWithLabelProps = {
   onChangeDate?: (value: ValidDate) => void;
   dateErrorLabel?: string;
   hourErrorLabel?: string;
-} & Omit<CalendarProps, 'name'>;
+  bookingRules: Pick<
+    BookingRules,
+    | 'freeWeekdays'
+    | 'workingFrom'
+    | 'workingTo'
+    | 'availableSlotOffset'
+    | 'maximumBookingDaysAhead'
+  >;
+} & Omit<CalendarProps, 'name' | 'freeWeekdays'>;
 
 export const CalendarWithHours = ({
   label,
@@ -42,10 +49,10 @@ export const CalendarWithHours = ({
   busyHours = [],
   currentDuration = 0,
   disableHourSelection = false,
+  bookingRules,
   ...props
 }: CalendarWithLabelProps) => {
   const currentDate = useWatch({ name: calendarInputName }) as ValidDate;
-  const { data: companyData } = useCompany();
 
   return (
     <div className="flex flex-col">
@@ -63,8 +70,10 @@ export const CalendarWithHours = ({
           onChange={onChangeDate}
           errorLabel={dateErrorLabel}
           defaultValue={currentDate}
+          freeWeekdays={bookingRules?.freeWeekdays ?? []}
+          maximumBookingDaysAhead={bookingRules?.maximumBookingDaysAhead}
         />
-        {companyData?.bookingRules && (
+        {bookingRules && (
           <HourSelection
             className="w-full"
             selectedDuration={currentDuration}
@@ -72,9 +81,9 @@ export const CalendarWithHours = ({
             hourAvailabilityData={getHourAvailabilityData(
               currentDate,
               busyHours,
-              companyData.bookingRules.workingFrom,
-              companyData.bookingRules.workingTo,
-              companyData.bookingRules.availableSlotOffset
+              bookingRules.workingFrom,
+              bookingRules.workingTo,
+              bookingRules.availableSlotOffset
             )}
             name={hourInputName}
             disableSelection={!currentDate}

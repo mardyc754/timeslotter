@@ -3,14 +3,14 @@ import { Circle, CircleCheck, CircleX } from 'lucide-react';
 
 import { cn } from '@/lib/shadcn';
 
+import { ReservationStatus } from '@/types/enums';
+
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger
-} from '@/components/shadcn/ui/tooltip';
-
-import { ReservationStatus } from '@/types/enums';
+} from '@timeslotter/ui/components/ui/tooltip';
 
 type EmployeeConfirmationIndicatorProps = {
   status: ReservationStatus;

@@ -1,23 +1,32 @@
 import {
+  advanceDateBy,
+  advanceDateByDays,
+  advanceDateByOneYear,
+  getTime,
+  isAtLeastHoursBetween,
+  isTheSameDay,
+  numberOfBetween
+} from '@timeslotter/date-utils';
+import {
+  Frequency,
   FrequencyValue,
   PaymentStatus,
   Status,
-  type Visit
-} from '@prisma/client';
+  type Visit,
+  VisitPart
+} from '@timeslotter/skeleton-db';
+import { BookingRules } from '@timeslotter/validation-schemas/api/company';
 import {
-  advanceDateByDays,
-  advanceDateByOneYear,
-  isTheSameDay
-} from '@timeslotter/date-utils';
-
-import {
-  ReservationCreationData,
+  BackendReservationCreationData,
   ReservationService
-} from '@/schemas/reservation';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import { calculateVisitCostAndDuration } from './costCalculation';
 import { getHolidayBusyHours } from './holidays';
-import { getFrequencyHelpers, timeslotsIntersection } from './timeslotUtils';
+import {
+  getFreeWeekdaysInTimeframe,
+  timeslotsIntersection
+} from './timeslotUtils';
 import { flattenNestedVisits } from './visits';
 
 /**
@@ -27,16 +36,14 @@ import { flattenNestedVisits } from './visits';
  */
 export function prepareVisits(
   visitData: Pick<
-    ReservationCreationData,
-    'visitParts' | 'frequency' // | 'detergentsCost'
+    BackendReservationCreationData,
+    'visitParts' | 'serviceExtraRequirements'
   >,
-  services: ReservationService[]
+  frequency: Frequency,
+  services: ReservationService[],
+  bookingRules: BookingRules
 ) {
-  const {
-    visitParts,
-    frequency
-    // detergentsCost
-  } = visitData;
+  const { visitParts, serviceExtraRequirements } = visitData;
 
   const visitPartTimeslots = visitParts.map(
     ({ startDate, endDate, ...other }) => ({
@@ -48,10 +55,9 @@ export function prepareVisits(
 
   const lastEndDate = visitPartTimeslots.at(-1)!.endDate;
 
-  const endDate =
-    frequency !== FrequencyValue.ONCE
-      ? new Date(advanceDateByOneYear(lastEndDate))
-      : lastEndDate;
+  const endDate = frequency.reoccurrenceType
+    ? new Date(advanceDateByOneYear(lastEndDate))
+    : lastEndDate;
 
   const startDate = visitParts[0]?.startDate;
   const lastVisitPartEndDate = visitParts.at(-1)?.endDate;
@@ -59,9 +65,6 @@ export function prepareVisits(
   if (!startDate || !lastVisitPartEndDate) {
     throw new Error('Missing startDate or endDate');
   }
-
-  const { step, advanceDateCallback, numberOfUnitsBetweenStartEndCallback } =
-    getFrequencyHelpers(frequency);
 
   const firstVisitPartStartDate = visitParts[0]?.startDate;
 
@@ -74,26 +77,54 @@ export function prepareVisits(
       ])
     : [];
 
-  const numberOfVisits = numberOfUnitsBetweenStartEndCallback
-    ? numberOfUnitsBetweenStartEndCallback(endDate, firstVisitPartStartDate) + 1
-    : 1;
+  const freeWeekdaysBusyHours = firstVisitPartStartDate
+    ? getFreeWeekdaysInTimeframe(
+        {
+          startDate: new Date(firstVisitPartStartDate),
+          endDate: new Date(endDate)
+        },
+        bookingRules
+      )
+    : [];
+
+  const freeDaysBusyHours = [...holidayBusyHours, ...freeWeekdaysBusyHours];
+  freeDaysBusyHours.sort((a, b) => getTime(a.startDate) - getTime(b.startDate));
+
+  const numberOfVisits =
+    frequency.reoccurrenceType !== null
+      ? numberOfBetween(
+          endDate,
+          firstVisitPartStartDate,
+          frequency.reoccurrenceType
+        ) + 1
+      : 1;
 
   const unitSteps = [
-    ...Array<unknown>(Math.ceil(numberOfVisits / (step || 1)))
-  ].map((_, i) => i * step);
+    ...Array<unknown>(Math.ceil(numberOfVisits / (frequency.reoccurrence || 1)))
+  ].map((_, i) => i * frequency.reoccurrence);
 
   return unitSteps.map((unit) => {
     const createdVisitParts = visitParts.map((visitPart) => {
-      let visitPartStartDate = advanceDateCallback
-        ? new Date(advanceDateCallback(visitPart.startDate, unit))
-        : new Date(visitPart.startDate);
-      let visitPartEndDate = advanceDateCallback
-        ? new Date(advanceDateCallback(visitPart.endDate, unit))
-        : new Date(visitPart.endDate);
+      let visitPartStartDate =
+        frequency.reoccurrenceType !== null
+          ? new Date(
+              advanceDateBy(
+                visitPart.startDate,
+                unit,
+                frequency.reoccurrenceType
+              )
+            )
+          : new Date(visitPart.startDate);
+      let visitPartEndDate =
+        frequency.reoccurrenceType !== null
+          ? new Date(
+              advanceDateBy(visitPart.endDate, unit, frequency.reoccurrenceType)
+            )
+          : new Date(visitPart.endDate);
 
       // if the visit part is on a holiday, move it to the closest non-holiday day
       while (
-        holidayBusyHours.some(({ startDate }) =>
+        freeDaysBusyHours.some(({ startDate }) =>
           isTheSameDay(startDate, visitPartStartDate)
         )
       ) {
@@ -113,13 +144,22 @@ export function prepareVisits(
       status: PaymentStatus.NOT_PAID,
       amount: calculateVisitCostAndDuration(
         visitParts,
-        // detergentsCost,
-        services
-      ).totalCost
+        services,
+        serviceExtraRequirements
+      ).totalCost,
+      servicePayments: services
+        .filter((service) => !!service.defaultPriceId)
+        .map((service) => service.defaultPriceId),
+      serviceExtraRequirementPayments: serviceExtraRequirements
+        .filter(
+          (serviceExtraRequirement) => !!serviceExtraRequirement.defaultPriceId
+        )
+        .map(
+          (serviceExtraRequirement) => serviceExtraRequirement.defaultPriceId
+        )
     };
 
     return {
-      // detergentsCost,
       visitParts: createdVisitParts,
       payment
     };
@@ -187,3 +227,17 @@ export function formatSixDigitNumber(num: number) {
 
   return intNum.toString().padStart(6, '0');
 }
+
+export const calculateVisitPartCancellationCost = (
+  visitPart: VisitPart,
+  bookingRules: BookingRules
+) => {
+  return isAtLeastHoursBetween(
+    new Date(),
+    visitPart.startDate,
+    bookingRules.hoursWithoutFreeCancellation
+  )
+    ? 0
+    : visitPart.cost.toNumber() /
+        (bookingRules.percentageToPayOnCancellation * 0.01);
+};

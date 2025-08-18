@@ -1,24 +1,22 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import type {
+  RegistrationErrorData,
+  RegistrationSuccessData
+} from '@timeslotter/validation-schemas/api/auth';
+import {
+  type RegistrationData,
+  registrationDataResolver
+} from '@timeslotter/validation-schemas/forms/auth';
 import { omit } from 'lodash';
 import { useRouter } from 'next/navigation';
-import type { FormEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
 import { user } from '@/constants/queryKeys';
 
-import { RegistrationWithoutConfirmPassword, register } from '@/api/auth';
+import { register } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
-
-import type {
-  RegistrationErrorData,
-  RegistrationSuccessData
-} from '@/schemas/api/auth';
-import {
-  type RegistrationData,
-  registrationDataResolver
-} from '@/schemas/forms/auth';
 
 interface useRegisterProps {
   redirectOnSuccessTo?: string;
@@ -37,9 +35,9 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
   const mutation = useMutation<
     RegistrationSuccessData,
     ResponseError<RegistrationErrorData>,
-    RegistrationWithoutConfirmPassword
+    RegistrationData
   >({
-    mutationFn: (data: RegistrationWithoutConfirmPassword) =>
+    mutationFn: (data: RegistrationData) =>
       clientRequestHandler().handle(register(data)),
     onSuccess: () =>
       toast.promise(
@@ -73,7 +71,7 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
       return;
     }
 
-    mutation.mutate(omit(values, ['confirmPassword']));
+    mutation.mutate(values);
   });
 
   return { onSubmit, methods };

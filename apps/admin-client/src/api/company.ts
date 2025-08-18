@@ -1,13 +1,16 @@
 import {
-  Company,
-  FullCompany,
+  type Company,
+  type FullCompany,
   companySchema,
   emptyCompanySchema,
   fullCompanySchema
-} from '@/schemas/api/company';
-import { basicError } from '@/schemas/common';
-import { ChangeBookingRules } from '@/schemas/forms/bookingRules';
-import { CompanyChangeData, CreateCompanyData } from '@/schemas/forms/company';
+} from '@timeslotter/validation-schemas/api/company';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import { type ChangeBookingRules } from '@timeslotter/validation-schemas/forms/bookingRules';
+import {
+  type CompanyChangeData,
+  type CreateCompanyData
+} from '@timeslotter/validation-schemas/forms/company';
 
 import { RequestMethod } from './core/constants';
 

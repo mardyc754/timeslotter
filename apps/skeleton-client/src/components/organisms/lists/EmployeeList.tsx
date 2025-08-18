@@ -1,4 +1,4 @@
-import type { Employee } from '@/schemas/api/employee';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
 
 import { EmployeeDataField } from '@/components/organisms/button-fields/EmployeeDataField';
 

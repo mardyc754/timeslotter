@@ -1,13 +1,13 @@
-import Link from 'next/link';
-
-import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
   navigationMenuTriggerStyle
-} from '@/components/ui/navigation-menu';
+} from '@timeslotter/ui/components/ui/navigation-menu';
+import Link from 'next/link';
+
+import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 
 export function HeaderWithNavbar() {
   return (

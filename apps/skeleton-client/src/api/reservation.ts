@@ -7,9 +7,9 @@ import {
   createdReservationSchema,
   reservationSchema,
   reservationWithExtendedVisitsSchema
-} from '@/schemas/api/reservation';
-import { basicError } from '@/schemas/common';
-import type { ReservationCreationData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/api/reservation';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import type { ReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { RequestMethod } from './core/constants';
 

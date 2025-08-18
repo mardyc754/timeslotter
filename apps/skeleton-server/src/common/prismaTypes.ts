@@ -1,4 +1,4 @@
-import { Prisma, Reservation, Visit } from '@prisma/client';
+import { Prisma, Reservation, Visit } from '@timeslotter/skeleton-db';
 
 export type VisitWithDetailedVisitParts = Visit &
   Prisma.VisitGetPayload<{
@@ -90,6 +90,7 @@ export type ReservationWithDetailedVisitParts = Reservation &
           phone: true;
         };
       };
+      frequency: true;
     };
   }>;
 
@@ -253,3 +254,10 @@ export type ClientWithCompany = Prisma.ClientGetPayload<{
     };
   };
 }>;
+
+export type ReservationWithFrequency = Reservation &
+  Prisma.ReservationGetPayload<{
+    include: {
+      frequency: true;
+    };
+  }>;

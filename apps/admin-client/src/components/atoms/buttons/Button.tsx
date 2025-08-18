@@ -1,7 +1,7 @@
 import {
   Button as ShadcnButton,
-  ButtonProps as ShadcnButtonProps
-} from '@/components/ui/button';
+  type ButtonProps as ShadcnButtonProps
+} from '@timeslotter/ui/components/ui/button';
 
 import { OptionalLink } from '../links/OptionalLink';
 

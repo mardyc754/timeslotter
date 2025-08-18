@@ -1,6 +1,7 @@
 'use client';
 
 import { dateWithHour } from '@timeslotter/date-utils';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 import clsx from 'clsx';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -10,11 +11,9 @@ import {
   type EventProps,
   Views
 } from 'react-big-calendar';
-import { ValueOf } from 'type-fest';
+import type { ValueOf } from 'type-fest';
 
 import { localizer } from '@/lib/dayjs';
-
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { Button } from '@/components/atoms/buttons/Button';
 
@@ -192,7 +191,7 @@ export const Scheduler = ({
         {actionsSlot}
         <Button onClick={onClickDownloadIcs}>Export to .ics</Button>
       </div>
-      <div className={clsx('h-[80vh]', className)}>
+      <div className={clsx('h-screen', className)}>
         <Calendar
           {...props}
           events={events}
@@ -200,12 +199,12 @@ export const Scheduler = ({
           // eventPropGetter={(event) => ({
           //   className: colorClassesMap.get(event.resource.groupId)
           // })}
-          eventPropGetter={() => ({ className: 'bg-cyan-500' })}
+          eventPropGetter={() => ({ className: 'bg-primary' })}
           // dayPropGetter={() => ({ className: 'overflow-visible' })}
           localizer={localizer}
           startAccessor="start"
           endAccessor="end"
-          className="bg-secondary"
+          className="bg-card"
           // culture='pl'
           min={dateWithHour(undefined, 6)}
           max={dateWithHour(undefined, 22)}

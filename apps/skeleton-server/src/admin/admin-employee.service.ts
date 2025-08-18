@@ -1,6 +1,15 @@
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
+import {
+  type Employee,
+  PrismaClient,
+  Status,
+  VisitPart
+} from '@timeslotter/skeleton-db';
+import {
+  BackendCreateEmployeeData,
+  BackendEmployeeChangeData
+} from '@timeslotter/validation-schemas/forms/employee';
 import * as bcrypt from 'bcryptjs';
 import { omit, without } from 'lodash';
 
@@ -9,21 +18,9 @@ import {
   includeServiceVisitPartsAndReservation,
   includeVisitParts,
   selectEmployee,
-  serviceWithUnit,
-  visitPartTimeframe
+  serviceWithUnit
 } from '@/common/prismaQuery';
 
-import {
-  EmployeeChangeData,
-  EmployeeCreationData,
-  EmployeeWorkingHoursOptions
-} from '@/schemas/employee';
-
-import { getCyclicDateRanges } from '@/utils/timeslotUtils';
-import {
-  getEmployeesBusyHoursData,
-  sumOfTimeslots
-} from '@/utils/timeslotUtils';
 import { flattenNestedReservationServices } from '@/utils/visits';
 
 type EmployeeReservationQueryOptions = {
@@ -34,10 +31,15 @@ type EmployeeReservationQueryOptions = {
 export class AdminEmployeeService {
   constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
 
-  public async getEmployeeById(id: Employee['id']) {
+  public async getEmployeeById(
+    id: Employee['id'],
+    includeRating = false,
+    includeVisits = false
+  ) {
     const employee = await this.prisma.employee.findUnique({
       where: { id },
-      ...selectEmployee
+      ...selectEmployee,
+      ...(includeVisits ? includeServiceVisitPartsAndReservation : {})
     });
 
     if (!employee) {
@@ -46,7 +48,31 @@ export class AdminEmployeeService {
       });
     }
 
-    return employee;
+    if (!includeRating) {
+      return {
+        employee,
+        employeeRating: null
+      };
+    }
+
+    const employeeRating = await this.prisma.employeeRating.aggregate({
+      where: { employeeId: id },
+      _avg: { rating: true },
+      _count: { rating: true }
+    });
+
+    return {
+      employee,
+      employeeRating: employeeRating
+        ? {
+            avg: employeeRating._avg.rating ?? 0,
+            count: employeeRating._count.rating ?? 0
+          }
+        : {
+            avg: 0,
+            count: 0
+          }
+    };
   }
 
   public async getEmployeeByEmail(email: Employee['email']) {
@@ -64,6 +90,36 @@ export class AdminEmployeeService {
   }
 
   public async getAllEmployees() {
+    const employees = await this.prisma.employee.findMany({
+      ...selectEmployee,
+      orderBy: { id: 'asc' }
+    });
+
+    const employeesRatings = await this.prisma.employeeRating.groupBy({
+      by: ['employeeId'],
+      _avg: { rating: true },
+      _count: { rating: true },
+      where: {
+        employeeId: { in: employees.map((employee) => employee.id) }
+      }
+    });
+
+    return employees.map((employee) => {
+      const employeeRating = employeesRatings.find(
+        (rating) => rating.employeeId === employee.id
+      );
+
+      return {
+        ...omit(employee, 'password'),
+        employeeRating: {
+          avg: employeeRating?._avg.rating ?? 0,
+          count: employeeRating?._count.rating ?? 0
+        }
+      };
+    });
+  }
+
+  public async getAllEmployeesWithVisitParts() {
     const employees = await this.prisma.employee.findMany({
       ...includeServiceVisitPartsAndReservation,
       orderBy: { id: 'asc' }
@@ -116,15 +172,22 @@ export class AdminEmployeeService {
             visitParts: { some: { employeeId: id } }
           },
           include: {
+            visitExtraRequirements: true,
             visitParts: { where: { employeeId: id } },
-            payment: true
+            payment: {
+              include: {
+                serviceExtraRequirementPayments: true,
+                servicePayments: true
+              }
+            }
           }
         },
         services: {
           include: {
             service: serviceWithUnit
           }
-        }
+        },
+        frequency: true
       }
     });
 
@@ -153,7 +216,7 @@ export class AdminEmployeeService {
 
   public async changeEmployeeData(
     employeeId: Employee['id'],
-    data: Partial<EmployeeChangeData>
+    data: Partial<BackendEmployeeChangeData>
   ) {
     return await this.prisma.$transaction(async (tx) => {
       const employee = await tx.employee.findUnique({
@@ -193,50 +256,8 @@ export class AdminEmployeeService {
     });
   }
 
-  public async getEmployeesBusyHoursForVisit(
-    options?: EmployeeWorkingHoursOptions
-  ) {
-    const periodParams = options?.period?.split('-');
-    // not sure if there should be added 1 to the month
-    // in order not to count it from 0
-    const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
-    const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
-
-    const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
-
-    const employees = await this.prisma.employee.findMany({
-      where: {
-        visitParts: {
-          some: { visitId: { in: options?.visitIds } }
-        }
-      },
-      select: {
-        ...employeeData,
-        services: {
-          include: {
-            visitParts: {
-              ...visitPartTimeframe(
-                cyclicRanges,
-                options?.excludeFrom,
-                options?.excludeTo
-              )
-            }
-          }
-        }
-      }
-    });
-
-    const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
-
-    return {
-      employees: employeesWithWorkingHours,
-      busyHours: sumOfTimeslots(flattenedEmployeeVisitParts)
-    };
-  }
-
   public async createEmployee(
-    data: Omit<EmployeeCreationData, 'confirmPassword'>
+    data: Omit<BackendCreateEmployeeData, 'confirmPassword'>
   ) {
     const { password, ...restData } = data;
 

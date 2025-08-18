@@ -34,48 +34,23 @@ export const getSingleServiceData = (id: Service['id']) => {
       ...serviceUnit,
       primaryServices: serviceWithUnit,
       secondaryServices: serviceWithUnit,
-      frequencies: { select: { name: true, value: true } }
+      frequencies: true
     }
   });
 };
 
-export const includeVisitParts = Prisma.validator<
-  SkeletonPrisma.VisitPartAggregateArgs & SkeletonPrisma.VisitPartDefaultArgs
->()({
-  include: {
-    service: serviceWithUnit,
-    visit: {
-      include: {
-        reservation: {
-          include: {
-            address: true
-          }
-        }
-      }
-    }
-  },
-  orderBy: {
-    startDate: 'asc'
-  }
+export const companyInclude = Prisma.validator<Prisma.CompanyInclude>()({
+  emailServerConfig: true,
+  smsGatewayConfig: true,
+  bookingRules: true,
+  stripeGatewayConfig: true,
+  companyAddress: true
 });
-
-export const includeServiceVisitPartsAndReservation =
-  SkeletonPrisma.validator<SkeletonPrisma.EmployeeDefaultArgs>()({
-    include: {
-      services: serviceWithUnit,
-      visitParts: includeVisitParts
-    }
-  });
 
 export const includeFullCompanyDetails =
   Prisma.validator<Prisma.CompanyDefaultArgs>()({
     omit: {
       databaseConfigId: true
     },
-    include: {
-      emailServerConfig: true,
-      smsGatewayConfig: true,
-      bookingRules: true,
-      stripeGatewayConfig: true
-    }
+    include: companyInclude
   });

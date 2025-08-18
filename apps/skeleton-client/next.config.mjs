@@ -7,7 +7,8 @@ const config = {
   async rewrites() {
     return [
       {
-        source: '/api/:path*', // get everything after /api/
+        // source: '/api/:path*',
+        source: '/s/:subdomain/api/:path*', // get everything after /s/:subdomain/api/ - a little hack that makes it possible for middleware to detect auth token cookie per tenant
         // destination: `${process.env.PUBLIC_BACKEND_BASE_URL}/:path*` // send it to your API
         destination: `${process.env.SSR_SKELETON_BACKEND_BASE_URL}/:path*` // send it to your API
       }

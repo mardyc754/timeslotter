@@ -1,8 +1,5 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-
-import { Button } from '@/components/atoms/buttons/Button';
 import {
   Table,
   TableBody,
@@ -10,7 +7,10 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/ui/table';
+} from '@timeslotter/ui/components/ui/table';
+import React, { useEffect, useState } from 'react';
+
+import { Button } from '@/components/atoms/buttons/Button';
 
 type RowType = { id: number } & Record<string, React.ReactNode>;
 
@@ -52,7 +52,7 @@ export const DataTable = ({
         {leftButtonSlot}
       </div>
       <div className="rounded-md border">
-        <Table className="bg-secondary">
+        <Table className="bg-card">
           <TableHeader>
             <TableRow>
               {columns.map((columnName, i) => {

@@ -1,4 +1,4 @@
-import { ISOString, basicError } from '@/schemas/common';
+import { ISOString, basicError } from '@timeslotter/validation-schemas/common';
 
 import { RequestMethod } from './core/constants';
 

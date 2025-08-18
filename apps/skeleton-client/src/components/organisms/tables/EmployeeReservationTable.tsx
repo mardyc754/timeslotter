@@ -2,15 +2,12 @@
 
 import * as React from 'react';
 
-import {
-  employeeReservationStatusMap,
-  frequencyToDescriptionMap
-} from '@/constants/mappings';
+import { employeeReservationStatusMap } from '@/constants/mappings';
 
-import type { Employee } from '@/schemas/api/employee';
-import type { EmployeeReservation } from '@/schemas/api/reservation';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
+import type { EmployeeReservation } from '@timeslotter/validation-schemas/api/reservation';
 
-import { useEmployeeVisits } from '@/hooks/employee/useEmployeeVisits';
+import { useEmployeeVisits } from '@/hooks/employee/queries';
 
 import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
@@ -44,7 +41,7 @@ function createReservationRows(data: EmployeeReservation[]) {
     return {
       id: reservation.id,
       mainServiceName: getMainServiceForReservation(reservation)?.name,
-      frequencyName: frequencyToDescriptionMap.get(reservation.frequency),
+      frequencyName: reservation.frequency.name,
       firstVisitDate: displayDateWithHours(
         getVisitStartEndDates(reservation.visits[0]!).startDate
       ),

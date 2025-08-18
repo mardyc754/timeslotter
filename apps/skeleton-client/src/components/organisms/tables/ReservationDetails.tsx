@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 
 import { cn } from '@/lib/shadcn';
 
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { Checkbox } from '@/components/atoms/forms/Checkbox';
 import { Heading3 } from '@/components/atoms/typography/headings/Heading3';
@@ -88,13 +88,10 @@ export const ReservationDetails = ({
 
   return (
     <>
-      <div
-        className={cn(
-          'md:column-re md: flex flex-col-reverse py-16 md:flex-row md:space-x-4 md:space-y-0'
-        )}
-      >
+      {/* <div className={cn('flex flex-col-reverse gap-4 py-16 md:flex-row')}> */}
+      <div className={cn('grid gap-4 py-16 md:grid-cols-2')}>
         <ReservationGeneralDetailsCard
-          className="grow"
+          // className="grow"
           data={data}
           manageable={manageable}
         />

@@ -9,8 +9,7 @@ import {
   QueryClientProvider,
   isServer
 } from '@tanstack/react-query';
-
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { SidebarProvider } from '@timeslotter/ui/components/ui/sidebar';
 
 function makeQueryClient() {
   return new QueryClient({

@@ -52,12 +52,13 @@ export type Visit = {
   visitParts: VisitPart[];
 };
 
-export type FrequencyValue =
-  | "ONCE"
-  | "ONCE_A_WEEK"
-  | "EVERY_TWO_WEEKS"
-  | "ONCE_A_MONTH";
-
+export type Frequency = {
+  id: number;
+  name: string;
+  reoccurrence: number;
+  reoccurrenceType: "DAY" | "WEEK" | "MONTH" | null;
+  discountPercentage: number;
+};
 export type Company = {
   id: number;
   name: string;

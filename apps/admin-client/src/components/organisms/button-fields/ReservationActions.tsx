@@ -1,4 +1,4 @@
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { CancelReservationButton } from '../dialogs/CancelReservationButton';
 import { ListWrapper } from '../wrappers/ListWrapper';

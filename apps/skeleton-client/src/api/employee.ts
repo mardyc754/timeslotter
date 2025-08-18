@@ -1,14 +1,21 @@
-import type { RequireAtLeastOne, Stringified } from 'type-fest';
+import type { Merge, RequireAtLeastOne, SetOptional } from 'type-fest';
 import type { ZodType } from 'zod';
 
+import {
+  type Employee,
+  type EmployeeWithServicesAndRating,
+  type RateEmployeeData,
+  employeeRatingSchema,
+  employeeWithServicesAndRatingSchema
+} from '@timeslotter/validation-schemas/api/employee';
 import {
   type EmployeeReservation,
   type VisitPartWithServiceAndReservation,
   employeeReservationsSchema,
   visitPartWithServiceAndReservation
-} from '@/schemas/api/reservation';
-import { basicError } from '@/schemas/common';
-import { busyHoursData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/api/reservation';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import type { ReservationStatus } from '@/types/enums';
 
@@ -22,6 +29,16 @@ type EmployeeReservationQueryOptions = {
 export type AllEmployeesQueryOptions = RequireAtLeastOne<{
   includeVisits: boolean;
 }>;
+
+export const getEmployeeData = (employeeId: number) => {
+  return {
+    path: `/employees/${employeeId}?includeServices=true&includeRating=true`,
+    method: RequestMethod.GET,
+    successSchema:
+      employeeWithServicesAndRatingSchema as unknown as ZodType<EmployeeWithServicesAndRating>,
+    errorSchema: basicError
+  };
+};
 
 export const getEmployeeVisits = (employeeId: number) => {
   return {
@@ -53,13 +70,15 @@ export const getEmployeeReservations = (
 export const getEmployeesBusyHours = (
   params?: EmployeeBusyHoursQueryOptions
 ) => {
-  let parsedParams: Stringified<EmployeeBusyHoursQueryOptions> | undefined =
-    undefined;
+  let parsedParams:
+    | Merge<EmployeeBusyHoursQueryOptions, { visitIds?: string }>
+    | undefined = undefined;
 
   if (params) {
     parsedParams = {
       ...params,
-      frequency: params.frequency as string | undefined,
+      reoccurrence: params.reoccurrence,
+      reoccurrenceType: params.reoccurrenceType,
       visitIds: params.visitIds?.join(',')
     };
   }
@@ -70,5 +89,22 @@ export const getEmployeesBusyHours = (
     successSchema: busyHoursData,
     errorSchema: basicError,
     params: parsedParams
+  };
+};
+
+export const rateEmployee = (
+  employeeId: Employee['id'],
+  data: SetOptional<RateEmployeeData, 'clientId'>
+) => {
+  if (!data.clientId) {
+    throw new Error('Client ID is required to rate an employee');
+  }
+
+  return {
+    path: `/employees/${employeeId}/rate`,
+    method: RequestMethod.POST,
+    successSchema: employeeRatingSchema,
+    errorSchema: basicError,
+    data
   };
 };

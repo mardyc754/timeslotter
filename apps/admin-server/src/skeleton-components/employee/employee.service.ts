@@ -1,10 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { type Employee, Status, VisitPart } from '@timeslotter/skeleton-db';
-
 import {
-  EmployeeChangeData,
-  type EmployeeCreationData
-} from '@/schemas/employee';
+  type BackendCreateEmployeeData,
+  BackendEmployeeChangeData
+} from '@timeslotter/validation-schemas/forms/employee';
 
 import { ApiService } from '../api/api.service';
 
@@ -18,11 +17,17 @@ export class EmployeeService {
 
   public async getEmployeeById(
     id: Employee['id'],
+    query?: Record<string, string>,
     headers?: Record<string, string>
   ) {
     const { data } = await this.apiService.get(
       `employees/${id}`,
-      undefined,
+      {
+        includeRating: false,
+        includeServices: true,
+        includeVisits: true,
+        ...query
+      },
       headers
     );
 
@@ -33,7 +38,15 @@ export class EmployeeService {
     params?: Record<string, string>,
     headers?: Record<string, string>
   ) {
-    const { data } = await this.apiService.get(`employees`, params, headers);
+    const { data } = await this.apiService.get(
+      `employees`,
+      {
+        includeRating: true,
+        includeVisits: false,
+        ...params
+      },
+      headers
+    );
 
     return data;
   }
@@ -68,24 +81,9 @@ export class EmployeeService {
     return data;
   }
 
-  public async getEmployeeWithServices(
-    employeeId: Employee['id'],
-    headers?: Record<string, string>
-  ) {
-    const { data } = await this.apiService.get(
-      `employees/${employeeId}`,
-      {
-        includeServices: true
-      },
-      headers
-    );
-
-    return data;
-  }
-
   // admin only
   public async createEmployee(
-    data: Omit<EmployeeCreationData, 'confirmPassword'>,
+    data: Omit<BackendCreateEmployeeData, 'confirmPassword'>,
     headers?: Record<string, string>
   ) {
     const { data: createdEmployeeData } = await this.apiService.post(
@@ -98,7 +96,7 @@ export class EmployeeService {
 
   public async changeEmployeeData(
     employeeId: Employee['id'],
-    data: Partial<EmployeeChangeData>,
+    data: Partial<BackendEmployeeChangeData>,
     headers?: Record<string, string>
   ) {
     const { data: changedEmployeeData } = await this.apiService.put(

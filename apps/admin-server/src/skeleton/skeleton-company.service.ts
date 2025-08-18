@@ -7,7 +7,10 @@ import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
 
 import { PrismaService } from '@/common/prisma.service';
 
-import { includeFullCompanyDetails } from '@/queries/serviceQuery';
+import {
+  companyInclude,
+  includeFullCompanyDetails
+} from '@/queries/serviceQuery';
 
 @Injectable()
 export class SkeletonCompanyService {
@@ -17,11 +20,11 @@ export class SkeletonCompanyService {
     if (includeManagers) {
       return await this.prisma.company.findUnique({
         where: { id },
+        omit: {
+          databaseConfigId: true
+        },
         include: {
-          emailServerConfig: true,
-          smsGatewayConfig: true,
-          bookingRules: true,
-          stripeGatewayConfig: true,
+          ...companyInclude,
           managers: {
             select: {
               id: true,
@@ -38,7 +41,28 @@ export class SkeletonCompanyService {
     });
   }
 
-  public async getCompanyByUserId(userId: Manager['id']) {
+  public async getCompanyByUserId(
+    userId: Manager['id'],
+    includeManagers = false
+  ) {
+    if (includeManagers) {
+      return await this.prisma.company.findFirst({
+        where: { managers: { some: { id: userId } } },
+        omit: {
+          databaseConfigId: true
+        },
+        include: {
+          ...companyInclude,
+          managers: {
+            select: {
+              id: true,
+              email: true
+            }
+          }
+        }
+      });
+    }
+
     return await this.prisma.company.findFirst({
       where: { managers: { some: { id: userId } } },
       ...includeFullCompanyDetails
@@ -50,6 +74,14 @@ export class SkeletonCompanyService {
       where: { subdomain },
       ...includeFullCompanyDetails
     });
+  }
+
+  public async getThemeBySubdomain(subdomain: Company['subdomain']) {
+    const themePalette = await this.prisma.themePalette.findFirst({
+      where: { companies: { some: { subdomain } } }
+    });
+
+    return themePalette?.data;
   }
 
   public async getDatabaseUrl(subdomain: Company['subdomain']) {

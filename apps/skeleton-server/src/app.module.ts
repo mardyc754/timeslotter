@@ -13,6 +13,7 @@ import { AdminApiModule } from './admin-api/admin-api.module';
 import { AdminModule } from './admin/admin.module';
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
+import { SkeletonCacheModule } from './common/cache/cache.module';
 import { CompanyModule } from './company/company.module';
 import { CheckIfUserExistsMiddleware } from './middlewares/CheckIfUserExists.middleware';
 import { NotificationModule } from './notification/notification.module';
@@ -42,12 +43,12 @@ import { VisitModule } from './visit/visit.module';
     UserModule,
     ReservationModule,
     CompanyModule,
-
     ServiceModule,
     NotificationModule,
     PaymentModule,
     AdminModule,
-    AdminApiModule
+    AdminApiModule,
+    SkeletonCacheModule
   ],
   controllers: [SkeletonController],
   providers: [

@@ -3,7 +3,7 @@ import { cn } from '@/lib/shadcn';
 import {
   Button as ShadcnButton,
   type ButtonProps as ShadcnButtonProps
-} from '@/components/shadcn/ui/button';
+} from '@timeslotter/ui/components/ui/button';
 
 import { OptionalLink } from '../links/OptionalLink';
 
@@ -26,9 +26,10 @@ export const Button = ({
       <ShadcnButton
         ref={ref}
         className={cn(
+          'cursor-pointer',
           // 'rounded-full',
 
-          // 'px-10 py-2 font-emphasize text-base text-white shadow-md',
+          // 'px-10 py-2 font-semibold text-base text-primary-foreground shadow-md',
           className
         )}
         onClick={onClick}

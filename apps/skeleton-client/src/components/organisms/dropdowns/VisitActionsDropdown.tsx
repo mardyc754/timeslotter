@@ -4,16 +4,17 @@ import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { use, useRef, useState } from 'react';
 
 import { Button } from '@/components/atoms/buttons/Button';
+
+import { getStatusFromVisitParts } from '@/utils/visitUtils';
+
+import { ReservationStatus } from '@/types/enums';
+
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from '@/components/shadcn/ui/dropdown-menu';
-
-import { getStatusFromVisitParts } from '@/utils/visitUtils';
-
-import { ReservationStatus } from '@/types/enums';
+} from '@timeslotter/ui/components/ui/dropdown-menu';
 
 import { CancelVisitButton } from '../dialogs/CancelVisitButton';
 import { ChangeVisitDateButton } from '../dialogs/ChangeVisitDateButton';

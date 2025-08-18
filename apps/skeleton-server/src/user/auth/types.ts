@@ -1,6 +1,6 @@
-import { UserRole } from '@/common/constants';
+import { Company } from '@timeslotter/validation-schemas/api/company';
 
-import { Company } from '@/schemas/company';
+import { UserRole } from '@/common/constants';
 
 export type AdminJwtPayload = {
   id: number;

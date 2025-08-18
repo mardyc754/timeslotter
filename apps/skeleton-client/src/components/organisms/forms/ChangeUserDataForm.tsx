@@ -12,7 +12,7 @@ import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import {
   type ChangeUserData,
   changeUserDataResolver
-} from '@/schemas/forms/userProfile';
+} from '@timeslotter/validation-schemas/forms/auth';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
@@ -28,7 +28,7 @@ export const ChangeUserDataForm = () => {
     defaultValues: {
       firstName: currentUser?.firstName ?? '',
       lastName: currentUser?.lastName ?? '',
-      phone: currentUser?.phone
+      phone: currentUser?.phone ?? ''
     },
     resolver: changeUserDataResolver
   });

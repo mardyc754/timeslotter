@@ -1,5 +1,3 @@
-import { faCheck, faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   Listbox,
   ListboxButton,
@@ -7,6 +5,7 @@ import {
   ListboxOptions,
   Transition
 } from '@headlessui/react';
+import { Check, ChevronDown } from 'lucide-react';
 import { Fragment } from 'react';
 
 import { cn } from '@/lib/shadcn';
@@ -30,13 +29,12 @@ export const Dropdown = <T,>({
     <div className={`w-60 ${className}`}>
       <Listbox value={value} onChange={onChange}>
         <div className="relative mt-1">
-          {/* <ListboxButton className="relative w-full cursor-default rounded-lg bg-secondary py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"> */}
-          <ListboxButton className="relative w-full cursor-default rounded-lg border-2 border-muted bg-background p-2 py-2 pl-3 pr-10 text-left shadow-md shadow-sm focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+          {/* <ListboxButton className="relative w-full cursor-default rounded-lg bg-secondary py-2 pl-3 pr-10 text-left shadow-md focus:outline-hidden focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"> */}
+          <ListboxButton className="border-muted bg-card focus-visible:ring-opacity-75 relative w-full cursor-default rounded-lg border-2 p-2 py-2 pr-10 pl-3 text-left shadow-md shadow-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
             <span className="block truncate">{value?.name}</span>
             <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-              <FontAwesomeIcon
-                icon={faChevronDown}
-                className="h-5 w-5 text-gray-400"
+              <ChevronDown
+                className="text-secondary-foreground h-5 w-5"
                 aria-hidden="true"
               />
             </span>
@@ -47,12 +45,12 @@ export const Dropdown = <T,>({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-background py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+            <ListboxOptions className="bg-card ring-opacity-5 absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md py-1 shadow-lg ring-1 ring-black focus:outline-hidden sm:text-sm">
               {options.map((option, personIdx) => (
                 <ListboxOption
                   key={personIdx}
                   className={cn(
-                    'relative cursor-default select-none py-2 pl-10 pr-4',
+                    'relative cursor-default py-2 pr-4 pl-10 select-none',
                     'ui-active:bg-muted-background ui-active:cursor-pointer ui-active:text-ring'
                   )}
                   value={option}
@@ -61,18 +59,14 @@ export const Dropdown = <T,>({
                     <>
                       <span
                         className={
-                          'block truncate font-normal ui-selected:font-medium'
+                          'ui-selected:font-medium block truncate font-normal'
                         }
                       >
                         {option.name}
                       </span>
                       {selected ? (
-                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary">
-                          <FontAwesomeIcon
-                            icon={faCheck}
-                            className="h-5 w-5"
-                            aria-hidden="true"
-                          />
+                        <span className="text-primary absolute inset-y-0 left-0 flex items-center pl-3">
+                          <Check className="h-5 w-5" aria-hidden="true" />
                         </span>
                       ) : null}
                     </>

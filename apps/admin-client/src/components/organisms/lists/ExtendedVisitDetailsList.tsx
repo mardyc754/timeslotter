@@ -2,9 +2,8 @@ import {
   displayDatesAsTimeslot,
   extractDateStringFromDate
 } from '@timeslotter/date-utils';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 import clsx from 'clsx';
-
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 

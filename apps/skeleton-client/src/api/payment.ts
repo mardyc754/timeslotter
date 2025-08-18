@@ -1,11 +1,11 @@
-import type { Company } from '@/schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import {
-  createCheckoutSessionSchema,
+  createCheckoutSessionResponseSchema,
   publishableKeySchema,
   sessionStatusSchema
-} from '@/schemas/api/payment';
-import type { CreatedVisit } from '@/schemas/api/reservation';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/payment';
+import type { CreatedVisit } from '@timeslotter/validation-schemas/api/reservation';
+import { basicError } from '@timeslotter/validation-schemas/common';
 
 import { RequestMethod } from './core/constants';
 
@@ -13,7 +13,7 @@ export const createCheckoutSession = (visits: CreatedVisit[]) => {
   return {
     path: `/payments/create-checkout-session`,
     method: RequestMethod.POST,
-    successSchema: createCheckoutSessionSchema,
+    successSchema: createCheckoutSessionResponseSchema,
     errorSchema: basicError,
     data: { visits }
   };

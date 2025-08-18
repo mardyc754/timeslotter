@@ -1,6 +1,9 @@
 import { getCookie, setCookie } from 'cookies-next/server';
 import { type NextRequest, NextResponse } from 'next/server';
 
+import { getCurrentUserSsr } from './server/user';
+import { isAuthenticated } from './utils/userUtils';
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -22,6 +25,14 @@ export async function middleware(request: NextRequest) {
     return newResponse; // return the modified response
   }
 
+  if (pathname.startsWith('/admin')) {
+    const userData = await getCurrentUserSsr();
+
+    if (!isAuthenticated(userData)) {
+      return NextResponse.redirect(new URL('/sign-in', request.url));
+    }
+  }
+
   return NextResponse.next();
 }
 
@@ -30,6 +41,7 @@ export const config = {
     /*
      * Match api routes
      */
-    '/api/:path*'
+    '/api/:path*',
+    '/admin/:path*'
   ]
 };

@@ -7,15 +7,18 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { Company, Manager } from '@prisma/admin-client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
+import {
+  type ChangeUserData,
+  GoogleUser,
+  LoginData,
+  RegistrationData
+} from '@timeslotter/validation-schemas/forms/auth';
 import * as bcrypt from 'bcryptjs';
 import { CookieOptions, Request, Response } from 'express';
 import { JwtPayload } from 'jsonwebtoken';
 
 import { UserRole } from '@/common/constants';
 import { PrismaService } from '@/common/prisma.service';
-
-import { GoogleUser, LoginData, RegisterData } from '@/schemas/auth';
-import { UserUpdateData } from '@/schemas/common';
 
 @Injectable()
 export class AuthService {
@@ -120,7 +123,7 @@ export class AuthService {
     };
   }
 
-  async localSignUp(data: RegisterData) {
+  async localSignUp(data: RegistrationData) {
     const { email, password, firstName, lastName } = data;
     const userExists = Boolean(
       await this.prismaService.manager.findUnique({
@@ -179,8 +182,13 @@ export class AuthService {
       where: { id: userId },
       include: {
         company: {
+          omit: {
+            databaseConfigId: true
+          },
           include: {
-            bookingRules: true
+            bookingRules: true,
+            companyAddress: true,
+            ...(req.query.includeThemePalette && { themePalette: true })
           }
         }
       }
@@ -214,7 +222,7 @@ export class AuthService {
     };
   }
 
-  async changeCurrentUserData(req: Request, data: UserUpdateData) {
+  async changeCurrentUserData(req: Request, data: ChangeUserData) {
     const decoded = this.jwtService.decode(
       req.cookies.adminAuthToken
     ) as JwtPayload;

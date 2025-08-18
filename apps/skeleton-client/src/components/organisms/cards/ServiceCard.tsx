@@ -1,18 +1,19 @@
 import * as React from 'react';
 
-import type { VisitPart } from '@/schemas/api/reservation';
-import type { ServiceForVisitPart } from '@/schemas/api/services';
-import type { Service } from '@/schemas/api/services';
+import type { VisitPart } from '@timeslotter/validation-schemas/api/reservation';
+import type { ServiceForVisitPart } from '@timeslotter/validation-schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
+
+import { convertToCamelCase } from '@/utils/stringUtils';
+
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle
-} from '@/components/shadcn/ui/card';
-
-import { convertToCamelCase } from '@/utils/stringUtils';
+} from '@timeslotter/ui/components/ui/card';
 
 type ServiceWithNumberOfUnits = {
   id: Service['id'];
@@ -53,8 +54,8 @@ export const ServiceCard = ({ data, units }: UserProfileCardProps) => {
                 : ''
             }
             contentDistribution="horizontal"
-            labelClasses={'text-xl font-emphasize'}
-            valueClasses={'text-xl font-emphasize'}
+            labelClasses={'text-xl font-semibold'}
+            valueClasses={'text-xl font-semibold'}
           />
         )}
         {secondaryServices.map(({ service, numberOfUnits }, i) => (

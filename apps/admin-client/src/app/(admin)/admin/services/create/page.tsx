@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 
-import { redirectIfUnauthenticated } from '@/hooks/auth/redirectIfUnauthenticated';
-
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { CreateServiceForm } from '@/components/organisms/forms/CreateServiceForm';
 

@@ -1,25 +1,22 @@
-import { LookupTableService } from '@/skeleton-components/lookup-table/lookup-table.service';
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, UseFilters } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
 import { encrypt } from '@timeslotter/cryptography';
 import { execSync } from 'child_process';
 import { Client } from 'pg';
 
+import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
 import { PrismaService } from '@/common/prisma.service';
 
+@UseFilters(PrismaClientExceptionFilter)
 @Injectable()
 export class DatabaseService {
-  constructor(
-    private readonly lookupTableService: LookupTableService,
-    private readonly prisma: PrismaService
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   private logger = new Logger(DatabaseService.name);
 
   async createSkeletonDatabase(
     subdomain: Company['subdomain'],
-    companyId: Company['id'],
-    headers?: Record<string, string>
+    companyId: Company['id']
   ) {
     const dbName = `tenant_${subdomain}`;
 
@@ -34,7 +31,7 @@ export class DatabaseService {
       host,
       password,
       port,
-      ssl: true,
+      ssl: process.env.NODE_ENV === 'production',
       database: defaultDatabase
     });
 
@@ -45,23 +42,24 @@ export class DatabaseService {
     // run migrations, to create the schema and tables for the new database
     this.runPrismaMigrations(dbName);
 
-    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}?sslmode=require`;
+    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}${process.env.NODE_ENV === 'production' ? '?sslmode=require' : ''}`;
 
     const databaseConfigId = await this.createDatabaseConfig(dbUrl, companyId);
 
-    const lookupTables = await this.lookupTableService.fillLookupTablesWithData(
-      databaseConfigId,
-      subdomain,
-      headers
-    );
-
-    this.logger.log('Lookup tables filled with data:', lookupTables);
+    this.seedData(dbName);
 
     return databaseConfigId;
   }
 
   public runPrismaMigrations(dbName: string) {
-    const dbUrl = `postgresql://${process.env.SKELETON_DATABASE_USER}:${process.env.SKELETON_DATABASE_PASSWORD}@${process.env.SKELETON_DATABASE_HOST}:${process.env.SKELETON_DATABASE_PORT}/${dbName}?sslmode=require`;
+    const user = process.env.SKELETON_DATABASE_USER;
+    const host = process.env.SKELETON_DATABASE_HOST;
+    const password = process.env.SKELETON_DATABASE_PASSWORD;
+    const port = parseInt(process.env.SKELETON_DATABASE_PORT || '5432', 10);
+
+    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}${process.env.NODE_ENV === 'production' ? '?sslmode=require' : ''}`;
+
+    console.log('Running Prisma migrations for database:', dbUrl);
 
     // TODO: we need to give here the path to the schema.prisma file of the skeleton database that is stored in the separate package
     // maybe there is better way to handle this?
@@ -71,7 +69,7 @@ export class DatabaseService {
       const statusOutput = execSync(command, {
         env: {
           ...process.env,
-          DATABASE_URL: dbUrl
+          SKELETON_DATABASE_URL: dbUrl
         }
       });
 
@@ -109,5 +107,36 @@ export class DatabaseService {
     this.logger.log(`Database config created with ID: ${databaseConfig.id}`);
 
     return databaseConfig.id;
+  }
+
+  private seedData(dbName: string) {
+    const user = process.env.SKELETON_DATABASE_USER;
+    const host = process.env.SKELETON_DATABASE_HOST;
+    const password = process.env.SKELETON_DATABASE_PASSWORD;
+    const port = parseInt(process.env.SKELETON_DATABASE_PORT || '5432', 10);
+
+    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}${process.env.NODE_ENV === 'production' ? '?sslmode=require' : ''}`;
+
+    console.log('Seeding data for database:', dbUrl);
+
+    // TODO: we need to give here the path to the schema.prisma file of the skeleton database that is stored in the separate package
+    // maybe there is better way to handle this?
+    // const command = `pnpm prisma db seed --schema=./node_modules/@timeslotter/skeleton-db/prisma/schema.prisma`;
+    const command = `pnpm prisma db seed --schema=./prisma/schema.prisma`;
+
+    try {
+      const statusOutput = execSync(command, {
+        // TODO: maybe handle it by command from skeleton-db
+        cwd: './node_modules/@timeslotter/skeleton-db',
+        env: {
+          ...process.env,
+          SKELETON_DATABASE_URL: dbUrl
+        }
+      });
+
+      this.logger.log(`Seeding data status: ${statusOutput.toString()}`);
+    } catch (error) {
+      this.logger.error('Error when seeding data:', error);
+    }
   }
 }

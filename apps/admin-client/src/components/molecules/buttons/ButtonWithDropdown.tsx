@@ -23,14 +23,14 @@ export const ButtonWithDropdown = ({
 }: ButtonWithDropdownProps) => {
   return (
     <Menu as="div" className="relative">
-      <MenuButton className="flex items-center space-x-2 py-2 font-link text-base">
+      <MenuButton className="font-link flex items-center space-x-2 py-2 text-base">
         <span>{label}</span>
         <FontAwesomeIcon
           icon={faChevronDown}
-          className="h-5 w-5 transform hover:cursor-pointer ui-open:rotate-180"
+          className="ui-open:rotate-180 h-5 w-5 transform hover:cursor-pointer"
         />
       </MenuButton>
-      <MenuItems className="absolute right-0 z-50 w-36 origin-top-right divide-y divide-gray-100 rounded-md bg-secondary shadow-lg ring-1 ring-black/5 focus:outline-none">
+      <MenuItems className="bg-secondary absolute right-0 z-50 w-36 origin-top-right divide-y divide-gray-100 rounded-md shadow-lg ring-1 ring-black/5 focus:outline-hidden">
         {dropdownItemsData.map((item, index) => (
           <DropdownMenuItem
             icon={dropdownItemsData[index]!.icon}

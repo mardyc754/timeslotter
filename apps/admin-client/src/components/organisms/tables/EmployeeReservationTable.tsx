@@ -4,12 +4,9 @@ import {
   displayDateWithHours,
   getClosestDateFromNow
 } from '@timeslotter/date-utils';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
+import type { EmployeeReservation } from '@timeslotter/validation-schemas/api/reservation';
 import * as React from 'react';
-
-import { frequencyToDescriptionMap } from '@/constants/mappings';
-
-import type { Employee } from '@/schemas/api/employee';
-import type { EmployeeReservation } from '@/schemas/api/reservation';
 
 import { useEmployeeVisits } from '@/hooks/employee/queries';
 
@@ -40,9 +37,9 @@ function createReservationRows(data: EmployeeReservation[]) {
     return {
       id: reservation.id,
       mainServiceName: getMainServiceForReservation(reservation)?.name,
-      frequencyName: frequencyToDescriptionMap.get(reservation.frequency),
+      frequencyName: reservation.frequency.name,
       firstVisitDate: displayDateWithHours(
-        getVisitStartEndDates(reservation.visits[0]!).startDate
+        getVisitStartEndDates(reservation.visits[0]).startDate
       ),
       upcomingVisitDate: getClosestDateFromNow(
         reservation.visits?.flatMap((visit) => visit?.visitParts[0]?.startDate)

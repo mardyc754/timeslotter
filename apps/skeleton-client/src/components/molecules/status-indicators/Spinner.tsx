@@ -28,7 +28,7 @@ export const Spinner = ({
       <div
         className={clsx(
           sizeClasses[size],
-          'animate-spin rounded-full border-solid border-cyan-500 border-t-transparent'
+          'animate-spin rounded-full border-solid border-primary border-t-transparent'
         )}
       />
       {caption && <p>{caption}</p>}

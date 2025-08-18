@@ -7,14 +7,15 @@ import * as React from 'react';
 import { useAuth } from '@/hooks/auth/useAuth';
 
 import { IconIndicator } from '@/components/molecules/status-indicators/IconIndicator';
+
+import { getUserFullName } from '@/utils/userUtils';
+
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle
-} from '@/components/shadcn/ui/card';
-
-import { getUserFullName } from '@/utils/userUtils';
+} from '@timeslotter/ui/components/ui/card';
 
 import { ChangeUserDataForm } from '../forms/ChangeUserDataForm';
 
@@ -29,7 +30,7 @@ export const UserProfileCard = () => {
   const userFullName = getUserFullName(currentUser);
 
   return (
-    <div className="grid grid-cols-1 space-y-4 md:grid-cols-3 md:space-x-4 md:space-y-0">
+    <div className="grid grid-cols-1 space-y-4 md:grid-cols-3 md:space-y-0 md:space-x-4">
       <Card className="md:col-span-1">
         <CardHeader>
           <CardTitle>Your data</CardTitle>

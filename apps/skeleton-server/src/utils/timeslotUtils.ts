@@ -1,16 +1,8 @@
 import {
-  type Employee,
-  FrequencyValue,
-  Service,
-  Status,
-  type VisitPart
-} from '@prisma/client';
-import {
+  advanceDateBy,
   advanceDateByDays,
   advanceDateByMinutes,
-  advanceDateByMonths,
   advanceDateByOneYear,
-  advanceDateByWeeks,
   dateFromMonthAndYear,
   endOfDay,
   endOfMonth,
@@ -21,13 +13,19 @@ import {
   isBeforeOrSame,
   isTheSameDay,
   minutesBetween,
-  numberOfMonthsBetween,
-  numberOfWeeksBetween,
+  numberOfBetween,
   startOfDay,
   startOfMonth,
   startOfWeek
 } from '@timeslotter/date-utils';
-import { ConfigType } from 'dayjs';
+import {
+  type Employee,
+  ReoccurrenceType,
+  Service,
+  Status,
+  type VisitPart
+} from '@timeslotter/skeleton-db';
+import { BookingRules } from '@timeslotter/validation-schemas/api/company';
 
 import { getHolidayBusyHours } from './holidays';
 
@@ -40,52 +38,22 @@ export type EmployeeNested = {
   employee: Omit<Employee, 'password'>;
 };
 
+type BookingRulesTimeParams = Pick<
+  BookingRules,
+  | 'availableSlotOffset'
+  | 'minGapBetweenVisits'
+  | 'workingFrom'
+  | 'workingTo'
+  | 'maximumBookingDaysAhead'
+  | 'freeWeekdays'
+>;
+
 type EmployeeWithServicesAndVisitParts = Omit<Employee, 'password'> & {
   services: Array<
     Service & {
       visitParts: VisitPart[];
     }
   >;
-};
-
-export const getFrequencyHelpers = (frequency: FrequencyValue | undefined) => {
-  let step: number;
-  let unit: 'week' | 'month' | undefined = undefined;
-  let numberOfUnitsBetweenStartEndCallback:
-    | ((endDate: ConfigType, startDate: ConfigType) => number)
-    | undefined = undefined;
-  let advanceDateCallback:
-    | ((date: ConfigType, step: number) => Date)
-    | undefined = undefined;
-  switch (frequency) {
-    case FrequencyValue.ONCE_A_WEEK:
-      step = 1;
-      unit = 'week';
-      numberOfUnitsBetweenStartEndCallback = numberOfWeeksBetween;
-      advanceDateCallback = advanceDateByWeeks;
-      break;
-    case FrequencyValue.ONCE_A_MONTH:
-      step = 1;
-      unit = 'month';
-      numberOfUnitsBetweenStartEndCallback = numberOfMonthsBetween;
-      advanceDateCallback = advanceDateByMonths;
-      break;
-    case FrequencyValue.EVERY_TWO_WEEKS:
-      step = 2;
-      unit = 'week';
-      numberOfUnitsBetweenStartEndCallback = numberOfWeeksBetween;
-      advanceDateCallback = advanceDateByWeeks;
-      break;
-    default:
-      step = 0;
-  }
-
-  return {
-    step,
-    unit,
-    numberOfUnitsBetweenStartEndCallback,
-    advanceDateCallback
-  };
 };
 
 const numberOfWorkingHours = (workingHours: Timeslot[]) => {
@@ -95,16 +63,64 @@ const numberOfWorkingHours = (workingHours: Timeslot[]) => {
   );
 };
 
+export const getFreeWeekdaysBusyHours = (
+  timeslots: Timeslot[],
+  bookingRules: BookingRulesTimeParams
+) => {
+  const { freeWeekdays } = bookingRules;
+
+  const busyHours: Timeslot[] = [];
+
+  timeslots.forEach((timeslot) => {
+    const startDay = startOfDay(timeslot.startDate);
+    const endDay = endOfDay(timeslot.endDate);
+
+    if (freeWeekdays.includes(startDay.getDay())) {
+      busyHours.push({ startDate: startDay, endDate: endDay });
+    }
+  });
+
+  return busyHours;
+};
+
+export const getFreeWeekdaysInTimeframe = (
+  timeframe: Timeslot,
+  bookingRules: BookingRulesTimeParams
+) => {
+  const { freeWeekdays } = bookingRules;
+
+  const freeDaysInTimeframe: Timeslot[] = [];
+
+  for (
+    let d = startOfDay(timeframe.startDate);
+    d <= endOfDay(timeframe.endDate);
+    d.setDate(d.getDate() + 1)
+  ) {
+    if (freeWeekdays.includes(d.getDay())) {
+      freeDaysInTimeframe.push({
+        startDate: startOfDay(d),
+        endDate: endOfDay(d)
+      });
+    }
+  }
+
+  return freeDaysInTimeframe;
+};
+
 /**
  * Calculate employees working hours by adding breaks between visit parts
- * where the break is at least 30 minutes
+ * where the break is at least `minGapBetweenVisits` minutes
  * @param timeslots timeslots for which we want to calculate working hours
  * @returns calculated working hours
  *
  * NOTE: for the days where the total number of working hours is greater than 8,
  * then the whole day is marked as a working day
  */
-const calculateEmployeeWorkingHours = (timeslots: Timeslot[]) => {
+const calculateEmployeeWorkingHours = (
+  timeslots: Timeslot[],
+  bookingRules: BookingRulesTimeParams
+) => {
+  const { minGapBetweenVisits } = bookingRules;
   const uniqueDays = Array.from(
     new Set(timeslots.map((timeslot) => startOfDay(timeslot.startDate)))
   );
@@ -131,7 +147,7 @@ const calculateEmployeeWorkingHours = (timeslots: Timeslot[]) => {
       if (i === 0) {
         currentTimeslot.startDate = advanceDateByMinutes(
           timeslot.startDate,
-          -30
+          -minGapBetweenVisits
         );
         currentTimeslot.endDate = timeslot.endDate;
       }
@@ -140,14 +156,15 @@ const calculateEmployeeWorkingHours = (timeslots: Timeslot[]) => {
 
       if (
         nextTimeslot &&
-        minutesBetween(nextTimeslot?.startDate, currentTimeslot.endDate) <= 30
+        minutesBetween(nextTimeslot?.startDate, currentTimeslot.endDate) <=
+          minGapBetweenVisits
       ) {
         currentTimeslot.endDate = nextTimeslot.endDate;
       } else {
         workingHoursForDay.push({ ...currentTimeslot });
 
         currentTimeslot.startDate = nextTimeslot
-          ? advanceDateByMinutes(nextTimeslot.startDate, -30)
+          ? advanceDateByMinutes(nextTimeslot.startDate, -minGapBetweenVisits)
           : timeslot.startDate;
         currentTimeslot.endDate = nextTimeslot
           ? nextTimeslot.endDate
@@ -168,14 +185,18 @@ const calculateEmployeeWorkingHours = (timeslots: Timeslot[]) => {
 };
 
 /**
- * Calculate employee busy hours by adding extra half an hour before and after visit parts
+ * Calculate employee busy hours by adding extra `minGapBetweenVisits` minutes before and after visit parts
  * @param timeslots original working hours timeslots for which we want to calculate busy hours
  * @returns calculated busy hours
  *
  * NOTE: for the days where the total number of working hours is greater than 8,
  * then the whole day is marked as busy
  */
-const calculateEmployeeBusyHours = (timeslots: Timeslot[]) => {
+const calculateEmployeeBusyHours = (
+  timeslots: Timeslot[],
+  bookingRules: BookingRulesTimeParams
+) => {
+  const { minGapBetweenVisits } = bookingRules;
   const uniqueDays = Array.from(
     new Set(timeslots.map((timeslot) => startOfDay(timeslot.startDate)))
   );
@@ -186,8 +207,11 @@ const calculateEmployeeBusyHours = (timeslots: Timeslot[]) => {
 
   const workingHours = sumOfTimeslots([
     timeslots.map((workingHour) => ({
-      startDate: advanceDateByMinutes(workingHour.startDate, -30),
-      endDate: advanceDateByMinutes(workingHour.endDate, 30)
+      startDate: advanceDateByMinutes(
+        workingHour.startDate,
+        -minGapBetweenVisits
+      ),
+      endDate: advanceDateByMinutes(workingHour.endDate, minGapBetweenVisits)
     }))
   ]);
 
@@ -246,16 +270,26 @@ const calculateEmployeeBusyHours = (timeslots: Timeslot[]) => {
   });
 
   const holidayBusyHours = getHolidayBusyHours(busyHours);
-  return sumOfTimeslots([busyHoursForWeeks, holidayBusyHours]);
+  const freeWeekdaysBusyHours = getFreeWeekdaysBusyHours(
+    busyHours,
+    bookingRules
+  );
+
+  return sumOfTimeslots([
+    busyHoursForWeeks,
+    holidayBusyHours,
+    freeWeekdaysBusyHours
+  ]);
 };
 
 const normalizeBusyHoursFromSingleCycle = (
   range: Timeslot,
   rangeIndex: number,
   employeeWorkingHours: Timeslot[],
-  frequency: FrequencyValue
+  bookingRules: BookingRulesTimeParams,
+  step = 0,
+  reoccurrenceType: ReoccurrenceType | null = null
 ) => {
-  const { step, advanceDateCallback } = getFrequencyHelpers(frequency);
   const { startDate, endDate } = range;
 
   const employeeVisitsInTimeRange = employeeWorkingHours.filter(
@@ -264,31 +298,43 @@ const normalizeBusyHoursFromSingleCycle = (
       isBeforeOrSame(visitPart.endDate, endDate)
   );
 
+  const freeWeekdaysInTimeRange = getFreeWeekdaysBusyHours(
+    employeeVisitsInTimeRange,
+    bookingRules
+  ).map((busyHour) => busyHour.startDate);
+
   const holidaysInTimeRange = getHolidayBusyHours(
     employeeVisitsInTimeRange
   ).map((holiday) => holiday.startDate);
+
+  const freeDaysInTimeRange = [
+    ...freeWeekdaysInTimeRange,
+    ...holidaysInTimeRange
+  ];
+
+  freeDaysInTimeRange.sort((a, b) => getTime(a) - getTime(b));
 
   const employeeBusyHoursInTimeRange: Timeslot[] = [];
 
   employeeVisitsInTimeRange.forEach((visitPart) => {
     const visitPartStartDate = visitPart.startDate;
-    const isHoliday = holidaysInTimeRange.some((holiday) =>
+    const isFreeDay = freeDaysInTimeRange.some((holiday) =>
       isTheSameDay(holiday, visitPart.startDate)
     );
 
-    if (!isHoliday) {
+    if (!isFreeDay) {
       employeeBusyHoursInTimeRange.push(visitPart);
       return;
     }
 
-    // if the visit part starts on a holiday, then consider visit part from the next day which is not a holiday
+    // if the visit part starts on a free day, then consider visit part from the next day which is not a holiday
     // and then treat the visit part as if it started on the previous day
     let dayIncrement = 1;
     let nextDay = startOfDay(
       advanceDateByDays(visitPartStartDate, dayIncrement)
     );
     while (
-      holidaysInTimeRange.some((holiday) => isTheSameDay(holiday, nextDay))
+      freeDaysInTimeRange.some((freeDay) => isTheSameDay(freeDay, nextDay))
     ) {
       dayIncrement++;
       nextDay = startOfDay(advanceDateByDays(visitPartStartDate, dayIncrement));
@@ -311,25 +357,33 @@ const normalizeBusyHoursFromSingleCycle = (
     });
   });
 
-  return employeeBusyHoursInTimeRange.map((visitPart) =>
+  return employeeBusyHoursInTimeRange.map((visitPart) => {
     // flatten visit parts to single range
-    advanceDateCallback
-      ? {
-          startDate: new Date(
-            advanceDateCallback(visitPart.startDate, -rangeIndex * step)
-          ),
-          endDate: new Date(
-            advanceDateCallback(visitPart.endDate, -rangeIndex * step)
+    if (reoccurrenceType) {
+      return {
+        startDate: new Date(
+          advanceDateBy(
+            visitPart.startDate,
+            -rangeIndex * step,
+            reoccurrenceType
           )
-        }
-      : visitPart
-  );
+        ),
+        endDate: new Date(
+          advanceDateBy(visitPart.endDate, -rangeIndex * step, reoccurrenceType)
+        )
+      };
+    }
+
+    return visitPart;
+  });
 };
 
 const getSingleEmployeeBusyHours = (
   employee: EmployeeWithServicesAndVisitParts,
   cyclicRanges: Timeslot[] | null,
-  frequency: FrequencyValue = FrequencyValue.ONCE
+  bookingRules: BookingRulesTimeParams,
+  reoccurrence = 0,
+  reoccurrenceType: ReoccurrenceType | null = null
 ) => {
   // add half an hour before and after the visit
   // and include holidays as busy hours
@@ -345,7 +399,8 @@ const getSingleEmployeeBusyHours = (
           startDate: visitPart.startDate,
           endDate: visitPart.endDate
         }))
-    )
+    ),
+    bookingRules
   );
 
   // flatten visit parts to single range
@@ -355,7 +410,9 @@ const getSingleEmployeeBusyHours = (
         range,
         i,
         employeeWorkingHours,
-        frequency
+        bookingRules,
+        reoccurrence,
+        reoccurrenceType
       )
     ) ?? employeeWorkingHours.map((visitPart) => [visitPart]);
 
@@ -370,7 +427,8 @@ const getSingleEmployeeBusyHours = (
     // only before the visit
     numberOfWorkingHours: numberOfWorkingHours(
       calculateEmployeeWorkingHours(
-        employee.services.flatMap((service) => service.visitParts)
+        employee.services.flatMap((service) => service.visitParts),
+        bookingRules
       )
     )
   };
@@ -386,7 +444,8 @@ const getSingleEmployeeBusyHours = (
 export const getCyclicDateRanges = (
   year?: number,
   month?: number,
-  frequency?: FrequencyValue
+  step = 0,
+  reoccurrenceType: ReoccurrenceType | null = null
 ) => {
   if (month === undefined || year === undefined) {
     return null;
@@ -395,10 +454,8 @@ export const getCyclicDateRanges = (
   const queryDate = dateFromMonthAndYear(month, year);
   const start = new Date(startOfMonth(queryDate));
   const end = new Date(endOfMonth(queryDate));
-  const { step, advanceDateCallback, numberOfUnitsBetweenStartEndCallback } =
-    getFrequencyHelpers(frequency);
 
-  if (!advanceDateCallback || !numberOfUnitsBetweenStartEndCallback) {
+  if (!reoccurrenceType) {
     return [
       {
         startDate: start,
@@ -409,9 +466,10 @@ export const getCyclicDateRanges = (
 
   const finalDate = advanceDateByOneYear(end);
 
-  const numberOfUnitsBetweenStartEnd = numberOfUnitsBetweenStartEndCallback(
+  const numberOfUnitsBetweenStartEnd = numberOfBetween(
     finalDate,
-    start
+    start,
+    reoccurrenceType
   );
 
   const unitIndices = [
@@ -419,8 +477,8 @@ export const getCyclicDateRanges = (
   ].map((_, i) => i * step);
 
   return unitIndices.map((unitIndex) => ({
-    startDate: new Date(advanceDateCallback(start, unitIndex)),
-    endDate: new Date(advanceDateCallback(end, unitIndex))
+    startDate: new Date(advanceDateBy(start, unitIndex, reoccurrenceType)),
+    endDate: new Date(advanceDateBy(end, unitIndex, reoccurrenceType))
   }));
 };
 
@@ -522,11 +580,19 @@ export const sumOfTimeslots = (busyHours: Timeslot[][]) => {
 export const getEmployeesBusyHoursData = (
   employees: EmployeeWithServicesAndVisitParts[],
   cyclicRanges: Timeslot[] | null,
-  frequency: FrequencyValue = FrequencyValue.ONCE
+  bookingRules: BookingRulesTimeParams,
+  reoccurrence?: number,
+  reoccurrenceType?: ReoccurrenceType
 ) => {
   // employees working hours calculation
   const employeesWithWorkingHours = employees.map((employee) =>
-    getSingleEmployeeBusyHours(employee, cyclicRanges, frequency)
+    getSingleEmployeeBusyHours(
+      employee,
+      cyclicRanges,
+      bookingRules,
+      reoccurrence,
+      reoccurrenceType
+    )
   );
 
   // flatten visit parts to single range

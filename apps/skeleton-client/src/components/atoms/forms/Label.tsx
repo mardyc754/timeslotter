@@ -1,3 +1,5 @@
+import { Label as ShadcnLabel } from '@timeslotter/ui/components/ui/label';
+
 type LabelProps = {
   htmlFor: string;
   children: string;
@@ -5,8 +7,8 @@ type LabelProps = {
 
 export const Label = ({ htmlFor, children }: LabelProps) => {
   return (
-    <label htmlFor={htmlFor} className="py-1">
+    <ShadcnLabel htmlFor={htmlFor} className="py-1">
       {children}
-    </label>
+    </ShadcnLabel>
   );
 };

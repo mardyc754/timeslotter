@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo } from 'react';
+import { CompanyContext } from '@/providers/CompanyProvider';
+import { use, useMemo } from 'react';
 
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServicePageLoading } from '@/hooks/orderServiceForm/useOrderServicePageLoading';
 import { useSummaryData } from '@/hooks/useSummaryData';
@@ -17,17 +18,19 @@ import { ContactDetailsForm } from '../organisms/forms/ContactDetailsForm';
 import { OrderServiceCheckoutForm } from '../organisms/forms/OrderServiceCheckoutForm';
 import { ServiceDetailsForm } from '../organisms/forms/ServiceDetailsForm';
 import { SummaryForm } from '../organisms/forms/SummaryForm';
+import { Card, CardContent, CardHeader } from '../shadcn/ui/card';
 
 type OrderServiceFormPageProps = {
   currentStep: number;
   data: Service;
-  withPaymentForm?: boolean;
 };
 
 function getCurrentStepComponent(
   index: number,
   data: Service,
-  withPaymentForm: boolean
+  extraData: {
+    withPaymentForm?: boolean;
+  }
 ) {
   let componentData;
 
@@ -37,20 +40,22 @@ function getCurrentStepComponent(
         heading: 'Contact details',
         stepColorClasses: ['bg-secondary', 'bg-primary', 'bg-muted'],
         stepComponent: () => (
-          <ContactDetailsForm createReservationOnSubmit={withPaymentForm} />
+          <ContactDetailsForm
+            createReservationOnSubmit={extraData?.withPaymentForm}
+          />
         )
       };
       break;
     case 3:
-      componentData = withPaymentForm
+      componentData = extraData?.withPaymentForm
         ? {
             heading: 'Payment',
-            stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
+            stepColorClasses: ['bg-secondary/50', 'bg-secondary', 'bg-primary'],
             stepComponent: () => <OrderServiceCheckoutForm />
           }
         : {
             heading: 'Summary',
-            stepColorClasses: ['bg-secondary', 'bg-muted', 'bg-primary'],
+            stepColorClasses: ['bg-secondary/50', 'bg-secondary', 'bg-primary'],
             stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
           };
       break;
@@ -58,12 +63,12 @@ function getCurrentStepComponent(
     default:
       componentData = {
         heading: 'Configure details',
-        stepColorClasses: ['bg-primary', 'bg-muted', 'bg-muted'],
+        stepColorClasses: ['bg-primary', 'bg-secondary', 'bg-secondary'],
         stepComponent: () => (data ? <ServiceDetailsForm data={data} /> : <></>)
       };
   }
 
-  const stepNames = withPaymentForm
+  const stepNames = extraData?.withPaymentForm
     ? ['Select service', 'Contact details', 'Payment']
     : ['Select service', 'Contact details', 'Summary'];
 
@@ -79,12 +84,18 @@ function getCurrentStepComponent(
 
 export const OrderServiceFormPage = ({
   currentStep,
-  data,
-  withPaymentForm = false
+  data
 }: OrderServiceFormPageProps) => {
+  const { companyData } = use(CompanyContext);
+
+  const requireAddress = companyData?.bookingRules?.addressRequired ?? false;
+  const companyAddress = companyData?.companyAddress ?? null;
+  const withPaymentForm = companyData?.hasPaymentGateway ?? false;
   const { serviceIdChecked } = useOrderServicePageLoading({
     data,
-    currentStep
+    currentStep,
+    companyAddress,
+    requireAddress
   });
 
   const {
@@ -92,7 +103,10 @@ export const OrderServiceFormPage = ({
     stepIndicatorData,
     stepComponent: StepComponent
   } = useMemo(
-    () => getCurrentStepComponent(currentStep, data, withPaymentForm),
+    () =>
+      getCurrentStepComponent(currentStep, data, {
+        withPaymentForm
+      }),
     [currentStep, data]
   );
 
@@ -103,13 +117,15 @@ export const OrderServiceFormPage = ({
   return (
     <div className="flex flex-col px-8 py-16 md:px-16">
       <MultiStepFormIndicator stepIndicatorData={stepIndicatorData} />
-      <div className="flex flex-col justify-evenly lg:flex-row">
-        <div className={`flex flex-1 flex-col py-16 md:px-16`}>
-          <Heading1>{heading}</Heading1>
-          {serviceIdChecked && <StepComponent />}
-        </div>
+      <div className="flex flex-col justify-evenly py-16 md:gap-12 lg:flex-row">
+        <Card className="flex flex-1 flex-col py-4 md:px-8">
+          <CardHeader>
+            <Heading1>{heading}</Heading1>
+          </CardHeader>
+          <CardContent>{serviceIdChecked && <StepComponent />}</CardContent>
+        </Card>
         {(currentStep < 3 || (currentStep === 3 && withPaymentForm)) && (
-          <div className="py-16 md:min-w-[24rem]">
+          <div className="md:min-w-[24rem]">
             <SummarySection data={summaryData} totalCost={totalCost} />
           </div>
         )}

@@ -1,10 +1,10 @@
 import { DatabaseService } from '@/database/database.service';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { BookingRules, Company, Manager } from '@prisma/admin-client';
+import { CreateCompanyData } from '@timeslotter/validation-schemas/forms/company';
 
 import { PrismaService } from '@/common/prisma.service';
-
-import { CreateCompanyData } from '@/schemas/company';
+import { CompanyWithAddress } from '@/common/prismaTypes';
 
 import { includeFullCompanyDetails } from '@/queries/serviceQuery';
 
@@ -38,7 +38,9 @@ export class CompanyService {
         bookingRules: null,
         emailServerConfig: null,
         smsGatewayConfig: null,
-        stripeGatewayConfig: null
+        stripeGatewayConfig: null,
+        companyAddress: null,
+        themePaletteId: null
       };
     }
 
@@ -64,7 +66,9 @@ export class CompanyService {
         bookingRules: null,
         emailServerConfig: null,
         smsGatewayConfig: null,
-        stripeGatewayConfig: null
+        stripeGatewayConfig: null,
+        companyAddress: null,
+        themePaletteId: null
       };
     }
 
@@ -82,13 +86,15 @@ export class CompanyService {
 
   public async createCompany(
     data: CreateCompanyData,
-    managerId: Manager['id'],
-    headers?: Record<string, string>
+    managerId: Manager['id']
   ) {
     const createdCompany = parseCompanyData(
       await this.prisma.company.create({
         data: {
           ...data,
+          companyAddress: {
+            create: data.companyAddress
+          },
           bookingRules: {
             create: defaultBookingRules
           },
@@ -106,36 +112,46 @@ export class CompanyService {
 
     await this.databaseService.createSkeletonDatabase(
       data.subdomain,
-      createdCompany.id,
-      headers
+      createdCompany.id
     );
 
     return createdCompany;
   }
 
-  public async changeCompanyData(
-    data: Partial<Omit<Company, 'subdomain' | 'databaseUrl'>>
-  ) {
+  public async changeCompanyData(data: Partial<CompanyWithAddress>) {
     return parseCompanyData(
       await this.prisma.company.update({
         where: { id: data.id },
-        data,
+        data: {
+          ...data,
+          companyAddress: data.companyAddress
+            ? {
+                upsert: {
+                  where: { companyId: data.id },
+                  create: data.companyAddress,
+                  update: data.companyAddress
+                }
+              }
+            : undefined
+        },
         ...includeFullCompanyDetails
       })
     );
   }
 
-  public async changeBookingRules(data: Omit<BookingRules, 'id' | 'changed'>) {
-    const { companyId, ...creationData } = data;
+  public async changeBookingRules(
+    companyId: Company['id'],
+    data: Omit<BookingRules, 'id' | 'changed' | 'companyId'>
+  ) {
     return parseCompanyData(
       await this.prisma.company.update({
-        where: { id: data.companyId },
+        where: { id: companyId },
         data: {
           bookingRules: {
             upsert: {
               where: { companyId: companyId },
-              create: creationData,
-              update: { ...creationData, changed: true }
+              create: data,
+              update: { ...data, changed: true }
             }
           }
         },

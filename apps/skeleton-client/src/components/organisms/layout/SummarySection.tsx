@@ -3,6 +3,12 @@ import { SummaryTypography } from '@/components/atoms/typography/labeled-text/Su
 
 import type { SummaryData } from '@/types/forms';
 
+import {
+  Card,
+  CardContent,
+  CardHeader
+} from '@timeslotter/ui/components/ui/card';
+
 import { LabeledTypographyList } from './LabeledTypographyList';
 
 type SummarySectionProps = {
@@ -12,11 +18,13 @@ type SummarySectionProps = {
 
 export const SummarySection = ({ data, totalCost }: SummarySectionProps) => {
   return (
-    <div className="sticky top-8 rounded-lg bg-secondary p-8 shadow-md">
-      <div className="pb-4">
+    // <div className="sticky top-8 rounded-lg bg-secondary p-8 shadow-md">
+    <Card className="sticky top-8 rounded-lg shadow-md">
+      <CardHeader className="pb-4">
         <Heading2 className="text-center">Summary</Heading2>
-      </div>
-      <div className="flex flex-col">
+      </CardHeader>
+      {/* <div className="flex flex-col"> */}
+      <CardContent>
         <LabeledTypographyList
           data={data}
           contentDistribution="vertical"
@@ -30,7 +38,7 @@ export const SummarySection = ({ data, totalCost }: SummarySectionProps) => {
           label="Total cost"
           value={`${totalCost.toFixed(2)} PLN/visit`}
         />
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 };

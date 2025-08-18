@@ -1,13 +1,17 @@
 import type { ConfigType } from 'dayjs';
 
-import type { VisitPart, VisitWithEmployees } from '@/schemas/api/reservation';
 import type {
-  BasicServiceData,
+  VisitPart,
+  VisitWithEmployees
+} from '@timeslotter/validation-schemas/api/reservation';
+import type {
+  BasicServiceWithDefaultPrice,
   OrderedService,
   OrderedVisitPart,
-  Service
-} from '@/schemas/api/services';
-import type { EmployeeAvailabilityData } from '@/schemas/forms/orderService';
+  Service,
+  ServiceExtraRequirement
+} from '@timeslotter/validation-schemas/api/services';
+import type { EmployeeAvailabilityData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 
@@ -30,7 +34,7 @@ import {
  * @returns created or updated service with assigned employees
  */
 export const createOrUpdateOrderedService = (
-  service: BasicServiceData,
+  service: BasicServiceWithDefaultPrice,
   orderedServices: (OrderedService | undefined)[],
   isMainServiceForReservation: boolean,
   numberOfUnits: number,
@@ -150,14 +154,15 @@ export const calculateTotalCostAndDuration = (
 };
 
 export const calculateVisitCostAndDuration = (
-  orderedServices: (OrderedService | undefined)[]
+  orderedServices: (OrderedService | undefined)[],
+  extraRequirements: ServiceExtraRequirement[]
 ) => {
   // this should be always greater than 0, since the user cannot order 0 services
   const highestNumberOfVisitParts = Math.max(
     ...orderedServices.map((service) => service?.visitParts.length ?? 0)
   );
 
-  const totalCost = orderedServices.reduce((acc, service) => {
+  const orderedServicesCost = orderedServices.reduce((acc, service) => {
     if (!service?.unit) {
       return acc;
     }
@@ -166,6 +171,11 @@ export const calculateVisitCostAndDuration = (
 
     return acc + serviceCost;
   }, 0);
+
+  const extraRequirementsCost = extraRequirements.reduce(
+    (acc, requirement) => acc + (requirement.price ?? 0),
+    0
+  );
 
   const employeeDurations =
     highestNumberOfVisitParts > 0
@@ -184,7 +194,7 @@ export const calculateVisitCostAndDuration = (
   });
 
   return {
-    totalCost,
+    totalCost: orderedServicesCost + extraRequirementsCost,
     durationInMinutes:
       employeeDurations.length > 0 ? Math.max(...employeeDurations) : 0
   };

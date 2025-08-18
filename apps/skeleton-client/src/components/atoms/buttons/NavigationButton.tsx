@@ -12,9 +12,9 @@ export const NavigationButton = ({
   className = ''
 }: NavigationButtonProps) => {
   return (
-    <Link href={href}>
+    <Link href={href} passHref>
       <button
-        className={`rounded-full bg-primary px-10 py-2 font-emphasize text-base text-white shadow-md ${className}`}
+        className={`bg-primary text-primary-foreground rounded-full px-10 py-2 text-base font-semibold shadow-md ${className}`}
       >
         {name}
       </button>

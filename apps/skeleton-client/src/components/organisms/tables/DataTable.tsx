@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { Button } from '@/components/atoms/buttons/Button';
+
 import {
   Table,
   TableBody,
@@ -10,7 +11,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/shadcn/ui/table';
+} from '@timeslotter/ui/components/ui/table';
 
 type RowType = { id: number } & Record<string, React.ReactNode>;
 
@@ -49,7 +50,7 @@ export const DataTable = ({
   return (
     <div className="w-full">
       <div className="rounded-md border">
-        <Table className="bg-secondary">
+        <Table className="bg-card">
           <TableHeader>
             <TableRow>
               {columns.map((columnName, i) => {

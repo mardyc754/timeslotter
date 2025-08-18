@@ -1,5 +1,7 @@
 'use client';
 
+import { CompanyContext } from '@/providers/CompanyProvider';
+import { use } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -23,6 +25,8 @@ type ContactDetailsFormProps = {
 export const ContactDetailsForm = ({
   createReservationOnSubmit = false
 }: ContactDetailsFormProps) => {
+  const { companyData } = use(CompanyContext);
+
   const { currentUser } = useAuth();
   const { onChangeStep } = useOrderServiceFormNavigation();
 
@@ -93,43 +97,48 @@ export const ContactDetailsForm = ({
             }}
             errorLabel={errors.phone?.message}
           />
-          <div className="col-span-3 row-span-1 self-end md:col-span-8">
-            <Heading3>Address</Heading3>
-          </div>
-          <Textfield
-            wrapperProps="md:col-span-4 row-span-1 col-span-3"
-            label="Street"
-            name="street"
-            required
-            className="w-full"
-            onChange={(value) => {
-              onChangeAddressData('street', value);
-            }}
-            errorLabel={errors.street?.message}
-          />
+          {companyData?.bookingRules?.addressRequired && (
+            <>
+              <div className="col-span-3 row-span-1 self-end md:col-span-8">
+                <Heading3>Address</Heading3>
+              </div>
+              <Textfield
+                required
+                wrapperProps="md:col-span-4 row-span-1 col-span-3"
+                label="Street"
+                name="address.street"
+                className="w-full"
+                onChange={(value) => {
+                  onChangeAddressData('street', value);
+                }}
+                errorLabel={errors.address?.street?.message}
+              />
 
-          <Textfield
-            wrapperProps="md:col-span-2 row-span-1 col-span-3"
-            label="House number"
-            name="houseNumber"
-            required
-            className="w-full"
-            onChange={(value) => {
-              onChangeAddressData('houseNumber', value);
-            }}
-            errorLabel={errors.houseNumber?.message}
-          />
-          <Textfield
-            wrapperProps="md:col-span-2 row-span-1 col-span-3"
-            label="Postcode"
-            name="postCode"
-            required
-            className="w-full"
-            onChange={(value) => {
-              onChangeAddressData('postCode', value);
-            }}
-            errorLabel={errors.postCode?.message}
-          />
+              <Textfield
+                required
+                wrapperProps="md:col-span-2 row-span-1 col-span-3"
+                label="House number"
+                name="address.houseNumber"
+                className="w-full"
+                onChange={(value) => {
+                  onChangeAddressData('houseNumber', value);
+                }}
+                errorLabel={errors.address?.houseNumber?.message}
+              />
+              <Textfield
+                required
+                wrapperProps="md:col-span-2 row-span-1 col-span-3"
+                label="Postcode"
+                name="address.postCode"
+                className="w-full"
+                onChange={(value) => {
+                  onChangeAddressData('postCode', value);
+                }}
+                errorLabel={errors.address?.postCode?.message}
+              />
+            </>
+          )}
+
           <TextArea
             wrapperProps="md:col-span-8 row-span-2 col-span-3"
             className="h-full w-full"

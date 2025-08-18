@@ -1,24 +1,29 @@
 import { Roles } from '@/user/auth/decorators/roles.decorator';
 import {
   BadRequestException,
+  Body,
   Controller,
   Get,
   Param,
   ParseBoolPipe,
   ParseIntPipe,
+  Post,
   Query,
   UseGuards,
   UsePipes
 } from '@nestjs/common';
-import { Employee, FrequencyValue, Status } from '@prisma/client';
+import { Employee, Status } from '@timeslotter/skeleton-db';
+import {
+  type RateEmployeeData,
+  rateEmployeeSchema
+} from '@timeslotter/validation-schemas/api/employee';
+import {
+  type EmployeeBusyHoursQueryType,
+  employeeBusyHoursQuerySchema
+} from '@timeslotter/validation-schemas/forms/employee';
 
 import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  EmployeeBusyHoursQueryType,
-  employeeBusyHoursQuerySchema
-} from '@/schemas/employee';
 
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { SkeletonJwtGuard } from '../auth/guards/skeleton-jwt.guard';
@@ -48,7 +53,8 @@ export class EmployeeController {
       visitIds: query.visitIds
         ? query.visitIds.split(',').map((id) => parseInt(id))
         : undefined,
-      frequency: query.frequency as FrequencyValue | undefined,
+      reoccurrence: parseInt(query.reoccurrence ?? '1'),
+      reoccurrenceType: query.reoccurrenceType,
       period: query.period,
       excludeFrom: query.excludeFrom,
       excludeTo: query.excludeTo
@@ -58,10 +64,14 @@ export class EmployeeController {
   @Get(':id')
   async getEmployeeById(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('includeServices', ParseBoolPipe) includeServices: boolean
+    @Query('includeServices', ParseBoolPipe) includeServices = false,
+    @Query('includeRating', ParseBoolPipe) includeRatings = false
   ) {
     if (includeServices) {
-      return await this.employeeService.getEmployeeWithServices(id);
+      return await this.employeeService.getEmployeeWithServices(
+        id,
+        includeRatings
+      );
     }
 
     return await this.employeeService.getEmployeeById(id);
@@ -87,5 +97,13 @@ export class EmployeeController {
     @Query('status') status: Status
   ) {
     return await this.employeeService.getEmployeeVisitParts(id, status);
+  }
+
+  @Post(':id/rate')
+  async rateEmployee(
+    @Param('id', ParseIntPipe) id: Employee['id'],
+    @Body(new ZodValidationPipe(rateEmployeeSchema)) rating: RateEmployeeData
+  ) {
+    return await this.employeeService.rateEmployee(id, rating);
   }
 }

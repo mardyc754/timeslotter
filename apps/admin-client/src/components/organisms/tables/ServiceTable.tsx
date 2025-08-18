@@ -1,9 +1,8 @@
 'use client';
 
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 import { Plus } from 'lucide-react';
 import * as React from 'react';
-
-import type { Service } from '@/schemas/api/services';
 
 import { useServices } from '@/hooks/service/queries';
 
@@ -36,7 +35,7 @@ export const ServiceTable = () => {
     <DataTable
       name="serviceTable"
       columns={columns}
-      rows={createServiceRows(services ?? [])}
+      rows={createServiceRows((services as Service[]) ?? [])}
       leftButtonSlot={
         <Button
           className="flex items-center justify-center space-x-1"

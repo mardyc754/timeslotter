@@ -3,7 +3,7 @@
 
 generator client {
   provider = "prisma-client-js"
-  output = "./generated/prisma"
+  output   = "./generated/prisma"
 }
 
 datasource db {
@@ -27,6 +27,12 @@ enum FrequencyValue {
   ONCE_A_MONTH
 }
 
+enum ReoccurrenceType {
+  DAY
+  WEEK
+  MONTH
+}
+
 enum AuthType {
   LOCAL
   GOOGLE
@@ -41,50 +47,58 @@ model Client {
   id                            Int                           @id @default(autoincrement())
   firstName                     String?                       @db.VarChar(50)
   lastName                      String?                       @db.VarChar(50)
-  email                         String                        @db.VarChar(40)
+  email                         String                        @db.VarChar(40) @unique
   password                      String?                       @db.VarChar(60) // empty for OAuth clients
   phone                         String?                       @db.VarChar(15)
   authType                      AuthType                      @default(LOCAL)
   oauthId                       String?                       @db.VarChar(100)
-  reservations                  Reservation[]
-  companyId                     Int                           
-  company                       Company                       @relation(fields: [companyId], references: [id])
-  
-  @@unique([companyId, email])
+  reservations                  Reservation[]                 
+  employeeRatings               EmployeeRating[]
 }
 
 model Visit {
   id                            Int                           @id @default(autoincrement())
-  detergentsCost                Decimal                       @db.Money 
   reservation                   Reservation                   @relation(fields: [reservationId], references: [id], onDelete: Cascade)
   reservationId                 Int                          
-  visitParts                    VisitPart[]  
+  visitParts                    VisitPart[]                   
   canDateBeChanged              Boolean                       @default(true)
   payment                       Payment?                      
   paymentId                     Int?
+  visitExtraRequirements        VisitExtraRequirement[]
+}
+
+model VisitExtraRequirement {
+  id                            Int                           @id @default(autoincrement())
+  name                          String                        @db.VarChar(100)
+  price                         Decimal?                      @db.Money
+  visitId                       Int                           
+  visit                         Visit                         @relation(fields: [visitId], references: [id], onDelete: Cascade)
 }
 
 model Reservation {
   id                            Int                           @id @default(autoincrement())
   name                          String                        @db.VarChar(100) @unique
-  frequency                     FrequencyValue
+  frequencyId                   Int
+  frequency                     Frequency                     @relation(fields: [frequencyId], references: [id])
   client                        Client                        @relation(fields: [bookerId], references: [id])
   bookerId                      Int                          
   visits                        Visit[]
-  addressId                     Int                           @unique
-  address                       Address                       @relation(fields: [addressId], references: [id], onDelete: Cascade)
+  addressId                     Int?                          
+  address                       ReservationAddress?                      
   bookerFirstName               String                        @db.VarChar(50)
   bookerLastName                String                        @db.VarChar(50)
   extraInfo                     String?                       @db.VarChar(500)
   services                      ReservationService[]
 }
 
-model Address {
+model ReservationAddress {
   id                            Int                           @id @default(autoincrement())
   street                        String                        @db.VarChar(100)
   houseNumber                   String                        @db.VarChar(6)        
   postCode                      String                        @db.VarChar(6)
-  reservation                   Reservation?
+  city                          String                        @db.VarChar(50)
+  reservation                   Reservation                   @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  reservationId                 Int                           @unique
 }
 
 
@@ -92,19 +106,28 @@ model Employee {
   id                            Int                           @id @default(autoincrement())
   firstName                     String?                       @db.VarChar(50)
   lastName                      String?                       @db.VarChar(50)
-  email                         String                        @db.VarChar(40)
+  email                         String                        @db.VarChar(40) @unique
   password                      String?                       @db.VarChar(60) // empty for OAuth clients
   phone                         String?                       @db.VarChar(15)
   authType                      AuthType                      @default(LOCAL)
   oauthId                       String?                       @db.VarChar(100)
   visitParts                    VisitPart[]
   services                      Service[]
-  companyId                     Int                           
-  company                       Company                       @relation(fields: [companyId], references: [id])
-
-  @@unique([companyId, email])
+  employeeRatings               EmployeeRating[]
 }
 
+model EmployeeRating {
+  id                             Int                           @id @default(autoincrement())
+  rating                         Int                           // Rating from 1 to 5
+  employeeId                     Int
+  employee                       Employee                      @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  createdAt                      DateTime                      @default(now())
+  clientId                       Int
+  client                         Client                        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  // comment                        String?                       @db.VarChar(500)
+
+  @@unique([employeeId, clientId]) 
+}
 model Service {
   id                            Int                           @id @default(autoincrement())
   name                          String                        @db.VarChar(100)
@@ -112,7 +135,6 @@ model Service {
   minNumberOfUnitsIfPrimary     Int?
   minCostIfPrimary              Decimal?                      @db.Money        
   unitId                        Int?                          @unique
-  detergentsCost                Decimal?                      @db.Money @default(0)
   unit                          Unit?                         @relation(fields: [unitId], references: [id], onDelete: Cascade)
   visitParts                    VisitPart[]
   employees                     Employee[]
@@ -120,9 +142,17 @@ model Service {
   reservations                  ReservationService[]
   primaryServices               Service[]                     @relation("PrimarySecondaryService")
   secondaryServices             Service[]                     @relation("PrimarySecondaryService")
-  companyId                     Int            
-  stripeProductId               String?                       @db.VarChar(100) @unique
-  company                       Company                       @relation(fields: [companyId], references: [id])
+  serviceExtraRequirements      ServiceExtraRequirement[]    
+  servicePrices                 ServicePrice[]
+}
+
+model ServiceExtraRequirement {
+  id                                            Int                           @id @default(autoincrement())
+  name                                          String                        @db.VarChar(100) @unique
+  description                                   String?                       @db.VarChar(500)
+  price                                         Decimal?                      @db.Money
+  services                                      Service[]
+  serviceExtraRequirementPrices                 ServiceExtraRequirementPrice[]
 }
 
 model Unit {
@@ -130,8 +160,7 @@ model Unit {
   shortName                     String                        @db.VarChar(40)
   fullName                      String                        @db.VarChar(60)
   price                         Decimal                       @db.Money
-  duration                      Int    
-  stripePriceId                 String?                       @db.VarChar(100) @unique                       // duration of the service unit in minutes
+  duration                      Int                            // duration of the service unit in minutes                  
   service                       Service?                     
 }
 
@@ -140,8 +169,13 @@ model Unit {
 model Frequency {
   id                            Int                           @id @default(autoincrement())
   name                          String 
-  value                         FrequencyValue                @unique
+  reoccurrence                  Int
+  reoccurrenceType              ReoccurrenceType?
+  discountPercentage            Int                           @default(0)
   services                      Service[]
+  reservations                  Reservation[]                 // Link to reservations that use this frequency
+
+  @@unique([reoccurrence, reoccurrenceType]) // Ensure unique frequency combinations
 }
 
 model ReservationService {
@@ -170,97 +204,26 @@ model VisitPart {
   numberOfUnits                    Int
 }
 
-model Manager {
-  id                            Int                           @id @default(autoincrement())
-  firstName                     String?                       @db.VarChar(50)
-  lastName                      String?                       @db.VarChar(50)
-  email                         String                        @unique @db.VarChar(40)
-  password                      String?                       @db.VarChar(60) // empty for OAuth clients
-  phone                         String?                       @db.VarChar(15)
-  authType                      AuthType                      @default(LOCAL)
-  oauthId                       String?                       @db.VarChar(100) @unique
-  companyId                     Int                           
-  company                       Company                       @relation(fields: [companyId], references: [id])
-}
-
-model Company {
-  id                            Int                           @id @default(autoincrement())
-  name                          String                        @db.VarChar(100)
-  phone                         String                        @db.VarChar(15)
-  email                         String                        @db.VarChar(40)
-  employees                     Employee[]
-  clients                       Client[]
-  services                      Service[]
-  managers                      Manager[]
-  bookingRules                  BookingRules?
-  emailServerConfig             EmailServerConfig?
-  emailNotifications            EmailNotification[]
-  smsGatewayConfig              SmsGatewayConfig?
-  smsNotifications              SmsNotification[]
-  stripeGatewayConfig           StripeGatewayConfig?
-}
-
-
-model BookingRules {
-  id                              Int                           @id @default(autoincrement())
-  availableSlotOffset             Int                           @default(0)
-  workingFrom                     String                        
-  workingTo                       String                        
-  hoursWithoutFreeCancellation    Int                           @default(0)
-  percentageToPayOnCancellation   Int                           @default(0)
-  addressRequired                 Boolean                       @default(false)
-  companyId                       Int                           @unique
-  company                         Company?                      @relation(fields: [companyId], references: [id])  
-}
-
-model EmailServerConfig {
-  id                              Int                           @id @default(autoincrement())
-  host                            String                        
-  port                            Int
-  secure                          Boolean
-  authUser                        String
-  authPassword                    String
-  companyId                       Int                           @unique
-  company                         Company?                      @relation(fields: [companyId], references: [id])  
-}
-
-model SmsGatewayConfig {
-  id                              Int                           @id @default(autoincrement())
-  accountSid                      String                        @db.VarChar(100)
-  authToken                       String                        @db.VarChar(200)
-  from                            String                        @db.VarChar(50)
-  companyId                       Int                           @unique
-  company                         Company?                      @relation(fields: [companyId], references: [id])  
-}
-
 
 
 model EmailNotification {
   id                              Int                           @id @default(autoincrement())
   subject                         String                        @db.VarChar(100)
   emailBody                       String                        @db.Text
-  companyId                       Int                           
-  company                         Company?                      @relation(fields: [companyId], references: [id])
-  notificationEventId             Int
+  notificationEventId             Int                           @unique 
   notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
   enabledForClient                Boolean                       @default(false)
   enabledForEmployee              Boolean                       @default(false)
-
-  @@unique([companyId, notificationEventId])
 }
 
 
 model SmsNotification {
   id                              Int                           @id @default(autoincrement())
   body                            String                        @db.Text
-  companyId                       Int                           
-  company                         Company?                      @relation(fields: [companyId], references: [id])
-  notificationEventId             Int
+  notificationEventId             Int                           @unique 
   notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
   enabledForClient                Boolean                       @default(false)
   enabledForEmployee              Boolean                       @default(false)
-
-  @@unique([companyId, notificationEventId])
 }
 
 model NotificationEvent {
@@ -270,20 +233,39 @@ model NotificationEvent {
   smsNotifications                SmsNotification[]
 }
 
-model StripeGatewayConfig {
-  id                              Int                           @id @default(autoincrement())
-  stripeSecretKey                 String                        @db.VarChar
-  stripePublishableKey            String                        @db.VarChar
-  stripeWebhookSecret             String                        @db.VarChar
-  companyId                       Int                           @unique
-  company                         Company?                      @relation(fields: [companyId], references: [id])  
+model Payment {
+  id                                        Int                           @id @default(autoincrement())
+  amount                                    Decimal                       @db.Money
+  status                                    PaymentStatus                 @default(NOT_PAID)
+  visit                                     Visit                         @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  visitId                                   Int                           @unique
+  createdAt                                 DateTime                      @default(now())
+  servicePayments                           ServicePrice[]         
+  serviceExtraRequirementPayments           ServiceExtraRequirementPrice[]
 }
 
+model ServicePrice {
+  id                            Int                           @id @default(autoincrement())
+  serviceId                     Int                           
+  service                       Service                       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  stripePriceId                 String?                       @db.VarChar(100) // Stripe price ID
+  stripeProductId               String?                       @db.VarChar(100) // Stripe product ID
+  unitPrice                     Decimal?                      @db.Money                         
+  payments                      Payment[]                     
+  version                       Int                           @default(1) // versioning for price changes
+  
+  @@unique([serviceId, version]) // Ensure unique version per service
+}
 
-model Payment {
-  id                              Int                           @id @default(autoincrement())
-  amount                          Decimal                       @db.Money
-  status                          PaymentStatus                 @default(NOT_PAID)
-  visit                           Visit                         @relation(fields: [visitId], references: [id], onDelete: Cascade)
-  visitId                         Int                           @unique
+model ServiceExtraRequirementPrice {
+  id                            Int                           @id @default(autoincrement())
+  serviceExtraRequirementId     Int                           
+  serviceExtraRequirement       ServiceExtraRequirement       @relation(fields: [serviceExtraRequirementId], references: [id], onDelete: Cascade)
+  stripePriceId                 String?                       @db.VarChar(100) // Stripe price ID
+  stripeProductId               String?                       @db.VarChar(100) // Stripe product ID
+  unitPrice                     Decimal?                      @db.Money                 
+  payments                      Payment[]                     
+  version                       Int                           @default(1) // versioning for price changes
+
+  @@unique([serviceExtraRequirementId, version]) // Ensure unique version per requirement
 }

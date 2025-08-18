@@ -12,7 +12,7 @@ export const SummaryTypography = ({
 }: SummaryTypographyProps) => {
   const sizeMap = new Map([
     ['medium', { textClasses: 'text-xl', wrapperClasses: 'mt-2 py-2' }],
-    ['large', { textClasses: 'text-3xl', wrapperClasses: 'mt-6 py-6' }]
+    ['large', { textClasses: 'text-3xl', wrapperClasses: 'py-6' }]
   ]);
 
   const sizeClass = sizeMap.get(size);
@@ -21,7 +21,7 @@ export const SummaryTypography = ({
     <div className={`border-t-4 ${sizeClass?.wrapperClasses}`}>
       <p className={`flex flex-col text-2xl ${sizeClass?.textClasses}`}>
         {label}
-        <span className={`font-emphasize text-accent-foreground`}>{value}</span>
+        <span className={`text-accent-foreground font-semibold`}>{value}</span>
       </p>
     </div>
   );

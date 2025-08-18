@@ -26,7 +26,7 @@ export const OrderServiceCheckoutForm = () => {
 
   const handleSubmit = () => {
     resetOrderServiceForm();
-    useOrderServiceFormStore.persist.clearStorage();
+    // useOrderServiceFormStore.persist.clearStorage();
 
     if (!createdReservation) {
       return;

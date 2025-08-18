@@ -5,18 +5,23 @@ import {
   Injectable,
   NotFoundException
 } from '@nestjs/common';
+import { REQUEST } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
-import { Client, Employee } from '@prisma/client';
 import { advanceDateByHours } from '@timeslotter/date-utils';
+import { Client, Employee } from '@timeslotter/skeleton-db';
+import type {
+  ChangeUserData,
+  GoogleUser,
+  LoginData,
+  SkeletonRegistrationData
+} from '@timeslotter/validation-schemas/forms/auth';
 import * as bcrypt from 'bcryptjs';
 import { CookieOptions, Request, Response } from 'express';
 import { JwtPayload } from 'jsonwebtoken';
 import { omit } from 'lodash';
 
 import { UserRole } from '@/common/constants';
-
-import { GoogleUser, LoginData, RegisterData } from '@/schemas/auth';
-import { UserUpdateData } from '@/schemas/common';
+import type { AggregatedByTenantIdRequest } from '@/common/types';
 
 import { ClientService } from '../client/client.service';
 import { EmployeeService } from '../employee/employee.service';
@@ -25,6 +30,7 @@ import { EmployeeService } from '../employee/employee.service';
 export class AuthService {
   constructor(
     @Inject('SKELETON_JWT') private jwtService: JwtService,
+    @Inject(REQUEST) private readonly req: AggregatedByTenantIdRequest,
     private clientService: ClientService,
     private employeeService: EmployeeService
   ) {}
@@ -42,7 +48,8 @@ export class AuthService {
 
     const cookieOptions: CookieOptions = {
       httpOnly: true,
-      path: '/',
+      // path: '/',
+      path: `/s/${this.req.tenantId}`,
       sameSite: 'none',
       secure: true, // set to true in production
       expires: new Date(expirationDateInMilliseconds)
@@ -128,7 +135,7 @@ export class AuthService {
     };
   }
 
-  async localSignUp(data: RegisterData) {
+  async localSignUp(data: SkeletonRegistrationData) {
     const { email, password } = data;
     const userExists = Boolean(
       await this.employeeService.getEmployeeByEmail(email)
@@ -160,7 +167,7 @@ export class AuthService {
       return {
         id: user.id,
         email: user.email,
-        message: 'Client created succesfully'
+        message: 'User created succesfully'
       };
     } else {
       throw new BadRequestException({
@@ -170,7 +177,7 @@ export class AuthService {
   }
 
   logout(res: Response) {
-    res.clearCookie('authToken');
+    res.clearCookie('authToken', { path: `/s/${this.req.tenantId}` });
     return { message: 'Logged out successfully', isAuthenticated: false };
   }
 
@@ -198,7 +205,7 @@ export class AuthService {
     };
   }
 
-  async changeCurrentUserData(req: Request, data: UserUpdateData) {
+  async changeCurrentUserData(req: Request, data: ChangeUserData) {
     const decoded = this.jwtService.decode(req.cookies.authToken) as JwtPayload;
 
     const { userId, role } = decoded;

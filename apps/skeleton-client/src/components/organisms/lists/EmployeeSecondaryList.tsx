@@ -1,6 +1,6 @@
 import { employeeReservationStatusMap } from '@/constants/mappings';
 
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 
 import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 

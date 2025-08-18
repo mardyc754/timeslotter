@@ -1,4 +1,4 @@
-import { FrequencyValue, PaymentStatus, Status, Visit } from "./types";
+import { Frequency, PaymentStatus, Status, Visit } from "./types";
 
 function formatDate(date: Date | undefined) {
   return date ? date.toLocaleString() : "--.--.----, --:--";
@@ -37,14 +37,8 @@ export function getStartEndDateFromVisits(visits: Visit[]) {
   };
 }
 
-export function getFrequencyDescription(frequency: FrequencyValue) {
-  const reservationFrequencyMap = {
-    ONCE: "Once",
-    ONCE_A_WEEK: "Once a week",
-    EVERY_TWO_WEEKS: "Every two weeks",
-    ONCE_A_MONTH: "Once a month",
-  };
-  return reservationFrequencyMap[frequency];
+export function getFrequencyDescription(frequency: Frequency) {
+  return frequency.name;
 }
 
 export function getStatusDescription(status: Status) {

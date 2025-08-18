@@ -19,7 +19,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // attach tenantId and authToken to client side requests if available
-  if (pathname.startsWith('/api')) {
+  if (pathname.startsWith(`/s/${tenantId}/api`)) {
     console.log('Middleware: API request detected', pathname);
     // if sending a request to /api/...
 
@@ -29,7 +29,8 @@ export async function middleware(request: NextRequest) {
 
     if (authToken) {
       await setCookie('authToken', authToken, {
-        res: newResponse
+        res: newResponse,
+        path: `/s/${tenantId}`
       });
     }
   }

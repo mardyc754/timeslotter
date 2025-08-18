@@ -1,6 +1,6 @@
 'use client';
 
-import { FullCompany } from '@/schemas/api/company';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 import { useChangeSmsGatewayConfig } from '@/hooks/sms-gateway-config/mutations';
 

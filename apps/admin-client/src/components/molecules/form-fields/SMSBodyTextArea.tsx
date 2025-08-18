@@ -1,3 +1,9 @@
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
+} from '@timeslotter/ui/components/ui/dropdown-menu';
 import { CodeIcon } from 'lucide-react';
 
 import { Button } from '@/components/atoms/buttons/Button';
@@ -5,12 +11,6 @@ import {
   TextArea,
   type TextAreaProps
 } from '@/components/molecules/form-fields/TextArea';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
 
 type TextAreaButtonData = {
   label: string;

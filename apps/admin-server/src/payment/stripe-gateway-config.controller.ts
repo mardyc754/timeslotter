@@ -7,19 +7,21 @@ import {
   HttpCode,
   Param,
   ParseIntPipe,
-  Put
+  Put,
+  UseFilters
 } from '@nestjs/common';
-
-import { ZodValidationPipe } from '@/common/zod.pipe';
-
+import { Company } from '@prisma/admin-client';
 import {
-  Company,
-  PaymentGatewayConfigData,
-  paymentGatewayConfigUpsertSchema
-} from '@/schemas/company';
+  type PaymentGatewayConfigData,
+  paymentGatewayConfigSchema
+} from '@timeslotter/validation-schemas/forms/payment';
+
+import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { PaymentGatewayService } from './payment-gateway.service';
 
+@UseFilters(PrismaClientExceptionFilter)
 @Controller('stripe-gateway-config')
 export class StripeGatewayConfigController {
   constructor(private readonly paymentGatewayService: PaymentGatewayService) {}
@@ -32,7 +34,7 @@ export class StripeGatewayConfigController {
   @Put(':id')
   async updateStripeGatewayConfig(
     @Param('id', ParseIntPipe) id: Company['id'],
-    @Body(new ZodValidationPipe(paymentGatewayConfigUpsertSchema))
+    @Body(new ZodValidationPipe(paymentGatewayConfigSchema))
     data: PaymentGatewayConfigData,
     @Headers() headers: Record<string, string>
   ) {

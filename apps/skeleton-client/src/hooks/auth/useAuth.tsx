@@ -7,7 +7,7 @@ import { user as userQueryKey } from '@/constants/queryKeys';
 import { getCurrentUser } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 
-import type { AuthenticatedUser } from '@/schemas/api/auth';
+import type { AuthenticatedUser } from '@timeslotter/validation-schemas/api/auth';
 
 import { isAuthenticated } from '@/utils/userUtils';
 

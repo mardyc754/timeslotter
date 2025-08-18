@@ -37,6 +37,7 @@
     "@timeslotter/cryptography": "workspace:*",
     "@timeslotter/date-utils": "workspace:*",
     "@timeslotter/skeleton-db": "workspace:*",
+    "@timeslotter/validation-schemas": "workspace:*",
     "axios": "^1.7.3",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.6",
@@ -109,5 +110,8 @@
     ],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
   }
 }

@@ -1,8 +1,5 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-import React from 'react';
-
 import {
   BreadcrumbItem,
   BreadcrumbLink,
@@ -10,7 +7,9 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
   Breadcrumb as ShadcnBreadcumb
-} from '@/components/ui/breadcrumb';
+} from '@timeslotter/ui/components/ui/breadcrumb';
+import { usePathname } from 'next/navigation';
+import React from 'react';
 
 import { kebabToTitle } from '@/utils/stringUtils';
 

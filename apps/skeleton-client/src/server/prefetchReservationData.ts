@@ -5,7 +5,7 @@ import { reservation } from '@/constants/queryKeys';
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getReservationByName } from '@/api/reservation';
 
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 export const fetchReservationDetails = async (reservationName: string) => {
   const queryClient = new QueryClient();

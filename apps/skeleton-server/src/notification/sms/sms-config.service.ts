@@ -1,8 +1,7 @@
 import { CompanyService } from '@/company/company.service';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import twilio from 'twilio';
-
-import type { Company } from '@/schemas/company';
 
 @Injectable()
 export class SmsConfigService {

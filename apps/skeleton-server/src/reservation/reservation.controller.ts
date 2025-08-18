@@ -13,16 +13,15 @@ import {
   UseGuards,
   UsePipes
 } from '@nestjs/common';
+import {
+  type BackendReservationCreationData,
+  type ReservationConfirmationData,
+  backendReservationCreationSchema,
+  reservationConfirmationSchema
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  ReservationConfirmationData,
-  ReservationCreationData,
-  reservationConfirmationSchema,
-  reservationCreationSchema
-} from '@/schemas/reservation';
 
 import { ReservationService } from './reservation.service';
 
@@ -42,9 +41,9 @@ export class ReservationController {
 
   @Post()
   @HttpCode(201)
-  @UsePipes(new ZodValidationPipe(reservationCreationSchema))
+  @UsePipes(new ZodValidationPipe(backendReservationCreationSchema))
   async createReservation(
-    @Body() body: ReservationCreationData,
+    @Body() body: BackendReservationCreationData,
     @Headers() headers: Record<string, string>
   ) {
     return await this.reservationService.createReservation(body, headers);

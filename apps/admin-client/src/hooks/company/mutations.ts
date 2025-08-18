@@ -1,4 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { type Company } from '@timeslotter/validation-schemas/api/company';
+import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import {
+  type CompanyChangeData,
+  type CreateCompanyData,
+  companyChangeDataResolver,
+  createCompanyResolver
+} from '@timeslotter/validation-schemas/forms/company';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -6,16 +14,7 @@ import { company } from '@/constants/queryKeys';
 
 import { changeCompanyData, createCompany } from '@/api/company';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { ResponseError } from '@/api/errors/ResponseError';
-
-import { Company } from '@/schemas/api/company';
-import { BackendBasicErrorData } from '@/schemas/common';
-import {
-  type CompanyChangeData,
-  type CreateCompanyData,
-  companyChangeDataResolver,
-  createCompanyResolver
-} from '@/schemas/forms/company';
+import { type ResponseError } from '@/api/errors/ResponseError';
 
 type UseChangeCompanyDataProps = {
   initialCompanyData: Company;
@@ -28,12 +27,19 @@ export const useChangeCompanyData = ({
 
   const methods = useForm<CompanyChangeData>({
     defaultValues: {
+      companyAddress: initialCompanyData.companyAddress ?? {
+        street: '',
+        city: '',
+        houseNumber: '',
+        postCode: ''
+      },
       subdomain: initialCompanyData.subdomain,
       name: initialCompanyData.name,
       phone: initialCompanyData.phone,
       email: initialCompanyData.email,
       homepageMainTitle: initialCompanyData.homepageMainTitle,
-      homepageSubTitle: initialCompanyData.homepageSubTitle
+      homepageSubTitle: initialCompanyData.homepageSubTitle,
+      themePaletteId: initialCompanyData.themePaletteId ?? null
     },
     resolver: companyChangeDataResolver
   });
@@ -52,30 +58,23 @@ export const useChangeCompanyData = ({
       clientRequestHandler().handle(
         changeCompanyData(initialCompanyData.id, data)
       ),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: company.all
-          });
-
-          // router.refresh();
-        })(),
-        {
-          loading: 'Changing company data...',
-          success: 'Company data changed successfully',
-          error: 'Failed to change company data'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: company.all
+      });
     },
     onError: (error) => {
       toast.error(error.message);
     }
   });
 
-  const onSubmit = handleSubmit((formData, e) => {
+  const onSubmit = handleSubmit(async (formData, e) => {
     e?.preventDefault();
-    mutation.mutate(formData);
+    await toast.promise(mutation.mutateAsync(formData), {
+      loading: 'Changing company data...',
+      success: 'Company data changed successfully',
+      error: 'Failed to change company data'
+    });
   });
 
   return {
@@ -108,32 +107,28 @@ export const useCreateCompany = ({ onSuccess }: UseCreateCompanyDataProps) => {
   >({
     mutationFn: (data: CreateCompanyData) =>
       clientRequestHandler().handle(createCompany(data)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: company.all
-          });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: company.all
+      });
 
-          onSuccess?.();
+      onSuccess?.();
 
-          // router.refresh();
-        })(),
-        {
-          loading: 'Creating company data...',
-          success: 'Company data created successfully',
-          error: 'Failed to create company data'
-        }
-      );
+      // router.refresh();
     },
     onError: (error) => {
       toast.error(error.message);
     }
   });
 
-  const onSubmit = handleSubmit((formData, e) => {
+  const onSubmit = handleSubmit(async (formData, e) => {
     e?.preventDefault();
-    mutation.mutate(formData);
+
+    await toast.promise(mutation.mutateAsync(formData), {
+      loading: 'Creating company data...',
+      success: 'Company data created successfully',
+      error: 'Failed to create company data'
+    });
   });
 
   return {

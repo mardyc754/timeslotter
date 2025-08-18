@@ -6,6 +6,8 @@ import {
   displayDateWithHours,
   isAtLeastOneDayBetween
 } from '@timeslotter/date-utils';
+import { DialogFooter } from '@timeslotter/ui/components/ui/dialog';
+import { Visit } from '@timeslotter/validation-schemas/api/reservation';
 import { useContext } from 'react';
 import toast from 'react-hot-toast';
 
@@ -14,12 +16,9 @@ import { reservation, visit } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelVisit } from '@/api/visit';
 
-import { Visit } from '@/schemas/api/reservation';
-
 import { useAuth } from '@/hooks/auth/useAuth';
 
 import { Button } from '@/components/atoms/buttons/Button';
-import { DialogFooter } from '@/components/ui/dialog';
 
 import {
   DialogTriggerButton,

@@ -1,15 +1,15 @@
-import type { Stringified } from 'type-fest';
+import type { Merge } from 'type-fest';
 import type { ZodType } from 'zod';
 
 import {
-  type PrimaryService,
+  type BasicServiceData,
   type Service,
   primaryServices,
   service,
   services
-} from '@/schemas/api/services';
-import { basicError } from '@/schemas/common';
-import { busyHoursData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/api/services';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { RequestMethod } from './core/constants';
 import type {
@@ -24,7 +24,7 @@ export const getAllServices = (options?: AllServicesQueryOptions) => {
     path: `/services`,
     method: RequestMethod.GET,
     successSchema: primaryOnly
-      ? (primaryServices as ZodType<PrimaryService[]>)
+      ? (primaryServices as ZodType<BasicServiceData[]>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
     params: options
@@ -43,15 +43,16 @@ export const getServiceById = (id: Service['id']) => {
     }
   };
 };
-
 export const getServicesBusyHours = (params?: ServiceBusyHoursQueryOptions) => {
-  let parsedParams: Stringified<ServiceBusyHoursQueryOptions> | undefined =
-    undefined;
+  let parsedParams:
+    | Merge<ServiceBusyHoursQueryOptions, { serviceIds?: string }>
+    | undefined = undefined;
 
   if (params) {
     parsedParams = {
       ...params,
-      frequency: params.frequency as string | undefined,
+      reoccurrence: params.reoccurrence,
+      reoccurrenceType: params.reoccurrenceType,
       serviceIds: params.serviceIds?.join(',')
     };
   }

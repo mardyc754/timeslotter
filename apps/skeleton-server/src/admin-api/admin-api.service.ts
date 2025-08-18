@@ -29,7 +29,9 @@ export class AdminApiService {
             this.logger.error(
               `Error fetching data from ${url}: ${error.message}`
             );
-            throw new BadRequestException(`Failed to fetch data from ${url}`);
+            throw new BadRequestException(
+              `Failed to fetch data from ${url}: ${error.message}. Reason: ${error.response?.data?.message}`
+            );
           })
         )
     );

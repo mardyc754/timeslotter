@@ -8,7 +8,8 @@ import { cn } from '@/lib/shadcn';
 
 import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
 import { Label } from '@/components/atoms/forms/Label';
-import { Textarea } from '@/components/shadcn/ui/textarea';
+
+import { Textarea } from '@timeslotter/ui/components/ui/textarea';
 
 type TextAreaProps = {
   label: string;
@@ -46,8 +47,9 @@ export const TextArea = ({
       <Label htmlFor={name}>{label}</Label>
       {sublabel && <p className="pb-2 text-xs">{sublabel}</p>}
       <Textarea
+        id={name}
         placeholder={placeholder ?? label}
-        className={`resize-none rounded-lg p-4 outline-none ${className}`}
+        className={`resize-none rounded-lg p-4 outline-hidden ${className}`}
         {...register(name)}
         onChange={(e) => {
           const newValue = e.target.value;

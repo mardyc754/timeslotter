@@ -1,6 +1,5 @@
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import type { Request } from 'express';
-
-import type { Company } from '@/schemas/company';
 
 export type RequestWithDatabase = Request & {
   body?: {
@@ -18,3 +17,5 @@ export type DatabaseInfo = {
 export type DatabaseInfoWithSubdomain = DatabaseInfo & {
   subdomain: Company['subdomain'];
 };
+
+export type AggregatedByTenantIdRequest = { tenantId: string; url: string };

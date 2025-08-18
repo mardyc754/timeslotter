@@ -1,6 +1,6 @@
 // import prisma from '@/lib/prisma';
 // import { AllServicesQueryOptions } from '@/services/TypesOfCleaningService';
-import { Prisma, Service, Status } from '@prisma/client';
+import { Prisma, Service, Status } from '@timeslotter/skeleton-db';
 
 import { prismaExclude } from '@/lib/prismaExclude';
 
@@ -14,8 +14,18 @@ export const serviceWithUnit = Prisma.validator<Prisma.ServiceDefaultArgs>()({
   include: serviceUnit
 });
 
+export const serviceWithUnitAndPrice =
+  Prisma.validator<Prisma.ServiceDefaultArgs>()({
+    include: {
+      unit: true,
+      servicePrices: true
+    }
+  });
+
 export const selectEmployee = Prisma.validator<Prisma.EmployeeDefaultArgs>()({
-  select: prismaExclude('Employee', ['password'])
+  omit: {
+    password: true
+  }
 });
 
 export const employeeData = Prisma.validator<Prisma.EmployeeSelect>()(
@@ -60,9 +70,15 @@ export const getSingleServiceData = (id: Service['id']) => {
     where: { id },
     include: {
       ...serviceUnit,
-      primaryServices: serviceWithUnit,
-      secondaryServices: serviceWithUnit,
-      frequencies: { select: { name: true, value: true } }
+      servicePrices: true,
+      primaryServices: serviceWithUnitAndPrice,
+      secondaryServices: serviceWithUnitAndPrice,
+      frequencies: true,
+      serviceExtraRequirements: {
+        include: {
+          serviceExtraRequirementPrices: true
+        }
+      }
     }
   });
 };
@@ -93,7 +109,12 @@ export const visitPartWithEmployeeAndService = Prisma.validator<
 export const serviceInclude =
   Prisma.validator<Prisma.ReservationServiceDefaultArgs>()({
     include: {
-      service: serviceWithUnit
+      service: {
+        include: {
+          unit: true,
+          servicePrices: true
+        }
+      }
     }
   });
 
@@ -110,10 +131,19 @@ export const fullReservationDataInclude =
     }
   });
 
+export const includeFullPaymentData =
+  Prisma.validator<Prisma.PaymentDefaultArgs>()({
+    include: {
+      servicePayments: true,
+      serviceExtraRequirementPayments: true
+    }
+  });
+
 export const includeAllVisitData = Prisma.validator<Prisma.VisitDefaultArgs>()({
   include: {
-    payment: true,
-    visitParts: visitPartWithEmployeeAndService
+    payment: includeFullPaymentData,
+    visitParts: visitPartWithEmployeeAndService,
+    visitExtraRequirements: true
     // include services only if the option is true
   }
 });
@@ -127,7 +157,8 @@ export const includeVisitParts = Prisma.validator<
       include: {
         reservation: {
           include: {
-            address: true
+            address: true,
+            frequency: true
           }
         }
       }
@@ -206,6 +237,7 @@ export const includeFullReservationDetails =
     include: {
       visits: includeAllVisitData,
       address: true,
+      frequency: true,
       services: serviceInclude,
       client: {
         select: {
@@ -241,6 +273,14 @@ export const visitWithVisitPartWithEmployeeAndService =
           service: serviceWithUnit
         }
       },
-      payment: true
+      visitExtraRequirements: true,
+      payment: includeFullPaymentData
+    }
+  });
+
+export const includeServiceExtraRequirements =
+  Prisma.validator<Prisma.ServiceExtraRequirementDefaultArgs>()({
+    include: {
+      serviceExtraRequirementPrices: true
     }
   });

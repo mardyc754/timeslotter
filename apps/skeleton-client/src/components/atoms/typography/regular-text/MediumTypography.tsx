@@ -7,5 +7,5 @@ export const MediumTypography = ({
   children,
   className = ''
 }: MediumTypographyProps) => {
-  return <p className={`text-base ${className} text-ring`}>{children}</p>;
+  return <p className={`text-base ${className}`}>{children}</p>;
 };

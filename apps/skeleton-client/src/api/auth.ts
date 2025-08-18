@@ -1,18 +1,22 @@
 import {
   loginError,
   loginSuccess,
-  logoutSuccess,
   registrationError,
   registrationSuccess,
   userSchema
-} from '@/schemas/api/auth';
-import { basicError } from '@/schemas/common';
-import type { LoginData, RegistrationData } from '@/schemas/forms/auth';
-import type { ChangeUserData } from '@/schemas/forms/userProfile';
+} from '@timeslotter/validation-schemas/api/auth';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import type {
+  LoginData,
+  SkeletonRegistrationData
+} from '@timeslotter/validation-schemas/forms/auth';
+import type { ChangeUserData } from '@timeslotter/validation-schemas/forms/auth';
 
 import { RequestMethod } from './core/constants';
 
-export const register = (data: Omit<RegistrationData, 'confirmPassword'>) => {
+export const register = (
+  data: Omit<SkeletonRegistrationData, 'confirmPassword'>
+) => {
   return {
     path: '/auth/register',
     method: RequestMethod.POST,
@@ -55,9 +59,18 @@ export const getCurrentUser = () => {
 
 // similar to login, logout path is handled by proxy (app/api/logout/route.ts)
 // that's why it is different from the other paths in this file
-export const logout = () => {
+export const logoutCSR = () => {
   return {
     path: '/logout',
+    method: RequestMethod.POST
+    // successSchema: logoutSuccess,
+    // errorSchema: basicError
+  };
+};
+
+export const logout = () => {
+  return {
+    path: '/auth/logout',
     method: RequestMethod.POST
     // successSchema: logoutSuccess,
     // errorSchema: basicError

@@ -9,8 +9,16 @@
   ],
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "import": "./dist/dateUtils.js",
+      "require": "./dist/dateUtils.js"
+    },
+    "./constants": {
+      "import": "./dist/constants.js",
+      "require": "./dist/constants.js"
+    },
+    "./dayjs": {
+      "import": "./dist/dayjs.js",
+      "require": "./dist/dayjs.js"
     }
   },
   "scripts": {

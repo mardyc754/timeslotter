@@ -30,7 +30,7 @@ export const LabeledTypography = ({
       )}
     >
       <p className={labelClasses}>{label}</p>
-      <p className={`font-emphasize ${valueClasses}`}>{value}</p>
+      <p className={`font-semibold ${valueClasses}`}>{value}</p>
     </div>
   );
 };

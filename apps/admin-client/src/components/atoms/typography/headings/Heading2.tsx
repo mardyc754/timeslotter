@@ -1,4 +1,4 @@
-import { CardTitle } from '@/components/ui/card';
+import { CardTitle } from '@timeslotter/ui/components/ui/card';
 
 type Heading2Props = {
   children: string;
@@ -8,5 +8,5 @@ type Heading2Props = {
 };
 
 export const Heading2 = ({ children }: Heading2Props) => {
-  return <CardTitle>{children}</CardTitle>;
+  return <CardTitle className="text-2xl">{children}</CardTitle>;
 };

@@ -12,15 +12,14 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common';
-import { Status } from '@prisma/client';
+import { Status } from '@timeslotter/skeleton-db';
+import {
+  type CreateAnonymousClientData,
+  createAnonymousClientSchema
+} from '@timeslotter/validation-schemas/api/client';
 
 import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  CreateAnonymousClientData,
-  createAnonymousClientSchema
-} from '@/schemas/client';
 
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { SkeletonJwtGuard } from '../auth/guards/skeleton-jwt.guard';

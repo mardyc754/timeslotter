@@ -9,13 +9,14 @@ type OrderServiceFormSubmitProps = {
 export const useContactDetailsFormSubmit = ({
   createReservationOnSubmit = false
 }: OrderServiceFormSubmitProps) => {
+  const { onChangeStep } = useOrderServiceFormNavigation();
+
   const { onSubmit: createReservation } = useOrderServiceFormSubmit({
     onSuccess: () => {
       onChangeStep(3);
     }
   });
 
-  const { onChangeStep } = useOrderServiceFormNavigation();
   const {
     methods,
     errors,

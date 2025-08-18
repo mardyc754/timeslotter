@@ -1,4 +1,4 @@
-import { Frequency, ReservationStatus } from '@/types/enums';
+import { ReservationStatus } from '@/types/enums';
 
 export const changeDataModeData = [
   {
@@ -10,39 +10,6 @@ export const changeDataModeData = [
     value: 'permanently'
   }
 ];
-
-export const frequencyValues = [
-  {
-    name: 'Once',
-    value: Frequency.ONCE
-  },
-  {
-    name: 'Once a week',
-    value: Frequency.ONCE_A_WEEK
-  },
-  {
-    name: 'Every two weeks',
-    value: Frequency.EVERY_TWO_WEEKS
-  },
-  {
-    name: 'Once a month',
-    value: Frequency.ONCE_A_MONTH
-  }
-];
-
-export const frequencyToDescriptionMap = new Map([
-  [Frequency.ONCE, 'Once'],
-  [Frequency.ONCE_A_WEEK, 'Once a week'],
-  [Frequency.EVERY_TWO_WEEKS, 'Every two weeks'],
-  [Frequency.ONCE_A_MONTH, 'Once a month']
-]);
-
-export const frequencyToPrefixMap = new Map([
-  [Frequency.ONCE, ''],
-  [Frequency.ONCE_A_WEEK, 'Every '],
-  [Frequency.EVERY_TWO_WEEKS, 'Every second '],
-  [Frequency.ONCE_A_MONTH, 'Once a month on ']
-]);
 
 export const reservationStatusMap = new Map([
   [
@@ -107,3 +74,41 @@ export const smsParameters = {
   visitPartStartDate: 'Visit Part Start Date',
   visitPartEndDate: 'Visit Part End Date'
 };
+
+export const weekdayNumberToName = new Map<number, string>([
+  [0, 'Sunday'],
+  [1, 'Monday'],
+  [2, 'Tuesday'],
+  [3, 'Wednesday'],
+  [4, 'Thursday'],
+  [5, 'Friday'],
+  [6, 'Saturday']
+]);
+
+export const themePalette = {
+  'Clean State': {
+    primary: 'bg-[#6467f2] dark:bg-[#828df8]',
+    secondary: 'bg-[#e5e7eb] dark:bg-[#2d3748]',
+    background: 'bg-[#f8fafc] dark:bg-[#0f172a]'
+  },
+  'Modern Minimal': {
+    primary: 'bg-[#3c83f6] dark:bg-[#3c83f6]',
+    secondary: 'bg-[#3c83f6] dark:bg-[#262626]',
+    background: 'bg-[#ffffff] dark:bg-[#171717]'
+  },
+  'Ocean Breeze': {
+    primary: 'bg-[#21c45d] dark:bg-[#36d39a]',
+    secondary: 'bg-[#e0f2fe] dark:bg-[#2d3748]',
+    background: 'bg-[#f0f8ff] dark:bg-[#0f172a]'
+  },
+  Tangerine: {
+    primary: 'bg-[#e05d38] dark:bg-[#e05d38]',
+    secondary: 'bg-[#f3f4f6] dark:bg-[#2a303e]',
+    background: 'bg-[#e8ebed] dark:bg-[#1c2433]'
+  },
+  'Vintage Paper': {
+    primary: 'bg-[#a77d52] dark:bg-[#c1a181]',
+    secondary: 'bg-[#e2d8c3] dark:bg-[#4a4039]',
+    background: 'bg-[#f5f1e6] dark:bg-[#2d2621]'
+  }
+} as const;

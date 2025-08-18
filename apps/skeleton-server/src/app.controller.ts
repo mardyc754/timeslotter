@@ -1,4 +1,4 @@
-import { krakowPostcodes } from '@/fixtures/krakowPostcodes';
+import oceanBreezeTheme from '@/fixtures/ocean-breeze.json';
 import {
   BadRequestException,
   Body,
@@ -8,11 +8,16 @@ import {
   Query,
   UsePipes
 } from '@nestjs/common';
+import {
+  type Address,
+  addressSchema
+} from '@timeslotter/validation-schemas/api/address';
+import {
+  type GetHolidaysQueryType,
+  getHolidaysQuerySchema
+} from '@timeslotter/validation-schemas/api/dates';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import { Address, address } from '@/schemas/address';
-import { GetHolidaysQueryType, getHolidaysQuerySchema } from '@/schemas/dates';
 
 import { getHolidaysForYear } from '@/utils/holidays';
 
@@ -36,8 +41,8 @@ export class SkeletonController {
   }
 
   @Post('addresses/check')
-  @UsePipes(new ZodValidationPipe(address))
-  async validateAddress(@Body() body: Address) {
+  @UsePipes(new ZodValidationPipe(addressSchema.omit({ id: true, city: true })))
+  async validateAddress(@Body() body: Omit<Address, 'id'>) {
     // const address = krakowPostcodes.includes(body.postCode) ? body : null;
     const address = body;
 

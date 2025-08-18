@@ -1,6 +1,6 @@
 import { cn } from '@/lib/shadcn';
 
-import type { Company } from '@/schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 import { Logo } from '@/components/atoms/logo/Logo';
@@ -14,7 +14,7 @@ export const Navbar = ({ companyData }: NavbarProps) => {
   // const { isMobile } = useMobileCheck();
 
   return (
-    <header className="flex items-center justify-end bg-secondary px-16 py-4 shadow-md">
+    <header className="bg-secondary flex items-center justify-end px-16 py-4 shadow-md">
       <div
         // className={cn(
         //   'flex',

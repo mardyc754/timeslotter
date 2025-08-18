@@ -4,19 +4,21 @@ import {
   Get,
   Param,
   ParseIntPipe,
-  Put
+  Put,
+  UseFilters
 } from '@nestjs/common';
 import { Company } from '@prisma/admin-client';
-
-import { ZodValidationPipe } from '@/common/zod.pipe';
-
 import {
-  SmsGatewayConfigUpsert,
-  smsGatewayConfigUpsertSchema
-} from '@/schemas/company';
+  type SmsGatewayData,
+  smsGatewaySchema
+} from '@timeslotter/validation-schemas/forms/sms';
+
+import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { SmsGatewayConfigService } from './sms-gateway-config.service';
 
+@UseFilters(PrismaClientExceptionFilter)
 @Controller('sms-gateway-config')
 export class SmsGatewayConfigController {
   constructor(private smsGatewayConfigService: SmsGatewayConfigService) {}
@@ -24,8 +26,8 @@ export class SmsGatewayConfigController {
   @Put(':id')
   async createOrUpdateSmsGatewayConfig(
     @Param('id', ParseIntPipe) id: Company['id'],
-    @Body(new ZodValidationPipe(smsGatewayConfigUpsertSchema))
-    body: SmsGatewayConfigUpsert
+    @Body(new ZodValidationPipe(smsGatewaySchema))
+    body: SmsGatewayData
   ) {
     return await this.smsGatewayConfigService.createOrUpdateSmsGatewayConfig(
       id,

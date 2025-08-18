@@ -1,13 +1,13 @@
 import clsx from 'clsx';
 
+import { convertToCamelCase } from '@/utils/stringUtils';
+
 import {
   Tabs as ShadcnTabs,
   TabsContent,
   TabsList,
   TabsTrigger
-} from '@/components/shadcn/ui/tabs';
-
-import { convertToCamelCase } from '@/utils/stringUtils';
+} from '@timeslotter/ui/components/ui/tabs';
 
 export type TabsSlot = {
   name: string;

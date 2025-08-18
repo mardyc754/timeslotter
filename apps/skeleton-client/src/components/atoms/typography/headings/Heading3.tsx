@@ -3,5 +3,5 @@ type Heading3Props = {
 };
 
 export const Heading3 = ({ children }: Heading3Props) => {
-  return <h3 className="font-emphasize text-3xl text-ring">{children}</h3>;
+  return <h3 className="text-3xl font-semibold">{children}</h3>;
 };

@@ -1,26 +1,22 @@
-import type { Stringified } from 'type-fest';
-import type { ZodType } from 'zod';
-
 import {
   type PrimaryService,
   type Service,
   primaryServices,
   service,
   services
-} from '@/schemas/api/services';
-import { basicError } from '@/schemas/common';
+} from '@timeslotter/validation-schemas/api/services';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import { busyHoursData } from '@timeslotter/validation-schemas/forms/orderService';
 import {
-  ChangeServiceData,
+  type ChangeServiceData,
   type CreateServiceData,
+  type ServiceBusyHoursQueryType,
   createServiceErrorSchema
-} from '@/schemas/forms/admin';
-import { busyHoursData } from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/service';
+import type { ZodType } from 'zod';
 
 import { RequestMethod } from './core/constants';
-import type {
-  AllServicesQueryOptions,
-  ServiceBusyHoursQueryOptions
-} from './types';
+import type { AllServicesQueryOptions } from './types';
 
 export const getAllServices = (options?: AllServicesQueryOptions) => {
   const primaryOnly = options?.primaryOnly ?? false;
@@ -29,7 +25,7 @@ export const getAllServices = (options?: AllServicesQueryOptions) => {
     path: `/services`,
     method: RequestMethod.GET,
     successSchema: primaryOnly
-      ? (primaryServices as ZodType<PrimaryService[]>)
+      ? (primaryServices as unknown as ZodType<PrimaryService[]>)
       : (services as ZodType<Service[]>),
     errorSchema: basicError,
     params: options
@@ -49,14 +45,16 @@ export const getServiceById = (id: Service['id']) => {
   };
 };
 
-export const getServicesBusyHours = (params?: ServiceBusyHoursQueryOptions) => {
-  let parsedParams: Stringified<ServiceBusyHoursQueryOptions> | undefined =
-    undefined;
+export const getServicesBusyHours = (
+  params?: ServiceBusyHoursQueryType & { serviceIds: number[] }
+) => {
+  let parsedParams: ServiceBusyHoursQueryType | undefined = undefined;
 
   if (params) {
     parsedParams = {
       ...params,
-      frequency: params.frequency as string | undefined,
+      reoccurrence: params.reoccurrence,
+      reoccurrenceType: params.reoccurrenceType,
       serviceIds: params.serviceIds?.join(',')
     };
   }
@@ -74,14 +72,15 @@ export const changeServiceData = (
   id: Service['id'],
   data: ChangeServiceData
 ) => {
-  const secondaryServices = [
-    ...(data.secondaryServices?.primaryServices ?? []),
-    ...(data.secondaryServices?.secondaryServices ?? [])
-  ];
+  const secondaryServices =
+    data.secondaryServices?.map((service) => service.value) ?? [];
+
   return {
     path: `/services/${id}`,
     method: RequestMethod.PUT,
-    successSchema: service as ZodType<Service>,
+    successSchema: service.omit({ defaultPriceId: true }) as ZodType<
+      Omit<Service, 'defaultPriceId'>
+    >,
     errorSchema: createServiceErrorSchema,
     data: {
       ...data,
@@ -89,33 +88,42 @@ export const changeServiceData = (
         ...data.unit,
         price: data.unit?.price ? parseFloat(data.unit?.price) : undefined
       },
-      // detergentsCost: data.detergentsCost
-      //   ? parseFloat(data.detergentsCost)
-      //   : undefined,
       secondaryServices:
         data.isPrimary && secondaryServices.length > 0
           ? secondaryServices
-          : undefined
+          : undefined,
+      serviceExtraRequirements:
+        data.serviceExtraRequirements?.map(
+          (requirement) => requirement.value
+        ) ?? [],
+      frequencies: data.frequencies?.map((frequency) => frequency.value) ?? []
     }
   };
 };
 
 export const createService = (data: CreateServiceData) => {
-  const secondaryServices = Object.entries(data.secondaryServices).filter(
-    ([_, value]) => value
+  const secondaryServices = data.secondaryServices.map(
+    (service) => service.value
   );
 
   return {
     path: '/services',
     method: RequestMethod.POST,
-    successSchema: service as ZodType<Service>,
+    successSchema: service.omit({ defaultPriceId: true }) as ZodType<
+      Omit<Service, 'defaultPriceId'>
+    >,
     errorSchema: createServiceErrorSchema,
     data: {
       ...data,
       secondaryServices:
         data.isPrimary && secondaryServices.length > 0
-          ? secondaryServices.map(([key]) => parseInt(key))
-          : undefined
+          ? [...new Set(secondaryServices)]
+          : undefined,
+      serviceExtraRequirements:
+        data.serviceExtraRequirements?.map(
+          (requirement) => requirement.value
+        ) ?? [],
+      frequencies: data.frequencies?.map((frequency) => frequency.value) ?? []
     }
   };
 };

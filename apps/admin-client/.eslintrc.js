@@ -1,11 +1,16 @@
 /** @type {import("eslint").Linter.Config} */
-module.exports = {
-  root: true,
-  extends: ['@timeslotter/eslint-config/next.js'],
+const config = {
   parser: '@typescript-eslint/parser',
   parserOptions: {
     project: true
   },
+  plugins: ['@typescript-eslint', '@tanstack/query'],
+  extends: [
+    'next/core-web-vitals',
+    'plugin:@typescript-eslint/recommended-type-checked',
+    'plugin:@typescript-eslint/stylistic-type-checked',
+    'plugin:@tanstack/eslint-plugin-query/recommended'
+  ],
   rules: {
     // These opinionated rules are enabled in stylistic-type-checked above.
     // Feel free to reconfigure them to your own preference.
@@ -33,3 +38,5 @@ module.exports = {
     ]
   }
 };
+
+module.exports = config;

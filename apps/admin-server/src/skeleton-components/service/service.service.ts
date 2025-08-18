@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { type Service } from '@timeslotter/skeleton-db';
-
-import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
+import {
+  type BackendChangeServiceData,
+  type BackendCreateServiceData
+} from '@timeslotter/validation-schemas/forms/service';
 
 import { ApiService } from '../api/api.service';
 
@@ -43,7 +45,7 @@ export class ServiceService {
 
   // admin only
   public async createService(
-    data: CreateServiceData,
+    data: BackendCreateServiceData,
     headers?: Record<string, string>
   ) {
     const { data: createdServiceData } = await this.apiService.post(
@@ -57,7 +59,7 @@ export class ServiceService {
 
   public async changeServiceData(
     id: Service['id'],
-    data: ChangeServiceData,
+    data: BackendChangeServiceData,
     headers?: Record<string, string>
   ) {
     const { data: changedServiceData } = await this.apiService.put(

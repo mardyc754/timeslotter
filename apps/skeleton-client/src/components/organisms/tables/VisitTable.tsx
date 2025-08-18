@@ -1,16 +1,13 @@
 import { VisitDataContext } from '@/providers/VisitDataProvider';
 import * as React from 'react';
 
-import { paymentStatusMap, reservationStatusMap } from '@/constants/mappings';
+import { paymentStatusMap } from '@/constants/mappings';
 
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { StatusIndicator } from '@/components/atoms/typography/StatusIndicator';
 
-import {
-  getStatusFromVisitParts,
-  getVisitStartEndDates
-} from '@/utils/visitUtils';
+import { getVisitStartEndDates } from '@/utils/visitUtils';
 
 import { PaymentStatus } from '@/types/enums';
 
@@ -31,7 +28,6 @@ function createVisitRows(
 ) {
   const rows = data.visits.map((visit) => {
     const { startDate, endDate } = getVisitStartEndDates(visit);
-    const visitStatus = getStatusFromVisitParts(visit.visitParts);
 
     return {
       id: visit.id,
@@ -43,15 +39,22 @@ function createVisitRows(
         ? `${visit.payment.amount.toFixed(2)} PLN`
         : 'N/A',
       assignedEmployees: <AssignedEmployeesList data={visit} />,
-      status: (
-        <StatusIndicator
-          statusSource={reservationStatusMap}
-          status={visitStatus}
-        />
-      ),
+      extraData:
+        visit.visitExtraRequirements.length > 0 ? (
+          <ul className="list-inside list-disc">
+            {visit.visitExtraRequirements.map((req) => (
+              <li key={`VisitExtraReq-${req.id}-${visit.id}`}>
+                {req.name} {req.price ? `(+${req.price.toFixed(2)} PLN)` : ''}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          'None'
+        ),
       ...(withPayments && {
         paymentStatus:
-          visit.payment.status === PaymentStatus.NOT_PAID && manageable ? (
+          (visit.payment.status as PaymentStatus) === PaymentStatus.NOT_PAID &&
+          manageable ? (
             <VisitDataContext.Provider
               value={{
                 visitData: visit,
@@ -111,7 +114,7 @@ export const VisitTable = ({
     // 'Detergents included',
     'Cost',
     'Assigned employees',
-    'Status'
+    'Extra data'
   ];
 
   if (withPayments) {
@@ -124,7 +127,7 @@ export const VisitTable = ({
 
   return (
     <DataTable
-      rowsPerPage={data.visits.length}
+      rowsPerPage={Math.min(data.visits.length, 5)}
       name="visitTable"
       columns={columns}
       rows={createVisitRows(data, manageable, withPayments)}

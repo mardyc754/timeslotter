@@ -1,28 +1,28 @@
 'use client';
 
+import { CompanyContext } from '@/providers/CompanyProvider';
 import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useContext, useEffect, useRef, useState } from 'react';
+import { use, useContext, useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
+import { defaultBookingRules } from '@/constants/defaults';
 import { reservation, visit } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeVisitData } from '@/api/visit';
 
-import { changeVisitDataResolver } from '@/schemas/forms/reservationManagement';
+import { changeVisitDataResolver } from '@timeslotter/validation-schemas/forms/visit';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useEmployeesBusyHours } from '@/hooks/orderServiceForm/useEmployeesBusyHours';
 
 import { Button } from '@/components/atoms/buttons/Button';
-import { DialogFooter } from '@/components/shadcn/ui/dialog';
 
 import { timeslotsIntersection } from '@/utils/serviceUtils';
 import { getVisitDuration } from '@/utils/visitUtils';
 
-import { Frequency } from '@/types/enums';
 import type { NullableDate } from '@/types/forms';
 
 import {
@@ -33,11 +33,14 @@ import {
   extractYearAndMonthFromDateToString,
   mergeDayDateAndHourDate
 } from '@timeslotter/date-utils';
+import { DialogFooter } from '@timeslotter/ui/components/ui/dialog';
 
 import { CalendarWithHours } from '../form-fields/CalendarWithHours';
 
 export const ChangeVisitDateForm = () => {
   const { visitData, reservationName } = useContext(VisitDataContext);
+  const { companyData } = use(CompanyContext);
+
   const { currentUser } = useAuth();
   const queryClient = useQueryClient();
   const visitStartDate = visitData?.visitParts[0]!.startDate;
@@ -119,7 +122,8 @@ export const ChangeVisitDateForm = () => {
     excludeFrom: visitStartDate,
     excludeTo: visitEndDate,
     period,
-    frequency: Frequency.ONCE
+    reoccurrence: 1,
+    reoccurrenceType: undefined
   });
 
   const isNewDateAvailable = () => {
@@ -169,6 +173,7 @@ export const ChangeVisitDateForm = () => {
                 Date.now()
             )
           }
+          bookingRules={companyData?.bookingRules ?? defaultBookingRules}
           toDate={advanceDateByWeeks(visitStartDate, 1)}
           onChangeDate={onChangeStartDate}
           dateErrorLabel={errors.startDate?.message}

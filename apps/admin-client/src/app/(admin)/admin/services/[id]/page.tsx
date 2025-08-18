@@ -1,4 +1,5 @@
 import { HydrationBoundary } from '@tanstack/react-query';
+import { Service } from '@timeslotter/validation-schemas/api/services';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 
@@ -33,7 +34,8 @@ const ChangeServiceDataPage = async ({
   const {
     dehydratedState,
     singleServiceData: data,
-    allServiceData
+    allServiceData,
+    allServiceExtraRequirements
   } = await fetchDataForServicePage(tenantId, parseInt((await params).id));
 
   if (!data) {
@@ -43,7 +45,11 @@ const ChangeServiceDataPage = async ({
   return (
     <HydrationBoundary state={dehydratedState}>
       <WrapperWithHeading title={`Change ${data.name} service data`}>
-        <ChangeServiceDataForm data={data} allServices={allServiceData} />
+        <ChangeServiceDataForm
+          data={data}
+          allServices={allServiceData as Service[]}
+          allServiceExtraRequirements={allServiceExtraRequirements}
+        />
       </WrapperWithHeading>
     </HydrationBoundary>
   );

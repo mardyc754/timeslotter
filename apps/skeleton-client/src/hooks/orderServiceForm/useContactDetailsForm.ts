@@ -6,17 +6,20 @@ import { getAddress } from '@/api/address';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { ResponseError } from '@/api/errors/ResponseError';
 
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 import {
   type ContactDetailsFormData,
   contactDetailsResolver
-} from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
 type UseContactDetailsFormProps = {
+  requireAddress?: boolean;
   onSuccess: (ev?: BaseSyntheticEvent) => void;
 };
 export function useContactDetailsForm({
+  requireAddress = false,
   onSuccess
 }: UseContactDetailsFormProps) {
   const { contactDetailsFormData } = useOrderServiceFormStore(
@@ -39,20 +42,26 @@ export function useContactDetailsForm({
   const onSubmit = handleSubmit(async (data, e) => {
     e?.preventDefault();
 
+    if (!requireAddress && !data.address) {
+      onSuccess(e);
+      return;
+    }
+
+    // the address data should be defined at this point
     await clientRequestHandler()
       .handle(
         getAddress({
-          street: data.street,
-          postCode: data.postCode,
-          houseNumber: data.houseNumber
-        })
+          street: data.address?.street,
+          postCode: data.address?.postCode,
+          houseNumber: data.address?.houseNumber
+        } as Omit<Address, 'id' | 'city'>)
       )
       .then(() => {
         onSuccess(e);
       })
       .catch((err) => {
         if (err instanceof ResponseError) {
-          setError('postCode', { message: err.message });
+          setError('address.postCode', { message: err.message });
         }
       });
   });

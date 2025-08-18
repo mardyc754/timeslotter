@@ -1,10 +1,9 @@
 'use client';
 
+import type { ReservationWithExtendedVisits } from '@timeslotter/validation-schemas/api/reservation';
 import { useMemo, useState } from 'react';
 
 import { cn } from '@/lib/shadcn';
-
-import type { ReservationWithExtendedVisits } from '@/schemas/api/reservation';
 
 import { Checkbox } from '@/components/atoms/forms/Checkbox';
 import { Heading3 } from '@/components/atoms/typography/headings/Heading3';

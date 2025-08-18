@@ -4,12 +4,12 @@ import toast from 'react-hot-toast';
 
 import { user } from '@/constants/queryKeys';
 
-import { logout } from '@/api/auth';
+import { logoutCSR } from '@/api/auth';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
 
-import type { LogoutSuccessData } from '@/schemas/api/auth';
-import type { BackendBasicErrorData } from '@/schemas/common';
+import type { LogoutSuccessData } from '@timeslotter/validation-schemas/api/auth';
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -27,19 +27,20 @@ export const useLogout = () => {
     LogoutSuccessData,
     ResponseError<BackendBasicErrorData>
   >({
-    mutationFn: () => clientRequestHandler().handle(logout()),
+    mutationFn: () =>
+      clientRequestHandler(undefined, { baseURL: '/api' }).handle(logoutCSR()),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: user });
 
       resetOrderServiceForm();
-      useOrderServiceFormStore.persist.clearStorage();
+      // useOrderServiceFormStore.persist.clearStorage();
 
       router.push(`${basePath}/`);
     }
   });
 
-  const logoutFn = () =>
-    toast.promise(mutation.mutateAsync(), {
+  const logoutFn = async () =>
+    await toast.promise(mutation.mutateAsync(), {
       loading: 'Logging out...',
       success: 'Logout success',
       error: 'Logout failed'

@@ -1,5 +1,5 @@
-import { notificationEventSchema } from '@/schemas/api/emailNotification';
-import { basicError } from '@/schemas/common';
+import { notificationEventSchema } from '@timeslotter/validation-schemas/api/emailNotification';
+import { basicError } from '@timeslotter/validation-schemas/common';
 
 import { RequestMethod } from './core/constants';
 

@@ -1,14 +1,13 @@
 'use client';
 
 import { EmailPreview, getEmailPreview } from '@timeslotter/email-templates';
-import { useForm } from 'react-hook-form';
-
-import { FullCompany } from '@/schemas/api/company';
-import { NotificationEvent } from '@/schemas/api/emailNotification';
+import { type FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { type NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 import {
-  EmailNotificationEventData,
+  type EmailNotificationEventData,
   emailNotificationEventResolver
-} from '@/schemas/forms/email';
+} from '@timeslotter/validation-schemas/forms/email';
+import { useForm } from 'react-hook-form';
 
 import { useChangeEmailNotificationMutation } from '@/hooks/email-notifcation/emailNotificationMutations';
 

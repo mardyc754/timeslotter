@@ -1,9 +1,8 @@
-import type { Frequency } from './enums';
-
 export type RadioFieldOption = {
-  value: string;
+  value: string | number;
   name: string;
   details?: string;
+  endSlot?: () => React.ReactNode;
 };
 
 export type SummaryData = Map<string, string>;
@@ -28,11 +27,6 @@ export type AddressData = {
 };
 
 export type ChangeDataMode = 'once' | 'permanently';
-
-export type CleaningFrequencyData = {
-  name: string;
-  value: Frequency;
-};
 
 export type NullableDate = Date | null;
 // export type ValidDate = NullableDate | [NullableDate, NullableDate];

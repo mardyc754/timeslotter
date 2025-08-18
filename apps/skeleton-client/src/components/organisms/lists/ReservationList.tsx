@@ -1,4 +1,4 @@
-import type { ReservationWithVisits } from '@/schemas/api/reservation';
+import type { ReservationWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 
 import { ReservationField } from '@/components/organisms/button-fields/ReservationField';
 

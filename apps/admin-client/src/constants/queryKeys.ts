@@ -1,16 +1,16 @@
+import type { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import type {
+  Reservation,
+  Visit
+} from '@timeslotter/validation-schemas/api/reservation';
+
 import type { AllEmployeesQueryOptions } from '@/api/employee';
 import type {
   AllServicesQueryOptions,
-  EmployeeBusyHoursQueryOptions,
   ReservationQueryOptions,
-  ServiceBusyHoursQueryOptions,
   ServiceQueryOptions,
   VisitQueryOptions
 } from '@/api/types';
-
-import { FullCompany } from '@/schemas/api/company';
-import { NotificationEvent } from '@/schemas/api/emailNotification';
-import type { Reservation, Visit } from '@/schemas/api/reservation';
 
 import type { ReservationStatus } from '@/types/enums';
 
@@ -20,8 +20,7 @@ export const employee = {
   all: ['employees'] as const,
   filters: (filters?: AllEmployeesQueryOptions) =>
     [...employee.all, 'filters', { filters }] as const,
-  workingHours: (options: EmployeeBusyHoursQueryOptions) =>
-    [...employee.all, 'workingHours', { ...options }] as const,
+
   find: (id: number) => [...employee.all, { id }] as const,
   findServices: (id: number) => [...employee.find(id), 'services'] as const
 };
@@ -87,14 +86,25 @@ export const service = {
   filter: (filters?: ServiceQueryOptions | AllServicesQueryOptions) =>
     [...service.all, 'filter', { filters }] as const,
   find: (id: number) => [...service.all, 'find', { id }] as const,
-  workingHours: (options: ServiceBusyHoursQueryOptions) =>
-    [...service.all, 'workingHours', { ...options }] as const,
   employees: () => [...service.all, 'employees'] as const,
   employeesWithFilters: (
     filters?: ServiceQueryOptions | AllServicesQueryOptions
   ) => [...service.filter(filters), 'employees'] as const,
   singleServiceEmployees: (id: number) =>
     [...service.find(id), 'employees'] as const
+};
+
+export const frequency = {
+  all: ['frequencies'] as const,
+  tenant: (id: string | undefined) => [...frequency.all, { id }] as const
+};
+
+export const serviceExtraRequirement = {
+  all: ['serviceExtraRequirements'] as const,
+  filter: (filters?: ServiceQueryOptions | AllServicesQueryOptions) =>
+    [...serviceExtraRequirement.all, 'filter', { filters }] as const,
+  find: (id: number) =>
+    [...serviceExtraRequirement.all, 'find', { id }] as const
 };
 
 export const company = {

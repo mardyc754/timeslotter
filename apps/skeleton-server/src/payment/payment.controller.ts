@@ -3,19 +3,16 @@ import {
   Controller,
   Get,
   Headers,
-  Param,
   Post,
   Query,
   RawBody
 } from '@nestjs/common';
+import {
+  type CreateCheckoutSessionData,
+  createCheckoutSessionSchema
+} from '@timeslotter/validation-schemas/api/payment';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import type { Company } from '@/schemas/company';
-import {
-  CreateCheckoutSessionData,
-  createCheckoutSessionSchema
-} from '@/schemas/payment';
 
 import { PaymentService } from './payment.service';
 

@@ -1,12 +1,12 @@
 import { paymentStatusMap, reservationStatusMap } from '@/constants/mappings';
 
-import type { Employee } from '@/schemas/api/employee';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
 import type {
   ReservationWithExtendedVisits,
   Visit,
   VisitPart,
   VisitWithEmployees
-} from '@/schemas/api/reservation';
+} from '@timeslotter/validation-schemas/api/reservation';
 
 import { PaymentStatus, ReservationStatus } from '@/types/enums';
 

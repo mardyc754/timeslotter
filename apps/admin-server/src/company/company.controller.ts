@@ -9,22 +9,24 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  UseFilters,
   UseGuards
 } from '@nestjs/common';
 import { Company, Manager } from '@prisma/admin-client';
-
-import { ZodValidationPipe } from '@/common/zod.pipe';
-
+import { type ChangeBookingRules } from '@timeslotter/validation-schemas/forms/bookingRules';
 import {
-  ChangeBookingRules,
-  CompanyChangeData,
-  CreateCompanyData,
+  type CompanyChangeData,
+  type CreateCompanyData,
   companyChangeDataSchema,
   createCompanySchema
-} from '@/schemas/company';
+} from '@timeslotter/validation-schemas/forms/company';
+
+import { PrismaClientExceptionFilter } from '@/common/prisma-client-exception.filter';
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { CompanyService } from './company.service';
 
+@UseFilters(PrismaClientExceptionFilter)
 @Controller('companies')
 export class CompanyController {
   constructor(private companyService: CompanyService) {}
@@ -42,7 +44,9 @@ export class CompanyController {
   }
 
   @Get('user/:userId')
-  async getCompanyByUserId(@Param('userId', ParseIntPipe) userId: number) {
+  async getCompanyByUserId(
+    @Param('userId', ParseIntPipe) userId: Manager['id']
+  ) {
     const company = await this.companyService.getCompanyByUserId(userId);
     return company;
   }
@@ -52,10 +56,9 @@ export class CompanyController {
   async createCompany(
     @Body(new ZodValidationPipe(createCompanySchema))
     body: CreateCompanyData,
-    @Headers() headers: Record<string, string>,
     @User('id') managerId: Manager['id'] // Assuming managerId is the id of the user creating the company
   ) {
-    return await this.companyService.createCompany(body, managerId, headers);
+    return await this.companyService.createCompany(body, managerId);
   }
 
   @Put(':id')
@@ -76,9 +79,9 @@ export class CompanyController {
     @Param('id', ParseIntPipe) id: Company['id'],
     @Body() body: ChangeBookingRules
   ) {
-    return await this.companyService.changeBookingRules({
-      companyId: id,
-      ...body
+    return await this.companyService.changeBookingRules(id, {
+      ...body,
+      freeWeekdays: body.freeWeekdays.map((day) => day.value)
     });
   }
 }

@@ -22,12 +22,12 @@ export const Disclosure = ({
     <HDisclosure as="div" defaultOpen={defaultOpen}>
       <HDisclosureButton
         as="div"
-        className="flex items-center justify-between gap-4 bg-secondary px-6 py-4 shadow-md focus:outline-none ui-open:rounded-t-lg ui-open:border-b-2 ui-open:border-b-slate-200 ui-not-open:rounded-lg"
+        className="bg-secondary ui-open:rounded-t-lg ui-open:border-b-2 ui-open:border-b-slate-200 ui-not-open:rounded-lg flex items-center justify-between gap-4 px-6 py-4 shadow-md focus:outline-hidden"
       >
         {titleComponent}
         <FontAwesomeIcon
           icon={faChevronDown}
-          className="h-5 w-5 transform text-accent-foreground hover:cursor-pointer ui-open:rotate-180"
+          className="text-accent-foreground ui-open:rotate-180 h-5 w-5 transform hover:cursor-pointer"
         />
       </HDisclosureButton>
       <Transition
@@ -39,7 +39,7 @@ export const Disclosure = ({
         leaveTo="transform scale-95 opacity-0"
       >
         <HDisclosurePanel
-          className="flex items-center justify-between bg-secondary px-5 py-4 shadow-md focus:outline-none ui-open:rounded-b-lg"
+          className="bg-secondary ui-open:rounded-b-lg flex items-center justify-between px-5 py-4 shadow-md focus:outline-hidden"
           // "ui-open:border-t-2 ui-open:border-t-slate-400"
         >
           {children}

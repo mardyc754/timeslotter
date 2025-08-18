@@ -1,7 +1,4 @@
-import clsx from 'clsx';
-
-import { Button, type ButtonProps } from '@/components/atoms/buttons/Button';
-// import { Button } from '@/components/ui/button';
+// import { Button } from '@timeslotter/ui/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -9,7 +6,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger as DialogTriggerBase
-} from '@/components/ui/dialog';
+} from '@timeslotter/ui/components/ui/dialog';
+import clsx from 'clsx';
+
+import { Button, type ButtonProps } from '@/components/atoms/buttons/Button';
 
 export interface DialogTriggerButtonProps extends ButtonProps {
   buttonLabel: string;

@@ -1,19 +1,22 @@
 import { Separator } from '@radix-ui/react-dropdown-menu';
 
-import type { Employee } from '@/schemas/api/employee';
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
+import type { Employee } from '@timeslotter/validation-schemas/api/employee';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 
 import { EmployeeConfirmationIndicator } from '@/components/molecules/status-indicators/EmployeeConfirmationIndicator';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger
-} from '@/components/shadcn/ui/popover';
 
 import { convertToCamelCase } from '@/utils/stringUtils';
 import { getVisitEmployeesWithStatuses } from '@/utils/visitUtils';
 
 import type { ReservationStatus } from '@/types/enums';
+
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger
+} from '@timeslotter/ui/components/ui/popover';
+
+import { EmployeeDetailsDialog } from '../dialogs/EmployeeDetailsDialog';
 
 type AssignedEmployeesListProps = {
   data: VisitWithEmployees;
@@ -30,18 +33,15 @@ type AssignedEmployeePopoverProps = {
 
 export const EmployeeDetails = ({ data, children }: EmployeeDetailsProps) => {
   return (
-    <div className="flex">
+    <div className="flex items-center gap-2">
+      <EmployeeConfirmationIndicator status={data.status} />
       <div
-        className="grid flex-1 text-left text-sm leading-tight"
+        className="flex items-center gap-2 text-sm"
         key={`AssignedEmployee-${convertToCamelCase(data.firstName)}-${data.id}`}
       >
-        <span className="truncate font-semibold">
-          {data.firstName} {data.lastName}
-        </span>
-        <span className="truncate text-xs">{data.email}</span>
+        <EmployeeDetailsDialog employeeData={data} />
         {children}
       </div>
-      <EmployeeConfirmationIndicator status={data.status} />
     </div>
   );
 };

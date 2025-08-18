@@ -1,4 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { weekdayOptions } from '@timeslotter/date-utils/constants';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import {
+  type ChangeBookingRules,
+  changeBookingRulesResolver
+} from '@timeslotter/validation-schemas/forms/bookingRules';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -7,13 +14,6 @@ import { company } from '@/constants/queryKeys';
 import { changeBookingRules } from '@/api/company';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import type { ResponseError } from '@/api/errors/ResponseError';
-
-import { Company } from '@/schemas/api/company';
-import type { BackendBasicErrorData } from '@/schemas/common';
-import {
-  type ChangeBookingRules,
-  changeBookingRulesResolver
-} from '@/schemas/forms/bookingRules';
 
 type UseChangeBookingRulesProps = {
   companyData: Company;
@@ -29,13 +29,17 @@ export const useChangeBookingRules = ({
   const methods = useForm<ChangeBookingRules>({
     defaultValues: {
       availableSlotOffset: bookingRules?.availableSlotOffset,
+      minGapBetweenVisits: bookingRules?.minGapBetweenVisits ?? 0,
       workingFrom: bookingRules?.workingFrom,
       workingTo: bookingRules?.workingTo,
       hoursWithoutFreeCancellation: bookingRules?.hoursWithoutFreeCancellation,
       percentageToPayOnCancellation:
         bookingRules?.percentageToPayOnCancellation,
       addressRequired: bookingRules?.addressRequired ?? false,
-      maximumBookingDaysAhead: bookingRules?.maximumBookingDaysAhead
+      maximumBookingDaysAhead: bookingRules?.maximumBookingDaysAhead,
+      freeWeekdays: weekdayOptions.filter((weekday) =>
+        bookingRules?.freeWeekdays?.includes(weekday.value)
+      )
     },
     resolver: changeBookingRulesResolver
   });

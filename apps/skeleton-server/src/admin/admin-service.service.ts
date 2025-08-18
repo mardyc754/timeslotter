@@ -2,25 +2,23 @@ import { StripeProductService } from '@/admin/stripe-product.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
-import { PrismaClient, type Service } from '@prisma/client';
+import { PrismaClient, type Service } from '@timeslotter/skeleton-db';
+import {
+  BackendChangeServiceData,
+  BackendCreateServiceData
+} from '@timeslotter/validation-schemas/forms/service';
 
 import {
-  employeeData,
   getSingleServiceData,
+  includeServiceExtraRequirements,
   serviceEmployees,
-  serviceUnit,
-  visitPartTimeframe
+  serviceUnit
 } from '@/common/prismaQuery';
-
-import type { ServicesWorkingHoursOptions } from '@/schemas/employee';
-import { ChangeServiceData, CreateServiceData } from '@/schemas/service';
+import type { AggregatedByTenantIdRequest } from '@/common/types';
 
 import { getResponseServiceData } from '@/utils/services';
-import { getCyclicDateRanges } from '@/utils/timeslotUtils';
-import {
-  getEmployeesBusyHoursData,
-  timeslotsIntersection
-} from '@/utils/timeslotUtils';
+
+import { getNewPriceVersion } from './utils/stripeUtils';
 
 export type AllServicesQueryOptions = {
   primaryOnly: boolean;
@@ -32,7 +30,7 @@ export class AdminServiceService {
   constructor(
     private readonly stripeProductService: StripeProductService,
     @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
-    @Inject(REQUEST) private readonly req: { tenantId: string; url: string }
+    @Inject(REQUEST) private readonly req: AggregatedByTenantIdRequest
   ) {}
 
   public async getServiceById(id: Service['id']) {
@@ -48,13 +46,23 @@ export class AdminServiceService {
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
             ...serviceUnit,
-            employees: serviceEmployees
+            employees: serviceEmployees,
+            serviceExtraRequirements: includeServiceExtraRequirements,
+            frequencies: true
+          },
+          orderBy: {
+            id: 'desc'
           }
         })
       : await this.prisma.service.findMany({
           where: options?.primaryOnly ? { isPrimary: true } : undefined,
           include: {
-            ...serviceUnit
+            ...serviceUnit,
+            serviceExtraRequirements: includeServiceExtraRequirements,
+            frequencies: true
+          },
+          orderBy: {
+            id: 'desc'
           }
         });
 
@@ -62,7 +70,7 @@ export class AdminServiceService {
   }
 
   // admin only
-  public async createService(data: CreateServiceData) {
+  public async createService(data: BackendCreateServiceData) {
     const { unit, secondaryServices, frequencies, ...otherData } = data;
 
     const unitCreationQuery = unit
@@ -75,7 +83,7 @@ export class AdminServiceService {
 
     let createdService = await this.prisma.$transaction(async (tx) => {
       const selectedFrequencies = await this.prisma.frequency.findMany({
-        where: { value: { in: frequencies } }
+        where: { id: { in: frequencies } }
       });
 
       return await tx.service.create({
@@ -89,10 +97,24 @@ export class AdminServiceService {
             connect: selectedFrequencies.map((frequency) => ({
               id: frequency.id
             }))
+          },
+          serviceExtraRequirements: {
+            connect: data.serviceExtraRequirements?.map((id) => ({ id })) ?? []
+          },
+          servicePrices: {
+            create: {
+              stripePriceId: null,
+              stripeProductId: null,
+              unitPrice: unit?.price ? unit.price.toString() : null,
+              version: 1
+            }
           }
         },
         include: {
-          ...serviceUnit
+          ...serviceUnit,
+          serviceExtraRequirements: includeServiceExtraRequirements,
+          servicePrices: true,
+          frequencies: true
         }
       });
     });
@@ -105,23 +127,29 @@ export class AdminServiceService {
       );
 
     if (createdServicePaymentInfo) {
-      createdService = await this.stripeProductService.updateStripeProductId(
-        createdService,
-        createdServicePaymentInfo
-      );
+      createdService =
+        await this.stripeProductService.updateServiceStripeProductId(
+          createdService,
+          createdServicePaymentInfo
+        );
     }
 
     return createdService;
   }
 
   // admin only
-  public async changeServiceData(id: Service['id'], data: ChangeServiceData) {
+  public async changeServiceData(
+    id: Service['id'],
+    data: BackendChangeServiceData
+  ) {
     const existingService = await this.prisma.service.findUnique({
       where: { id },
       include: {
         ...serviceUnit,
         frequencies: true,
-        secondaryServices: true
+        secondaryServices: true,
+        serviceExtraRequirements: includeServiceExtraRequirements,
+        servicePrices: true
       }
     });
 
@@ -131,11 +159,11 @@ export class AdminServiceService {
 
     const frequenciesToConnect = data.frequencies?.filter(
       (value) =>
-        !existingService.frequencies.map(({ value }) => value).includes(value)
+        !existingService.frequencies.map(({ id }) => id).includes(value)
     );
 
     const frequenciesToDisconnect = existingService.frequencies.filter(
-      (value) => !data.frequencies?.includes(value.value)
+      (value) => !(data.frequencies as number[] | undefined)?.includes(value.id)
     );
 
     const secondaryServicesToConnect = data.secondaryServices?.filter(
@@ -148,6 +176,22 @@ export class AdminServiceService {
         ({ id }) => !data.secondaryServices?.includes(id)
       );
 
+    const serviceExtraRequirementsToConnect =
+      data.serviceExtraRequirements?.filter(
+        (id) =>
+          !existingService.serviceExtraRequirements
+            .map(({ id }) => id)
+            .includes(id)
+      );
+
+    const serviceExtraRequirementsToDisconnect =
+      existingService.serviceExtraRequirements.filter(
+        ({ id }) => !data.serviceExtraRequirements?.includes(id)
+      );
+
+    const servicePrices = existingService.servicePrices ?? [];
+    servicePrices.sort((a, b) => b.version - a.version);
+
     let service = await this.prisma.service.update({
       where: { id },
       data: {
@@ -156,7 +200,7 @@ export class AdminServiceService {
         minCostIfPrimary: data.minCostIfPrimary,
         minNumberOfUnitsIfPrimary: data.minNumberOfUnitsIfPrimary,
         frequencies: {
-          connect: frequenciesToConnect?.map((value) => ({ value })),
+          connect: frequenciesToConnect?.map((id) => ({ id })),
           disconnect: frequenciesToDisconnect.map(({ id }) => ({ id }))
         },
         unit: {
@@ -165,60 +209,55 @@ export class AdminServiceService {
         secondaryServices: {
           connect: secondaryServicesToConnect?.map((id) => ({ id })),
           disconnect: secondaryServicesToDisconnect.map(({ id }) => ({ id }))
+        },
+        serviceExtraRequirements: {
+          connect: serviceExtraRequirementsToConnect?.map((id) => ({ id })),
+          disconnect: serviceExtraRequirementsToDisconnect.map(({ id }) => ({
+            id
+          }))
+        },
+        servicePrices: {
+          create:
+            existingService.unit?.price !== data.unit?.price
+              ? {
+                  stripePriceId: servicePrices[0]?.stripePriceId ?? null,
+                  stripeProductId: servicePrices[0]?.stripeProductId ?? null,
+                  unitPrice: data.unit?.price
+                    ? data.unit.price.toString()
+                    : null,
+                  version: getNewPriceVersion(
+                    existingService.servicePrices ?? []
+                  ) // Increment the version for the new price
+                }
+              : undefined
         }
       },
       include: {
-        ...serviceUnit
+        ...serviceUnit,
+        serviceExtraRequirements: includeServiceExtraRequirements,
+        servicePrices: true,
+        frequencies: true
       }
     });
 
     // update payment info for the created service if the payment gateway is configured
     const servicePaymentInfo = await this.stripeProductService.updateService(
+      existingService,
       service,
       this.req.tenantId
     );
 
-    if (servicePaymentInfo) {
-      service = await this.stripeProductService.updateStripeProductId(
+    if (
+      servicePaymentInfo &&
+      servicePaymentInfo?.default_price !== servicePrices[0]?.stripePriceId
+    ) {
+      service = await this.stripeProductService.updateServiceStripeProductId(
         service,
         servicePaymentInfo
       );
     }
 
     return getResponseServiceData(service);
-  }
-
-  public async getAllServicesBusyHours(options?: ServicesWorkingHoursOptions) {
-    const periodParams = options?.period?.split('-');
-
-    const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
-    const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
-
-    const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
-
-    const employees = await this.prisma.employee.findMany({
-      where: {
-        services: { some: { id: { in: options?.serviceIds } } }
-      },
-      select: {
-        ...employeeData,
-        services: {
-          include: {
-            visitParts: {
-              ...visitPartTimeframe(cyclicRanges)
-            }
-          }
-        }
-      }
-    });
-
-    const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
-
-    return {
-      employees: employeesWithWorkingHours,
-      busyHours: timeslotsIntersection(flattenedEmployeeVisitParts)
-    };
   }
 
   public async deleteService(id: Service['id']) {

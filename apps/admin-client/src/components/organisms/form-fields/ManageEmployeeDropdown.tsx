@@ -2,7 +2,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator
-} from '@/components/ui/dropdown-menu';
+} from '@timeslotter/ui/components/ui/dropdown-menu';
 
 import { TableRowDropdown } from './TableRowDropdown';
 

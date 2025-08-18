@@ -1,13 +1,15 @@
-import { type InputHTMLAttributes } from 'react';
+import type * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 
 import { Label } from '@/components/atoms/forms/Label';
-import { Checkbox as ShadcnCheckbox } from '@/components/shadcn/ui/checkbox';
+
+import { Checkbox as ShadcnCheckbox } from '@timeslotter/ui/components/ui/checkbox';
 
 interface CheckboxProps
-  extends Omit<
-    InputHTMLAttributes<HTMLButtonElement>,
-    'type' | 'onChange' | 'name'
-  > {
+  // extends Omit<
+  //   InputHTMLAttributes<HTMLButtonElement>,
+  //   'type' | 'onChange' | 'name'
+  // >
+  extends CheckboxPrimitive.CheckboxProps {
   name: string;
   label?: string;
   caption: string;
@@ -30,7 +32,7 @@ const CheckboxWrapper = ({
 }: CheckboxWrapperProps) =>
   label ? (
     <div className={`flex flex-col ${className}`}>
-      <Label htmlFor={name}>{label}</Label>
+      {/* <Label htmlFor={name}>{label}</Label> */}
       {children}
     </div>
   ) : (
@@ -48,9 +50,9 @@ export const Checkbox = ({
   return (
     <CheckboxWrapper name={name} label={label} className={className}>
       <div className="flex items-center">
-        <ShadcnCheckbox ref={ref} {...props} />
+        <ShadcnCheckbox ref={ref} id={`checkbox-${name}`} {...props} />
         <div className="p-1">
-          <label htmlFor={name} className="text-xs">
+          <label htmlFor={`checkbox-${name}`} className="text-xs">
             {caption}
           </label>
         </div>

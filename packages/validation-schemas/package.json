@@ -1,0 +1,36 @@
+{
+  "name": "@timeslotter/validation-schemas",
+  "version": "1.0.0",
+  "private": true,
+  "types": "./dist/*.d.ts",
+  "files": [
+    "./dist/**"
+  ],
+  "exports": {
+    "./common": {
+      "import": "./dist/schemas/common.js",
+      "require": "./dist/schemas/common.js"
+    },
+    "./api/*": {
+      "import": "./dist/schemas/api/*.js",
+      "require": "./dist/schemas/api/*.js"
+    },
+    "./forms/*": {
+      "import": "./dist/schemas/forms/*.js",
+      "require": "./dist/schemas/forms/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b -v",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react-hook-form": "^7.52.2",
+    "@hookform/resolvers": "^3.9.0",
+    "zod": "^3.20.2"
+  },
+  "devDependencies": {
+    "@timeslotter/eslint-config": "workspace:*",
+    "@timeslotter/typescript-config": "workspace:*"
+  }
+}

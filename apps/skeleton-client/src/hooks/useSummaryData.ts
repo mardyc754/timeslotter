@@ -1,6 +1,11 @@
+import { CompanyContext } from '@/providers/CompanyProvider';
+import { use } from 'react';
+import type { SetNonNullable } from 'type-fest';
 import { useShallow } from 'zustand/react/shallow';
 
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
+
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -12,9 +17,10 @@ import {
 } from '@timeslotter/date-utils';
 
 export const useSummaryData = (serviceName: string) => {
+  const { companyData } = use(CompanyContext);
+
   const {
     totalCost: visitCost,
-    // detergentsCost,
     totalDuration,
     frequency,
     startDate,
@@ -22,6 +28,7 @@ export const useSummaryData = (serviceName: string) => {
     clientData,
     addressData,
     extraInfo,
+    serviceExtraRequirements,
     getAssignedEmployees
   } = useOrderServiceFormStore(
     useShallow((state) => ({
@@ -33,6 +40,7 @@ export const useSummaryData = (serviceName: string) => {
       clientData: state.clientData,
       addressData: state.addressData,
       extraInfo: state.extraInfo,
+      serviceExtraRequirements: state.serviceExtraRequirements,
       // detergentsCost: state.detergentsCost,
       getAssignedEmployees: state.getAssignedEmployees
     }))
@@ -59,7 +67,14 @@ export const useSummaryData = (serviceName: string) => {
     totalCost: visitCost, //+ detergentsCost,
     extraInfo,
     summaryData,
-    contactDetails: { ...clientData, ...addressData, city: 'Kraków' },
+    extraRequirements: serviceExtraRequirements,
+    contactDetails: { ...clientData },
+    addressData: addressData
+      ? ({
+          ...addressData,
+          city: companyData?.companyAddress?.city ?? ''
+        } as SetNonNullable<Omit<Address, 'id'>>)
+      : undefined,
     assignedEmployees: getAssignedEmployees()
   };
 };

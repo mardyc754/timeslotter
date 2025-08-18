@@ -1,14 +1,17 @@
 import {
+  adminAppUserSchema,
+  adminUserSchema,
   loginError,
   loginSuccess,
-  logoutSuccess,
   registrationError,
-  registrationSuccess,
-  userSchema
-} from '@/schemas/api/auth';
-import { basicError } from '@/schemas/common';
-import type { LoginData, RegistrationData } from '@/schemas/forms/auth';
-import type { ChangeUserData } from '@/schemas/forms/userProfile';
+  registrationSuccess
+} from '@timeslotter/validation-schemas/api/auth';
+import { basicError } from '@timeslotter/validation-schemas/common';
+import type {
+  LoginData,
+  RegistrationData
+} from '@timeslotter/validation-schemas/forms/auth';
+import type { ChangeUserData } from '@timeslotter/validation-schemas/forms/auth';
 
 import { RequestMethod } from './core/constants';
 
@@ -53,7 +56,7 @@ export const getCurrentUser = () => {
   return {
     path: '/auth/user',
     method: RequestMethod.GET,
-    successSchema: userSchema,
+    successSchema: adminAppUserSchema,
     errorSchema: basicError
   };
 };
@@ -82,7 +85,7 @@ export const changeCurrentUserData = (data: ChangeUserData) => {
   return {
     path: '/auth/user',
     method: RequestMethod.PUT,
-    successSchema: userSchema,
+    successSchema: adminUserSchema,
     errorSchema: basicError,
     data
   };

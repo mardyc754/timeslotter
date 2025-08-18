@@ -1,6 +1,6 @@
-import type { VisitPart } from '@prisma/client';
-
-import { ReservationService } from '@/schemas/reservation';
+import type { VisitPart } from '@timeslotter/skeleton-db';
+import { ReservationService } from '@timeslotter/validation-schemas/forms/orderService';
+import { CreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
 type VisitPartCalculationData = Pick<VisitPart, 'numberOfUnits' | 'serviceId'>;
 
@@ -24,10 +24,10 @@ export const calculateVisitPartCostAndDuration = (
 
 export const calculateVisitCostAndDuration = (
   visitParts: VisitPartCalculationData[],
-  services: ReservationService[]
-  // detergentsCost: number,
+  services: ReservationService[],
+  serviceExtraRequirements: CreateServiceExtraRequirementData[]
 ) => {
-  const { totalCost, durationInMinutes } = visitParts.reduce(
+  const { totalCost: visitPartCost, durationInMinutes } = visitParts.reduce(
     (acc, visitPart) => {
       const visitPartService = services.find(
         (service) => service.serviceId === visitPart.serviceId
@@ -48,8 +48,13 @@ export const calculateVisitCostAndDuration = (
     },
     { totalCost: 0, durationInMinutes: 0 }
   );
+
+  const serviceExtraRequirementsCost = serviceExtraRequirements.reduce(
+    (acc, requirement) => acc + (requirement.price ?? 0),
+    0
+  );
   return {
-    totalCost: totalCost, //+ detergentsCost,
+    totalCost: visitPartCost + serviceExtraRequirementsCost,
     durationInMinutes
   };
 };

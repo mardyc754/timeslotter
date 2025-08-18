@@ -8,10 +8,18 @@ import { ThemeProvider } from 'next-themes';
 
 // import { PageLoader } from '@/components/molecules/status-indicators';
 
-type ClientProvidersProps = { children: React.ReactNode; isSsrMobile: boolean };
+type ClientProvidersProps = {
+  children: React.ReactNode;
+  isSsrMobile: boolean;
+};
 
 // TODO: move some functionalities (such as the PageLoader and isSsrMobile) to server components
 const ClientProviders = ({ children, isSsrMobile }: ClientProvidersProps) => {
+  // for (const [key, value] of Object.entries(theme.light)) {
+  //     document.documentElement.style.setProperty(`--${key}`, value);
+
+  // }
+
   return (
     <ThemeProvider
       attribute="class"

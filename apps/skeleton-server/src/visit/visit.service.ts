@@ -1,3 +1,4 @@
+import { BookingRulesService } from '@/company/booking-rules/booking-rules.service';
 import { CompanyService } from '@/company/company.service';
 import { visitEvent } from '@/notification/base/constants';
 import { VisitCancelledEvent } from '@/notification/events/visit-cancelled.event';
@@ -10,13 +11,18 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaClient, Status, type Visit, VisitPart } from '@prisma/client';
 import {
   advanceDateByMinutes,
-  isAtLeastOneDayBetween,
   isNewStartDateValid,
   minutesBetween
 } from '@timeslotter/date-utils';
+import {
+  PrismaClient,
+  Status,
+  type Visit,
+  VisitPart
+} from '@timeslotter/skeleton-db';
+import { BackendChangeVisitData } from '@timeslotter/validation-schemas/forms/visit';
 
 import {
   selectClientWithCompany,
@@ -24,14 +30,15 @@ import {
   visitPartWithEmployeeAndService
 } from '@/common/prismaQuery';
 
-import { ChangeVisitData } from '@/schemas/visit';
+import { calculateVisitPartCancellationCost } from '@/utils/reservationUtils';
 
 @Injectable()
 export class VisitService {
   constructor(
     private companyService: CompanyService,
     private eventEmitter: EventEmitter2,
-    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
+    private readonly bookingRulesService: BookingRulesService
   ) {}
 
   public async getAllVisits() {
@@ -47,7 +54,13 @@ export class VisitService {
       where: { id },
       include: {
         visitParts: visitPartWithEmployee,
-        payment: true
+        visitExtraRequirements: true,
+        payment: {
+          include: {
+            servicePayments: true,
+            serviceExtraRequirementPayments: true
+          }
+        }
       }
     });
 
@@ -61,7 +74,7 @@ export class VisitService {
   }
 
   public async changeVisitData(
-    data: ChangeVisitData & { id: Visit['id'] },
+    data: BackendChangeVisitData & { id: Visit['id'] },
     headers: Record<string, string>
   ) {
     const { id, startDate } = data;
@@ -166,6 +179,9 @@ export class VisitService {
   }
 
   public async cancelVisit(id: Visit['id'], headers: Record<string, string>) {
+    const bookingRules =
+      await this.bookingRulesService.getBookingRules(headers);
+
     const oldVisit = await this.prisma.visit.findUnique({
       where: { id },
       include: {
@@ -196,9 +212,10 @@ export class VisitService {
               where: { id: visitPart.id },
               data: {
                 status: Status.CANCELLED,
-                cost: isAtLeastOneDayBetween(new Date(), visitPart.startDate)
-                  ? 0
-                  : visitPart.cost.toNumber() / 2
+                cost: calculateVisitPartCancellationCost(
+                  visitPart,
+                  bookingRules
+                )
               }
             };
           })

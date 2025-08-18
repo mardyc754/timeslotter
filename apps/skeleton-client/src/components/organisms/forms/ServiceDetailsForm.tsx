@@ -1,10 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { CompanyContext } from '@/providers/CompanyProvider';
+import { use, useEffect, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
+import type { SetNonNullable } from 'type-fest';
 import { useShallow } from 'zustand/react/shallow';
 
-import { type Service } from '@/schemas/api/services';
+import { defaultBookingRules } from '@/constants/defaults';
+
+import {
+  type BasicServiceWithDefaultPrice,
+  type Service
+} from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -12,6 +19,7 @@ import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrder
 import { useServiceDetailsForm } from '@/hooks/orderServiceForm/useServiceDetailsForm';
 import { useServicesBusyHours } from '@/hooks/orderServiceForm/useServicesBusyHours';
 
+import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 import { extractYearAndMonthFromDateToString } from '@timeslotter/date-utils';
@@ -26,12 +34,8 @@ interface ServiceDetailsFormProps {
 }
 
 export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
-  const {
-    unit,
-    id,
-    name
-    // detergentsCost
-  } = data;
+  const { companyData } = use(CompanyContext);
+  const { unit, id, serviceExtraRequirements } = data;
   const { onChangeStep, returnToHomePage } = useOrderServiceFormNavigation();
 
   const [period, setPeriod] = useState<string | undefined>(undefined);
@@ -49,26 +53,26 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
   });
 
   const {
-    // onChangeDetergentsCost,
     onChangeServiceNumberOfUnits,
     onChangeFrequency,
     onChangeStartDate,
     onChangeHourDate,
     setAvailableEmployees,
     getAvailableEmployeesForService,
+    onChangeServiceExtraRequirements,
     isReservationAvailable,
     frequencyDisplayData,
     duration,
     startDate
   } = useOrderServiceFormStore(
     useShallow((state) => ({
-      // onChangeDetergentsCost: state.onChangeDetergentsCost,
       onChangeServiceNumberOfUnits: state.onChangeServiceNumberOfUnits,
       onChangeFrequency: state.onChangeFrequency,
       onChangeStartDate: state.onChangeStartDate,
       onChangeHourDate: state.onChangeHourDate,
       setAvailableEmployees: state.setAvailableEmployees,
       getAvailableEmployeesForService: state.getAvailableEmployeesForService,
+      onChangeServiceExtraRequirements: state.onChangeServiceExtraRequirements,
       frequencyDisplayData: state.frequencyDisplayData,
       duration: state.durationInMinutes,
       startDate: state.startDate,
@@ -91,7 +95,8 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
         ? Array.from(new Set([id, ...orderedServicesIds]))
         : [id],
     period,
-    frequency: frequencyDisplayData?.value
+    reoccurrence: `${frequencyDisplayData?.reoccurrence ?? '1'}`,
+    reoccurrenceType: frequencyDisplayData?.reoccurrenceType ?? undefined
   });
 
   useEffect(() => {
@@ -111,9 +116,9 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
       errorLabel={errors.numberOfUnits?.message}
       onChange={(value: string) =>
         onChangeServiceNumberOfUnits(
-          parseInt(value),
+          parseInt(value === '' ? '0' : value),
           true,
-          { id, name, unit },
+          data,
           secondaryServicesWithUnit.length
         )
       }
@@ -123,7 +128,11 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
       title="Select services"
       defaultValues={methods.watch('extraServices')}
       name="extraServices"
-      data={secondaryServicesWithUnit}
+      data={
+        secondaryServicesWithUnit.filter(
+          (service) => service.unit !== null
+        ) as SetNonNullable<BasicServiceWithDefaultPrice, 'unit'>[]
+      }
       onChangeNumberOfUnits={onChangeServiceNumberOfUnits}
     />
   ) : null;
@@ -137,24 +146,11 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
             <RadioGroup
               name="frequency"
               label="Visit frequency"
-              defaultValue={methods.watch('frequency')}
               optionList={frequencyData}
               onChange={onChangeFrequency}
               errorLabel={errors.frequency?.message}
             />
           )}
-          {/* {detergentsCost && detergentsCost > 0 && (
-            <FormCheckbox
-              name="includeDetergents"
-              label="Detergents"
-              caption={`Include detergents (+${detergentsCost} PLN)`}
-              onChange={(newValue: boolean) =>
-                onChangeDetergentsCost(
-                  newValue ? detergentsCost : -detergentsCost
-                )
-              }
-            />
-          )} */}
           <CalendarWithHours
             calendarInputName="startDate"
             hourInputName="hourDate"
@@ -167,13 +163,35 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
             currentDuration={duration}
             direction="column"
             disableHourSelection={!busyHoursData?.employees.length}
+            bookingRules={companyData?.bookingRules ?? defaultBookingRules}
           />
+          {serviceExtraRequirements.length > 0 && (
+            <div className="flex flex-col space-y-2">
+              <span className="text-sm font-semibold">Extra requirements</span>
+              {serviceExtraRequirements.map((requirement) => (
+                <FormCheckbox
+                  key={`ServiceExtraRequirement_${requirement.id}`}
+                  caption={`${requirement.name}${requirement.price ? ` (+${requirement.price} PLN)` : ''}`}
+                  name={`serviceExtraRequirements.${requirement.id}`}
+                  onChange={(newValue) => {
+                    onChangeServiceExtraRequirements(requirement, newValue);
+                  }}
+                >
+                  {requirement.name}
+                </FormCheckbox>
+              ))}
+            </div>
+          )}
           {secondaryServicesWithUnit.length > 0 && unit && (
             <ExtraDataMultiSelect
               title="Extra services"
               defaultValues={methods.watch('extraServices')}
               name="extraServices"
-              data={secondaryServicesWithUnit}
+              data={
+                secondaryServicesWithUnit.filter(
+                  (service) => service.unit !== null
+                ) as SetNonNullable<BasicServiceWithDefaultPrice, 'unit'>[]
+              }
               onChangeNumberOfUnits={onChangeServiceNumberOfUnits}
               serviceAvailabilityGetter={getAvailableEmployeesForService}
             />

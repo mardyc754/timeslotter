@@ -1,21 +1,28 @@
+import { BookingRulesService } from '@/company/booking-rules/booking-rules.service';
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
-import { Inject, Injectable } from '@nestjs/common';
-import { type Employee, PrismaClient, Status, VisitPart } from '@prisma/client';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
+import {
+  type Employee,
+  PrismaClient,
+  Status,
+  VisitPart
+} from '@timeslotter/skeleton-db';
+import { RateEmployeeData } from '@timeslotter/validation-schemas/api/employee';
+import {
+  BackendEmployeeChangeData,
+  EmployeeWorkingHoursOptions
+} from '@timeslotter/validation-schemas/forms/employee';
 import { omit, without } from 'lodash';
 
 import {
   employeeData,
+  includeFullPaymentData,
   includeServiceVisitPartsAndReservation,
   includeVisitParts,
   selectEmployee,
   serviceWithUnit,
   visitPartTimeframe
 } from '@/common/prismaQuery';
-
-import {
-  EmployeeChangeData,
-  EmployeeWorkingHoursOptions
-} from '@/schemas/employee';
 
 import { getCyclicDateRanges } from '@/utils/timeslotUtils';
 import {
@@ -30,7 +37,10 @@ type EmployeeReservationQueryOptions = {
 
 @Injectable()
 export class EmployeeService {
-  constructor(@Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient) {}
+  constructor(
+    @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient,
+    private readonly bookingRulesService: BookingRulesService
+  ) {}
 
   public async getEmployeeById(id: Employee['id']) {
     return await this.prisma.employee.findUnique({
@@ -99,14 +109,15 @@ export class EmployeeService {
           },
           include: {
             visitParts: { where: { employeeId: id } },
-            payment: true
+            payment: includeFullPaymentData
           }
         },
         services: {
           include: {
             service: serviceWithUnit
           }
-        }
+        },
+        frequency: true
       }
     });
 
@@ -118,7 +129,10 @@ export class EmployeeService {
     );
   }
 
-  public async getEmployeeWithServices(employeeId: Employee['id']) {
+  public async getEmployeeWithServices(
+    employeeId: Employee['id'],
+    includeRatings: boolean = false
+  ) {
     const employeeWithServices = await this.prisma.employee.findUnique({
       where: { id: employeeId },
       select: {
@@ -127,22 +141,53 @@ export class EmployeeService {
       }
     });
 
-    return {
+    const basicData = {
       ...omit(employeeWithServices, 'services'),
       services: employeeWithServices?.services
+    };
+
+    if (!includeRatings) {
+      return basicData;
+    }
+
+    const employeeRating = await this.prisma.employeeRating.aggregate({
+      where: { employeeId },
+      _avg: { rating: true },
+      _count: { rating: true }
+    });
+
+    return {
+      ...basicData,
+      employeeRating: {
+        avg: employeeRating?._avg.rating ?? 0,
+        count: employeeRating?._count.rating ?? 0
+      }
     };
   }
 
   public async getEmployeesBusyHoursForVisit(
     options?: EmployeeWorkingHoursOptions
   ) {
+    const bookingRules = await this.bookingRulesService.getBookingRules();
+
+    if (!bookingRules) {
+      throw new BadRequestException(
+        'Cannot determine busy hours - booking rules not defined'
+      );
+    }
+
     const periodParams = options?.period?.split('-');
     // not sure if there should be added 1 to the month
     // in order not to count it from 0
     const year = periodParams?.[0] ? parseInt(periodParams[0]) : undefined;
     const month = periodParams?.[1] ? parseInt(periodParams[1]) : undefined;
 
-    const cyclicRanges = getCyclicDateRanges(year, month, options?.frequency);
+    const cyclicRanges = getCyclicDateRanges(
+      year,
+      month,
+      options?.reoccurrence,
+      options?.reoccurrenceType
+    );
 
     const employees = await this.prisma.employee.findMany({
       where: {
@@ -167,7 +212,13 @@ export class EmployeeService {
     });
 
     const { employeesWithWorkingHours, flattenedEmployeeVisitParts } =
-      getEmployeesBusyHoursData(employees, cyclicRanges, options?.frequency);
+      getEmployeesBusyHoursData(
+        employees,
+        cyclicRanges,
+        bookingRules,
+        options?.reoccurrence,
+        options?.reoccurrenceType
+      );
 
     return {
       employees: employeesWithWorkingHours,
@@ -177,7 +228,7 @@ export class EmployeeService {
 
   public async changeEmployeeData(
     employeeId: Employee['id'],
-    data: Partial<EmployeeChangeData>
+    data: Partial<BackendEmployeeChangeData>
   ) {
     return await this.prisma.$transaction(async (tx) => {
       const employee = await tx.employee.findUnique({
@@ -215,5 +266,27 @@ export class EmployeeService {
 
       return updatedEmployee;
     });
+  }
+
+  public async rateEmployee(
+    employeeId: Employee['id'],
+    rateData: RateEmployeeData
+  ) {
+    await this.prisma.employeeRating.upsert({
+      where: { employeeId_clientId: { employeeId, clientId: 1 } }, // Assuming clientId is 1 for now
+      create: { employeeId, rating: rateData.rating, clientId: 1 },
+      update: { rating: rateData.rating }
+    });
+
+    const aggregatedRating = await this.prisma.employeeRating.aggregate({
+      where: { employeeId },
+      _avg: { rating: true },
+      _count: { rating: true }
+    });
+
+    return {
+      avg: aggregatedRating._avg.rating ?? 0,
+      count: aggregatedRating._count.rating ?? 0
+    };
   }
 }

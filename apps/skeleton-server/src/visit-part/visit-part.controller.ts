@@ -10,7 +10,7 @@ import {
   Put,
   UseGuards
 } from '@nestjs/common';
-import { VisitPart } from '@prisma/client';
+import { VisitPart } from '@timeslotter/skeleton-db';
 
 import { UserRole } from '@/common/constants';
 

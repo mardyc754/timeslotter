@@ -1,4 +1,4 @@
-import { Company, Prisma } from '@prisma/admin-client';
+import { Company, CompanyAddress, Prisma } from '@prisma/admin-client';
 
 export type CompanyWithEmailServerConfig = Company &
   Prisma.CompanyGetPayload<{
@@ -10,7 +10,12 @@ export type FullCompanyData = Prisma.CompanyGetPayload<{
     emailServerConfig: true;
     smsGatewayConfig: true;
     bookingRules: true;
+    companyAddress: true;
     stripeGatewayConfig: true;
   };
   omit: { databaseConfigId: true };
 }>;
+
+export type CompanyWithAddress = Omit<Company, 'subdomain' | 'databaseUrl'> & {
+  companyAddress: Omit<CompanyAddress, 'id' | 'companyId'>;
+};

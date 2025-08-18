@@ -1,21 +1,4 @@
-import {
-  Banknote,
-  Calendar,
-  CalendarCog,
-  HandHelping,
-  Mail,
-  MessageCircle,
-  MessageSquareDot,
-  Store,
-  Users
-} from 'lucide-react';
-
-import { AdminUser } from '@/schemas/api/auth';
-import { Company } from '@/schemas/api/company';
-
-import { Button } from '@/components/atoms/buttons/Button';
-import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@timeslotter/ui/components/ui/separator';
 import {
   Sidebar,
   SidebarContent,
@@ -26,7 +9,28 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarSeparator
-} from '@/components/ui/sidebar';
+} from '@timeslotter/ui/components/ui/sidebar';
+import { type AdminUser } from '@timeslotter/validation-schemas/api/auth';
+import { type Company } from '@timeslotter/validation-schemas/api/company';
+import {
+  Banknote,
+  Calendar,
+  CalendarCog,
+  Globe,
+  HandHelping,
+  ListCheck,
+  Mail,
+  MessageCircle,
+  MessageSquareDot,
+  Store,
+  Users
+} from 'lucide-react';
+
+import { getCurrentUserSsr } from '@/server/user';
+
+import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
+
+import { isAuthenticated } from '@/utils/userUtils';
 
 import { AppLogo } from './AppLogo';
 import { SidebarButton } from './SidebarButton';
@@ -98,6 +102,22 @@ const data = {
       // ]
     },
     {
+      title: 'Service extra requirements',
+      url: '/service-extra-requirements',
+      icon: ListCheck
+      // isActive: true,
+      // items: [
+      //   {
+      //     title: 'All services',
+      //     url: '/services'
+      //   },
+      //   {
+      //     title: 'Add service',
+      //     url: '/services/create'
+      //   }
+      // ]
+    },
+    {
       title: 'Employees',
       url: '/employees',
       icon: Users
@@ -116,12 +136,14 @@ const data = {
   ]
 };
 
-type AppSidebarProps = {
-  companyData: Company | null;
-  userData: AdminUser;
-};
+export async function AppSidebar() {
+  const userData = await getCurrentUserSsr();
 
-export function AppSidebar({ companyData, userData }: AppSidebarProps) {
+  let companyData: Company | null = null;
+  if (Object.keys(userData).length > 0) {
+    companyData = (userData as AdminUser).company;
+  }
+
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
@@ -172,28 +194,21 @@ export function AppSidebar({ companyData, userData }: AppSidebarProps) {
         </SidebarGroup>
         <SidebarSeparator />
         <SidebarGroup>
-          <SidebarGroup>
-            <SidebarGroupLabel>Preview</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <Button
-                variant="outline"
-                className="w-full"
-                disabled={!companyData}
-                anchorProps={{
-                  target: '_blank',
-                  rel: 'noopener noreferrer'
-                }}
-                // href={`http://${companyData?.subdomain}.localhost:3000`}
-                href={`${process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
-              >
-                Show booking page preview
-              </Button>
-            </SidebarGroupContent>
-          </SidebarGroup>
+          <SidebarGroupLabel>Preview</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarButton
+                disabled={!companyData?.subdomain}
+                title="Show booking page preview"
+                url={`${process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
+                icon={Globe}
+              />
+            </SidebarMenu>
+          </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <UserDropdown userData={userData} />
+        {isAuthenticated(userData) && <UserDropdown userData={userData} />}
       </SidebarFooter>
     </Sidebar>
   );

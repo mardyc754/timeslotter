@@ -45,6 +45,7 @@ export const Textfield = ({
     <div className={cn('flex flex-col', !errorLabel && 'pb-4', wrapperProps)}>
       <Label htmlFor={name}>{label}</Label>
       <Input
+        id={name}
         placeholder={label}
         {...register(name)}
         onChange={(e) => {
@@ -53,7 +54,7 @@ export const Textfield = ({
           onChange?.(newValue);
         }}
         className={cn(
-          'border-2 border-muted p-2 shadow-sm',
+          'border-2 p-2',
           className,
           errorLabel && 'border-red-500'
         )}

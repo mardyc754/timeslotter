@@ -1,7 +1,6 @@
 'use client';
 
 import { VisitDataContext } from '@/providers/VisitDataProvider';
-import { DialogPortal, DialogTrigger } from '@radix-ui/react-dialog';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
@@ -10,17 +9,20 @@ import { visit } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getVisitById } from '@/api/visit';
 
-import type { VisitWithEmployees } from '@/schemas/api/reservation';
+import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
 
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
+
+import { getVisitEmployees } from '@/utils/visitUtils';
+
 import {
   Dialog,
   DialogContent,
   DialogFooter,
-  DialogTitle
-} from '@/components/shadcn/ui/dialog';
-
-import { getVisitEmployees } from '@/utils/visitUtils';
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger
+} from '@timeslotter/ui/components/ui/dialog';
 
 import { VisitActions } from '../button-fields/VisitActions';
 import { EmployeeSecondaryList } from '../lists/EmployeeSecondaryList';

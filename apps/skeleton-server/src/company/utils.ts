@@ -1,6 +1,5 @@
 import { decrypt } from '@timeslotter/cryptography';
-
-import { FullCompany } from '@/schemas/company';
+import { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 export function parseCompanyData(company: FullCompany) {
   return {
@@ -41,8 +40,10 @@ export function getEssentialCompanyData(company: FullCompany) {
     subdomain: company.subdomain,
     email: company.email,
     bookingRules: company.bookingRules,
+    companyAddress: company.companyAddress,
     homepageMainTitle: company.homepageMainTitle,
     homepageSubTitle: company.homepageSubTitle,
-    hasPaymentGateway: !!company.stripeGatewayConfig
+    hasPaymentGateway: !!company.stripeGatewayConfig,
+    themePaletteId: company.themePaletteId
   };
 }

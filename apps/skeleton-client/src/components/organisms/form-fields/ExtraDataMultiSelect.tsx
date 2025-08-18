@@ -1,8 +1,13 @@
-import type { Service, ServiceWithUnit } from '@/schemas/api/services';
+import type { SetNonNullable } from 'type-fest';
+
+import type {
+  BasicServiceWithDefaultPrice,
+  Service
+} from '@timeslotter/validation-schemas/api/services';
 import type {
   EmployeeAvailabilityData,
   OrderServiceInputData
-} from '@/schemas/forms/orderService';
+} from '@timeslotter/validation-schemas/forms/orderService';
 
 import type { ServiceDetailsSlice } from '@/stores/orderService/serviceDetailsSlice';
 
@@ -11,7 +16,7 @@ import { ExtraDataField } from '@/components/molecules/form-fields/ExtraDataFiel
 type ExtraDataMultiSelectProps = {
   title: string;
   name: string;
-  data: ServiceWithUnit[];
+  data: SetNonNullable<BasicServiceWithDefaultPrice, 'unit'>[];
   defaultValues?: OrderServiceInputData['extraServices'];
   className?: string;
   onChangeNumberOfUnits: ServiceDetailsSlice['onChangeServiceNumberOfUnits'];

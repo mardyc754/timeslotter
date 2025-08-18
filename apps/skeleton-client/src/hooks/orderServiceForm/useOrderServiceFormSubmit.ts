@@ -11,7 +11,8 @@ import { reservation } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { createReservation } from '@/api/reservation';
 
-import type { ReservationCreationData } from '@/schemas/forms/orderService';
+import type { Address } from '@timeslotter/validation-schemas/api/address';
+import type { ReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 import { prepareVisitParts } from '@/stores/orderService/utils';
@@ -38,16 +39,17 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     services,
     resetOrderServiceForm,
     extraInfo,
-    setReservation
+    setReservation,
+    serviceExtraRequirements
   } = useOrderServiceFormStore(
     useShallow((state) => ({
-      frequency: state.frequencyDisplayData?.value,
-      // detergentsCost: state.detergentsCost,
+      frequency: state.frequencyDisplayData?.id,
       address: state.addressData,
       clientData: state.clientData,
       services: state.orderedServices,
       totalCost: state.totalCost,
       extraInfo: state.extraInfo,
+      serviceExtraRequirements: state.serviceExtraRequirements,
       fullStartDate: state.fullStartDate,
       endDate: state.endDate,
       resetOrderServiceForm: state.resetOrderServiceForm,
@@ -73,7 +75,7 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
         router.push(
           `${basePath}/order-service/success?reservationName=${data.name}`
         );
-        useOrderServiceFormStore.persist.clearStorage();
+        // useOrderServiceFormStore.persist.clearStorage();
       }
 
       toast.dismiss();
@@ -103,18 +105,19 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     }
 
     mutation.mutate({
-      frequency: frequency,
-      // detergentsCost,
+      frequency,
+      serviceExtraRequirements,
       visitParts: prepareVisitParts(services),
       bookerEmail: clientData.email,
-      address,
+      address: address as Omit<Address, 'id'> | null,
       contactDetails: clientData,
       services: services
         .filter((service) => !!service)
         .map((service) => ({
           serviceId: service.id,
           isMainServiceForReservation: service.isMainServiceForReservation,
-          unit: service.unit
+          unit: service.unit,
+          defaultPriceId: service.defaultPriceId
         })),
       extraInfo
     });

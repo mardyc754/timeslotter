@@ -19,46 +19,53 @@ import {
   Employee,
   NotificationEvent,
   Service,
+  ServiceExtraRequirement,
   Status,
   VisitPart
-} from '@prisma/client';
+} from '@timeslotter/skeleton-db';
+import {
+  type UpdateStripeServicesForNewGatewayConfigData,
+  updateStripeServicesForNewGatewayConfigSchema
+} from '@timeslotter/validation-schemas/api/payment';
+import {
+  type EmailNotificationEventData,
+  emailNotificationEventDataSchema
+} from '@timeslotter/validation-schemas/forms/email';
+import {
+  type BackendCreateEmployeeData,
+  type BackendEmployeeChangeData,
+  backendChangeEmployeeDataSchema,
+  backendCreateEmployeeSchema
+} from '@timeslotter/validation-schemas/forms/employee';
+import {
+  type BackendChangeServiceData,
+  type BackendCreateServiceData,
+  type GetAllServicesQueryType,
+  backendChangeServiceDataSchema,
+  backendCreateServiceSchema,
+  getAllServicesQuerySchema
+} from '@timeslotter/validation-schemas/forms/service';
+import {
+  type ParsedCreateServiceExtraRequirementData,
+  parsedCreateServiceExtraRequirementSchema
+} from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
+import {
+  type SmsNotificationData,
+  smsNotificationSchema
+} from '@timeslotter/validation-schemas/forms/sms';
 import { omit } from 'lodash';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
-import {
-  EmailNotificationUpsertData,
-  SmsNotificationUpsertData,
-  emailNotificationUpsertSchema,
-  smsNotificationUpsertSchema
-} from '@/schemas/company';
-import {
-  EmployeeChangeData,
-  EmployeeCreationData,
-  changeEmployeeDataSchema,
-  employeeCreationSchema
-} from '@/schemas/employee';
-import {
-  UpdateStripeServicesForNewGatewayConfigData,
-  updateStripeServicesForNewGatewayConfigSchema
-} from '@/schemas/payment';
-import {
-  ChangeServiceData,
-  CreateServiceData,
-  GetAllServicesQueryType,
-  changeServiceDataSchema,
-  createServiceSchema,
-  getAllServicesQuerySchema
-} from '@/schemas/service';
-
-// import { AdminDatabaseInterceptor } from './admin-database-info.interceptor';
 import { AdminEmployeeService } from './admin-employee.service';
+import { AdminFrequencyService } from './admin-frequency.service';
+import { AdminServiceExtraRequirementsService } from './admin-service-extra-requirements.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
 import { EmailNotificationConfigService } from './email-notification-config.service';
 import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
-import { StripeServiceConnectionService } from './stripe-service-connection.service';
+import { StripeConnectionService } from './stripe-connection.service';
 
 @Controller('admin')
 @UseGuards(AdminJwtGuard)
@@ -67,10 +74,12 @@ export class AdminController {
     private emailNotificationConfigService: EmailNotificationConfigService,
     private lookupTableService: LookupTableService,
     private smsNotificationConfigService: SmsNotificationConfigService,
-    private stripeProductService: StripeServiceConnectionService,
+    private stripeProductService: StripeConnectionService,
     private adminServiceService: AdminServiceService,
     private adminEmployeeService: AdminEmployeeService,
-    private adminVisitPartService: AdminVisitPartService
+    private adminVisitPartService: AdminVisitPartService,
+    private adminServiceExtraRequirementsService: AdminServiceExtraRequirementsService,
+    private adminFrequencyService: AdminFrequencyService
   ) {}
 
   @Get('email-notification-config/:notificationEventId')
@@ -87,8 +96,8 @@ export class AdminController {
   async createOrUpdateEmailNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: EmailNotification['id'],
-    @Body(new ZodValidationPipe(emailNotificationUpsertSchema))
-    body: EmailNotificationUpsertData
+    @Body(new ZodValidationPipe(emailNotificationEventDataSchema))
+    body: EmailNotificationEventData
   ) {
     return await this.emailNotificationConfigService.createOrUpdateEmailNotificationConfig(
       notificationEventId,
@@ -121,8 +130,8 @@ export class AdminController {
   async createOrUpdateSmsNotificationConfig(
     @Param('notificationEventId', ParseIntPipe)
     notificationEventId: NotificationEvent['id'],
-    @Body(new ZodValidationPipe(smsNotificationUpsertSchema))
-    body: SmsNotificationUpsertData
+    @Body(new ZodValidationPipe(smsNotificationSchema))
+    body: SmsNotificationData
   ) {
     return await this.smsNotificationConfigService.createOrUpdateSmsNotificationConfig(
       notificationEventId,
@@ -130,7 +139,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection')
+  @Put('stripe-connection')
   async updateServicesToGatewayConfig(
     @Headers('x-tenant-id') tenantId: string,
     @Body(new ZodValidationPipe(updateStripeServicesForNewGatewayConfigSchema))
@@ -142,7 +151,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection/connect')
+  @Put('stripe-connection/connect')
   async connectAllServicesToGatewayConfig(
     @Headers('x-tenant-id') tenantId: string
   ) {
@@ -151,7 +160,7 @@ export class AdminController {
     );
   }
 
-  @Put('stripe-service-connection/disconnect')
+  @Put('stripe-connection/disconnect')
   async disconnectAllServicesFromGatewayConfig(
     @Headers('x-tenant-id') tenantId: string
   ) {
@@ -166,42 +175,90 @@ export class AdminController {
     return await this.adminServiceService.getAllServices(query);
   }
 
+  @Post('services')
+  @HttpCode(201)
+  @UsePipes(new ZodValidationPipe(backendCreateServiceSchema))
+  async createService(@Body() body: BackendCreateServiceData) {
+    return await this.adminServiceService.createService(body);
+  }
+
   @Get('services/:id')
   async getServiceById(@Param('id', ParseIntPipe) id: number) {
     return await this.adminServiceService.getServiceById(id);
   }
 
-  @Post('services')
-  @HttpCode(201)
-  @UsePipes(new ZodValidationPipe(createServiceSchema))
-  async createService(@Body() body: CreateServiceData) {
-    return await this.adminServiceService.createService(body);
-  }
-
   @Put('services/:id')
   async changeServiceData(
     @Param('id', ParseIntPipe) id: Service['id'],
-    @Body(new ZodValidationPipe(changeServiceDataSchema))
-    body: ChangeServiceData
+    @Body(new ZodValidationPipe(backendChangeServiceDataSchema))
+    body: BackendChangeServiceData
   ) {
     return await this.adminServiceService.changeServiceData(id, body);
   }
 
+  @Get('service-extra-requirements')
+  async getAllServiceExtraRequirements() {
+    return await this.adminServiceExtraRequirementsService.getAllServiceExtraRequirements();
+  }
+
+  @Post('service-extra-requirements')
+  @HttpCode(201)
+  async createServiceExtraRequirement(
+    @Body(new ZodValidationPipe(parsedCreateServiceExtraRequirementSchema))
+    body: ParsedCreateServiceExtraRequirementData
+  ) {
+    return await this.adminServiceExtraRequirementsService.createServiceExtraRequirement(
+      body
+    );
+  }
+
+  @Get('service-extra-requirements/:id')
+  async getServiceExtraRequirementById(
+    @Param('id', ParseIntPipe) id: ServiceExtraRequirement['id']
+  ) {
+    return await this.adminServiceExtraRequirementsService.getServiceExtraRequirementById(
+      id
+    );
+  }
+
+  @Put('service-extra-requirements/:id')
+  async changeServiceExtraRequirementData(
+    @Param('id', ParseIntPipe) id: ServiceExtraRequirement['id'],
+    @Body(new ZodValidationPipe(parsedCreateServiceExtraRequirementSchema))
+    body: ParsedCreateServiceExtraRequirementData
+  ) {
+    return await this.adminServiceExtraRequirementsService.changeServiceExtraRequirementData(
+      id,
+      body
+    );
+  }
+
   @Get('employees')
-  async getAllEmployees() {
+  async getAllEmployees(
+    @Query('includeVisits', ParseBoolPipe) includeVisits?: boolean
+  ) {
+    if (includeVisits) {
+      return await this.adminEmployeeService.getAllEmployeesWithVisitParts();
+    }
     return await this.adminEmployeeService.getAllEmployees();
   }
 
   @Get('employees/:id')
   async getEmployeeById(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Query('includeServices', ParseBoolPipe) includeServices?: boolean
+    @Query('includeServices', ParseBoolPipe) includeServices?: boolean,
+    @Query('includeVisits', ParseBoolPipe) includeVisits?: boolean,
+    @Query('includeRating', ParseBoolPipe) includeRating?: boolean
   ) {
     if (includeServices) {
       return await this.adminEmployeeService.getEmployeeWithServices(id);
     }
 
-    return await this.adminEmployeeService.getEmployeeById(id);
+    return await this.adminEmployeeService.getEmployeeById(
+      id,
+      includeRating,
+      includeVisits
+    );
   }
 
   @Get('employees/:id/reservations')
@@ -228,8 +285,8 @@ export class AdminController {
   @Post('employees')
   @HttpCode(201)
   async createEmployee(
-    @Body(new ZodValidationPipe(employeeCreationSchema))
-    data: EmployeeCreationData
+    @Body(new ZodValidationPipe(backendCreateEmployeeSchema))
+    data: BackendCreateEmployeeData
   ) {
     return await this.adminEmployeeService.createEmployee(
       omit(data, 'confirmPassword')
@@ -240,8 +297,8 @@ export class AdminController {
   @HttpCode(201)
   async changeEmployeeData(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Body(new ZodValidationPipe(changeEmployeeDataSchema))
-    data: EmployeeChangeData
+    @Body(new ZodValidationPipe(backendChangeEmployeeDataSchema))
+    data: BackendEmployeeChangeData
   ) {
     return await this.adminEmployeeService.changeEmployeeData(id, data);
   }
@@ -257,5 +314,10 @@ export class AdminController {
     @Headers() headers: Record<string, string>
   ) {
     return await this.adminVisitPartService.cancelVisitPart(id, headers);
+  }
+
+  @Get('frequencies')
+  async getAllFrequencies() {
+    return await this.adminFrequencyService.getAllFrequencies();
   }
 }

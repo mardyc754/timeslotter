@@ -1,6 +1,8 @@
 'use client';
 
+import { CompanyContext } from '@/providers/CompanyProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { use } from 'react';
 import toast from 'react-hot-toast';
 
 import { reservation } from '@/constants/queryKeys';
@@ -8,10 +10,11 @@ import { reservation } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { cancelReservation } from '@/api/reservation';
 
-import type { Reservation } from '@/schemas/api/reservation';
+import type { Reservation } from '@timeslotter/validation-schemas/api/reservation';
 
 import { Button } from '@/components/atoms/buttons/Button';
-import { DialogFooter } from '@/components/shadcn/ui/dialog';
+
+import { DialogFooter } from '@timeslotter/ui/components/ui/dialog';
 
 import {
   DialogTriggerButton,
@@ -28,22 +31,19 @@ export const CancelReservationButton = ({
 }: CancelReservationButtonProps) => {
   const queryClient = useQueryClient();
 
+  const { companyData } = use(CompanyContext);
+  const percentageToPayOnCancellation =
+    companyData?.bookingRules?.percentageToPayOnCancellation ?? 100;
+  const hoursWithoutFreeCancellation =
+    companyData?.bookingRules?.hoursWithoutFreeCancellation ?? 0;
+
   const mutation = useMutation({
     mutationFn: (reservationName: Reservation['name']) =>
       clientRequestHandler().handle(cancelReservation(reservationName)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: reservation.byName(reservationName)
-          });
-        })(),
-        {
-          loading: 'Canceling reservation...',
-          success: 'Reservation cancelled',
-          error: 'Failed to cancel reservation'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: reservation.byName(reservationName)
+      });
     },
     onError: (error) => {
       toast.error(error.message);
@@ -64,12 +64,25 @@ export const CancelReservationButton = ({
       ]}
     >
       <p>
-        When you cancel a reservation, you will be charged the half of the full
-        price for the visits that occur to 24 hours from now. You will be not
-        charged for the visits that occur after 24 hours.
+        {`If you cancel a reservation, you will be charged the 
+        ${percentageToPayOnCancellation !== 100 ? `${percentageToPayOnCancellation}% of the ` : ''} 
+        full price for ${percentageToPayOnCancellation === 100 ? 'cancelled' : ''} visits${
+          hoursWithoutFreeCancellation
+            ? ` scheduled within the next ${hoursWithoutFreeCancellation} hours. 
+        You will not be charged for visits scheduled more than ${hoursWithoutFreeCancellation} hours from now.`
+            : '.'
+        }`}
       </p>
       <DialogFooter className="flex justify-end">
-        <Button onClick={() => mutation.mutate(reservationName)}>
+        <Button
+          onClick={async () => {
+            await toast.promise(mutation.mutateAsync(reservationName), {
+              loading: 'Canceling reservation...',
+              success: 'Reservation cancelled',
+              error: 'Failed to cancel reservation'
+            });
+          }}
+        >
           Confirm
         </Button>
       </DialogFooter>

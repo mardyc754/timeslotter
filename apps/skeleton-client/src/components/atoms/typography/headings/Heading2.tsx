@@ -11,6 +11,6 @@ export const Heading2 = ({
   textSize = 'text-4xl'
 }: Heading2Props) => {
   return (
-    <h2 className={`font-emphasize ${textSize} ${className}`}>{children}</h2>
+    <h2 className={`font-semibold ${textSize} ${className}`}>{children}</h2>
   );
 };

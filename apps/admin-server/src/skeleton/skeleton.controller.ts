@@ -7,9 +7,10 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common';
-import { Company, DatabaseConfig } from '@prisma/admin-client';
+import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
 
 import { TenantGuard } from './guards/tenant.guard';
+import { SkeletonBookingRulesService } from './skeleton-booking-rules.service';
 import { SkeletonCompanyService } from './skeleton-company.service';
 import { SkeletonStripeService } from './stripe.service';
 
@@ -18,18 +19,33 @@ import { SkeletonStripeService } from './stripe.service';
 export class SkeletonController {
   constructor(
     private readonly skeletonCompanyService: SkeletonCompanyService,
-    private readonly skeletonStripeService: SkeletonStripeService
+    private readonly skeletonStripeService: SkeletonStripeService,
+    private readonly skeletonBookingRulesService: SkeletonBookingRulesService
   ) {}
 
   @Get('companies/:id')
   async getCompanyById(
     @Param('id', ParseIntPipe) id: Company['id'],
-    @Query('includeManagers', ParseBoolPipe) includeManagers?: boolean
+    @Query('includeManagers', new ParseBoolPipe({ optional: true }))
+    includeManagers?: boolean
   ) {
     return await this.skeletonCompanyService.getCompanyById(
       id,
       includeManagers
     );
+  }
+
+  @Get('companies/user/:userId')
+  async getCompanyByUserId(
+    @Param('userId', ParseIntPipe) userId: Manager['id'],
+    @Query('includeManagers', new ParseBoolPipe({ optional: true }))
+    includeManagers?: boolean
+  ) {
+    const company = await this.skeletonCompanyService.getCompanyByUserId(
+      userId,
+      includeManagers
+    );
+    return company;
   }
 
   @Get('companies/subdomain/:subdomain')
@@ -39,6 +55,15 @@ export class SkeletonController {
     const company =
       await this.skeletonCompanyService.getCompanyBySubdomain(subdomain);
     return company;
+  }
+
+  @Get('companies/subdomain/:subdomain/theme')
+  async getThemeBySubdomain(
+    @Param('subdomain') subdomain: Company['subdomain']
+  ) {
+    const theme =
+      await this.skeletonCompanyService.getThemeBySubdomain(subdomain);
+    return theme;
   }
 
   @Get('companies/database-url/id/:id')
@@ -60,5 +85,12 @@ export class SkeletonController {
   @Get('stripe-gateway-config')
   async getStripeGatewayConfig(@Query('tenantId') tenantId: string) {
     return await this.skeletonStripeService.getStripeGatewayConfig(tenantId);
+  }
+
+  @Get('booking-rules/:tenantId')
+  async getBookingRulesByTenantId(@Param('tenantId') tenantId: string) {
+    return await this.skeletonBookingRulesService.getBookingRulesByTenantId(
+      tenantId
+    );
   }
 }

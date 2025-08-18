@@ -1,4 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  Employee,
+  EmployeeWithServices
+} from '@timeslotter/validation-schemas/api/employee';
+import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import {
+  CreateEmployeeData,
+  CreateEmployeeError,
+  EmployeeChangeData,
+  changeEmployeeDataResolver,
+  createEmployeeResolver
+} from '@timeslotter/validation-schemas/forms/employee';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -7,16 +19,6 @@ import { employee } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeEmployeeData, createEmployee } from '@/api/employee';
 import { ResponseError } from '@/api/errors/ResponseError';
-
-import { Employee, EmployeeWithServices } from '@/schemas/api/employee';
-import { BackendBasicErrorData } from '@/schemas/common';
-import {
-  CreateEmployeeData,
-  CreateEmployeeError,
-  EmployeeChangeData,
-  changeEmployeeDataResolver,
-  createEmployeeResolver
-} from '@/schemas/forms/admin';
 
 import { useAuth } from '../auth/useAuth';
 import { useServices } from '../useServices';
@@ -45,15 +47,19 @@ export const useChangeEmployeeData = ({
       firstName: employeeData.firstName,
       lastName: employeeData.lastName,
       phone: employeeData.phone,
-      // isAdmin: data.isAdmin,
-      isAdmin: false,
       services: {
         primaryServices: employeeData.services
           .filter((service) => service.isPrimary)
-          .map((service) => service.id),
+          .map((service) => ({
+            value: service.id,
+            label: service.name
+          })),
         secondaryServices: employeeData.services
           .filter((service) => !service.isPrimary)
-          .map((service) => service.id)
+          .map((service) => ({
+            value: service.id,
+            label: service.name
+          }))
       }
     },
 
@@ -116,12 +122,6 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
   const { services } = useServices();
 
   const methods = useForm<CreateEmployeeData>({
-    defaultValues: {
-      services: Object.fromEntries(
-        (services ?? []).map((service) => [`${service.id}`, false])
-      )
-    },
-
     resolver: createEmployeeResolver
   });
 
@@ -140,20 +140,11 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
       clientRequestHandler({
         'x-tenant-id': tenantId ?? null
       }).handle(createEmployee(data)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: employee.filters({ includeVisits: true })
-          });
-          onSuccess?.();
-        })(),
-        {
-          loading: 'Creating employee',
-          success: 'Employee created',
-          error: 'Failed to create employee'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: employee.all
+      });
+      onSuccess?.();
     },
     onError: (error) => {
       // need to throw an error or at least reject the promise
@@ -166,7 +157,12 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
 
   const onSubmit = handleSubmit((formData, e) => {
     e?.preventDefault();
-    mutation.mutate(formData);
+
+    toast.promise(mutation.mutateAsync(formData), {
+      loading: 'Creating employee...',
+      success: 'Employee created successfully!',
+      error: 'Failed to create employee'
+    });
   });
 
   return {

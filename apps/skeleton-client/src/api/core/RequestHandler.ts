@@ -7,7 +7,7 @@ import axios, {
 import type { ValueOf } from 'type-fest';
 import z, { type ZodType } from 'zod';
 
-import type { BackendBasicErrorData } from '@/schemas/common';
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 
 import { ResponseError } from '../errors/ResponseError';
 import type { RequestMethod } from './constants';
@@ -173,7 +173,6 @@ export class RequestHandler {
         const responseData = handleTypeErrors(err) as
           | SuccessData
           | (ErrorData & { hasError: true });
-
         throw new ResponseError(
           (responseData as ErrorData & { hasError: true }).message,
           responseData
@@ -183,6 +182,7 @@ export class RequestHandler {
         const responseData = handleTypeErrors(err) as
           | SuccessData
           | (ErrorData & { hasError: true });
+        console.error('RequestHandler error:', responseData);
         throw new ResponseError('Unexpected error occured', responseData);
       });
   }

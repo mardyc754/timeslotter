@@ -5,6 +5,7 @@ import { employee, reservation, visit } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import {
+  getAllEmployees,
   getAllEmployeesWithVisits,
   getEmployeeReservations,
   getEmployeeVisits
@@ -29,6 +30,26 @@ export function useEmployeeListWithVisits() {
           clientRequestHandler({
             'x-tenant-id': tenantId
           }).handle(getAllEmployeesWithVisits())
+      : skipToken
+  });
+
+  return {
+    employeeList,
+    isLoading
+  };
+}
+
+export function useEmployeesWithRating() {
+  const { currentUser } = useAuth();
+  const tenantId = currentUser?.company?.subdomain;
+
+  const { data: employeeList, isLoading } = useQuery({
+    queryKey: employee.filters(),
+    queryFn: tenantId
+      ? () =>
+          clientRequestHandler({
+            'x-tenant-id': tenantId
+          }).handle(getAllEmployees())
       : skipToken
   });
 

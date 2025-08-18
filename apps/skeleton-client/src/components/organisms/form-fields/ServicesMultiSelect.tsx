@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 
-import type { Service } from '@/schemas/api/services';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
 
@@ -21,7 +21,7 @@ export const ServicesMultiSelect = ({
 
   return (
     <div className="flex flex-col space-y-4">
-      {showHeader && <p className="font-emphasize text-lg">Services</p>}
+      {showHeader && <p className="text-lg font-semibold">Services</p>}
       <div className={clsx('flex flex-col lg:flex-row lg:space-x-12')}>
         <div className="flex flex-col space-y-2">
           <p>Primary services</p>

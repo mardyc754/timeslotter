@@ -1,5 +1,12 @@
 'use client';
 
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from '@timeslotter/ui/components/ui/card';
 import { FormProvider } from 'react-hook-form';
 
 import { useRegister } from '@/hooks/auth/useRegister';
@@ -7,13 +14,6 @@ import { useRegister } from '@/hooks/auth/useRegister';
 import { Button } from '@/components/atoms/buttons/Button';
 import { RegularLink } from '@/components/atoms/links/RegularLink';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle
-} from '@/components/ui/card';
 
 interface RegistrationFormProps {
   redirectOnSuccessTo?: string;

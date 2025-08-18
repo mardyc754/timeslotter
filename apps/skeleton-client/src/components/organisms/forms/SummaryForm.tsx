@@ -22,19 +22,40 @@ export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
     resetFormOnSubmit: true
   });
 
-  const { summaryData, totalCost, contactDetails, extraInfo } =
-    useSummaryData(serviceName);
+  const {
+    summaryData,
+    addressData,
+    totalCost,
+    contactDetails,
+    extraInfo,
+    extraRequirements
+  } = useSummaryData(serviceName);
 
   return (
     <form className="pt-16" onSubmit={onSubmit}>
       <div className="flex flex-col">
-        <LabeledTypographyList
-          data={summaryData}
-          contentDistribution="stretch"
-          labelClasses="text-lg"
-          valueClasses="text-2xl"
-          name="SummarySection"
-        />
+        <div className="flex flex-col pb-6">
+          <LabeledTypographyList
+            data={summaryData}
+            contentDistribution="stretch"
+            labelClasses="text-lg"
+            valueClasses="text-2xl"
+            name="SummarySection"
+          />
+        </div>
+        {extraRequirements.length > 0 && (
+          <div className="flex flex-col gap-4 border-t-2 py-6">
+            <p className="text-2xl font-semibold">Selected additionally:</p>
+            <div className="flex flex-col gap-2">
+              {extraRequirements.map((requirement) => (
+                <p key={requirement.id} className="text-accent-foreground">
+                  {`${requirement.name}${requirement.price ? ` + ${requirement.price.toFixed(2)} PLN` : ''}`}{' '}
+                  <br />
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
         <SummaryTypography
           size="large"
           label="Total costs"
@@ -42,9 +63,18 @@ export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
         />
       </div>
       <div className="py-8">
-        <Heading2>Address data</Heading2>
+        <Heading2>{`Contact ${addressData ? ' and address ' : ' '}data`}</Heading2>
         <div className="pt-8">
-          <AddressDataField data={contactDetails} />
+          <p>
+            {contactDetails.firstName} {contactDetails.lastName}
+          </p>
+          {addressData && (
+            <>
+              <AddressDataField data={addressData} />
+              <br />
+            </>
+          )}
+          <p>Phone: {contactDetails.phone}</p>
         </div>
       </div>
       {extraInfo && (

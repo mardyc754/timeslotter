@@ -1,3 +1,4 @@
+import type { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import axios, {
   AxiosError,
   type AxiosInstance,
@@ -6,8 +7,6 @@ import axios, {
 } from 'axios';
 import type { ValueOf } from 'type-fest';
 import z, { type ZodType } from 'zod';
-
-import type { BackendBasicErrorData } from '@/schemas/common';
 
 import { ResponseError } from '../errors/ResponseError';
 import type { RequestMethod } from './constants';

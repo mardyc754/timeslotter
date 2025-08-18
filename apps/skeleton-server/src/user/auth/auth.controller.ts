@@ -9,19 +9,19 @@ import {
   UseGuards,
   UsePipes
 } from '@nestjs/common';
+import {
+  type ChangeUserData,
+  type GoogleUser,
+  type LoginData,
+  type SkeletonRegistrationData,
+  changeUserDataSchema,
+  googleUserSchema,
+  loginDataValidator,
+  skeletonRegistrationSchema
+} from '@timeslotter/validation-schemas/forms/auth';
 import type { Request, Response } from 'express';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
-
-import {
-  LoginData,
-  RegisterData,
-  googleUserSchema,
-  loginSchema,
-  registerSchema
-} from '@/schemas/auth';
-import { GoogleUser } from '@/schemas/auth';
-import { UserUpdateData, userUpdateDataSchema } from '@/schemas/common';
 
 import { AuthService } from './auth.service';
 import { GoogleOAuthGuard } from './guards/google.guard';
@@ -32,13 +32,13 @@ export class AuthController {
   constructor(private authService: AuthService) {}
 
   @Post('register')
-  @UsePipes(new ZodValidationPipe(registerSchema))
-  async register(@Body() body: RegisterData) {
+  @UsePipes(new ZodValidationPipe(skeletonRegistrationSchema))
+  async register(@Body() body: SkeletonRegistrationData) {
     return await this.authService.localSignUp(body);
   }
 
   @Post('login')
-  @UsePipes(new ZodValidationPipe(loginSchema))
+  @UsePipes(new ZodValidationPipe(loginDataValidator))
   async login(@Body() body: LoginData, @Res() res: Response) {
     const result = await this.authService.localSignIn(body, res);
     return res.status(200).send(result);
@@ -80,10 +80,10 @@ export class AuthController {
 
   @Put('user')
   @UseGuards(SkeletonJwtGuard)
-  @UsePipes(new ZodValidationPipe(userUpdateDataSchema))
+  @UsePipes(new ZodValidationPipe(changeUserDataSchema))
   async changeCurrentUserData(
     @Req() req: Request,
-    @Body() body: UserUpdateData
+    @Body() body: ChangeUserData
   ) {
     try {
       const changedUserData = await this.authService.changeCurrentUserData(

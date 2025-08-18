@@ -1,3 +1,4 @@
+import { BookingRulesService } from '@/company/booking-rules/booking-rules.service';
 import { CompanyService } from '@/company/company.service';
 import { reservationEvent } from '@/notification/base/constants';
 import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
@@ -12,16 +13,18 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import { isAfter } from '@timeslotter/date-utils';
 import {
   Employee,
   PrismaClient,
   type Reservation,
   Status
-} from '@prisma/client';
-import { isAfter, isAtLeastOneDayBetween } from '@timeslotter/date-utils';
+} from '@timeslotter/skeleton-db';
+import type { BackendReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 import type { RequireAtLeastOne } from 'type-fest';
 
 import {
+  includeFullPaymentData,
   includeFullReservationDetails,
   reservationWithGivenStatuses,
   selectClientWithCompany,
@@ -32,9 +35,8 @@ import {
   visitWithVisitPartWithEmployeeAndService
 } from '@/common/prismaQuery';
 
-import type { ReservationCreationData } from '@/schemas/reservation';
-
 import {
+  calculateVisitPartCancellationCost,
   checkReservationConflict,
   formatSixDigitNumber,
   prepareVisits
@@ -53,6 +55,7 @@ export class ReservationService {
   constructor(
     private companyService: CompanyService,
     private eventEmitter: EventEmitter2,
+    private readonly bookingRulesService: BookingRulesService,
     @Inject(PRISMA_CLIENT) private readonly prisma: PrismaClient
   ) {}
 
@@ -66,11 +69,12 @@ export class ReservationService {
           visits: {
             include: {
               visitParts: visitPartWithEmployee,
-              payment: true
+              payment: includeFullPaymentData
             }
           },
           services: serviceInclude,
-          address: true
+          address: true,
+          frequency: true
         }
       });
 
@@ -84,7 +88,9 @@ export class ReservationService {
     });
   }
 
-  private async getAllPendingReservations(data: ReservationCreationData) {
+  private async getAllPendingReservations(
+    data: BackendReservationCreationData
+  ) {
     return await this.prisma.reservation.findMany({
       where: {
         visits: {
@@ -187,16 +193,18 @@ export class ReservationService {
    * @returns
    */
   public async createReservation(
-    data: ReservationCreationData,
+    data: BackendReservationCreationData,
     headers: Record<string, string>
   ) {
+    const bookingRules =
+      await this.bookingRulesService.getBookingRules(headers);
+
     const allPendingVisits = (
       await this.getAllPendingReservations(data)
     ).flatMap((reservation) => reservation.visits);
 
     const {
       bookerEmail,
-      frequency,
       address,
       contactDetails,
       visitParts: firstVisitParts,
@@ -213,10 +221,25 @@ export class ReservationService {
       where: { email: bookerEmail }
     });
 
+    const selectedFrequency = await this.prisma.frequency.findUnique({
+      where: { id: data.frequency }
+    });
+
+    if (!selectedFrequency) {
+      throw new BadRequestException({
+        message: `Error when creating new reservation: Provided frequency with id=${data.frequency} not found`
+      });
+    }
+
     const { firstName: bookerFirstName, lastName: bookerLastName } =
       contactDetails;
 
-    const newVisits = prepareVisits(data, services);
+    const newVisits = prepareVisits(
+      data,
+      selectedFrequency,
+      services,
+      bookingRules
+    );
 
     const conflicts = checkReservationConflict(
       newVisits,
@@ -243,7 +266,11 @@ export class ReservationService {
     const createdReservation = await this.prisma.reservation.create({
       data: {
         name: formatSixDigitNumber((highestIdReservation?.id ?? 0) + 1),
-        frequency,
+        frequency: {
+          connect: {
+            id: data.frequency
+          }
+        },
         bookerFirstName,
         bookerLastName,
         extraInfo,
@@ -257,13 +284,35 @@ export class ReservationService {
               }))
             },
             payment: {
-              create: visit.payment
+              create: {
+                ...visit.payment,
+                servicePayments: {
+                  connect: visit.payment.servicePayments
+                    .filter((id) => !!id)
+                    .map((id) => ({ id }))
+                },
+                serviceExtraRequirementPayments: {
+                  connect: visit.payment.serviceExtraRequirementPayments
+                    .filter((id) => !!id)
+                    .map((id) => ({ id }))
+                }
+              }
+            },
+            visitExtraRequirements: {
+              create: data.serviceExtraRequirements.map(
+                (serviceExtraRequirement) => ({
+                  name: serviceExtraRequirement.name,
+                  price: serviceExtraRequirement.price
+                })
+              )
             }
           }))
         },
-        address: {
-          create: address
-        },
+        address: address
+          ? {
+              create: address
+            }
+          : undefined,
         client: {
           connectOrCreate: {
             where: {
@@ -289,7 +338,8 @@ export class ReservationService {
       include: {
         visits: visitWithVisitPartWithEmployeeAndService,
         client: selectClientWithCompany,
-        services: serviceInclude
+        services: serviceInclude,
+        frequency: true
       }
     });
 
@@ -328,6 +378,9 @@ export class ReservationService {
     name: Reservation['name'],
     headers: Record<string, string>
   ) {
+    const bookingRules =
+      await this.bookingRulesService.getBookingRules(headers);
+
     // return await this.prisma.$transaction(async (tx) => {
     const oldReservation = await this.getReservationByName(name);
     if (!oldReservation) {
@@ -367,12 +420,10 @@ export class ReservationService {
                   where: { id: { in: visitPartsAfterNow } },
                   data: {
                     status: Status.CANCELLED,
-                    cost: isAtLeastOneDayBetween(
-                      new Date(),
-                      visitPart.startDate
+                    cost: calculateVisitPartCancellationCost(
+                      visitPart,
+                      bookingRules
                     )
-                      ? 0
-                      : visitPart.cost.toNumber() / 2
                   }
                 }))
               }

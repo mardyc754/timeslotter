@@ -1,5 +1,6 @@
 'use client';
 
+import { Label } from '@timeslotter/ui/components/ui/label';
 import { type InputHTMLAttributes, useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 import type { SetRequired } from 'type-fest';
@@ -8,7 +9,6 @@ import { cn } from '@/lib/shadcn';
 
 import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
 import { Input } from '@/components/atoms/forms/Input';
-import { Label } from '@/components/ui/label';
 
 type TextfieldProps = {
   label: string;
@@ -59,11 +59,7 @@ export const Textfield = ({
           setValue(name, newValue);
           onChange?.(newValue);
         }}
-        className={cn(
-          'border-2 border-muted p-2 shadow-sm',
-          className,
-          errorLabel && 'border-red-500'
-        )}
+        className={cn('p-2', className, errorLabel && 'border-destructive')}
         {...props}
       />
       <ErrorLabel>{errorLabel ?? ''}</ErrorLabel>

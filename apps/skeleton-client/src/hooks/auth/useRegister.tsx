@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { omit } from 'lodash';
 import { useRouter } from 'next/navigation';
-import type { FormEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -14,11 +13,11 @@ import type { ResponseError } from '@/api/errors/ResponseError';
 import type {
   RegistrationErrorData,
   RegistrationSuccessData
-} from '@/schemas/api/auth';
+} from '@timeslotter/validation-schemas/api/auth';
 import {
-  type RegistrationData,
-  registrationDataResolver
-} from '@/schemas/forms/auth';
+  type SkeletonRegistrationData,
+  skeletonRegistrationDataResolver
+} from '@timeslotter/validation-schemas/forms/auth';
 
 import { useSubdomainBase } from '../routes/useSubdomain';
 
@@ -32,8 +31,8 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
 
   const queryClient = useQueryClient();
 
-  const methods = useForm<RegistrationData>({
-    resolver: registrationDataResolver
+  const methods = useForm<SkeletonRegistrationData>({
+    resolver: skeletonRegistrationDataResolver
   });
 
   const { handleSubmit, setError } = methods;
@@ -41,7 +40,7 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
   const mutation = useMutation<
     RegistrationSuccessData,
     ResponseError<RegistrationErrorData>,
-    Omit<RegistrationData, 'confirmPassword'>
+    Omit<SkeletonRegistrationData, 'confirmPassword'>
   >({
     mutationFn: () =>
       clientRequestHandler().handle(register(methods.getValues())),

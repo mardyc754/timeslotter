@@ -12,9 +12,7 @@ export const StatusIndicator = <T extends string>({
   const statusData = statusSource.get(status);
 
   return (
-    <span
-      className={clsx(statusData?.style, 'font-emphasize text-lg font-bold')}
-    >
+    <span className={clsx(statusData?.style, 'font-emphasize text-lg')}>
       {statusData?.label ?? 'Unknown'}
     </span>
   );

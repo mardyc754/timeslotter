@@ -6,9 +6,15 @@ import { PrismaModule } from '@/common/prisma.module';
 
 import { CompanyController } from './company.controller';
 import { CompanyService } from './company.service';
+import { ThemePaletteModule } from './theme-palette/theme-palette.module';
 
 @Module({
-  imports: [PrismaModule, DatabaseModule, LookupTableModule],
+  imports: [
+    PrismaModule,
+    DatabaseModule,
+    LookupTableModule,
+    ThemePaletteModule
+  ],
   providers: [CompanyService],
   controllers: [CompanyController]
 })

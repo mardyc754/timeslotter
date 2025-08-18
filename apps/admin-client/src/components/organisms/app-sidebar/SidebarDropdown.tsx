@@ -1,18 +1,17 @@
-import { ChevronRight, LucideIcon } from 'lucide-react';
-import Link from 'next/link';
-
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from '@/components/ui/collapsible';
+} from '@timeslotter/ui/components/ui/collapsible';
 import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem
-} from '@/components/ui/sidebar';
+} from '@timeslotter/ui/components/ui/sidebar';
+import { ChevronRight, type LucideIcon } from 'lucide-react';
+import Link from 'next/link';
 
 // Example item data:
 // const item = {

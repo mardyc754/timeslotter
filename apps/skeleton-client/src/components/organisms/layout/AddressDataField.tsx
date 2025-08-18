@@ -1,23 +1,18 @@
-import type { Address, ContactDetails } from '@/schemas/forms/orderService';
+import type { Address } from '@timeslotter/validation-schemas/api/address';
 
 type AddressDataFieldProps = {
-  data: Address & ContactDetails;
+  data: Omit<Address, 'id'>;
 };
 
 export const AddressDataField = ({ data }: AddressDataFieldProps) => {
-  const { firstName, lastName, street, houseNumber, postCode, phone } = data;
+  const { street, houseNumber, postCode, city } = data;
 
   return (
     <>
       <p>
-        {firstName} {lastName}
-      </p>
-      <p>
         {street} {houseNumber}
       </p>
-      <p>{`${postCode} Kraków`}</p>
-      <br />
-      <p>Phone: {phone}</p>
+      <p>{`${postCode} ${city}`}</p>
     </>
   );
 };
