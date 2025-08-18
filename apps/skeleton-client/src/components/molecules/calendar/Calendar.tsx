@@ -55,7 +55,7 @@ export const Calendar = ({
         control={control}
         render={({ field }) => (
           <ShadcnCalendar
-            className="bg-secondary rounded-xl"
+            className="bg-card border-border rounded-xl shadow-lg"
             ISOWeek
             startMonth={startMonth ?? nextDay(new Date())}
             endMonth={

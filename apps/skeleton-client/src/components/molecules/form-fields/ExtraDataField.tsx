@@ -54,7 +54,7 @@ export const ExtraDataField = ({
 
   return (
     <div
-      className={`bg-secondary flex items-center justify-between rounded-lg px-5 py-4 shadow-md focus:outline-hidden`}
+      className={`bg-card flex items-center justify-between rounded-lg border-2 px-5 py-4 shadow-md focus:outline-hidden`}
     >
       <div className={`flex flex-col`}>
         <p className={cn('font-medium', disabled && 'text-slate-400')}>

@@ -146,7 +146,6 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
             <RadioGroup
               name="frequency"
               label="Visit frequency"
-              defaultValue={methods.watch('frequency')}
               optionList={frequencyData}
               onChange={onChangeFrequency}
               errorLabel={errors.frequency?.message}
