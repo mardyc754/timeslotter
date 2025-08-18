@@ -9,7 +9,7 @@ import { ChangeServiceExtraRequirementForm } from '@/components/organisms/forms/
 
 import { isAuthenticated } from '@/utils/userUtils';
 
-import { PageProps } from '@/types/general';
+import type { PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
   title: 'Change service data | Timeslotter Admin',

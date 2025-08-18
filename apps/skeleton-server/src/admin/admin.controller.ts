@@ -17,6 +17,7 @@ import {
 import {
   EmailNotification,
   Employee,
+  Frequency,
   NotificationEvent,
   Service,
   ServiceExtraRequirement,
@@ -37,6 +38,10 @@ import {
   backendChangeEmployeeDataSchema,
   backendCreateEmployeeSchema
 } from '@timeslotter/validation-schemas/forms/employee';
+import {
+  type CreateOrChangeFrequencyData,
+  createOrChangeFrequencySchema
+} from '@timeslotter/validation-schemas/forms/frequency';
 import {
   type BackendChangeServiceData,
   type BackendCreateServiceData,
@@ -319,5 +324,27 @@ export class AdminController {
   @Get('frequencies')
   async getAllFrequencies() {
     return await this.adminFrequencyService.getAllFrequencies();
+  }
+
+  @Get('frequencies/:id')
+  async getFrequencyById(@Param('id', ParseIntPipe) id: Frequency['id']) {
+    return await this.adminFrequencyService.getFrequencyById(id);
+  }
+
+  @Post('frequencies')
+  async createFrequency(
+    @Body(new ZodValidationPipe(createOrChangeFrequencySchema))
+    body: CreateOrChangeFrequencyData
+  ) {
+    return await this.adminFrequencyService.createFrequency(body);
+  }
+
+  @Put('frequencies/:id')
+  async changeFrequencyData(
+    @Param('id', ParseIntPipe) id: Frequency['id'],
+    @Body(new ZodValidationPipe(createOrChangeFrequencySchema))
+    body: CreateOrChangeFrequencyData
+  ) {
+    return await this.adminFrequencyService.changeFrequencyData(id, body);
   }
 }

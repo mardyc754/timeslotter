@@ -20,7 +20,7 @@ export const useSummaryData = (serviceName: string) => {
   const { companyData } = use(CompanyContext);
 
   const {
-    totalCost: visitCost,
+    totalCost,
     totalDuration,
     frequency,
     startDate,
@@ -64,7 +64,9 @@ export const useSummaryData = (serviceName: string) => {
   ]);
 
   return {
-    totalCost: visitCost, //+ detergentsCost,
+    costAfterDiscount:
+      totalCost - (totalCost * (frequency?.discountPercentage ?? 0)) / 100,
+    totalCost,
     extraInfo,
     summaryData,
     extraRequirements: serviceExtraRequirements,

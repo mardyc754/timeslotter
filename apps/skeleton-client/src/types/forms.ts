@@ -2,6 +2,7 @@ export type RadioFieldOption = {
   id: number;
   name: string;
   details?: string;
+  endSlot?: () => React.ReactNode;
 };
 
 export type SummaryData = Map<string, string>;
