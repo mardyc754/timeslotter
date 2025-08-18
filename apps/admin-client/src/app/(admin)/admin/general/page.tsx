@@ -1,6 +1,6 @@
-import { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import type { Metadata } from 'next';
 
+import { getAllThemePalettesSsr } from '@/server/theme-palette';
 import { getCurrentUserSsr } from '@/server/user';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
@@ -16,13 +16,17 @@ export const metadata: Metadata = {
 
 export default async function GeneralInfo() {
   const userData = await getCurrentUserSsr();
+  const themePalettes = await getAllThemePalettesSsr();
 
   return (
     <WrapperWithHeading title="General Info">
       {isAuthenticated(userData) && userData?.company ? (
-        <ChangeCompanyDataForm companyData={userData?.company} />
+        <ChangeCompanyDataForm
+          companyData={userData?.company}
+          themePalettes={themePalettes}
+        />
       ) : (
-        <CreateCompanyDataForm />
+        <CreateCompanyDataForm themePalettes={themePalettes} />
       )}
     </WrapperWithHeading>
   );

@@ -38,7 +38,8 @@ export const useChangeCompanyData = ({
       phone: initialCompanyData.phone,
       email: initialCompanyData.email,
       homepageMainTitle: initialCompanyData.homepageMainTitle,
-      homepageSubTitle: initialCompanyData.homepageSubTitle
+      homepageSubTitle: initialCompanyData.homepageSubTitle,
+      themePaletteId: initialCompanyData.themePaletteId ?? null
     },
     resolver: companyChangeDataResolver
   });

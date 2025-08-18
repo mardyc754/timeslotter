@@ -1,3 +1,4 @@
+import oceanBreezeTheme from '@/fixtures/ocean-breeze.json';
 import {
   BadRequestException,
   Body,

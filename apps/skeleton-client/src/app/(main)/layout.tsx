@@ -25,7 +25,7 @@ import {
 
 import '@/styles/globals.css';
 
-import Providers from './providers';
+import Providers from '../providers';
 
 config.autoAddCss = false;
 library.add(fas);

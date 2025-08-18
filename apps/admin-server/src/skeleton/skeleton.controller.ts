@@ -57,6 +57,15 @@ export class SkeletonController {
     return company;
   }
 
+  @Get('companies/subdomain/:subdomain/theme')
+  async getThemeBySubdomain(
+    @Param('subdomain') subdomain: Company['subdomain']
+  ) {
+    const theme =
+      await this.skeletonCompanyService.getThemeBySubdomain(subdomain);
+    return theme;
+  }
+
   @Get('companies/database-url/id/:id')
   async getDatabaseUrlById(
     @Param('id', ParseIntPipe) id: DatabaseConfig['id']

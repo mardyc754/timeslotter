@@ -12,6 +12,11 @@ export class CompanyController {
     return await this.companyService.getCompanyFromHeaders(headers);
   }
 
+  @Get('current/theme')
+  async getCurrentCompanyTheme(@Headers() headers: Record<string, string>) {
+    return await this.companyService.getThemeFromHeaders(headers);
+  }
+
   @Get(':id')
   async getCompanyById(
     @Param('id', ParseIntPipe) id: Company['id'],

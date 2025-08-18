@@ -43,6 +43,7 @@ export function getEssentialCompanyData(company: FullCompany) {
     companyAddress: company.companyAddress,
     homepageMainTitle: company.homepageMainTitle,
     homepageSubTitle: company.homepageSubTitle,
-    hasPaymentGateway: !!company.stripeGatewayConfig
+    hasPaymentGateway: !!company.stripeGatewayConfig,
+    themePaletteId: company.themePaletteId
   };
 }

@@ -25,6 +25,7 @@ export const createCompanySchema = z.object({
     .string()
     .max(100, { message: "Homepage sub title is too long" }),
   companyAddress: addressSchema.omit({ id: true }),
+  themePaletteId: z.number().int().nullable(),
 });
 
 export type CreateCompanyData = z.infer<typeof createCompanySchema>;

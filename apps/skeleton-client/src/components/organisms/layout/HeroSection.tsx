@@ -29,7 +29,7 @@ export const HeroSection = ({ services, companyData }: HeroSectionProps) => {
   const [selectedValue, setSelectedValue] = useState(options[0]);
 
   return (
-    <div className="position-relative bg-card flex flex-1 flex-col p-0">
+    <div className="position-relative bg-background flex flex-1 flex-col p-0">
       {/* <Image
         alt="Living room"
         // src={HeroSectionImage}

@@ -6,7 +6,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem
 } from '@timeslotter/ui/components/ui/sidebar';
-import { Company } from '@timeslotter/validation-schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import { GalleryVerticalEnd, Store } from 'lucide-react';
 import Link from 'next/link';
 

@@ -1,6 +1,7 @@
 import {
   type CompanyWithGateway,
-  companyWithGatewaySchema
+  companyWithGatewaySchema,
+  themeSchema
 } from '@timeslotter/validation-schemas/api/company';
 import { basicError } from '@timeslotter/validation-schemas/common';
 
@@ -24,6 +25,15 @@ export const getCurrentCompany = () => {
     path: `/companies/current`,
     method: RequestMethod.GET,
     successSchema: companyWithGatewaySchema,
+    errorSchema: basicError
+  };
+};
+
+export const getTheme = () => {
+  return {
+    path: `companies/current/theme`,
+    method: RequestMethod.GET,
+    successSchema: themeSchema,
     errorSchema: basicError
   };
 };

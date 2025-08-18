@@ -187,7 +187,8 @@ export class AuthService {
           },
           include: {
             bookingRules: true,
-            companyAddress: true
+            companyAddress: true,
+            ...(req.query.includeThemePalette && { themePalette: true })
           }
         }
       }

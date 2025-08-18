@@ -5,6 +5,21 @@ import { paymentGatewayConfigSchema } from "../forms/payment";
 import { smsGatewaySchema } from "../forms/sms";
 import { addressSchema } from "./address";
 
+export const themeSchema = z.object({
+  light: z.record(z.string().min(2).max(200)),
+  dark: z.record(z.string().min(2).max(200)),
+});
+
+export type Theme = z.infer<typeof themeSchema>;
+
+export const themePaletteSchema = z.object({
+  id: z.number().int(),
+  name: z.string().min(2).max(100),
+  data: themeSchema,
+});
+
+export type ThemePalette = z.infer<typeof themePaletteSchema>;
+
 export const bookingRulesSchema = z.object({
   id: z.number().int(),
   availableSlotOffset: z.number().int(),
@@ -27,6 +42,7 @@ export const companySchema = z.object({
   name: z.string(),
   phone: z.string(),
   email: z.string().email(),
+  themePaletteId: z.number().int().nullable(),
   homepageMainTitle: z.string(),
   homepageSubTitle: z.string(),
   bookingRules: bookingRulesSchema.nullable(),
@@ -43,6 +59,10 @@ export const fullCompanySchema = companySchema.extend({
   stripeGatewayConfig: paymentGatewayConfigSchema.nullable(),
 });
 
+export const companySchemaWithThemePalette = fullCompanySchema.extend({
+  themePalette: themePaletteSchema.nullable(),
+});
+
 export const emptyCompanySchema = fullCompanySchema.extend({
   id: z.literal(0),
   name: z.literal(""),
@@ -50,6 +70,7 @@ export const emptyCompanySchema = fullCompanySchema.extend({
   email: z.literal(""),
   homepageMainTitle: z.literal(""),
   homepageSubTitle: z.literal(""),
+  themePalette: z.null(),
 });
 
 export const companyWithManagersSchema = fullCompanySchema.extend({
@@ -68,3 +89,7 @@ export type CompanyWithGateway = z.infer<typeof companyWithGatewaySchema>;
 export type FullCompany = z.infer<typeof fullCompanySchema>;
 
 export type CompanyWithManagers = z.infer<typeof companyWithManagersSchema>;
+
+export type CompanyWithThemePalette = z.infer<
+  typeof companySchemaWithThemePalette
+>;

@@ -39,7 +39,8 @@ export class CompanyService {
         emailServerConfig: null,
         smsGatewayConfig: null,
         stripeGatewayConfig: null,
-        companyAddress: null
+        companyAddress: null,
+        themePaletteId: null
       };
     }
 
@@ -66,7 +67,8 @@ export class CompanyService {
         emailServerConfig: null,
         smsGatewayConfig: null,
         stripeGatewayConfig: null,
-        companyAddress: null
+        companyAddress: null,
+        themePaletteId: null
       };
     }
 

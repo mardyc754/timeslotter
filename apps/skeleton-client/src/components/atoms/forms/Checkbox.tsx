@@ -50,9 +50,9 @@ export const Checkbox = ({
   return (
     <CheckboxWrapper name={name} label={label} className={className}>
       <div className="flex items-center">
-        <ShadcnCheckbox ref={ref} {...props} />
+        <ShadcnCheckbox ref={ref} id={`checkbox-${name}`} {...props} />
         <div className="p-1">
-          <label htmlFor={name} className="text-xs">
+          <label htmlFor={`checkbox-${name}`} className="text-xs">
             {caption}
           </label>
         </div>

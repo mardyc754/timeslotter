@@ -8,7 +8,14 @@ import { useEffect, useMemo, useState } from 'react';
 export function ThemeToggleButton() {
   const { setTheme } = useTheme();
 
-  const themes = useMemo(() => ['system', 'light', 'dark'], []);
+  const themes = useMemo(
+    () => [
+      // 'system',
+      'light',
+      'dark'
+    ],
+    []
+  );
 
   const [currentThemeIndex, setCurrentThemeIndex] = useState(0);
 

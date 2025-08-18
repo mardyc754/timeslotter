@@ -84,3 +84,31 @@ export const weekdayNumberToName = new Map<number, string>([
   [5, 'Friday'],
   [6, 'Saturday']
 ]);
+
+export const themePalette = {
+  'Clean State': {
+    primary: 'bg-[#6467f2] dark:bg-[#828df8]',
+    secondary: 'bg-[#e5e7eb] dark:bg-[#2d3748]',
+    background: 'bg-[#f8fafc] dark:bg-[#0f172a]'
+  },
+  'Modern Minimal': {
+    primary: 'bg-[#3c83f6] dark:bg-[#3c83f6]',
+    secondary: 'bg-[#3c83f6] dark:bg-[#262626]',
+    background: 'bg-[#ffffff] dark:bg-[#171717]'
+  },
+  'Ocean Breeze': {
+    primary: 'bg-[#21c45d] dark:bg-[#36d39a]',
+    secondary: 'bg-[#e0f2fe] dark:bg-[#2d3748]',
+    background: 'bg-[#f0f8ff] dark:bg-[#0f172a]'
+  },
+  Tangerine: {
+    primary: 'bg-[#e05d38] dark:bg-[#e05d38]',
+    secondary: 'bg-[#f3f4f6] dark:bg-[#2a303e]',
+    background: 'bg-[#e8ebed] dark:bg-[#1c2433]'
+  },
+  'Vintage Paper': {
+    primary: 'bg-[#a77d52] dark:bg-[#c1a181]',
+    secondary: 'bg-[#e2d8c3] dark:bg-[#4a4039]',
+    background: 'bg-[#f5f1e6] dark:bg-[#2d2621]'
+  }
+} as const;

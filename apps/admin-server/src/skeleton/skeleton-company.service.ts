@@ -76,6 +76,14 @@ export class SkeletonCompanyService {
     });
   }
 
+  public async getThemeBySubdomain(subdomain: Company['subdomain']) {
+    const themePalette = await this.prisma.themePalette.findFirst({
+      where: { companies: { some: { subdomain } } }
+    });
+
+    return themePalette?.data;
+  }
+
   public async getDatabaseUrl(subdomain: Company['subdomain']) {
     const result = await this.prisma.company.findFirst({
       where: { subdomain },

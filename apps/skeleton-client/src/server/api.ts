@@ -1,5 +1,5 @@
 import { getCurrentUser } from '@/api/auth';
-import { getCurrentCompany } from '@/api/company';
+import { getCurrentCompany, getTheme } from '@/api/company';
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllServices, getServiceById } from '@/api/services';
 
@@ -30,4 +30,9 @@ export const getServiceByIdSsr = async (serviceId: Service['id']) => {
 export const getCurrentUserSsr = async () => {
   const requestHandler = await ssrRequestHandler();
   return await requestHandler.handle(getCurrentUser());
+};
+
+export const getThemeSsr = async () => {
+  const requestHandler = await ssrRequestHandler();
+  return await requestHandler.handle(getTheme());
 };

@@ -3,7 +3,8 @@ import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import {
   Company,
   CompanyWithManagers,
-  FullCompany
+  FullCompany,
+  ThemePalette
 } from '@timeslotter/validation-schemas/api/company';
 
 import { CacheService } from '@/common/cache/cache.service';
@@ -89,9 +90,7 @@ export class CompanyService {
     return getEssentialCompanyData(company);
   }
 
-  async getFullCompanyDataFromHeaders(
-    headers: Record<string, string>
-  ): Promise<FullCompany> {
+  async getFullCompanyDataFromHeaders(headers: Record<string, string>) {
     const tenantId = headers['x-tenant-id'];
     if (!tenantId) {
       throw new BadRequestException(
@@ -118,6 +117,24 @@ export class CompanyService {
     );
 
     return getEssentialCompanyData(company);
+  }
+
+  async getThemeFromHeaders(headers: Record<string, string>) {
+    const tenantId = headers['x-tenant-id'];
+    if (!tenantId) {
+      throw new BadRequestException(
+        'getThemeFromHeaders: Tenant id not found in headers'
+      );
+    }
+    const { data: themePalette } = await this.adminApiService.get<ThemePalette>(
+      `companies/subdomain/${tenantId}/theme`,
+      undefined,
+      {
+        'x-tenant-id': tenantId
+      }
+    );
+
+    return themePalette;
   }
 
   async getFullCompanyDataFromTenantId(tenantId: string): Promise<FullCompany> {

@@ -1,6 +1,9 @@
 'use client';
 
-import type { Company } from '@timeslotter/validation-schemas/api/company';
+import type {
+  Company,
+  ThemePalette
+} from '@timeslotter/validation-schemas/api/company';
 
 import { useChangeCompanyData } from '@/hooks/company/mutations';
 
@@ -8,14 +11,17 @@ import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
+import { ThemePaletteRadioGroup } from '../form-fields/ThemePaletteRadioGroup';
 import { FormCard } from '../layout/FormCard';
 
 type ChangeCompanyDataFormProps = {
   companyData: Company;
+  themePalettes: ThemePalette[];
 };
 
 export const ChangeCompanyDataForm = ({
-  companyData
+  companyData,
+  themePalettes
 }: ChangeCompanyDataFormProps) => {
   const { methods, errors, onSubmit } = useChangeCompanyData({
     initialCompanyData: companyData
@@ -108,6 +114,15 @@ export const ChangeCompanyDataForm = ({
           placeholder="Homepage sub title"
           errorLabel={errors.homepageSubTitle?.message}
         />
+        <div className="py-8">
+          <Heading2>Theme settings</Heading2>
+        </div>
+        <ThemePaletteRadioGroup
+          themePalettes={themePalettes}
+          name="themePaletteId"
+          label="Selected theme"
+        />
+
         {/* Here will be input for uploading logo */}
       </div>
     </FormCard>

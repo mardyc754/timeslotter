@@ -1,5 +1,6 @@
 'use client';
 
+import type { ThemePalette } from '@timeslotter/validation-schemas/api/company';
 import { Heading2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
@@ -8,9 +9,15 @@ import { useCreateCompany } from '@/hooks/company/mutations';
 import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
+import { ThemePaletteRadioGroup } from '../form-fields/ThemePaletteRadioGroup';
 import { FormCard } from '../layout/FormCard';
 
-export const CreateCompanyDataForm = () => {
+type CreateCompanyDataFormProps = {
+  themePalettes: ThemePalette[];
+};
+export const CreateCompanyDataForm = ({
+  themePalettes
+}: CreateCompanyDataFormProps) => {
   const router = useRouter();
 
   const { methods, errors, onSubmit } = useCreateCompany({
@@ -105,6 +112,15 @@ export const CreateCompanyDataForm = () => {
           placeholder="Homepage sub title"
           errorLabel={errors.homepageSubTitle?.message}
         />
+        <div className="py-8">
+          <Heading2>Theme settings</Heading2>
+        </div>
+        <ThemePaletteRadioGroup
+          themePalettes={themePalettes}
+          name="themePaletteId"
+          label="Selected theme"
+        />
+
         {/* Here will be input for uploading logo */}
       </div>
     </FormCard>
