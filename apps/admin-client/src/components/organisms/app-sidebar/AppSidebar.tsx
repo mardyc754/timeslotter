@@ -22,6 +22,7 @@ import {
   Mail,
   MessageCircle,
   MessageSquareDot,
+  Percent,
   Store,
   Users
 } from 'lucide-react';
@@ -116,6 +117,11 @@ const data = {
       //     url: '/services/create'
       //   }
       // ]
+    },
+    {
+      title: 'Discounts',
+      url: '/discounts',
+      icon: Percent
     },
     {
       title: 'Employees',

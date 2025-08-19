@@ -142,11 +142,13 @@ export function prepareVisits(
 
     const payment = {
       status: PaymentStatus.NOT_PAID,
-      amount: calculateVisitCostAndDuration(
-        visitParts,
-        services,
-        serviceExtraRequirements
-      ).totalCost,
+      amount:
+        calculateVisitCostAndDuration(
+          visitParts,
+          services,
+          serviceExtraRequirements
+        ).totalCost *
+        (1 - (frequency.discountPercentage ?? 0) / 100),
       servicePayments: services
         .filter((service) => !!service.defaultPriceId)
         .map((service) => service.defaultPriceId),

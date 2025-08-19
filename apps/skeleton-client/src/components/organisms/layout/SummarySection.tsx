@@ -1,5 +1,6 @@
 import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { SummaryTypography } from '@/components/atoms/typography/labeled-text/SummaryTypography';
+import { SummaryTypographyWithDiscount } from '@/components/atoms/typography/labeled-text/SummaryTypographyWithDiscount';
 
 import type { SummaryData } from '@/types/forms';
 
@@ -14,9 +15,16 @@ import { LabeledTypographyList } from './LabeledTypographyList';
 type SummarySectionProps = {
   data: SummaryData;
   totalCost: number;
+  discount: number;
+  discountPercentage: number;
 };
 
-export const SummarySection = ({ data, totalCost }: SummarySectionProps) => {
+export const SummarySection = ({
+  data,
+  totalCost,
+  discount,
+  discountPercentage
+}: SummarySectionProps) => {
   return (
     // <div className="sticky top-8 rounded-lg bg-secondary p-8 shadow-md">
     <Card className="sticky top-8 rounded-lg shadow-md">
@@ -33,11 +41,23 @@ export const SummarySection = ({ data, totalCost }: SummarySectionProps) => {
           name="SummarySection"
         />
 
-        <SummaryTypography
-          size="medium"
-          label="Total cost"
-          value={`${totalCost.toFixed(2)} PLN/visit`}
-        />
+        {discount > 0 ? (
+          <SummaryTypographyWithDiscount
+            size="medium"
+            discountPercentage={discountPercentage}
+            initialPriceLabel="Initial cost"
+            label="Total cost"
+            discountValue={`${discount.toFixed(2)} PLN`}
+            originalValue={`${totalCost.toFixed(2)} PLN`}
+            value={`${(totalCost - discount).toFixed(2)} PLN/visit`}
+          />
+        ) : (
+          <SummaryTypography
+            size="medium"
+            label="Total cost"
+            value={`${totalCost.toFixed(2)} PLN/visit`}
+          />
+        )}
       </CardContent>
     </Card>
   );

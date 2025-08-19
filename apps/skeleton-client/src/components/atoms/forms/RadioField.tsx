@@ -51,6 +51,14 @@ export const RadioField = <T extends RadioFieldOption>({
                 </div>
               </div>
             </div>
+            <div>
+              <HeadlessRadioGroupDescription
+                as="div"
+                className="text-secondary-foreground text-sm"
+              >
+                {data.endSlot?.()}
+              </HeadlessRadioGroupDescription>
+            </div>
           </div>
         </>
       )}

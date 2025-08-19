@@ -1,4 +1,4 @@
-import { ServiceExtraRequirement } from '@timeslotter/validation-schemas/api/services';
+import type { ServiceExtraRequirement } from '@timeslotter/validation-schemas/api/services';
 
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getServiceExtraRequirement } from '@/api/service-extra-requirements';

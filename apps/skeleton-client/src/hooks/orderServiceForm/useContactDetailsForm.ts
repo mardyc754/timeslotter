@@ -17,10 +17,12 @@ import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceForm
 type UseContactDetailsFormProps = {
   requireAddress?: boolean;
   onSuccess: (ev?: BaseSyntheticEvent) => void;
+  createReservation?: (ev?: BaseSyntheticEvent) => Promise<void>;
 };
 export function useContactDetailsForm({
   requireAddress = false,
-  onSuccess
+  onSuccess,
+  createReservation
 }: UseContactDetailsFormProps) {
   const { contactDetailsFormData } = useOrderServiceFormStore(
     useShallow((state) => ({
@@ -43,6 +45,7 @@ export function useContactDetailsForm({
     e?.preventDefault();
 
     if (!requireAddress && !data.address) {
+      await createReservation?.(e);
       onSuccess(e);
       return;
     }

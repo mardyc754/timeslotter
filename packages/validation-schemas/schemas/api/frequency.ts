@@ -7,6 +7,7 @@ export const frequencySchema = z.object({
   reoccurrence: z.number().int(),
   reoccurrenceType: z.nativeEnum(ReoccurrenceType).nullable(),
   discountPercentage: z.number().min(0).max(100).nullable(),
+  stripeCouponId: z.string().max(100).nullable(),
 });
 
 export type Frequency = z.infer<typeof frequencySchema>;

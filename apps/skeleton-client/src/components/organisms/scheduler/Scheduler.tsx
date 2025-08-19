@@ -13,7 +13,10 @@ import type { ValueOf } from 'type-fest';
 
 import { localizer } from '@/lib/dayjs';
 
-import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
+import type {
+  Reservation,
+  VisitWithEmployees
+} from '@timeslotter/validation-schemas/api/reservation';
 
 import { Button } from '@/components/atoms/buttons/Button';
 
@@ -25,6 +28,7 @@ import { VisitPartDetailsDialog } from '../dialogs/VisitPartDetailsDialog';
 export interface VisitEvent extends CalendarEvent {
   title: string;
   resource: {
+    stripeCouponId?: Reservation['stripeCouponId'] | null;
     visitId: VisitWithEmployees['id'];
     serviceFullName: string;
     reservationName?: string;
@@ -88,6 +92,7 @@ const ClientEvent = React.memo(
         title={event.resource.serviceFullName}
         visitId={event.resource.visitId}
         reservationName={event.resource.reservationName ?? ''}
+        stripeCouponId={event.resource.stripeCouponId ?? null}
       >
         <p className="text-left">{event.title}</p>
       </VisitDetailsDialog>

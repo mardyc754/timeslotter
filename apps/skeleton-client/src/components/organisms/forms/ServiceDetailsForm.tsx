@@ -146,7 +146,15 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
             <RadioGroup
               name="frequency"
               label="Visit frequency"
-              optionList={frequencyData}
+              optionList={frequencyData.map((frequency) => ({
+                ...frequency,
+                endSlot: () =>
+                  (frequency?.discountPercentage ?? 0) > 0 && (
+                    <span className="text-primary text-sm font-bold">
+                      {`-${frequency.discountPercentage}%`}
+                    </span>
+                  )
+              }))}
               onChange={onChangeFrequency}
               errorLabel={errors.frequency?.message}
             />

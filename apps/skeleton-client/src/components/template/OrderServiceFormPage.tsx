@@ -110,9 +110,8 @@ export const OrderServiceFormPage = ({
     [currentStep, data]
   );
 
-  const { totalCost, summaryData } = useSummaryData(
-    data?.name ?? EMPTY_DATA_PLACEHOLDER
-  );
+  const { totalCost, summaryData, discount, discountPercentage } =
+    useSummaryData(data?.name ?? EMPTY_DATA_PLACEHOLDER);
 
   return (
     <div className="flex flex-col px-8 py-16 md:px-16">
@@ -126,7 +125,12 @@ export const OrderServiceFormPage = ({
         </Card>
         {(currentStep < 3 || (currentStep === 3 && withPaymentForm)) && (
           <div className="md:min-w-[24rem]">
-            <SummarySection data={summaryData} totalCost={totalCost} />
+            <SummarySection
+              data={summaryData}
+              totalCost={totalCost}
+              discount={discount}
+              discountPercentage={discountPercentage}
+            />
           </div>
         )}
       </div>

@@ -16,3 +16,10 @@ export const kebabToTitle = (kebab: string) => {
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join(' ');
 };
+
+export const toTitleCase = (str: string) => {
+  return str
+    .split(' ')
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(' ');
+};

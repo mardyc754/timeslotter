@@ -271,6 +271,8 @@ export class ReservationService {
             id: data.frequency
           }
         },
+        frequencyDiscount: selectedFrequency.discountPercentage,
+        stripeCouponId: selectedFrequency.stripeCouponId,
         bookerFirstName,
         bookerLastName,
         extraInfo,

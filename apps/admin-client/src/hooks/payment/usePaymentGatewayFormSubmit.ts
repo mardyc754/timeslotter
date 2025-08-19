@@ -1,10 +1,10 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
-import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import { type FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import {
-  PaymentGatewayConfigData,
+  type PaymentGatewayConfigData,
   paymentGatewayConfigResolver
 } from '@timeslotter/validation-schemas/forms/payment';
 import { useForm } from 'react-hook-form';
@@ -13,7 +13,7 @@ import toast from 'react-hot-toast';
 import { company } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { ResponseError } from '@/api/errors/ResponseError';
+import { type ResponseError } from '@/api/errors/ResponseError';
 import { changeStripeGatewayConfig } from '@/api/payment';
 
 type StripeGatewayFormProps = {
@@ -41,30 +41,27 @@ export const usePaymentGatewayFormSubmit = ({
       clientRequestHandler({
         'x-tenant-id': companyData.subdomain // needed for connecting services to Stripe
       }).handle(changeStripeGatewayConfig(companyData.id, data)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: company.all
-          });
-        })(),
-        {
-          loading: 'Changing Payment Gateway settings...',
-          success: 'Payment Gateway settings changed successfully',
-          error: 'Failed to change Payment Gateway settings'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: company.all
+      });
     },
     onError: (error) => {
       toast.error(error.message);
     }
   });
 
+  const onSubmit = methods.handleSubmit(async (data, e) => {
+    e?.preventDefault();
+    await toast.promise(mutation.mutateAsync(data), {
+      loading: 'Changing Payment Gateway settings...',
+      success: 'Payment Gateway settings changed successfully',
+      error: 'Failed to change Payment Gateway settings'
+    });
+  });
+
   return {
     methods,
-    onSubmit: methods.handleSubmit((data, e) => {
-      e?.preventDefault();
-      mutation.mutate(data);
-    })
+    onSubmit
   };
 };

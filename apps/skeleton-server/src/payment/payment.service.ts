@@ -82,7 +82,7 @@ export class PaymentService {
     checkoutSessionData: CreateCheckoutSessionData,
     headers: Record<string, string>
   ) {
-    const { visits } = checkoutSessionData;
+    const { visits, stripeCouponId } = checkoutSessionData;
 
     if (!visits || visits.length === 0) {
       this.logger.warn(
@@ -138,6 +138,7 @@ export class PaymentService {
       const session = await stripe.checkout.sessions.create({
         ui_mode: 'embedded',
         line_items: lineItems,
+        discounts: stripeCouponId ? [{ coupon: stripeCouponId }] : undefined,
         mode: 'payment', // we only pay for the first visit
         redirect_on_completion: 'never', // the frontend will handle the redirect
         // return_url: `${process.env.FRONTEND_BASE_URL}/order-service/success?session_id={CHECKOUT_SESSION_ID}`

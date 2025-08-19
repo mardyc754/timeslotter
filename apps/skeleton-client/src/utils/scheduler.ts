@@ -56,7 +56,8 @@ export const getEventsForClient = (reservation: ReservationWithVisits) => {
             return service.isMainServiceForReservation;
           })?.name ?? 'Visit Details',
         reservationName: reservation.name,
-        groupId: reservation.id
+        groupId: reservation.id,
+        stripeCouponId: reservation.stripeCouponId ?? null
       }
     };
   });

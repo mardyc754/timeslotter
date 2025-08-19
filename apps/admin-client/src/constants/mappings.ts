@@ -112,3 +112,9 @@ export const themePalette = {
     background: 'bg-[#f5f1e6] dark:bg-[#2d2621]'
   }
 } as const;
+
+export const reoccurrenceTypeMap = new Map<string, string>([
+  ['DAY', 'Day'],
+  ['WEEK', 'Week'],
+  ['MONTH', 'Month']
+]);

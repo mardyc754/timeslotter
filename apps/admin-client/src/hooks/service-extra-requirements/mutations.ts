@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ServiceExtraRequirement } from '@timeslotter/validation-schemas/api/services';
-import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import { type ServiceExtraRequirement } from '@timeslotter/validation-schemas/api/services';
+import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import {
-  CreateServiceExtraRequirementData,
+  type CreateServiceExtraRequirementData,
   changeServiceExtraRequirementResolver,
   createServiceExtraRequirementResolver
 } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
@@ -12,7 +12,7 @@ import toast from 'react-hot-toast';
 import { serviceExtraRequirement } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { ResponseError } from '@/api/errors/ResponseError';
+import { type ResponseError } from '@/api/errors/ResponseError';
 import {
   changeServiceExtraRequirementData,
   createServiceExtraRequirement
@@ -62,20 +62,11 @@ export const useChangeServiceExtraRequirementData = ({
       clientRequestHandler({
         'x-tenant-id': tenantId ?? null
       }).handle(changeServiceExtraRequirementData(id, changedService)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: serviceExtraRequirement.all
-          });
-          onSuccess?.();
-        })(),
-        {
-          loading: 'Changing service extra requirement data...',
-          success: 'Service extra requirement data changed successfully',
-          error: 'Failed to change service extra requirement data'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: serviceExtraRequirement.all
+      });
+      onSuccess?.();
     },
     onError: (error) => {
       console.error(error);
@@ -85,7 +76,11 @@ export const useChangeServiceExtraRequirementData = ({
   const onSubmit = handleSubmit(async (formData, e) => {
     e?.preventDefault();
 
-    mutation.mutate(formData);
+    await toast.promise(mutation.mutateAsync(formData), {
+      loading: 'Changing service extra requirement data...',
+      success: 'Service extra requirement data changed successfully',
+      error: 'Failed to change service extra requirement data'
+    });
   });
 
   return {
@@ -124,20 +119,11 @@ export const useCreateServiceExtraRequirement = ({
       clientRequestHandler({
         'x-tenant-id': tenantId ?? null
       }).handle(createServiceExtraRequirement(data)),
-    onSuccess: () => {
-      return toast.promise(
-        (async () => {
-          await queryClient.invalidateQueries({
-            queryKey: serviceExtraRequirement.all
-          });
-          onSuccess?.();
-        })(),
-        {
-          loading: 'Creating service',
-          success: 'Service created',
-          error: 'Failed to create service'
-        }
-      );
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: serviceExtraRequirement.all
+      });
+      onSuccess?.();
     },
     onError: (error) => {
       // need to throw an error or at least reject the promise
@@ -148,7 +134,11 @@ export const useCreateServiceExtraRequirement = ({
   const onSubmit = handleSubmit(async (formData, e) => {
     e?.preventDefault();
 
-    mutation.mutate(formData);
+    await toast.promise(mutation.mutateAsync(formData), {
+      loading: 'Creating service',
+      success: 'Service created',
+      error: 'Failed to create service'
+    });
   });
 
   return {

@@ -17,7 +17,7 @@ type PayForVisitDialogProps = Omit<
 
 export const PayForVisitDialog = (props: PayForVisitDialogProps) => {
   const router = useRouter();
-  const { visitData, services } = use(VisitDataContext);
+  const { visitData, services, stripeCouponId } = use(VisitDataContext);
 
   return (
     <DialogTriggerButton
@@ -34,6 +34,7 @@ export const PayForVisitDialog = (props: PayForVisitDialogProps) => {
     >
       {visitData?.reservationId && (
         <CheckoutForm
+          stripeCouponId={stripeCouponId}
           visits={[
             {
               ...visitData,

@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { type BaseSyntheticEvent, useEffect } from 'react';
+import { type BaseSyntheticEvent } from 'react';
 import toast from 'react-hot-toast';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -33,7 +33,6 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
     frequency,
     fullStartDate,
     endDate,
-    // detergentsCost,
     address,
     clientData,
     services,
@@ -53,7 +52,8 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
       fullStartDate: state.fullStartDate,
       endDate: state.endDate,
       resetOrderServiceForm: state.resetOrderServiceForm,
-      setReservation: state.setReservation
+      setReservation: state.setReservation,
+      frequencyDisplayData: state.frequencyDisplayData
     }))
   );
 
@@ -78,49 +78,46 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
         // useOrderServiceFormStore.persist.clearStorage();
       }
 
-      toast.dismiss();
-
       props?.onSuccess?.();
     },
     onError: (error) => {
       if (props?.redirectOnSubmit) {
         router.push(`${basePath}/order-service/error?message=${error.message}`);
       }
-      toast.dismiss();
-      toast.error('Error creating reservation');
     }
   });
 
-  useEffect(() => {
-    if (mutation.status === 'pending') {
-      toast.loading('Creating reservation...');
-    }
-  }, [mutation.status]);
-
-  const onSubmit = (e?: BaseSyntheticEvent) => {
+  const onSubmit = async (e?: BaseSyntheticEvent) => {
     e?.preventDefault();
 
     if (!frequency || !fullStartDate() || !endDate()) {
       return;
     }
 
-    mutation.mutate({
-      frequency,
-      serviceExtraRequirements,
-      visitParts: prepareVisitParts(services),
-      bookerEmail: clientData.email,
-      address: address as Omit<Address, 'id'> | null,
-      contactDetails: clientData,
-      services: services
-        .filter((service) => !!service)
-        .map((service) => ({
-          serviceId: service.id,
-          isMainServiceForReservation: service.isMainServiceForReservation,
-          unit: service.unit,
-          defaultPriceId: service.defaultPriceId
-        })),
-      extraInfo
-    });
+    await toast.promise(
+      mutation.mutateAsync({
+        frequency,
+        serviceExtraRequirements,
+        visitParts: prepareVisitParts(services),
+        bookerEmail: clientData.email,
+        address: address as Omit<Address, 'id'> | null,
+        contactDetails: clientData,
+        services: services
+          .filter((service) => !!service)
+          .map((service) => ({
+            serviceId: service.id,
+            isMainServiceForReservation: service.isMainServiceForReservation,
+            unit: service.unit,
+            defaultPriceId: service.defaultPriceId
+          })),
+        extraInfo
+      }),
+      {
+        loading: 'Creating reservation...',
+        success: 'Reservation created successfully!',
+        error: 'Error creating reservation'
+      }
+    );
   };
 
   return { onSubmit, clientData };

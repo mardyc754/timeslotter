@@ -81,6 +81,8 @@ model Reservation {
   frequencyId                   Int
   frequency                     Frequency                     @relation(fields: [frequencyId], references: [id])
   client                        Client                        @relation(fields: [bookerId], references: [id])
+  frequencyDiscount             Int                           @default(0) // Discount percentage for the frequency
+  stripeCouponId                String?                       @db.VarChar(100)
   bookerId                      Int                          
   visits                        Visit[]
   addressId                     Int?                          
@@ -174,6 +176,7 @@ model Frequency {
   discountPercentage            Int                           @default(0)
   services                      Service[]
   reservations                  Reservation[]                 // Link to reservations that use this frequency
+  stripeCouponId                String?                       @db.VarChar(100)
 
   @@unique([reoccurrence, reoccurrenceType]) // Ensure unique frequency combinations
 }

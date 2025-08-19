@@ -4,18 +4,24 @@ import {
   publishableKeySchema,
   sessionStatusSchema
 } from '@timeslotter/validation-schemas/api/payment';
-import type { CreatedVisit } from '@timeslotter/validation-schemas/api/reservation';
+import type {
+  CreatedReservation,
+  CreatedVisit
+} from '@timeslotter/validation-schemas/api/reservation';
 import { basicError } from '@timeslotter/validation-schemas/common';
 
 import { RequestMethod } from './core/constants';
 
-export const createCheckoutSession = (visits: CreatedVisit[]) => {
+export const createCheckoutSession = (
+  visits: CreatedVisit[],
+  stripeCouponId: CreatedReservation['stripeCouponId']
+) => {
   return {
     path: `/payments/create-checkout-session`,
     method: RequestMethod.POST,
     successSchema: createCheckoutSessionResponseSchema,
     errorSchema: basicError,
-    data: { visits }
+    data: { visits, stripeCouponId }
   };
 };
 

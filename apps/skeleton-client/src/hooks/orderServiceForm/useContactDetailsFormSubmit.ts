@@ -22,8 +22,8 @@ export const useContactDetailsFormSubmit = ({
     errors,
     onSubmit: validateContactDetailsData
   } = useContactDetailsForm({
-    onSuccess: () =>
-      createReservationOnSubmit ? createReservation() : onChangeStep(3)
+    onSuccess: () => (!createReservationOnSubmit ? onChangeStep(3) : undefined),
+    createReservation: createReservationOnSubmit ? createReservation : undefined
   });
 
   return { validateContactDetailsData, methods, errors };

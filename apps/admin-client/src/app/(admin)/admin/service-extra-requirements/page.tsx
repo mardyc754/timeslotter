@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { WrapperWithHeading } from '@/components/atoms/wrappers/WrapperWithMainHeading';
 import { ServiceExtraRequirementsTable } from '@/components/organisms/tables/ServiceExtraRequirementsTable';
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Change service extra requirements data'
 };
 
-export default async function ServiceExtraRequirements() {
+export default function ServiceExtraRequirements() {
   return (
     <WrapperWithHeading title="Service Extra Requirements">
       <ServiceExtraRequirementsTable />
