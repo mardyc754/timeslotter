@@ -6,6 +6,7 @@ import { useSummaryData } from '@/hooks/useSummaryData';
 
 import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { SummaryTypography } from '@/components/atoms/typography/labeled-text/SummaryTypography';
+import { SummaryTypographyWithDiscount } from '@/components/atoms/typography/labeled-text/SummaryTypographyWithDiscount';
 import { AddressDataField } from '@/components/organisms/layout/AddressDataField';
 import { LabeledTypographyList } from '@/components/organisms/layout/LabeledTypographyList';
 
@@ -28,7 +29,9 @@ export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
     totalCost,
     contactDetails,
     extraInfo,
-    extraRequirements
+    extraRequirements,
+    discount,
+    discountPercentage
   } = useSummaryData(serviceName);
 
   return (
@@ -56,11 +59,23 @@ export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
             </div>
           </div>
         )}
-        <SummaryTypography
-          size="large"
-          label="Total costs"
-          value={`${totalCost.toFixed(2)} PLN/visit`}
-        />
+        {discount > 0 ? (
+          <SummaryTypographyWithDiscount
+            size="large"
+            label="Total cost"
+            initialPriceLabel="Initial cost"
+            discountPercentage={discountPercentage}
+            discountValue={`${discount.toFixed(2)} PLN`}
+            originalValue={`${totalCost.toFixed(2)} PLN`}
+            value={`${(totalCost - discount).toFixed(2)} PLN/visit`}
+          />
+        ) : (
+          <SummaryTypography
+            size="large"
+            label="Total costs"
+            value={`${totalCost.toFixed(2)} PLN/visit`}
+          />
+        )}
       </div>
       <div className="py-8">
         <Heading2>{`Contact ${addressData ? ' and address ' : ' '}data`}</Heading2>

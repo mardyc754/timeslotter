@@ -5,6 +5,8 @@ import { use } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 
+import { cn } from '@/lib/shadcn';
+
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
 import { useAuth } from '@/hooks/auth/useAuth';
@@ -47,7 +49,14 @@ export const ContactDetailsForm = ({
   return (
     <FormProvider {...methods}>
       <form onSubmit={validateContactDetailsData}>
-        <div className="grid grid-cols-3 grid-rows-1 gap-10 py-16 md:grid-cols-8 md:grid-rows-6">
+        <div
+          className={cn(
+            'grid grid-cols-3 gap-10 py-16 md:grid-cols-8',
+            companyData?.bookingRules?.addressRequired
+              ? 'grid-rows-1 md:grid-rows-6'
+              : 'grid-rows-1 md:grid-rows-3'
+          )}
+        >
           <Textfield
             wrapperProps="md:col-span-4 row-span-1 col-span-3"
             label="First name"

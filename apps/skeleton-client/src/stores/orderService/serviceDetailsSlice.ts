@@ -94,6 +94,7 @@ export interface ServiceDetailsSlice extends ServiceDetailsSliceData {
   ) => EmployeeAvailabilityData[];
   canAddMoreServices: (busyHours: Timeslot[]) => boolean;
   getAssignedEmployees: () => EmployeeAvailabilityData[];
+  getCalculatedDiscount: () => number;
 }
 
 const checkReservationAvailability = (
@@ -382,5 +383,13 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
     );
 
     return assignedEmployees;
+  },
+  getCalculatedDiscount: () => {
+    const { totalCost, frequencyDisplayData } = get();
+
+    const frequencyDiscount =
+      (frequencyDisplayData?.discountPercentage ?? 0) / 100;
+
+    return totalCost * frequencyDiscount;
   }
 });

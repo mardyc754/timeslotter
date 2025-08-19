@@ -29,6 +29,8 @@ export const useSummaryData = (serviceName: string) => {
     addressData,
     extraInfo,
     serviceExtraRequirements,
+    frequencyDisplayData,
+    getCalculatedDiscount,
     getAssignedEmployees
   } = useOrderServiceFormStore(
     useShallow((state) => ({
@@ -41,6 +43,8 @@ export const useSummaryData = (serviceName: string) => {
       addressData: state.addressData,
       extraInfo: state.extraInfo,
       serviceExtraRequirements: state.serviceExtraRequirements,
+      frequencyDisplayData: state.frequencyDisplayData,
+      getCalculatedDiscount: state.getCalculatedDiscount,
       // detergentsCost: state.detergentsCost,
       getAssignedEmployees: state.getAssignedEmployees
     }))
@@ -64,8 +68,9 @@ export const useSummaryData = (serviceName: string) => {
   ]);
 
   return {
-    costAfterDiscount:
-      totalCost - (totalCost * (frequency?.discountPercentage ?? 0)) / 100,
+    discount: getCalculatedDiscount(),
+    discountPercentage: frequencyDisplayData?.discountPercentage ?? 0,
+    costAfterDiscount: totalCost - getCalculatedDiscount(),
     totalCost,
     extraInfo,
     summaryData,
