@@ -9,7 +9,10 @@ import { visit } from '@/constants/queryKeys';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { getVisitById } from '@/api/visit';
 
-import type { VisitWithEmployees } from '@timeslotter/validation-schemas/api/reservation';
+import type {
+  Reservation,
+  VisitWithEmployees
+} from '@timeslotter/validation-schemas/api/reservation';
 
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
 
@@ -34,13 +37,15 @@ type VisitDetailsDialogProps = {
   children: React.ReactNode;
   title: string;
   reservationName: string;
+  stripeCouponId: Reservation['stripeCouponId'] | null;
 };
 
 export const VisitDetailsDialog = ({
   visitId,
   title,
   reservationName,
-  children
+  children,
+  stripeCouponId
 }: VisitDetailsDialogProps) => {
   const { data, isLoading, refetch } = useQuery({
     queryKey: visit.detail(visitId, { includeEmployee: true }),
@@ -58,7 +63,8 @@ export const VisitDetailsDialog = ({
       value={{
         visitData: data ?? null,
         reservationName,
-        services: [] // services here are probably not needed, that's why the array is empty
+        services: [], // services here are probably not needed, that's why the array is empty
+        stripeCouponId
       }}
     >
       <Dialog>

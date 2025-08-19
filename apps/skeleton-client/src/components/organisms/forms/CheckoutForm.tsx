@@ -10,10 +10,14 @@ import { useMemo } from 'react';
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { createCheckoutSession, getPublishableKey } from '@/api/payment';
 
-import type { CreatedVisit } from '@timeslotter/validation-schemas/api/reservation';
+import type {
+  CreatedReservation,
+  CreatedVisit
+} from '@timeslotter/validation-schemas/api/reservation';
 
 type CheckoutFormProps = {
   visits: CreatedVisit[];
+  stripeCouponId: CreatedReservation['stripeCouponId'];
   onPaymentProcessComplete?: VoidFunction;
 };
 
@@ -40,6 +44,7 @@ const stripePromise = (async function handleStripeLoading() {
 })();
 
 export const CheckoutForm = ({
+  stripeCouponId,
   visits,
   onPaymentProcessComplete
 }: CheckoutFormProps) => {
@@ -48,7 +53,7 @@ export const CheckoutForm = ({
       return Promise.resolve('');
     }
     return clientRequestHandler()
-      .handle(createCheckoutSession(visits))
+      .handle(createCheckoutSession(visits, stripeCouponId))
       .then((json) => {
         return json.clientSecret ?? '';
       });

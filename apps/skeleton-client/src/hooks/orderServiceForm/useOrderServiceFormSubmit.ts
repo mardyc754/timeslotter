@@ -53,7 +53,8 @@ export function useOrderServiceFormSubmit(props?: OrderServiceFormSubmitProps) {
       fullStartDate: state.fullStartDate,
       endDate: state.endDate,
       resetOrderServiceForm: state.resetOrderServiceForm,
-      setReservation: state.setReservation
+      setReservation: state.setReservation,
+      frequencyDisplayData: state.frequencyDisplayData
     }))
   );
 

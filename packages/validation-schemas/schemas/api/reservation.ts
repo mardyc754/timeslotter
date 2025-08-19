@@ -96,6 +96,8 @@ export const reservationSchema = z.object({
   bookerFirstName: z.string().max(50),
   bookerLastName: z.string().max(50),
   extraInfo: z.string().max(500).nullish(),
+  frequencyDiscount: z.number().min(0).max(100).nullable(),
+  stripeCouponId: z.string().max(100).nullable(),
 });
 
 export const employeeReservationsSchema = reservationSchema.extend({

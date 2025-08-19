@@ -59,6 +59,7 @@ function createVisitRows(
               value={{
                 visitData: visit,
                 reservationName: data.name,
+                stripeCouponId: data.stripeCouponId,
                 services: data.services
               }}
             >
@@ -77,7 +78,8 @@ function createVisitRows(
             value={{
               visitData: visit,
               reservationName: data.name,
-              services: data.services
+              services: data.services,
+              stripeCouponId: data.stripeCouponId
             }}
           >
             <VisitActionsDropdown />

@@ -126,12 +126,14 @@ export class StripeConnectionService {
             }
           });
 
-          const servicePrices =
+          const serviceExtraRequirementPrices =
             serviceExtraRequirement.serviceExtraRequirementPrices.toSorted(
               (a, b) => b.version - a.version
             );
 
-          for (const serviceExtraRequirementPrice of servicePrices.slice(1)) {
+          for (const serviceExtraRequirementPrice of serviceExtraRequirementPrices.slice(
+            1
+          )) {
             const createdPrice = await stripe.prices.create({
               product: stripeProduct.id,
               unit_amount: serviceExtraRequirementPrice.unitPrice
@@ -149,13 +151,40 @@ export class StripeConnectionService {
             });
           }
 
+          if (!serviceExtraRequirementPrices[0]) return;
+
           await tx.serviceExtraRequirementPrice.update({
             where: {
-              id: servicePrices[0]!.id
+              id: serviceExtraRequirementPrices[0].id
             },
             data: {
               stripeProductId: stripeProduct.id,
               stripePriceId: stripeProduct.default_price?.toString() ?? null
+            }
+          });
+        });
+      }
+
+      const frequencies = await this.prisma.frequency.findMany({
+        where: {
+          NOT: {
+            discountPercentage: { equals: 0 }
+          }
+        }
+      });
+
+      for (const frequency of frequencies) {
+        await this.prisma.$transaction(async (tx) => {
+          const stripeCoupon = await stripe.coupons.create({
+            duration: 'once',
+            percent_off: frequency.discountPercentage,
+            currency: 'pln'
+          });
+
+          await tx.frequency.update({
+            where: { id: frequency.id },
+            data: {
+              stripeCouponId: stripeCoupon.id
             }
           });
         });
@@ -244,6 +273,27 @@ export class StripeConnectionService {
             });
           });
         }
+      }
+
+      const frequencies = await this.prisma.frequency.findMany({
+        where: {
+          NOT: {
+            discountPercentage: { equals: 0 }
+          }
+        }
+      });
+
+      for (const frequency of frequencies) {
+        await this.prisma.$transaction(async (tx) => {
+          await stripe.coupons.del(frequency.stripeCouponId!);
+
+          await tx.frequency.update({
+            where: { id: frequency.id },
+            data: {
+              stripeCouponId: null
+            }
+          });
+        });
       }
     });
   }
@@ -367,12 +417,14 @@ export class StripeConnectionService {
         }
       });
 
-      const servicePrices =
+      const serviceExtraRequirementPrices =
         serviceExtraRequirement.serviceExtraRequirementPrices.toSorted(
           (a, b) => b.version - a.version
         );
 
-      for (const serviceExtraRequirementPrice of servicePrices.slice(1)) {
+      for (const serviceExtraRequirementPrice of serviceExtraRequirementPrices.slice(
+        1
+      )) {
         const createdPrice = await newStripe.prices.create({
           product: stripeProduct.id,
           unit_amount: serviceExtraRequirementPrice.unitPrice
@@ -390,14 +442,42 @@ export class StripeConnectionService {
         });
       }
 
+      if (!serviceExtraRequirementPrices[0]) return;
+
       await this.prisma.serviceExtraRequirementPrice.update({
         where: {
-          id: servicePrices[0]!.id
+          id: serviceExtraRequirementPrices[0].id
         },
         data: {
           stripeProductId: stripeProduct.id,
           stripePriceId: stripeProduct.default_price?.toString() ?? null
         }
+      });
+    }
+
+    const frequencies = await this.prisma.frequency.findMany({
+      where: {
+        NOT: {
+          discountPercentage: { equals: 0 }
+        }
+      }
+    });
+
+    for (const frequency of frequencies) {
+      await this.prisma.$transaction(async (tx) => {
+        await oldStripe.coupons.del(frequency.stripeCouponId!);
+        await newStripe.coupons.create({
+          duration: 'once',
+          percent_off: frequency.discountPercentage,
+          currency: 'pln'
+        });
+
+        await tx.frequency.update({
+          where: { id: frequency.id },
+          data: {
+            stripeCouponId: null
+          }
+        });
       });
     }
   }

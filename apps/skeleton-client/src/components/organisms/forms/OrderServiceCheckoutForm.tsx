@@ -42,6 +42,7 @@ export const OrderServiceCheckoutForm = () => {
       <div className="py-16">
         {createdReservation && (
           <CheckoutForm
+            stripeCouponId={createdReservation.stripeCouponId}
             visits={createdReservation.visits}
             onPaymentProcessComplete={handleSubmit}
           />
