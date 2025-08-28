@@ -1,4 +1,5 @@
 import { BookingRules } from '@prisma/admin-client';
+import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 export const defaultBookingRules = {
   availableSlotOffset: 30,
@@ -12,3 +13,19 @@ export const defaultBookingRules = {
   changed: false,
   freeWeekdays: []
 } satisfies Omit<BookingRules, 'companyId' | 'id'>;
+
+export const emptyCompany = {
+  id: 0,
+  name: '',
+  phone: '',
+  subdomain: '',
+  email: '',
+  homepageMainTitle: '',
+  homepageSubTitle: '',
+  bookingRules: null,
+  emailServerConfig: null,
+  smsGatewayConfig: null,
+  stripeGatewayConfig: null,
+  companyAddress: null,
+  themePaletteId: null
+} satisfies FullCompany;

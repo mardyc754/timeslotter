@@ -34,10 +34,7 @@ export class NotificationListener {
     ];
   }
 
-  private async invokeMethodOnNotifiers(
-    methodName: keyof Notifier,
-    ...args: unknown[]
-  ) {
+  private async informAbout(methodName: keyof Notifier, ...args: unknown[]) {
     for (const channel of this.notificationChannels) {
       const callback = channel[methodName];
       if (typeof callback === 'function') {
@@ -52,62 +49,47 @@ export class NotificationListener {
 
   @OnEvent(reservationEvent.created)
   async handleReservationCreatedEvent(payload: ReservationCreatedEvent) {
-    await this.invokeMethodOnNotifiers(
-      'informAboutCreatedReservation',
-      payload
-    );
+    await this.informAbout('reservationCreated', payload);
   }
 
   @OnEvent(reservationEvent.paid)
   async handleReservationPaidEvent(payload: ReservationPaidEvent) {
-    await this.invokeMethodOnNotifiers('informAboutPaidReservation', payload);
+    await this.informAbout('reservationPaid', payload);
   }
 
   @OnEvent(reservationEvent.confirmed)
   async handleReservationConfirmedEvent(payload: ReservationConfirmedEvent) {
-    await this.invokeMethodOnNotifiers(
-      'informAboutConfirmedReservation',
-      payload
-    );
+    await this.informAbout('reservationConfirmed', payload);
   }
 
   @OnEvent(reservationEvent.cancelled)
   async handleReservationCancelledEvent(payload: ReservationCancelledEvent) {
-    await this.invokeMethodOnNotifiers(
-      'informAboutCancelledReservation',
-      payload
-    );
+    await this.informAbout('reservationCancelled', payload);
   }
 
   // TODO: we don't have a handler for this event yet or maybe we don't need it
   @OnEvent(visitEvent.statusChanged)
   async handleVisitStatusChangedEvent(payload: VisitStatusChangedEvent) {
-    await this.invokeMethodOnNotifiers(
-      'informAboutChangedVisitStatus',
-      payload
-    );
+    await this.informAbout('visitStatusChanged', payload);
   }
 
   @OnEvent(visitEvent.paid)
   async handleVisitPaidEvent(payload: ReservationCreatedEvent) {
-    await this.invokeMethodOnNotifiers('informAboutPaidVisit', payload);
+    await this.informAbout('visitPaid', payload);
   }
 
   @OnEvent(visitEvent.dataChanged)
   async handleVisitDataChangedEvent(payload: VisitDataChangedEvent) {
-    await this.invokeMethodOnNotifiers('informAboutChangedVisitData', payload);
+    await this.informAbout('visitDataChanged', payload);
   }
 
   @OnEvent(visitEvent.cancelled)
   async handleVisitCancelledEvent(payload: VisitCancelledEvent) {
-    await this.invokeMethodOnNotifiers('informAboutCancelledVisit', payload);
+    await this.informAbout('visitCancelled', payload);
   }
 
   @OnEvent(visitPartEvent.cancelled)
   async handleVisitPartCancelledEvent(payload: VisitPartCancelledEvent) {
-    await this.invokeMethodOnNotifiers(
-      'informAboutCancelledVisitPart',
-      payload
-    );
+    await this.informAbout('visitPartCancelled', payload);
   }
 }

@@ -10,7 +10,7 @@ import { includeFullCompanyDetails } from '@/queries/serviceQuery';
 
 import { parseCompanyData } from '@/utils/companyUtils';
 
-import { defaultBookingRules } from './constants';
+import { defaultBookingRules, emptyCompany } from './constants';
 
 @Injectable()
 export class CompanyService {
@@ -28,20 +28,7 @@ export class CompanyService {
     );
 
     if (!companyData) {
-      return {
-        id: 0,
-        name: '',
-        phone: '',
-        email: '',
-        homepageMainTitle: '',
-        homepageSubTitle: '',
-        bookingRules: null,
-        emailServerConfig: null,
-        smsGatewayConfig: null,
-        stripeGatewayConfig: null,
-        companyAddress: null,
-        themePaletteId: null
-      };
+      return emptyCompany;
     }
 
     return companyData;
@@ -56,20 +43,7 @@ export class CompanyService {
     );
 
     if (!companyData) {
-      return {
-        id: 0,
-        name: '',
-        phone: '',
-        email: '',
-        homepageMainTitle: '',
-        homepageSubTitle: '',
-        bookingRules: null,
-        emailServerConfig: null,
-        smsGatewayConfig: null,
-        stripeGatewayConfig: null,
-        companyAddress: null,
-        themePaletteId: null
-      };
+      return emptyCompany;
     }
 
     return companyData;

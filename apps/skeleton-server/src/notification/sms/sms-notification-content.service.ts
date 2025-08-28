@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { displayDateWithHours } from '@timeslotter/date-utils';
 import { ValueOf } from 'type-fest';
 
+import { NotificationContentHandler } from '../base/NotificationContentHandler';
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from '../events/notification.event';
 import { ReservationCancelledEvent } from '../events/reservation-cancelled.event';
@@ -18,7 +19,9 @@ import { SmsParameters } from './notifiers/types';
 import { parseSmsBody } from './notifiers/utils';
 
 @Injectable()
-export class SmsNotificationContentService {
+export class SmsNotificationContentService
+  implements NotificationContentHandler
+{
   constructor(private readonly tenantService: TenantService) {}
 
   private async getSmsData<T extends NotificationEvent>(

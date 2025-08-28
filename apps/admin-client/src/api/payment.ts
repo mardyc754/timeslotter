@@ -1,7 +1,7 @@
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { type FullCompany } from '@timeslotter/validation-schemas/api/company';
 import { basicError } from '@timeslotter/validation-schemas/common';
 import {
-  PaymentGatewayConfigData,
+  type PaymentGatewayConfigData,
   deletePaymentGatewayConfigSchema,
   paymentGatewayConfigSchema
 } from '@timeslotter/validation-schemas/forms/payment';

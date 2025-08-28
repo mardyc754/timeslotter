@@ -25,8 +25,10 @@ import {
 import { UserRole } from '@/common/constants';
 import { ZodValidationPipe } from '@/common/zod.pipe';
 
+import { User } from '../auth/decorators/user.decorator';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { SkeletonJwtGuard } from '../auth/guards/skeleton-jwt.guard';
+import { type SkeletonJwtPayload } from '../auth/types';
 import { EmployeeService } from './employee.service';
 
 @Controller('employees')
@@ -100,10 +102,13 @@ export class EmployeeController {
   }
 
   @Post(':id/rate')
+  @UseGuards(SkeletonJwtGuard, RolesGuard)
+  @Roles(UserRole.CLIENT)
   async rateEmployee(
     @Param('id', ParseIntPipe) id: Employee['id'],
-    @Body(new ZodValidationPipe(rateEmployeeSchema)) rating: RateEmployeeData
+    @Body(new ZodValidationPipe(rateEmployeeSchema)) rating: RateEmployeeData,
+    @User() user: SkeletonJwtPayload
   ) {
-    return await this.employeeService.rateEmployee(id, rating);
+    return await this.employeeService.rateEmployee(id, user.userId, rating);
   }
 }

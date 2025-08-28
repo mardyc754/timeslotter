@@ -54,7 +54,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     return await this.smsConfigService.sendSms(to, body, companyId);
   }
 
-  async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
+  async reservationCreated(payload: ReservationCreatedEvent) {
     const { visits, companyData } = payload;
     const employees = visits.flatMap((visit) =>
       visit.visitParts.map((visitPart) => visitPart.employee)
@@ -71,7 +71,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutPaidReservation(payload: ReservationPaidEvent) {
+  async reservationPaid(payload: ReservationPaidEvent) {
     const { visits, companyData } = payload;
     const employees = visits.flatMap((visit) =>
       visit.visitParts.map((visitPart) => visitPart.employee)
@@ -88,7 +88,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
+  async reservationConfirmed(payload: ReservationConfirmedEvent) {
     const { reservation, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromReservation(reservation);
@@ -104,7 +104,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutCancelledReservation(payload: ReservationCancelledEvent) {
+  async reservationCancelled(payload: ReservationCancelledEvent) {
     const { reservation, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromReservation(reservation);
@@ -120,7 +120,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
+  async visitStatusChanged(payload: VisitStatusChangedEvent) {
     const { visit, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromVisit(visit);
@@ -136,7 +136,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutPaidVisit(payload: VisitPaidEvent) {
+  async visitPaid(payload: VisitPaidEvent) {
     const { visit, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromVisit(visit);
@@ -152,7 +152,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutChangedVisitData(payload: VisitDataChangedEvent) {
+  async visitDataChanged(payload: VisitDataChangedEvent) {
     const { newVisit, companyData } = payload;
     const uniqueEmployees = getUniqueEmployeesFromVisit(newVisit);
 
@@ -167,7 +167,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutCancelledVisit(payload: VisitCancelledEvent) {
+  async visitCancelled(payload: VisitCancelledEvent) {
     const { visit, companyData } = payload;
 
     const uniqueEmployees = getUniqueEmployeesFromVisit(visit);
@@ -183,7 +183,7 @@ export class EmployeeSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutCancelledVisitPart(payload: VisitPartCancelledEvent) {
+  async visitPartCancelled(payload: VisitPartCancelledEvent) {
     const { visitPart, companyData } = payload;
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitPartCancelled,

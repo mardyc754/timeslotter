@@ -35,11 +35,8 @@ export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
     const companyDataWithManagers =
       await this.companyService.getCompanyByManagerId(payload.id);
 
-    if (!companyDataWithManagers) {
-      throw new UnauthorizedException('Company not found');
-    }
     if (
-      !companyDataWithManagers.managers.some(
+      !companyDataWithManagers?.managers.some(
         (manager) =>
           manager.email === payload.email && manager.id === payload.id
       )
@@ -49,7 +46,7 @@ export class AdminJwtStrategy extends PassportStrategy(Strategy, 'admin-jwt') {
 
     const tenantIdFromHeader = request.headers['x-tenant-id'] as string;
 
-    if (tenantIdFromHeader !== companyDataWithManagers.subdomain) {
+    if (tenantIdFromHeader !== companyDataWithManagers?.subdomain) {
       throw new UnauthorizedException(
         'Tenant ID from header does not match the token payload'
       );

@@ -20,6 +20,7 @@ import {
   convertPriceToNumberFromVisitPart
 } from '@/utils/visitUtils';
 
+import { NotificationContentHandler } from '../base/NotificationContentHandler';
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from '../events/notification.event';
 import { ReservationCancelledEvent } from '../events/reservation-cancelled.event';
@@ -31,9 +32,12 @@ import { VisitDataChangedEvent } from '../events/visit-data-changed.event';
 import { VisitPaidEvent } from '../events/visit-paid.event';
 import { VisitPartCancelledEvent } from '../events/visit-part-cancelled.event';
 import { VisitStatusChangedEvent } from '../events/visit-status-changed.event';
+import { EmailNotificationData } from './notifiers/types';
 
 @Injectable()
-export class EmailNotificationContentService {
+export class EmailNotificationContentService
+  implements NotificationContentHandler<EmailNotificationData>
+{
   constructor(private readonly tenantService: TenantService) {}
 
   private async getEmailData<T extends NotificationEvent>(
@@ -65,7 +69,7 @@ export class EmailNotificationContentService {
 
     return {
       subject: emailNotificationConfig.subject,
-      emailBody: emailHTML,
+      body: emailHTML,
       enabledForClient: emailNotificationConfig.enabledForClient,
       enabledForEmployee: emailNotificationConfig.enabledForEmployee
     };

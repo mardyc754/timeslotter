@@ -50,7 +50,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     return await this.smsConfigService.sendSms(to, body, companyId);
   }
 
-  async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
+  async reservationCreated(payload: ReservationCreatedEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.reservationCreated,
       payload,
@@ -58,7 +58,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutPaidReservation(payload: ReservationPaidEvent) {
+  async reservationPaid(payload: ReservationPaidEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.reservationPaid,
       payload,
@@ -66,7 +66,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
+  async reservationConfirmed(payload: ReservationConfirmedEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.reservationConfirmed,
       payload,
@@ -74,7 +74,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutCancelledReservation(payload: ReservationCancelledEvent) {
+  async reservationCancelled(payload: ReservationCancelledEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.reservationCancelled,
       payload,
@@ -82,7 +82,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
+  async visitStatusChanged(payload: VisitStatusChangedEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitStatusChanged,
       payload,
@@ -90,7 +90,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutPaidVisit(payload: VisitPaidEvent) {
+  async visitPaid(payload: VisitPaidEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitPaid,
       payload,
@@ -98,7 +98,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutChangedVisitData(payload: VisitDataChangedEvent) {
+  async visitDataChanged(payload: VisitDataChangedEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitDataChanged,
       payload,
@@ -106,7 +106,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutCancelledVisit(payload: VisitCancelledEvent) {
+  async visitCancelled(payload: VisitCancelledEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitCancelled,
       payload,
@@ -114,7 +114,7 @@ export class ClientSmsNotifier extends SmsNotifier {
     );
   }
 
-  async informAboutCancelledVisitPart(payload: VisitPartCancelledEvent) {
+  async visitPartCancelled(payload: VisitPartCancelledEvent) {
     await this.sendSmsIfEnabled(
       this.smsNotificationService.visitPartCancelled,
       payload,

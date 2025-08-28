@@ -2,6 +2,7 @@ import { BookingRulesService } from '@/company/booking-rules/booking-rules.servi
 import { PRISMA_CLIENT } from '@/tenant/tenant.module';
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import {
+  Client,
   type Employee,
   PrismaClient,
   Status,
@@ -270,11 +271,12 @@ export class EmployeeService {
 
   public async rateEmployee(
     employeeId: Employee['id'],
+    clientId: Client['id'],
     rateData: RateEmployeeData
   ) {
     await this.prisma.employeeRating.upsert({
-      where: { employeeId_clientId: { employeeId, clientId: 1 } }, // Assuming clientId is 1 for now
-      create: { employeeId, rating: rateData.rating, clientId: 1 },
+      where: { employeeId_clientId: { employeeId, clientId } },
+      create: { employeeId, rating: rateData.rating, clientId },
       update: { rating: rateData.rating }
     });
 

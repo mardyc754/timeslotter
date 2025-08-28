@@ -37,18 +37,18 @@ export class ClientEmailNotifier extends EmailNotifier {
       return;
     }
 
-    const { subject, emailBody } = result;
+    const { subject, body } = result;
     const { email, companyId } = payloadSendData;
 
     return await this.emailConfigService.sendEmail(
       email,
       subject,
-      emailBody,
+      body,
       companyId
     );
   }
 
-  async informAboutCreatedReservation(payload: ReservationCreatedEvent) {
+  async reservationCreated(payload: ReservationCreatedEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.reservationCreated,
       payload,
@@ -56,7 +56,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
-  async informAboutPaidReservation(payload: ReservationPaidEvent) {
+  async reservationPaid(payload: ReservationPaidEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.reservationPaid,
       payload,
@@ -64,7 +64,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
-  async informAboutConfirmedReservation(payload: ReservationConfirmedEvent) {
+  async reservationConfirmed(payload: ReservationConfirmedEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.reservationConfirmed,
       payload,
@@ -72,7 +72,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
-  async informAboutCancelledReservation(payload: ReservationCancelledEvent) {
+  async reservationCancelled(payload: ReservationCancelledEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.reservationCancelled,
       payload,
@@ -80,7 +80,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
-  async informAboutChangedVisitStatus(payload: VisitStatusChangedEvent) {
+  async visitStatusChanged(payload: VisitStatusChangedEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitStatusChanged,
       payload,
@@ -88,7 +88,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
-  async informAboutPaidVisit(payload: VisitPaidEvent) {
+  async visitPaid(payload: VisitPaidEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitPaid,
       payload,
@@ -96,7 +96,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
-  async informAboutChangedVisitData(payload: VisitDataChangedEvent) {
+  async visitDataChanged(payload: VisitDataChangedEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitDataChanged,
       payload,
@@ -104,7 +104,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
-  async informAboutCancelledVisit(payload: VisitCancelledEvent) {
+  async visitCancelled(payload: VisitCancelledEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitCancelled,
       payload,
@@ -112,7 +112,7 @@ export class ClientEmailNotifier extends EmailNotifier {
     );
   }
 
-  async informAboutCancelledVisitPart(payload: VisitPartCancelledEvent) {
+  async visitPartCancelled(payload: VisitPartCancelledEvent) {
     await this.sendEmailIfEnabled(
       this.emailNotificationService.visitPartCancelled,
       payload,
