@@ -25,8 +25,8 @@
     "@turbo/gen": "^1.12.4",
     "@types/eslint": "^8.56.5",
     "@types/node": "^20.11.24",
-    "@types/react": "^19.1.10",
-    "@types/react-dom": "^19.1.5",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
     "eslint": "^8.57.0",
     "postcss": "^8.5.6",
     "typescript": "5.8.2"

@@ -23,6 +23,9 @@
     },
     "check-types": {
       "dependsOn": []
+    },
+    "e2e": {
+      "passThroughEnv": ["PLAYWRIGHT_*"]
     }
   }
 }

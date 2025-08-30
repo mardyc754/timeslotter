@@ -11,7 +11,7 @@ export const defaultBookingRules = {
   maximumBookingDaysAhead: 180,
   minGapBetweenVisits: 30,
   changed: false,
-  freeWeekdays: []
+  freeWeekdays: [0, 6]
 } satisfies Omit<BookingRules, 'companyId' | 'id'>;
 
 export const emptyCompany = {
