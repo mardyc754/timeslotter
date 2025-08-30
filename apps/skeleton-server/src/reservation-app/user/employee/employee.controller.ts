@@ -31,7 +31,7 @@ import { User } from '../../decorators/user.decorator';
 import { type SkeletonJwtPayload } from '../auth/types';
 import { EmployeeService } from './employee.service';
 
-@Controller('employees')
+@Controller('reservation-app/employees')
 export class EmployeeController {
   constructor(private employeeService: EmployeeService) {}
 

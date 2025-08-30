@@ -22,7 +22,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { VisitService } from './visit.service';
 
-@Controller('visits')
+@Controller('reservation-app/visits')
 export class VisitController {
   constructor(private visitService: VisitService) {}
 

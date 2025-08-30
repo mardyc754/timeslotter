@@ -16,7 +16,7 @@ import { UserRole } from '@/common/constants';
 
 import { VisitPartService } from './visit-part.service';
 
-@Controller('visit-parts')
+@Controller('reservation-app/visit-parts')
 @UseGuards(SkeletonJwtGuard) // Assuming JwtGuard is imported from the correct path
 export class VisitPartController {
   constructor(private visitPartService: VisitPartService) {}

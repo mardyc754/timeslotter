@@ -16,7 +16,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { PaymentService } from './payment.service';
 
-@Controller('payments')
+@Controller('reservation-app/payments')
 export class PaymentController {
   constructor(private paymentService: PaymentService) {}
 

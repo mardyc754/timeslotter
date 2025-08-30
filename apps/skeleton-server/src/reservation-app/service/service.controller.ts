@@ -17,7 +17,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { ServiceService } from './service.service';
 
-@Controller('services')
+@Controller('reservation-app/services')
 export class ServiceController {
   constructor(private serviceService: ServiceService) {}
 
