@@ -44,6 +44,13 @@ export class AuthController {
     return res.status(200).send(result);
   }
 
+  @Get('login/google')
+  async googleLogin() {
+    return {
+      redirectUri: `${process.env.SKELETON_BACKEND_BASE_URL}/auth/google`
+    };
+  }
+
   @UseGuards(GoogleOAuthGuard)
   @Get('google')
   async googleAuth() {}
@@ -52,12 +59,10 @@ export class AuthController {
   @UsePipes(new ZodValidationPipe(googleUserSchema))
   @Get('google-signin')
   async googleSignIn(@Req() req: Request, @Res() res: Response) {
-    const { encodedUser } = await this.authService.signInWithGoogle(
-      req.user as GoogleUser,
-      res
-    );
+    await this.authService.signInWithGoogle(req.user as GoogleUser, res);
+
     return res.redirect(
-      `${process.env.GOOGLE_REDIRECT_URL_CLIENT_REACT}?jwtUser=${encodedUser}`
+      `${process.env.GOOGLE_REDIRECT_URL_CLIENT_REACT}/s/${req.query.state}`
     );
   }
 

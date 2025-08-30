@@ -11,8 +11,14 @@ const tenants = new Map<string, ContextId>();
 
 export class AggregateByTenantContextIdStrategy implements ContextIdStrategy {
   attach(contextId: ContextId, request: Request) {
-    // const tenantId = request.headers['x-tenant-id'] as string;
-    const tenantId = request.headers['x-tenant-id'] as string;
+    let tenantId: string | undefined;
+
+    tenantId = request.headers['x-tenant-id'] as string;
+    if (request.url.startsWith('/auth/google')) {
+      tenantId =
+        (request.query.tenantId as string) ?? (request.query.state as string);
+    }
+
     if (!tenantId) {
       throw new BadRequestException(
         'Tenant ID not found in request headers. Please provide a valid tenant ID.'

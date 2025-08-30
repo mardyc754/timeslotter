@@ -18,7 +18,7 @@ const SignInPage = async ({ params }: PagePropsWithSubdomain) => {
       <LoginForm redirectOnSuccessTo={`/s/${subdomain}`} />
       <div className="flex flex-col items-center justify-center space-y-6">
         <p>Or</p>
-        <SignInWithGoogleButton />
+        <SignInWithGoogleButton subdomain={subdomain} />
       </div>
     </>
   );
