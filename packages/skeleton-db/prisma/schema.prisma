@@ -64,15 +64,6 @@ model Visit {
   canDateBeChanged              Boolean                       @default(true)
   payment                       Payment?                      
   paymentId                     Int?
-  visitExtraRequirements        VisitExtraRequirement[]
-}
-
-model VisitExtraRequirement {
-  id                            Int                           @id @default(autoincrement())
-  name                          String                        @db.VarChar(100)
-  price                         Decimal?                      @db.Money
-  visitId                       Int                           
-  visit                         Visit                         @relation(fields: [visitId], references: [id], onDelete: Cascade)
 }
 
 model Reservation {
@@ -212,7 +203,6 @@ model VisitPart {
 model EmailNotification {
   id                              Int                           @id @default(autoincrement())
   subject                         String                        @db.VarChar(100)
-  emailBody                       String                        @db.Text
   notificationEventId             Int                           @unique 
   notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
   enabledForClient                Boolean                       @default(false)
@@ -231,7 +221,7 @@ model SmsNotification {
 
 model NotificationEvent {
   id                              Int                           @id @default(autoincrement())
-  name                            String                        @unique
+  name                            String                        @db.VarChar(100) @unique
   emailNotifications              EmailNotification[]
   smsNotifications                SmsNotification[]
 }
@@ -268,6 +258,7 @@ model ServiceExtraRequirementPrice {
   stripeProductId               String?                       @db.VarChar(100) // Stripe product ID
   unitPrice                     Decimal?                      @db.Money                 
   payments                      Payment[]                     
+  name                          String                        @db.VarChar(100)
   version                       Int                           @default(1) // versioning for price changes
 
   @@unique([serviceExtraRequirementId, version]) // Ensure unique version per requirement

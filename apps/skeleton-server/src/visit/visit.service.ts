@@ -54,7 +54,6 @@ export class VisitService {
       where: { id },
       include: {
         visitParts: visitPartWithEmployee,
-        visitExtraRequirements: true,
         payment: {
           include: {
             servicePayments: true,

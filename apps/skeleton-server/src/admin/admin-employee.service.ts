@@ -172,7 +172,6 @@ export class AdminEmployeeService {
             visitParts: { some: { employeeId: id } }
           },
           include: {
-            visitExtraRequirements: true,
             visitParts: { where: { employeeId: id } },
             payment: {
               include: {

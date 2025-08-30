@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { Frequency, PaymentStatus, ReservationStatus } from "../../types/enums";
+import { PaymentStatus, ReservationStatus } from "../../types/enums";
 
 import { decimalToFloat } from "../common";
 import { addressSchema } from "../api/address";
@@ -46,6 +46,8 @@ export const serviceExtraRequirementPaymentSchema = z.object({
   id: z.number().int(),
   stripePriceId: z.string().nullable(),
   stripeProductId: z.string().nullable(),
+  name: z.string().max(100),
+  unitPrice: decimalToFloat,
   serviceExtraRequirementId: z.number().int(),
 });
 
@@ -73,20 +75,10 @@ export const visitSchema = z.object({
   payment: paymentSchema,
 });
 
-export const visitExtraRequirementSchema = z.object({
-  id: z.number().int(),
-  name: z.string().max(100),
-  price: decimalToFloat.nullable(),
-  visitId: z.number().int(),
-});
-
 export const visitSchemaWithEmployees = visitSchema.extend({
   visitParts: z.array(visitPartWithEmployeeSchema),
-  visitExtraRequirements: z.array(visitExtraRequirementSchema),
   payment: paymentSchema,
 });
-
-export type VisitExtraRequirement = z.infer<typeof visitExtraRequirementSchema>;
 
 export const reservationSchema = z.object({
   id: z.number().int(),
@@ -115,11 +107,7 @@ export const reservationWithVisitsSchema = reservationSchema.extend({
 
 export const reservationWithExtendedVisitsSchema =
   reservationWithVisitsSchema.extend({
-    visits: z.array(
-      visitSchemaWithEmployees.extend({
-        visitExtraRequirements: z.array(visitExtraRequirementSchema),
-      }),
-    ),
+    visits: z.array(visitSchemaWithEmployees),
     services: z.array(serviceForVisitPart),
   });
 
@@ -184,7 +172,6 @@ export const createdVisitPartSchema = visitPartSchema.extend({
 
 export const createdVisitSchema = visitSchema.extend({
   visitParts: z.array(createdVisitPartSchema),
-  visitExtraRequirements: z.array(visitExtraRequirementSchema),
   payment: paymentSchema,
   address: addressSchema.nullish(),
 });

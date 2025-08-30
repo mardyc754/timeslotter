@@ -26,7 +26,6 @@ export class EmailNotificationConfigService {
         notificationEventId
       },
       create: {
-        emailBody: '', // TODO: consider removing this field
         ...data
       },
       update: { ...data }

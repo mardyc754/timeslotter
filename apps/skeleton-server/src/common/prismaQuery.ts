@@ -142,8 +142,7 @@ export const includeFullPaymentData =
 export const includeAllVisitData = Prisma.validator<Prisma.VisitDefaultArgs>()({
   include: {
     payment: includeFullPaymentData,
-    visitParts: visitPartWithEmployeeAndService,
-    visitExtraRequirements: true
+    visitParts: visitPartWithEmployeeAndService
     // include services only if the option is true
   }
 });
@@ -273,7 +272,6 @@ export const visitWithVisitPartWithEmployeeAndService =
           service: serviceWithUnit
         }
       },
-      visitExtraRequirements: true,
       payment: includeFullPaymentData
     }
   });

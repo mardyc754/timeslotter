@@ -94,8 +94,7 @@ export class ClientService {
             visits: {
               include: {
                 payment: includeFullPaymentData,
-                visitParts: visitPartWithEmployee,
-                visitExtraRequirements: true
+                visitParts: visitPartWithEmployee
               }
             },
             services: serviceInclude,

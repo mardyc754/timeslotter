@@ -40,13 +40,18 @@ function createVisitRows(
         : 'N/A',
       assignedEmployees: <AssignedEmployeesList data={visit} />,
       extraData:
-        visit.visitExtraRequirements.length > 0 ? (
+        visit.payment.serviceExtraRequirementPayments.length > 0 ? (
           <ul className="list-inside list-disc">
-            {visit.visitExtraRequirements.map((req) => (
-              <li key={`VisitExtraReq-${req.id}-${visit.id}`}>
-                {req.name} {req.price ? `(+${req.price.toFixed(2)} PLN)` : ''}
-              </li>
-            ))}
+            {visit.payment.serviceExtraRequirementPayments.map(
+              (requirement) => (
+                <li key={`VisitExtraReq-${requirement.id}-${visit.id}`}>
+                  {requirement.name}{' '}
+                  {requirement.unitPrice
+                    ? `(+${requirement.unitPrice.toFixed(2)} PLN)`
+                    : ''}
+                </li>
+              )
+            )}
           </ul>
         ) : (
           'None'

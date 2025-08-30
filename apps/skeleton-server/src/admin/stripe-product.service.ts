@@ -121,6 +121,7 @@ export class StripeProductService {
       data: {
         serviceExtraRequirementPrices: {
           create: {
+            name: createdServiceExtraRequirement.name,
             stripePriceId:
               createdServicePaymentInfo.default_price?.toString() ?? null,
             stripeProductId: createdServicePaymentInfo.id,

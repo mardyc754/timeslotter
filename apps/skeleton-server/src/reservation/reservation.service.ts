@@ -299,14 +299,6 @@ export class ReservationService {
                     .map((id) => ({ id }))
                 }
               }
-            },
-            visitExtraRequirements: {
-              create: data.serviceExtraRequirements.map(
-                (serviceExtraRequirement) => ({
-                  name: serviceExtraRequirement.name,
-                  price: serviceExtraRequirement.price
-                })
-              )
             }
           }))
         },
