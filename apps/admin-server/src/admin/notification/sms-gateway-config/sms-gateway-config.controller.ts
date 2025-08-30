@@ -19,7 +19,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 import { SmsGatewayConfigService } from './sms-gateway-config.service';
 
 @UseFilters(PrismaClientExceptionFilter)
-@Controller('sms-gateway-config')
+@Controller('admin/sms-gateway-config')
 export class SmsGatewayConfigController {
   constructor(private smsGatewayConfigService: SmsGatewayConfigService) {}
 

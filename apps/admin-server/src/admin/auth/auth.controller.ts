@@ -26,7 +26,7 @@ import { AuthService } from './auth.service';
 
 // import { GoogleOAuthGuard } from './guards/google.guard';
 
-@Controller('auth')
+@Controller('admin/auth')
 export class AuthController {
   constructor(private authService: AuthService) {}
 

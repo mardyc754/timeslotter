@@ -22,7 +22,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 import { PaymentGatewayService } from './payment-gateway.service';
 
 @UseFilters(PrismaClientExceptionFilter)
-@Controller('stripe-gateway-config')
+@Controller('admin/stripe-gateway-config')
 export class StripeGatewayConfigController {
   constructor(private readonly paymentGatewayService: PaymentGatewayService) {}
 

@@ -17,7 +17,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { EmailNotificationService } from './email-notification.service';
 
-@Controller('email-notifications')
+@Controller('admin/email-notifications')
 export class EmailNotificationController {
   constructor(private emailNotificationService: EmailNotificationService) {}
 

@@ -10,7 +10,7 @@ import { VisitPart } from '@timeslotter/skeleton-db';
 
 import { VisitPartService } from './visit-part.service';
 
-@Controller('visit-parts')
+@Controller('admin/visit-parts')
 export class VisitPartController {
   constructor(private visitPartService: VisitPartService) {}
 

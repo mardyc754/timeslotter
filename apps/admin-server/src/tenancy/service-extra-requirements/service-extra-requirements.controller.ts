@@ -19,7 +19,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { ServiceExtraRequirementsService } from './service-extra-requirements.service';
 
-@Controller('service-extra-requirements')
+@Controller('admin/service-extra-requirements')
 export class ServiceExtraRequirementsController {
   constructor(
     private serviceExtraRequirementsService: ServiceExtraRequirementsService

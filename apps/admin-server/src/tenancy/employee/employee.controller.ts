@@ -22,7 +22,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { EmployeeService } from './employee.service';
 
-@Controller('employees')
+@Controller('admin/employees')
 export class EmployeeController {
   constructor(private employeeService: EmployeeService) {}
 

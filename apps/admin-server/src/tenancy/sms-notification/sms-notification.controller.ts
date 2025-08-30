@@ -17,7 +17,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { SmsNotificationService } from './sms-notification.service';
 
-@Controller('sms-notifications')
+@Controller('admin/sms-notifications')
 export class SmsNotificationController {
   constructor(private smsNotificationService: SmsNotificationService) {}
 

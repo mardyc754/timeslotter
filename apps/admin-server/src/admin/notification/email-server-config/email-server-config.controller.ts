@@ -18,7 +18,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 import { EmailServerConfigService } from './email-server-config.service';
 
 @UseFilters(PrismaClientExceptionFilter)
-@Controller('email-server-config')
+@Controller('admin/email-server-config')
 export class EmailServerConfigController {
   constructor(private emailServerConfigService: EmailServerConfigService) {}
 

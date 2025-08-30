@@ -2,7 +2,7 @@ import { Controller, Get, Headers } from '@nestjs/common';
 
 import { LookupTableService } from './lookup-table.service';
 
-@Controller('lookup-tables')
+@Controller('admin/lookup-tables')
 export class LookupTableController {
   constructor(private lookupTableService: LookupTableService) {}
 

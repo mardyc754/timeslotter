@@ -17,7 +17,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { FrequencyService } from './frequency.service';
 
-@Controller('frequencies')
+@Controller('admin/frequencies')
 export class FrequencyController {
   constructor(private readonly frequencyService: FrequencyService) {}
 

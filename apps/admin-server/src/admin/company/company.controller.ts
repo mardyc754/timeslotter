@@ -27,7 +27,7 @@ import { ZodValidationPipe } from '@/common/zod.pipe';
 import { CompanyService } from './company.service';
 
 @UseFilters(PrismaClientExceptionFilter)
-@Controller('companies')
+@Controller('admin/companies')
 export class CompanyController {
   constructor(private companyService: CompanyService) {}
 
