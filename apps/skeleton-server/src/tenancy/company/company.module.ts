@@ -4,11 +4,13 @@ import { Module } from '@nestjs/common';
 import { SkeletonCacheModule } from '@/common/cache/cache.module';
 
 import { BookingRulesModule } from '../booking-rules/booking-rules.module';
+import { CompanyController } from './company.controller';
 import { CompanyService } from './company.service';
 
 @Module({
   imports: [AdminApiModule, SkeletonCacheModule, BookingRulesModule],
   providers: [CompanyService],
+  controllers: [CompanyController],
   exports: [CompanyService, BookingRulesModule]
 })
 export class CompanyModule {}

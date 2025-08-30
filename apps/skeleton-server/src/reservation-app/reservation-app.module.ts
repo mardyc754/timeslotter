@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 
-import { CompanyModule } from './company/company.module';
 import { PaymentModule } from './payment/payment.module';
 import { ReservationAppController } from './reservation-app.controller';
 import { ReservationModule } from './reservation/reservation.module';
@@ -16,8 +15,7 @@ import { VisitModule } from './visit/visit.module';
     VisitPartModule,
     PaymentModule,
     ServiceModule,
-    UserModule,
-    CompanyModule
+    UserModule
   ],
   exports: [UserModule],
   controllers: [ReservationAppController]
