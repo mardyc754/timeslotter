@@ -1,9 +1,8 @@
-import type { Company } from '@timeslotter/validation-schemas/api/company';
-
 import {
   ClientData,
   ReservationWithDetailedVisitParts
-} from '@/common/prismaTypes';
+} from '@/tenancy/prisma/prismaTypes';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from './notification.event';

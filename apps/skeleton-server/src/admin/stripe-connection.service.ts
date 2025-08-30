@@ -1,5 +1,6 @@
 import { StripeService } from '@/admin/stripe.service';
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
+import { includeServiceExtraRequirements } from '@/tenancy/prisma/prismaQuery';
 import {
   BadRequestException,
   Inject,
@@ -9,8 +10,6 @@ import {
 import { PrismaClient } from '@timeslotter/skeleton-db';
 import { UpdateStripeServicesForNewGatewayConfigData } from '@timeslotter/validation-schemas/api/payment';
 import stripeModule from 'stripe';
-
-import { includeServiceExtraRequirements } from '@/common/prismaQuery';
 
 import {
   getDefaultServiceExtraRequirementStripeData,

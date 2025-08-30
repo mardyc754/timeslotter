@@ -1,4 +1,11 @@
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
+import {
+  employeeData,
+  includeServiceVisitPartsAndReservation,
+  includeVisitParts,
+  selectEmployee,
+  serviceWithUnit
+} from '@/tenancy/prisma/prismaQuery';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import {
   type Employee,
@@ -12,14 +19,6 @@ import {
 } from '@timeslotter/validation-schemas/forms/employee';
 import * as bcrypt from 'bcryptjs';
 import { omit, without } from 'lodash';
-
-import {
-  employeeData,
-  includeServiceVisitPartsAndReservation,
-  includeVisitParts,
-  selectEmployee,
-  serviceWithUnit
-} from '@/common/prismaQuery';
 
 import { flattenNestedReservationServices } from '@/utils/visits';
 

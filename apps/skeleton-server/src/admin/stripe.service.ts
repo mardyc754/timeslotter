@@ -1,4 +1,4 @@
-import { AdminApiService } from '@/admin-api/admin-api.service';
+import { AdminApiService } from '@/external-api/admin-api/admin-api.service';
 import { Injectable, Logger } from '@nestjs/common';
 import { decrypt } from '@timeslotter/cryptography';
 import stripeModule from 'stripe';

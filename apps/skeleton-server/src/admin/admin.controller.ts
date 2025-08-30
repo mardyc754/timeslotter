@@ -1,4 +1,3 @@
-import { AdminJwtGuard } from '@/user/auth/guards/admin-jwt.guard';
 import {
   Body,
   Controller,
@@ -68,6 +67,7 @@ import { AdminServiceExtraRequirementsService } from './admin-service-extra-requ
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
 import { EmailNotificationConfigService } from './email-notification-config.service';
+import { AdminJwtGuard } from './guards/admin-jwt.guard';
 import { LookupTableService } from './lookup-table.service';
 import { SmsNotificationConfigService } from './sms-notification-config.service';
 import { StripeConnectionService } from './stripe-connection.service';

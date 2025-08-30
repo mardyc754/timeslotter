@@ -7,6 +7,10 @@
 //   VisitWithEmployees
 // } from '@timeslotter/validation-schemas/api/reservation';
 // import { Status } from '@/types/enums';
+import {
+  NotificationVisit,
+  VisitPartWithService
+} from '@/tenancy/prisma/prismaTypes';
 import { minutesBetween } from '@timeslotter/date-utils';
 import {
   type Employee,
@@ -15,8 +19,6 @@ import {
   type Visit,
   type VisitPart
 } from '@timeslotter/skeleton-db';
-
-import { NotificationVisit, VisitPartWithService } from '@/common/prismaTypes';
 
 // export function getVisitEmployees(visitParts: ) {
 //   const uniqueEmployeeIds = new Set(

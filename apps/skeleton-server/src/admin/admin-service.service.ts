@@ -1,5 +1,11 @@
 import { StripeProductService } from '@/admin/stripe-product.service';
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
+import {
+  getSingleServiceData,
+  includeServiceExtraRequirements,
+  serviceEmployees,
+  serviceUnit
+} from '@/tenancy/prisma/prismaQuery';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 import { PrismaClient, type Service } from '@timeslotter/skeleton-db';
@@ -8,12 +14,6 @@ import {
   BackendCreateServiceData
 } from '@timeslotter/validation-schemas/forms/service';
 
-import {
-  getSingleServiceData,
-  includeServiceExtraRequirements,
-  serviceEmployees,
-  serviceUnit
-} from '@/common/prismaQuery';
 import type { AggregatedByTenantIdRequest } from '@/common/types';
 
 import { getResponseServiceData } from '@/utils/services';

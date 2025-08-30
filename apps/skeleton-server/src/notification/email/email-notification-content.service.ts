@@ -1,4 +1,4 @@
-import { TenantService } from '@/tenant/tenant.service';
+import { PrismaService } from '@/tenancy/prisma/prisma.service';
 import { Injectable } from '@nestjs/common';
 import { render } from '@react-email/components';
 import {
@@ -38,7 +38,7 @@ import { EmailNotificationData } from './notifiers/types';
 export class EmailNotificationContentService
   implements NotificationContentHandler<EmailNotificationData>
 {
-  constructor(private readonly tenantService: TenantService) {}
+  constructor(private readonly tenantService: PrismaService) {}
 
   private async getEmailData<T extends NotificationEvent>(
     payload: T,

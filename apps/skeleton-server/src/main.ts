@@ -3,7 +3,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 
 import { SkeletonModule } from './app.module';
-import { AggregateByTenantContextIdStrategy } from './tenant/strategies/aggregate-by-tenant-context-id.strategy';
+import { AggregateByTenantContextIdStrategy } from './tenancy/strategies/aggregate-by-tenant-context-id.strategy';
 
 async function bootstrap() {
   const app = await NestFactory.create(SkeletonModule, {

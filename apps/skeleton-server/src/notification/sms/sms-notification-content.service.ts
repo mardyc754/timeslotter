@@ -1,4 +1,4 @@
-import { TenantService } from '@/tenant/tenant.service';
+import { PrismaService } from '@/tenancy/prisma/prisma.service';
 import { Injectable } from '@nestjs/common';
 import { displayDateWithHours } from '@timeslotter/date-utils';
 import { ValueOf } from 'type-fest';
@@ -22,7 +22,7 @@ import { parseSmsBody } from './notifiers/utils';
 export class SmsNotificationContentService
   implements NotificationContentHandler
 {
-  constructor(private readonly tenantService: TenantService) {}
+  constructor(private readonly tenantService: PrismaService) {}
 
   private async getSmsData<T extends NotificationEvent>(
     payload: T,

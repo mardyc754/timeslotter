@@ -1,4 +1,4 @@
-import { CompanyService } from '@/company/company.service';
+import { CompanyService } from '@/tenancy/company/company.service';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import type { Company } from '@timeslotter/validation-schemas/api/company';
 import twilio from 'twilio';
