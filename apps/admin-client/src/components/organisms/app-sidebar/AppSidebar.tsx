@@ -56,24 +56,24 @@ const data = {
       url: '/booking-rules',
       icon: CalendarCog
     },
+    // {
+    //   title: 'Notification settings',
+    //   url: '/notifications',
+    //   icon: MessageSquareDot,
+    //   // isActive: true,
+    //   items: [
     {
-      title: 'Notification settings',
-      url: '/notifications',
-      icon: MessageSquareDot,
-      // isActive: true,
-      items: [
-        {
-          title: 'Email notifications',
-          url: '/notifications/email',
-          Icon: Mail
-        },
-        {
-          title: 'SMS notifications',
-          url: '/notifications/sms',
-          Icon: MessageCircle
-        }
-      ]
+      title: 'Email notifications',
+      url: '/notifications/email',
+      icon: Mail
     },
+    {
+      title: 'SMS notifications',
+      url: '/notifications/sms',
+      icon: MessageCircle
+    },
+    //   ]
+    // },
     {
       title: 'Payments',
       url: '/payments',
@@ -161,17 +161,18 @@ export async function AppSidebar() {
           <SidebarGroupLabel>Page settings</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {data.navMain.map((item) =>
-                item.items ? (
-                  <SidebarDropdown
-                    baseUrl={data.baseUrl}
-                    url={item.url}
-                    key={item.title}
-                    title={item.title}
-                    icon={item.icon}
-                    items={item.items}
-                  />
-                ) : (
+              {data.navMain.map(
+                (item) => (
+                  // item.items ? (
+                  //   <SidebarDropdown
+                  //     baseUrl={data.baseUrl}
+                  //     url={item.url}
+                  //     key={item.title}
+                  //     title={item.title}
+                  //     icon={item.icon}
+                  //     items={item.items}
+                  //   />
+                  // ) : (
                   <SidebarButton
                     key={item.title}
                     title={item.title}
@@ -179,6 +180,7 @@ export async function AppSidebar() {
                     icon={item.icon}
                   />
                 )
+                // )
               )}
             </SidebarMenu>
           </SidebarGroupContent>

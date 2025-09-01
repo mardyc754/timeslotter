@@ -2,14 +2,51 @@ import { expect, type Locator, type Page } from "@playwright/test";
 
 export class AdminLoggedInHomePage {
   readonly page: Page;
+  readonly generalSettingsTodo: Locator;
+  readonly bookingRulesTodo: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.generalSettingsTodo = this.page.getByRole("link", {
+      name: "Configure general settings",
+    });
+
+    this.bookingRulesTodo = this.page.getByRole("link", {
+      name: "Configure booking rules",
+    });
   }
 
   async goto() {
     await this.page.goto("http://localhost:3001/admin");
   }
 
-  async assertVisibility() {}
+  async assertRedirectToSignIn() {
+    expect(this.page.url()).toBe("http://localhost:3001/sign-in");
+  }
+
+  async assertSidebarVisibility() {
+    const sidebarLinks = [
+      /^Home page settings$/,
+      /^Booking rules$/,
+      /^Payments$/,
+      /^Calendar$/,
+      /^Services$/,
+      /^Service extra requirements$/,
+      /^Email notifications$/,
+      /^SMS notifications$/,
+      /^Discounts$/,
+      /^Employees$/,
+      /^Show booking page preview$/,
+    ];
+
+    for (const linkText of sidebarLinks) {
+      const link = this.page.getByRole("link", { name: linkText });
+      await expect(link).toBeVisible();
+    }
+  }
+
+  async assertVisibility() {
+    await expect(this.generalSettingsTodo).toBeVisible();
+    await expect(this.bookingRulesTodo).toBeVisible();
+  }
 }
