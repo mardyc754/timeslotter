@@ -31,6 +31,10 @@ export class AdminHomePage {
     ).toBeVisible();
   }
 
+  async adminLinkToHaveText(text: string) {
+    await expect(this.page.getByRole("link", { name: text })).toBeVisible();
+  }
+
   async clickSignIn() {
     await this.signInLink.click();
   }

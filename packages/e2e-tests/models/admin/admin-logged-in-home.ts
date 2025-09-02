@@ -49,4 +49,11 @@ export class AdminLoggedInHomePage {
     await expect(this.generalSettingsTodo).toBeVisible();
     await expect(this.bookingRulesTodo).toBeVisible();
   }
+
+  async clickBookingPagePreview() {
+    const bookingPagePreview = this.page.getByRole("link", {
+      name: "Show booking page preview",
+    });
+    await bookingPagePreview.click();
+  }
 }

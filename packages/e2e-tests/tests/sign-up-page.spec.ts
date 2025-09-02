@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { SignUpPage } from "../models/sign-up-page";
+import { SignUpPage } from "../models/admin/sign-up-page";
 
 test("fills out form correctly", async ({ page }) => {
   const email = `test+${Date.now()}@admin.com`;

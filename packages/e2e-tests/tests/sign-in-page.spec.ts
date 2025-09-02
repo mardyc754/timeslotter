@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { SignInPage } from "../models/sign-in-page";
+import { SignInPage } from "../models/admin/sign-in-page";
 
 test("fills out form correctly", async ({ page }) => {
   const signInPage = new SignInPage(page);

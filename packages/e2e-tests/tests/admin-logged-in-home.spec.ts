@@ -1,6 +1,6 @@
 import { test } from "@playwright/test";
-import { AdminLoggedInHomePage } from "../models/admin-logged-in-home";
-import { SignInPage } from "../models/sign-in-page";
+import { AdminLoggedInHomePage } from "../models/admin/admin-logged-in-home";
+import { SignInPage } from "../models/admin/sign-in-page";
 
 test("redirects to sign-in page when not logged in", async ({ page }) => {
   const adminLoggedInHomePage = new AdminLoggedInHomePage(page);
