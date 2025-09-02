@@ -2,7 +2,7 @@ import { PrismaService } from '@/prisma/prisma.service';
 import { includeFullCompanyDetails } from '@/prisma/prismaQueries';
 import { CompanyWithAddress } from '@/prisma/prismaTypes';
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { BookingRules, Company, Manager } from '@prisma/admin-client';
+import { BookingRules, Company, Manager } from '@timeslotter/db-admin';
 import { CreateCompanyData } from '@timeslotter/validation-schemas/forms/company';
 
 import { parseCompanyData } from '@/utils/companyUtils';

@@ -1,6 +1,6 @@
 import { ReservationAppApiService } from '@/external-api/reservation-app-api/reservation-app-api.service';
 import { Injectable } from '@nestjs/common';
-import { DatabaseConfig } from '@prisma/admin-client';
+import { DatabaseConfig } from '@timeslotter/db-admin';
 
 @Injectable()
 export class LookupTableService {

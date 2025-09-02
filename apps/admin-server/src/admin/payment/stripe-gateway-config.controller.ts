@@ -11,7 +11,7 @@ import {
   Put,
   UseFilters
 } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
+import { Company } from '@timeslotter/db-admin';
 import {
   type PaymentGatewayConfigData,
   paymentGatewayConfigSchema

@@ -4,7 +4,7 @@ import {
   ExceptionFilter,
   HttpStatus
 } from '@nestjs/common';
-import { Prisma } from '@prisma/admin-client';
+import { Prisma } from '@timeslotter/db-admin';
 import { Response } from 'express';
 
 @Catch(Prisma.PrismaClientKnownRequestError)

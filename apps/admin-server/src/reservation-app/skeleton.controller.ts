@@ -7,7 +7,7 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common';
-import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
+import { Company, DatabaseConfig, Manager } from '@timeslotter/db-admin';
 
 import { TenantGuard } from './guards/tenant.guard';
 import { SkeletonBookingRulesService } from './skeleton-booking-rules.service';

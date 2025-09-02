@@ -1,7 +1,7 @@
 import { PrismaService } from '@/prisma/prisma.service';
 import { Injectable } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
 import { encrypt } from '@timeslotter/cryptography';
+import { Company } from '@timeslotter/db-admin';
 import { type EmailServerData } from '@timeslotter/validation-schemas/forms/email';
 
 @Injectable()

@@ -1,4 +1,4 @@
-import { BookingRules } from '@prisma/admin-client';
+import { BookingRules } from '@timeslotter/db-admin';
 import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 export const defaultBookingRules = {

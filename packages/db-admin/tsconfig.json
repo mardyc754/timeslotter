@@ -1,0 +1,10 @@
+{
+  "extends": "@timeslotter/typescript-config/base.json",
+  "esModuleInterop": true,
+  "include": ["."],
+  "exclude": ["dist", "build", "node_modules"],
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "./src"
+  }
+}

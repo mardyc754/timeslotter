@@ -1,5 +1,5 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
-import { PrismaClient } from '@prisma/admin-client';
+import { PrismaClient } from '@timeslotter/db-admin';
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit {

@@ -1,8 +1,8 @@
 import { PrismaService } from '@/prisma/prisma.service';
 import { StripeConnectionService } from '@/tenancy/stripe/stripe-connection.service';
 import { Injectable } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
 import { decrypt, encrypt } from '@timeslotter/cryptography';
+import { Company } from '@timeslotter/db-admin';
 import type { PaymentGatewayConfigData } from '@timeslotter/validation-schemas/forms/payment';
 
 @Injectable()

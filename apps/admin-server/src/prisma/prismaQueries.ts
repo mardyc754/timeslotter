@@ -1,6 +1,6 @@
 // import prisma from '@/lib/prisma';
 // import { AllServicesQueryOptions } from '@/services/TypesOfCleaningService';
-import { Prisma } from '@prisma/admin-client';
+import { Prisma } from '@timeslotter/db-admin';
 import {
   Service,
   Prisma as SkeletonPrisma,

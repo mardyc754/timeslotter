@@ -1,8 +1,8 @@
 import { PrismaClientExceptionFilter } from '@/prisma/prisma-client-exception.filter';
 import { PrismaService } from '@/prisma/prisma.service';
 import { Injectable, Logger, UseFilters } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
 import { encrypt } from '@timeslotter/cryptography';
+import { Company } from '@timeslotter/db-admin';
 import { execSync } from 'child_process';
 import { Client } from 'pg';
 

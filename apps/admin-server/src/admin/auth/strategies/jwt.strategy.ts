@@ -1,5 +1,5 @@
 import { PassportStrategy } from '@nestjs/passport';
-import { Manager } from '@prisma/admin-client';
+import { Manager } from '@timeslotter/db-admin';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
 import { JwtPayload } from '../../types';

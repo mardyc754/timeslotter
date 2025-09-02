@@ -8,7 +8,7 @@ import {
   Injectable,
   NotFoundException
 } from '@nestjs/common';
-import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
+import { Company, DatabaseConfig, Manager } from '@timeslotter/db-admin';
 
 @Injectable()
 export class SkeletonCompanyService {

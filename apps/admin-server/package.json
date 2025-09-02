@@ -37,6 +37,7 @@
     "@timeslotter/cryptography": "workspace:*",
     "@timeslotter/date-utils": "workspace:*",
     "@timeslotter/skeleton-db": "workspace:*",
+    "@timeslotter/db-admin": "workspace:*",
     "@timeslotter/validation-schemas": "workspace:*",
     "axios": "^1.7.3",
     "bcryptjs": "^3.0.2",
