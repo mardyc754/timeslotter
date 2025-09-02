@@ -1,7 +1,7 @@
 import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
-import { Frequency, PrismaClient } from '@timeslotter/skeleton-db';
+import { Frequency, PrismaClient } from '@timeslotter/db-reservation-app';
 import { CreateOrChangeFrequencyData } from '@timeslotter/validation-schemas/forms/frequency';
 
 import { type AggregatedByTenantIdRequest } from '@/common/types';

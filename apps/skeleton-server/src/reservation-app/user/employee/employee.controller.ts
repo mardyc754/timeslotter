@@ -14,7 +14,7 @@ import {
   UseGuards,
   UsePipes
 } from '@nestjs/common';
-import { Employee, Status } from '@timeslotter/skeleton-db';
+import { Employee, Status } from '@timeslotter/db-reservation-app';
 import {
   type RateEmployeeData,
   rateEmployeeSchema

@@ -8,7 +8,7 @@ import {
 } from '@/tenancy/prisma/prismaQuery';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
-import { PrismaClient, type Service } from '@timeslotter/skeleton-db';
+import { PrismaClient, type Service } from '@timeslotter/db-reservation-app';
 import {
   BackendChangeServiceData,
   BackendCreateServiceData

@@ -1,6 +1,6 @@
 import { ReservationAppApiService } from '@/external-api/reservation-app-api/reservation-app-api.service';
 import { Injectable } from '@nestjs/common';
-import { type Service } from '@timeslotter/skeleton-db';
+import { type Service } from '@timeslotter/db-reservation-app';
 import {
   type BackendChangeServiceData,
   type BackendCreateServiceData

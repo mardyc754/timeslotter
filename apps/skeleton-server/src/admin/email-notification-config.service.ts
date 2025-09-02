@@ -1,6 +1,9 @@
 import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import { Inject, Injectable } from '@nestjs/common';
-import { NotificationEvent, PrismaClient } from '@timeslotter/skeleton-db';
+import {
+  NotificationEvent,
+  PrismaClient
+} from '@timeslotter/db-reservation-app';
 import { EmailNotificationEventData } from '@timeslotter/validation-schemas/forms/email';
 
 @Injectable()

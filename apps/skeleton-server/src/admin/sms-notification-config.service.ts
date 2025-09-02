@@ -4,7 +4,7 @@ import {
   NotificationEvent,
   PrismaClient,
   SmsNotification
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { SmsNotificationData } from '@timeslotter/validation-schemas/forms/sms';
 
 @Injectable()

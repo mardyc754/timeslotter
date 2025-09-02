@@ -10,7 +10,7 @@ import {
   Put,
   UseGuards
 } from '@nestjs/common';
-import { VisitPart } from '@timeslotter/skeleton-db';
+import { VisitPart } from '@timeslotter/db-reservation-app';
 
 import { UserRole } from '@/common/constants';
 

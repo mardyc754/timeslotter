@@ -5,7 +5,7 @@ import {
   Service,
   Prisma as SkeletonPrisma,
   prismaExclude as skeletonPrismaExclude
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 
 export const serviceUnit =
   SkeletonPrisma.validator<SkeletonPrisma.ServiceInclude>()({

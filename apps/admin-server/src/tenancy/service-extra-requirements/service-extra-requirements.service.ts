@@ -1,6 +1,6 @@
 import { ReservationAppApiService } from '@/external-api/reservation-app-api/reservation-app-api.service';
 import { Injectable } from '@nestjs/common';
-import { ServiceExtraRequirement } from '@timeslotter/skeleton-db';
+import { ServiceExtraRequirement } from '@timeslotter/db-reservation-app';
 import { type ParsedCreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
 @Injectable()

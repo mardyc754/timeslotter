@@ -9,7 +9,7 @@ import {
   visitPartTimeframe
 } from '@/tenancy/prisma/prismaQuery';
 import { Inject, Injectable } from '@nestjs/common';
-import { PrismaClient, type Service } from '@timeslotter/skeleton-db';
+import { PrismaClient, type Service } from '@timeslotter/db-reservation-app';
 import type { ServicesWorkingHoursOptions } from '@timeslotter/validation-schemas/forms/employee';
 
 import { getResponseServiceData } from '@/utils/services';

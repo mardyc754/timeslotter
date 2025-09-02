@@ -1,4 +1,4 @@
-import { Prisma } from '@timeslotter/skeleton-db';
+import { Prisma } from '@timeslotter/db-reservation-app';
 
 type A<T extends string> = T extends `${infer U}ScalarFieldEnum` ? U : never;
 type Entity = A<keyof typeof Prisma>;

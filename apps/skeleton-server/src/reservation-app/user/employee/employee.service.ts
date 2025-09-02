@@ -16,7 +16,7 @@ import {
   PrismaClient,
   Status,
   VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { RateEmployeeData } from '@timeslotter/validation-schemas/api/employee';
 import {
   BackendEmployeeChangeData,

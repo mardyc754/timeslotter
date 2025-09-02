@@ -26,7 +26,7 @@ import {
   Status,
   type Visit,
   VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { BackendChangeVisitData } from '@timeslotter/validation-schemas/forms/visit';
 
 import { calculateVisitPartCancellationCost } from '@/utils/reservationUtils';

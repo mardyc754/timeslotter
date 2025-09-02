@@ -6,7 +6,7 @@ import {
   ServiceExtraRequirementPrice,
   ServicePrice,
   type Unit
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { omit } from 'lodash';
 
 export type ServiceWithUnitAndExtraRequirements = Service & {

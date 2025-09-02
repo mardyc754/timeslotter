@@ -1,6 +1,6 @@
 import { ReservationAppApiService } from '@/external-api/reservation-app-api/reservation-app-api.service';
 import { Injectable } from '@nestjs/common';
-import { Frequency } from '@timeslotter/skeleton-db';
+import { Frequency } from '@timeslotter/db-reservation-app';
 import { CreateOrChangeFrequencyData } from '@timeslotter/validation-schemas/forms/frequency';
 
 @Injectable()

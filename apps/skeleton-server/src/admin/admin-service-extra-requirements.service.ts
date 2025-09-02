@@ -5,7 +5,7 @@ import { REQUEST } from '@nestjs/core';
 import {
   PrismaClient,
   ServiceExtraRequirement
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { type ParsedCreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
 import type { AggregatedByTenantIdRequest } from '@/common/types';

@@ -13,7 +13,7 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PaymentStatus } from '@timeslotter/skeleton-db';
+import { PaymentStatus } from '@timeslotter/db-reservation-app';
 import { CreateCheckoutSessionData } from '@timeslotter/validation-schemas/api/payment';
 import stripeModule, { Stripe } from 'stripe';
 

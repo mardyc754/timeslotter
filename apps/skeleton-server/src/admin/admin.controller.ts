@@ -22,7 +22,7 @@ import {
   ServiceExtraRequirement,
   Status,
   VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import {
   type UpdateStripeServicesForNewGatewayConfigData,
   updateStripeServicesForNewGatewayConfigSchema

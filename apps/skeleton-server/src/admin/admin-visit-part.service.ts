@@ -8,7 +8,11 @@ import {
 } from '@/tenancy/prisma/prismaQuery';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaClient, Status, VisitPart } from '@timeslotter/skeleton-db';
+import {
+  PrismaClient,
+  Status,
+  VisitPart
+} from '@timeslotter/db-reservation-app';
 import { omit } from 'lodash';
 
 @Injectable()

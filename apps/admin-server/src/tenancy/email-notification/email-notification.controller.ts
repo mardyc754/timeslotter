@@ -7,7 +7,7 @@ import {
   ParseIntPipe,
   Put
 } from '@nestjs/common';
-import { EmailNotification } from '@timeslotter/skeleton-db';
+import { EmailNotification } from '@timeslotter/db-reservation-app';
 import {
   type EmailNotificationEventData,
   emailNotificationEventDataSchema

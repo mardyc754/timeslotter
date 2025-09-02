@@ -18,7 +18,7 @@ import {
   Status,
   type Visit,
   type VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 
 // export function getVisitEmployees(visitParts: ) {
 //   const uniqueEmployeeIds = new Set(

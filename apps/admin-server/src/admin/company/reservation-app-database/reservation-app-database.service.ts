@@ -62,7 +62,7 @@ export class ReservationAppDatabaseService {
 
     // TODO: we need to give here the path to the schema.prisma file of the skeleton database that is stored in the separate package
     // maybe there is better way to handle this?
-    const command = `pnpm prisma migrate deploy --schema=./node_modules/@timeslotter/skeleton-db/prisma/schema.prisma`;
+    const command = `pnpm prisma migrate deploy --schema=./node_modules/@timeslotter/db-reservation-app/prisma/schema.prisma`;
 
     try {
       const statusOutput = execSync(command, {
@@ -120,13 +120,13 @@ export class ReservationAppDatabaseService {
 
     // TODO: we need to give here the path to the schema.prisma file of the skeleton database that is stored in the separate package
     // maybe there is better way to handle this?
-    // const command = `pnpm prisma db seed --schema=./node_modules/@timeslotter/skeleton-db/prisma/schema.prisma`;
+    // const command = `pnpm prisma db seed --schema=./node_modules/@timeslotter/db-reservation-app/prisma/schema.prisma`;
     const command = `pnpm prisma db seed --schema=./prisma/schema.prisma`;
 
     try {
       const statusOutput = execSync(command, {
         // TODO: maybe handle it by command from skeleton-db
-        cwd: './node_modules/@timeslotter/skeleton-db',
+        cwd: './node_modules/@timeslotter/db-reservation-app',
         env: {
           ...process.env,
           SKELETON_DATABASE_URL: dbUrl

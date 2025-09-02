@@ -10,7 +10,7 @@ import {
   Put,
   Query
 } from '@nestjs/common';
-import { Employee, Status } from '@timeslotter/skeleton-db';
+import { Employee, Status } from '@timeslotter/db-reservation-app';
 import {
   type BackendCreateEmployeeData,
   type BackendEmployeeChangeData,

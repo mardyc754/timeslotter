@@ -1,4 +1,4 @@
-import type { VisitPart } from '@timeslotter/skeleton-db';
+import type { VisitPart } from '@timeslotter/db-reservation-app';
 import { ReservationService } from '@timeslotter/validation-schemas/forms/orderService';
 import { CreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 

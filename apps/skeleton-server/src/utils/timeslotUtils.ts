@@ -24,7 +24,7 @@ import {
   Service,
   Status,
   type VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { BookingRules } from '@timeslotter/validation-schemas/api/company';
 
 import { getHolidayBusyHours } from './holidays';

@@ -8,7 +8,7 @@ import {
 import { REQUEST } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { advanceDateByHours } from '@timeslotter/date-utils';
-import { Client, Employee } from '@timeslotter/skeleton-db';
+import { Client, Employee } from '@timeslotter/db-reservation-app';
 import type {
   ChangeUserData,
   GoogleUser,

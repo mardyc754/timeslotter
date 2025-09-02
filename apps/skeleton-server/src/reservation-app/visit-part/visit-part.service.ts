@@ -14,7 +14,7 @@ import {
   Status,
   type Visit,
   VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { omit } from 'lodash';
 
 @Injectable()

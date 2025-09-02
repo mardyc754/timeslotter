@@ -1,4 +1,4 @@
-import { EmailNotification } from '@timeslotter/skeleton-db';
+import { EmailNotification } from '@timeslotter/db-reservation-app';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 
 export type EmailNotificationData = Pick<

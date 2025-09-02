@@ -30,7 +30,7 @@ import {
   PrismaClient,
   type Reservation,
   Status
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import type { BackendReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 import type { RequireAtLeastOne } from 'type-fest';
 
