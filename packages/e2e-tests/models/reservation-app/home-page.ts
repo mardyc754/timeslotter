@@ -24,4 +24,17 @@ export class ReservationAppHomePage {
     await expect(this.page.getByText(content.address)).toBeVisible();
     await expect(this.page.getByText(content.phone)).toBeVisible();
   }
+
+  async assertDropdownContent() {
+    await expect(
+      this.page.locator('[id="headlessui-listbox-button-«R1mq7latrl7»"]'),
+    ).toContainText("Home Cleaning");
+  }
+
+  async clickOrderServiceButton() {
+    await this.page
+      .getByRole("main")
+      .getByRole("button", { name: "Order service" })
+      .click();
+  }
 }

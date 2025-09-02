@@ -1,0 +1,39 @@
+import { expect, type Page } from "@playwright/test";
+
+export class SignInPage {
+  readonly page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  async goto(companyId: string) {
+    await this.page.goto(`http://localhost:3000/s/${companyId}/sign-in`);
+    await this.page.waitForURL(`http://localhost:3000/s/${companyId}/sign-in`);
+  }
+
+  async fillOutForm(data: { [key: string]: string }) {
+    for (const [key, value] of Object.entries(data)) {
+      const input = this.page.locator(`input[name="${key}"]`);
+      await input.fill(value);
+    }
+  }
+
+  async assertFormValues(data: { [key: string]: string }) {
+    for (const [key, value] of Object.entries(data)) {
+      const input = this.page.locator(`input[name="${key}"]`);
+      await expect(input).toHaveValue(value);
+    }
+  }
+
+  async submitForm() {
+    await this.page
+      .getByRole("main")
+      .getByRole("button", { name: "Sign in", exact: true })
+      .click();
+  }
+
+  async assertSubmissionSuccess() {
+    await expect(this.page.getByText("Login success")).toBeVisible();
+  }
+}
