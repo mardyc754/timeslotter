@@ -2,7 +2,6 @@ import { Separator } from '@timeslotter/ui/components/ui/separator';
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -21,7 +20,6 @@ import {
   ListCheck,
   Mail,
   MessageCircle,
-  MessageSquareDot,
   Percent,
   Store,
   Users
@@ -29,13 +27,9 @@ import {
 
 import { getCurrentUserSsr } from '@/server/user';
 
-import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
-
-import { isAuthenticated } from '@/utils/userUtils';
-
 import { AppLogo } from './AppLogo';
 import { SidebarButton } from './SidebarButton';
-import { SidebarDropdown } from './SidebarDropdown';
+import { SidebarFooter } from './SidebarFooter';
 
 // here will be the sidebar item configuration
 const data = {
@@ -215,9 +209,7 @@ export async function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
-        {isAuthenticated(userData) && <UserDropdown userData={userData} />}
-      </SidebarFooter>
+      <SidebarFooter initialUserData={userData} />
     </Sidebar>
   );
 }

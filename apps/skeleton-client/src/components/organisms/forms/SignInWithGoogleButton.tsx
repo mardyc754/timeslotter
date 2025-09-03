@@ -1,7 +1,6 @@
 'use client';
 
-import { CompanyContext } from '@/providers/CompanyProvider';
-import { use, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { cn } from '@/lib/shadcn';
 
@@ -17,7 +16,7 @@ export const SignInWithGoogleButton = ({
   subdomain
 }: SignInWithGoogleButtonProps) => {
   const onClick = useCallback(() => {
-    window.location.href = `${process.env.NEXT_PUBLIC_SKELETON_BACKEND_BASE_URL}/auth/google?tenantId=${subdomain}`;
+    window.location.href = `${process.env.NEXT_PUBLIC_SKELETON_BACKEND_BASE_URL}/reservation-app/auth/google?tenantId=${subdomain}`;
   }, [subdomain]);
 
   return (

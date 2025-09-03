@@ -14,7 +14,7 @@ export class AggregateByTenantContextIdStrategy implements ContextIdStrategy {
     let tenantId: string | undefined;
 
     tenantId = request.headers['x-tenant-id'] as string;
-    if (request.url.startsWith('/auth/google')) {
+    if (request.url.startsWith('/reservation-app/auth/google')) {
       tenantId =
         (request.query.tenantId as string) ?? (request.query.state as string);
     }

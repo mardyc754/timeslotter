@@ -237,6 +237,17 @@ export class AuthService {
         firstName,
         lastName,
         phone
+      },
+      include: {
+        company: {
+          omit: {
+            databaseConfigId: true
+          },
+          include: {
+            bookingRules: true,
+            companyAddress: true
+          }
+        }
       }
     });
 
