@@ -1,5 +1,6 @@
 import * as bcrypt from "bcryptjs";
 import { Manager, ThemePalette } from "../prisma/generated/prisma-admin";
+import { encrypt } from "@timeslotter/cryptography";
 
 export const exampleAdminSeed = {
   getManagers: async () => {
@@ -82,8 +83,8 @@ export const exampleAdminSeed = {
         phone: "+48-444-555-666",
         homepageMainTitle: "Twój samochód w dobrych rękach",
         homepageSubTitle: "Naprawy, serwis i diagnostyka pojazdów",
-        managerId: managers[3]!.id,
-        themePaletteId: themePalettes[3]!.id,
+        managerId: managers[2]!.id,
+        themePaletteId: themePalettes[2]!.id,
       },
       {
         name: "Usługi Hydrauliczne AquaFix",
@@ -92,15 +93,17 @@ export const exampleAdminSeed = {
         phone: "+48-555-666-777",
         homepageMainTitle: "Naprawy hydrauliczne 24/7",
         homepageSubTitle: "Szybko, solidnie i fachowo",
-        managerId: managers[4]!.id,
-        themePaletteId: themePalettes[4]!.id,
+        managerId: managers[3]!.id,
+        themePaletteId: themePalettes[3]!.id,
       },
     ];
   },
   getDatabaseConfigs: (companies: { id: number; subdomain: string }[]) => {
     return companies.map((company) => ({
       companyId: company.id,
-      databaseUrl: `postgresql://user2:password2@localhost:5434/tenant_${company.subdomain}`,
+      databaseUrl: encrypt(
+        `postgresql://user2:password2@localhost:5434/tenant_${company.subdomain}`,
+      ),
     }));
   },
   getBookingRules: (companies: { id: number; subdomain: string }[]) => {
@@ -172,7 +175,7 @@ export const exampleAdminSeed = {
       },
     ];
   },
-  getCompanyAdresses: (companies: { id: number; subdomain: string }[]) => {
+  getCompanyAddresses: (companies: { id: number; subdomain: string }[]) => {
     return [
       {
         companyId: companies.find((c) => c.subdomain === "fryzjer")!.id,

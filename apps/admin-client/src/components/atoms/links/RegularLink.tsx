@@ -8,7 +8,7 @@ type RegularLinkProps = {
 export const RegularLink = ({ href, children }: RegularLinkProps) => {
   return (
     <Link href={href}>
-      <span className="font-link text-cyan-400 underline">{children}</span>
+      <span className="font-link text-primary underline">{children}</span>
     </Link>
   );
 };

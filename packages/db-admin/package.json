@@ -21,7 +21,8 @@
   "dependencies": {
     "@prisma/client": "^6.9.0",
     "@prisma/extension-accelerate": "^2.0.1",
-    "bcryptjs": "^3.0.2"
+    "bcryptjs": "^3.0.2",
+    "@timeslotter/cryptography": "workspace:*"
   },
   "files": [
     "./dist/**",

@@ -8,7 +8,6 @@ import {
 import { cn } from '@/lib/shadcn';
 
 import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
-import { CardTitle } from '@/components/ui/card';
 
 export type CardWrapperProps = {
   cardTitle: string;
