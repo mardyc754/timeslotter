@@ -33,7 +33,7 @@ model Manager {
 
 model DatabaseConfig {
   id                              Int                           @id @default(autoincrement())
-  databaseUrl                     String                        @db.VarChar(500)
+  databaseUrl                     String                        @db.VarChar(500) @unique
   companyId                       Int                           @unique
   company                         Company                       @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }

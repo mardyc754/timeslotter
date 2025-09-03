@@ -1,42 +1,38 @@
-import { PrismaClient, ReoccurrenceType } from "../prisma/generated/prisma";
+import { PrismaClient } from "../prisma/generated/prisma";
+import { createSeed } from "./createSeed";
+import { defaultCreatedFrequencies } from "./lookupTableData";
+
+import {
+  // carWorkshopDbSeed,
+  exampleCompanyDbSeed,
+  // hairSalonDbSeed,
+  // medicalOfficeDbSeed,
+  // plumberDbSeed,
+} from "./testSeedData";
 
 const prisma = new PrismaClient();
-async function main() {
+async function fillUpLookupTables() {
   const existingFrequencies = await prisma.frequency.findMany();
-  let createdFrequencies = { count: 0 };
+  let createdFrequencies = existingFrequencies;
 
   console.log("Seeding lookup tables...");
   if (existingFrequencies.length === 0) {
     console.log("Creating frequencies...");
 
-    createdFrequencies = await prisma.frequency.createMany({
-      data: [
-        {
-          name: "Once",
-          reoccurrence: 1,
-          reoccurrenceType: null,
-        },
-        {
-          name: "Once a week",
-          reoccurrence: 1,
-          reoccurrenceType: ReoccurrenceType.WEEK,
-        },
-        {
-          name: "Every 2 weeks",
-          reoccurrence: 2,
-          reoccurrenceType: ReoccurrenceType.WEEK,
-        },
-        {
-          name: "Once a month",
-          reoccurrence: 1,
-          reoccurrenceType: ReoccurrenceType.MONTH,
-        },
-      ],
+    createdFrequencies = await prisma.frequency.createManyAndReturn({
+      data: defaultCreatedFrequencies,
     });
   }
 
   console.log(`Lookup tables created`);
-  console.log(`Created frequencies: ${createdFrequencies.count}`);
+  console.log(`Created frequencies: ${createdFrequencies.length}`);
+
+  return createdFrequencies;
+}
+
+async function main() {
+  const createdFrequencies = await fillUpLookupTables();
+  await createSeed(prisma, createdFrequencies, exampleCompanyDbSeed);
 }
 main()
   .then(async () => {

@@ -1,12 +1,17 @@
 import { PrismaClient } from "../prisma/generated/prisma-admin";
+
 import cleanState from "../color-palettes/clean-state.json";
 import modernMinimal from "../color-palettes/modern-minimal.json";
 import oceanBreeze from "../color-palettes/ocean-breeze.json";
 import tangerine from "../color-palettes/tangerine.json";
 import vintagePaper from "../color-palettes/vintage-paper.json";
 
+import { createSeed } from "./createSeed";
+import { exampleAdminSeed } from "./testSeedData";
+
 const prisma = new PrismaClient();
-async function main() {
+
+async function fillLookupTables() {
   const existingNotificationEvents = await prisma.notificationEvent.findMany();
   let createdNotificationEvents = { count: 0 };
   if (existingNotificationEvents.length === 0) {
@@ -44,10 +49,10 @@ async function main() {
     });
   }
   const existingThemePalettes = await prisma.themePalette.findMany();
-  let createdThemePalettes = { count: 0 };
+  let createdThemePalettes = existingThemePalettes;
   if (existingThemePalettes.length === 0) {
     console.log("Creating notification events...");
-    createdThemePalettes = await prisma.themePalette.createMany({
+    createdThemePalettes = await prisma.themePalette.createManyAndReturn({
       data: [
         {
           name: "Clean State",
@@ -76,7 +81,13 @@ async function main() {
   console.log(
     `Created notification events: ${createdNotificationEvents.count}`,
   );
-  console.log(`Created theme palettes: ${createdThemePalettes.count}`);
+  console.log(`Created theme palettes: ${createdThemePalettes.length}`);
+  return createdThemePalettes;
+}
+
+async function main() {
+  const createdThemePalettes = await fillLookupTables();
+  await createSeed(prisma, createdThemePalettes, exampleAdminSeed);
 }
 main()
   .then(async () => {
