@@ -199,33 +199,6 @@ model VisitPart {
 }
 
 
-
-model EmailNotification {
-  id                              Int                           @id @default(autoincrement())
-  subject                         String                        @db.VarChar(100)
-  notificationEventId             Int                           @unique 
-  notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
-  enabledForClient                Boolean                       @default(false)
-  enabledForEmployee              Boolean                       @default(false)
-}
-
-
-model SmsNotification {
-  id                              Int                           @id @default(autoincrement())
-  body                            String                        @db.Text
-  notificationEventId             Int                           @unique 
-  notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
-  enabledForClient                Boolean                       @default(false)
-  enabledForEmployee              Boolean                       @default(false)
-}
-
-model NotificationEvent {
-  id                              Int                           @id @default(autoincrement())
-  name                            String                        @db.VarChar(100) @unique
-  emailNotifications              EmailNotification[]
-  smsNotifications                SmsNotification[]
-}
-
 model Payment {
   id                                        Int                           @id @default(autoincrement())
   amount                                    Decimal                       @db.Money

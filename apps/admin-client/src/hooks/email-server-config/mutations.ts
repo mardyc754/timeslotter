@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
-import { EmailServerConfig } from '@timeslotter/validation-schemas/api/emailNotification';
-import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import { type FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { type EmailServerConfig } from '@timeslotter/validation-schemas/api/emailNotification';
+import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import {
-  EmailServerData,
+  type EmailServerData,
   emailServerDataResolver
 } from '@timeslotter/validation-schemas/forms/email';
 import { useForm } from 'react-hook-form';
@@ -13,7 +13,7 @@ import { company } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeEmailServerConfig } from '@/api/emailNotification';
-import { ResponseError } from '@/api/errors/ResponseError';
+import { type ResponseError } from '@/api/errors/ResponseError';
 
 type ChangeEmailServerConfigFormProps = {
   companyData: FullCompany;

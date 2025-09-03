@@ -1,8 +1,8 @@
-import { visitEvent } from '@/notification/base/constants';
-import { VisitCancelledEvent } from '@/notification/events/visit-cancelled.event';
-import { VisitDataChangedEvent } from '@/notification/events/visit-data-changed.event';
 import { BookingRulesService } from '@/tenancy/booking-rules/booking-rules.service';
 import { CompanyService } from '@/tenancy/company/company.service';
+import { visitEvent } from '@/tenancy/notification/base/constants';
+import { VisitCancelledEvent } from '@/tenancy/notification/events/visit-cancelled.event';
+import { VisitDataChangedEvent } from '@/tenancy/notification/events/visit-data-changed.event';
 import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import {
   selectClientWithCompany,

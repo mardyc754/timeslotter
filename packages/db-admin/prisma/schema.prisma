@@ -28,7 +28,7 @@ model Manager {
   authType                        AuthType                      @default(LOCAL)
   oauthId                         String?                       @db.VarChar(100) @unique
   companyId                       Int?                           
-  company                         Company?                      @relation(fields: [companyId], references: [id])
+  company                         Company?                      
 }
 
 model DatabaseConfig {
@@ -48,7 +48,8 @@ model Company {
   subdomain                       String                        @db.VarChar(50) @unique
   databaseConfigId                Int?                          @unique
   databaseConfig                  DatabaseConfig?
-  managers                        Manager[]
+  manager                         Manager?                      @relation(fields: [managerId], references: [id], onDelete: Cascade)
+  managerId                       Int                           @unique
   bookingRules                    BookingRules?
   emailServerConfig               EmailServerConfig?
   smsGatewayConfig                SmsGatewayConfig?
@@ -56,6 +57,8 @@ model Company {
   companyAddress                  CompanyAddress?
   themePaletteId                  Int?                           @default(1)
   themePalette                    ThemePalette?                  @relation(fields: [themePaletteId], references: [id])
+  emailNotifications              EmailNotification[]
+  smsNotifications                SmsNotification[]
 }
 
 model BookingRules {
@@ -118,4 +121,38 @@ model ThemePalette {
   name                            String                        @db.VarChar(100) @unique
   data                            Json
   companies                       Company[]                    
+}
+
+model EmailNotification {
+  id                              Int                           @id @default(autoincrement())
+  subject                         String                        @db.VarChar(100)
+  notificationEventId             Int                           @unique 
+  notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
+  enabledForClient                Boolean                       @default(false)
+  enabledForEmployee              Boolean                       @default(false)
+  companyId                       Int
+  company                         Company                       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationEventId, companyId])
+}
+
+
+model SmsNotification {
+  id                              Int                           @id @default(autoincrement())
+  body                            String                        @db.Text
+  notificationEventId             Int                           @unique 
+  notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
+  enabledForClient                Boolean                       @default(false)
+  enabledForEmployee              Boolean                       @default(false)
+  companyId                       Int
+  company                         Company                       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationEventId, companyId])
+}
+
+model NotificationEvent {
+  id                              Int                           @id @default(autoincrement())
+  name                            String                        @db.VarChar(100) @unique
+  emailNotifications              EmailNotification[]
+  smsNotifications                SmsNotification[]
 }

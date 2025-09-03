@@ -2,7 +2,7 @@ import { AdminApiService } from '@/external-api/admin-api/admin-api.service';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import {
   Company,
-  CompanyWithManagers,
+  CompanyWithManager,
   FullCompany,
   ThemePalette
 } from '@timeslotter/validation-schemas/api/company';
@@ -49,14 +49,14 @@ export class CompanyService {
     headers?: Record<string, string>
   ) {
     const { data: company } =
-      await this.adminApiService.get<CompanyWithManagers>(
+      await this.adminApiService.get<CompanyWithManager>(
         `companies/${id}`,
         { includeManagers: 'true' },
         // undefined,
         headers
       );
 
-    return { ...getEssentialCompanyData(company), managers: company.managers };
+    return { ...getEssentialCompanyData(company), manager: company.manager };
   }
 
   async getCompanyByManagerId(
@@ -64,13 +64,13 @@ export class CompanyService {
     headers?: Record<string, string>
   ) {
     const { data: company } =
-      await this.adminApiService.get<CompanyWithManagers>(
+      await this.adminApiService.get<CompanyWithManager>(
         `companies/user/${id}`,
         { includeManagers: 'true' },
         headers
       );
 
-    return { ...getEssentialCompanyData(company), managers: company.managers };
+    return { ...getEssentialCompanyData(company), manager: company.manager };
   }
 
   async getCompanyFromHeaders(headers: Record<string, string>) {

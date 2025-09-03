@@ -1,24 +1,26 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import type { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 
 import { emailNotificationEvent } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { getEmailNotificationConfigByTenantAndEventId } from '@/api/emailNotification';
+import { getEmailNotificationConfigByCompanyAndEventId } from '@/api/emailNotification';
 
 export const useEmailNotificationEvent = (
-  tenantId: string,
+  companyId: Company['id'],
   notificationEventId: NotificationEvent['id'],
   enabled = false
 ) => {
   const query = useQuery({
-    queryKey: emailNotificationEvent.find(tenantId, notificationEventId),
-    queryFn: tenantId
+    queryKey: emailNotificationEvent.find(companyId, notificationEventId),
+    queryFn: companyId
       ? () =>
-          clientRequestHandler({
-            'x-tenant-id': tenantId
-          }).handle(
-            getEmailNotificationConfigByTenantAndEventId(notificationEventId)
+          clientRequestHandler().handle(
+            getEmailNotificationConfigByCompanyAndEventId(
+              companyId,
+              notificationEventId
+            )
           )
       : skipToken,
     // enabled: !!tenantId && !!notificationEventId

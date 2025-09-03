@@ -5,7 +5,7 @@ import { RequestMethod } from './core/constants';
 
 export const getAllNotificationEvents = () => {
   return {
-    path: `lookup-tables/notification-events`,
+    path: `notification-events`,
     method: RequestMethod.GET,
     successSchema: notificationEventSchema.array(),
     errorSchema: basicError

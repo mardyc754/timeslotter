@@ -11,9 +11,6 @@ import { AdminServiceExtraRequirementsService } from './admin-service-extra-requ
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
 import { AdminController } from './admin.controller';
-import { EmailNotificationConfigService } from './email-notification-config.service';
-import { LookupTableService } from './lookup-table.service';
-import { SmsNotificationConfigService } from './sms-notification-config.service';
 import { StripeConnectionService } from './stripe-connection.service';
 import { StripeCouponService } from './stripe-coupon.service';
 import { StripeService } from './stripe.service';
@@ -21,9 +18,6 @@ import { StripeService } from './stripe.service';
 @Module({
   imports: [CompanyModule, PrismaModule, AdminJwtModule, AdminApiModule],
   providers: [
-    EmailNotificationConfigService,
-    LookupTableService,
-    SmsNotificationConfigService,
     StripeConnectionService,
     StripeProductService,
     AdminServiceService,

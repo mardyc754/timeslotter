@@ -3,6 +3,7 @@
 import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
 import { useState } from 'react';
 
+import { useCompany } from '@/hooks/company/queries';
 import { useSmsNotificationEvent } from '@/hooks/sms-notification/smsNotificationQueries';
 
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
@@ -21,16 +22,27 @@ export const SmsNotificationAccordion = ({
   name,
   notificationEventId
 }: EmailNotificationAccordionProps) => {
+  const { data: updatedCompanyData } = useCompany(companyData?.subdomain);
+
   const [enabled, setEnabled] = useState(false);
 
   const {
     data: smsNotificationEventsData,
     isLoading,
     refetch
-  } = useSmsNotificationEvent(
-    companyData.subdomain,
-    notificationEventId,
-    enabled
+  } = useSmsNotificationEvent(companyData.id, notificationEventId, enabled);
+
+  const formComponent = updatedCompanyData?.smsGatewayConfig ? (
+    <SMSNotificationEventForm
+      companyData={companyData}
+      notificationEventName={name}
+      notificationEventId={notificationEventId}
+      smsNotificationData={
+        !!smsNotificationEventsData ? smsNotificationEventsData : undefined
+      }
+    />
+  ) : (
+    <p>Configure SMS gateway first to edit SMS notifications</p>
   );
 
   return (
@@ -44,18 +56,7 @@ export const SmsNotificationAccordion = ({
         }
       }}
     >
-      {isLoading ? (
-        <Spinner />
-      ) : (
-        <SMSNotificationEventForm
-          companyData={companyData}
-          notificationEventName={name}
-          notificationEventId={notificationEventId}
-          smsNotificationData={
-            !!smsNotificationEventsData ? smsNotificationEventsData : undefined
-          }
-        />
-      )}
+      {isLoading ? <Spinner /> : formComponent}
     </Accordion>
   );
 };

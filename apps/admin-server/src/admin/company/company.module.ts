@@ -1,5 +1,4 @@
 import { PrismaModule } from '@/prisma/prisma.module';
-import { LookupTableModule } from '@/tenancy/lookup-table/lookup-table.module';
 import { Module } from '@nestjs/common';
 
 import { ManagerModule } from '../manager/manager.module';
@@ -12,7 +11,6 @@ import { ReservationAppDatabaseModule } from './reservation-app-database/reserva
   imports: [
     PrismaModule,
     ReservationAppDatabaseModule,
-    LookupTableModule,
     ManagerModule,
     NotificationModule
   ],

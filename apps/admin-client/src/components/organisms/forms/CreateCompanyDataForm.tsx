@@ -1,11 +1,11 @@
 'use client';
 
 import type { ThemePalette } from '@timeslotter/validation-schemas/api/company';
-import { Heading2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 import { useCreateCompany } from '@/hooks/company/mutations';
 
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { PhoneNumberInput } from '@/components/molecules/form-fields/PhoneNumberInput';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 

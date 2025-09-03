@@ -73,13 +73,11 @@ export const emptyCompanySchema = fullCompanySchema.extend({
   themePalette: z.null(),
 });
 
-export const companyWithManagersSchema = fullCompanySchema.extend({
-  managers: z.array(
-    z.object({
-      id: z.number().int(),
-      email: z.string().email(),
-    }),
-  ),
+export const companyWithManagerSchema = fullCompanySchema.extend({
+  manager: z.object({
+    id: z.number().int(),
+    email: z.string().email(),
+  }),
 });
 
 export type Company = z.infer<typeof companySchema>;
@@ -88,7 +86,7 @@ export type CompanyWithGateway = z.infer<typeof companyWithGatewaySchema>;
 
 export type FullCompany = z.infer<typeof fullCompanySchema>;
 
-export type CompanyWithManagers = z.infer<typeof companyWithManagersSchema>;
+export type CompanyWithManager = z.infer<typeof companyWithManagerSchema>;
 
 export type CompanyWithThemePalette = z.infer<
   typeof companySchemaWithThemePalette

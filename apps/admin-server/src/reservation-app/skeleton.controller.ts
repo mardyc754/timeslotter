@@ -7,11 +7,18 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common';
-import { Company, DatabaseConfig, Manager } from '@timeslotter/db-admin';
+import {
+  Company,
+  DatabaseConfig,
+  Manager,
+  NotificationEvent
+} from '@timeslotter/db-admin';
 
 import { TenantGuard } from './guards/tenant.guard';
 import { SkeletonBookingRulesService } from './skeleton-booking-rules.service';
 import { SkeletonCompanyService } from './skeleton-company.service';
+import { SkeletonEmailNotificationService } from './skeleton-email-notification.service';
+import { SkeletonSmsNotificationService } from './skeleton-sms-notification.service';
 import { SkeletonStripeService } from './stripe.service';
 
 @Controller('skeleton')
@@ -20,7 +27,9 @@ export class SkeletonController {
   constructor(
     private readonly skeletonCompanyService: SkeletonCompanyService,
     private readonly skeletonStripeService: SkeletonStripeService,
-    private readonly skeletonBookingRulesService: SkeletonBookingRulesService
+    private readonly skeletonBookingRulesService: SkeletonBookingRulesService,
+    private readonly skeletonEmailNotificationService: SkeletonEmailNotificationService,
+    private readonly skeletonSmsNotificationService: SkeletonSmsNotificationService
   ) {}
 
   @Get('companies/:id')
@@ -91,6 +100,30 @@ export class SkeletonController {
   async getBookingRulesByTenantId(@Param('tenantId') tenantId: string) {
     return await this.skeletonBookingRulesService.getBookingRulesByTenantId(
       tenantId
+    );
+  }
+
+  @Get('email-notifications/:tenantId')
+  async getEmailNotificationByTenantIdAndNotificationEventName(
+    @Param('tenantId') tenantId: string,
+    @Query('notificationEventName')
+    notificationEventName: NotificationEvent['name']
+  ) {
+    return await this.skeletonEmailNotificationService.getEmailNotificationByTenantIdAndNotificationEventName(
+      tenantId,
+      notificationEventName
+    );
+  }
+
+  @Get('sms-notifications/:tenantId')
+  async getSmsNotificationByTenantIdAndNotificationEventName(
+    @Param('tenantId') tenantId: string,
+    @Query('notificationEventName')
+    notificationEventName: NotificationEvent['name']
+  ) {
+    return await this.skeletonSmsNotificationService.getSmsNotificationByTenantIdAndNotificationEventName(
+      tenantId,
+      notificationEventName
     );
   }
 }

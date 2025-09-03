@@ -50,7 +50,7 @@ export class CompanyService {
   public async getCompanyByUserId(userId: Manager['id']) {
     return parseCompanyData(
       await this.prisma.company.findFirst({
-        where: { managers: { some: { id: userId } } },
+        where: { manager: { is: { id: userId } } },
         ...includeFullCompanyDetails
       })
     );
@@ -70,9 +70,7 @@ export class CompanyService {
           bookingRules: {
             create: defaultBookingRules
           },
-          managers: {
-            connect: { id: managerId }
-          }
+          managerId
         },
         ...includeFullCompanyDetails
       })

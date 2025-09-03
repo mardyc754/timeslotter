@@ -1,22 +1,22 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
-import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
-import { SmsNotificationData } from '@timeslotter/validation-schemas/forms/sms';
+import { type NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import { type SmsNotificationData } from '@timeslotter/validation-schemas/forms/sms';
 import toast from 'react-hot-toast';
 
 import { smsNotificationEvent } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { ResponseError } from '@/api/errors/ResponseError';
+import type { ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsNotificationConfig } from '@/api/smsNotification';
 
 type ChangeSmsNotificationMutationOptions = {
-  tenantId: string;
+  companyId: number;
   notificationEventId: NotificationEvent['id'];
 };
 
 export const useChangeSmsNotificationMutation = ({
-  tenantId,
+  companyId,
   notificationEventId
 }: ChangeSmsNotificationMutationOptions) => {
   const queryClient = useQueryClient();
@@ -27,14 +27,14 @@ export const useChangeSmsNotificationMutation = ({
     SmsNotificationData
   >({
     mutationFn: (data: SmsNotificationData) =>
-      clientRequestHandler({
-        'x-tenant-id': tenantId
-      }).handle(changeSmsNotificationConfig(notificationEventId, data)),
+      clientRequestHandler().handle(
+        changeSmsNotificationConfig(companyId, notificationEventId, data)
+      ),
     onSuccess: () => {
       return toast.promise(
         (async () => {
           await queryClient.invalidateQueries({
-            queryKey: smsNotificationEvent.find(tenantId, notificationEventId)
+            queryKey: smsNotificationEvent.find(companyId, notificationEventId)
           });
           // router.refresh();
         })(),

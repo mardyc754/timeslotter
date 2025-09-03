@@ -1,6 +1,6 @@
-import { visitEvent } from '@/notification/base/constants';
-import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
 import { CompanyService } from '@/tenancy/company/company.service';
+import { visitEvent } from '@/tenancy/notification/base/constants';
+import { VisitPaidEvent } from '@/tenancy/notification/events/visit-paid.event';
 import { PrismaService } from '@/tenancy/prisma/prisma.service';
 import {
   selectClientWithCompany,

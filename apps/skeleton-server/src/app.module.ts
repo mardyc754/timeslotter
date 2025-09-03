@@ -14,7 +14,6 @@ import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
 import { SkeletonCacheModule } from './common/cache/cache.module';
 import { ExternalApiModule } from './external-api/external-api.module';
-import { NotificationModule } from './notification/notification.module';
 import { CheckIfUserExistsMiddleware } from './reservation-app/middlewares/CheckIfUserExists.middleware';
 import { ReservationAppModule } from './reservation-app/reservation-app.module';
 import { TenancyModule } from './tenancy/tenancy.module';
@@ -28,10 +27,8 @@ import { TenancyModule } from './tenancy/tenancy.module';
       ttl: 60000, // 60 seconds cache time
       isGlobal: true // Make cache available globally
     }),
-
     JwtModule,
     EventEmitterModule.forRoot(),
-    NotificationModule,
     AdminModule,
     SkeletonCacheModule,
     ReservationAppModule,

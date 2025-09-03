@@ -17,13 +17,13 @@ export const metadata: Metadata = {
 const EmailSettingsForm = async () => {
   const { companyData } = await getCurrentUserAndCompanySsr();
 
-  const tenantId = companyData?.subdomain;
+  const companyId = companyData?.id;
 
-  if (!tenantId) {
+  if (!companyId) {
     return redirect('/admin');
   }
 
-  const notificationEvents = await getAllNotificationEventsSsr(tenantId);
+  const notificationEvents = await getAllNotificationEventsSsr();
 
   return (
     <WrapperWithHeading title="Email notifications">

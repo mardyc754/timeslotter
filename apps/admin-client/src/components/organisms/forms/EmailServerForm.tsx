@@ -1,6 +1,6 @@
 'use client';
 
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
+import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 import { useChangeEmailServerConfig } from '@/hooks/email-server-config/mutations';
 

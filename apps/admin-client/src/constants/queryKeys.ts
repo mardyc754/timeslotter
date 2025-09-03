@@ -114,14 +114,14 @@ export const company = {
 
 export const emailNotificationEvent = {
   all: ['emailNotificationEvents'] as const,
-  find: (tenantId: string, notificationEventId: NotificationEvent['id']) =>
-    [...emailNotificationEvent.all, { tenantId, notificationEventId }] as const
+  find: (companyId: number, notificationEventId: NotificationEvent['id']) =>
+    [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
 };
 
 export const smsNotificationEvent = {
   all: ['smsNotificationEvents'] as const,
-  find: (tenantId: string, notificationEventId: NotificationEvent['id']) =>
-    [...emailNotificationEvent.all, { tenantId, notificationEventId }] as const
+  find: (companyId: number, notificationEventId: NotificationEvent['id']) =>
+    [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
 };
 
 export const notificationEvent = {

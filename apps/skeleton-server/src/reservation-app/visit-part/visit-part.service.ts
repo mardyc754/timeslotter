@@ -1,5 +1,5 @@
-import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancelled.event';
 import { CompanyService } from '@/tenancy/company/company.service';
+import { VisitPartCancelledEvent } from '@/tenancy/notification/events/visit-part-cancelled.event';
 import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import {
   selectClientWithCompany,
