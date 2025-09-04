@@ -56,7 +56,7 @@ function getCurrentStepComponent(
         : {
             heading: 'Summary',
             stepColorClasses: ['bg-secondary/50', 'bg-secondary', 'bg-primary'],
-            stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
+            stepComponent: () => <SummaryForm service={data} />
           };
       break;
     case 1:
@@ -110,8 +110,13 @@ export const OrderServiceFormPage = ({
     [currentStep, data]
   );
 
-  const { totalCost, summaryData, discount, discountPercentage } =
-    useSummaryData(data?.name ?? EMPTY_DATA_PLACEHOLDER);
+  const {
+    totalCost,
+    summaryData,
+    discount,
+    discountPercentage,
+    frequencyDisplayData
+  } = useSummaryData(data);
 
   return (
     <div className="flex flex-col px-8 py-16 md:px-16">
@@ -126,6 +131,7 @@ export const OrderServiceFormPage = ({
         {(currentStep < 3 || (currentStep === 3 && withPaymentForm)) && (
           <div className="md:min-w-[24rem]">
             <SummarySection
+              frequency={frequencyDisplayData}
               data={summaryData}
               totalCost={totalCost}
               discount={discount}

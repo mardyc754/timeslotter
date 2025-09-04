@@ -1,3 +1,4 @@
+import { cn } from '@timeslotter/ui/lib/shadcn';
 import type { FormEventHandler } from 'react';
 import type { FieldValues, UseFormReturn } from 'react-hook-form';
 
@@ -35,7 +36,10 @@ export const FormCard = <T extends FieldValues>({
         </FormWrapper>
       )}
       cardWrapperClassName={cardWrapperClassName}
-      cardContentClassName={cardContentClassName}
+      cardContentClassName={cn(
+        'grid-cols-1 lg:grid-cols-2 lg:gap-8 gap-4',
+        cardContentClassName
+      )}
       footerClassName={footerClassName}
       footerContent={
         <>

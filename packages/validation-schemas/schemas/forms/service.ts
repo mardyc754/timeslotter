@@ -42,6 +42,7 @@ export const createServiceDataSchema = z
       .strict()
       .optional(),
     isPrimary: z.boolean(),
+    orderedInUnits: z.boolean(),
     minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()
@@ -150,6 +151,7 @@ export const changeServiceDataSchema = z
       .strict()
       .optional(),
     isPrimary: z.boolean(),
+    orderedInUnits: z.boolean(),
     minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()

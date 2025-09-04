@@ -25,9 +25,9 @@ export default function AuthLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
+    <div className="bg-background flex min-h-screen w-full flex-col">
       <HeaderWithNavbar />
-      <main className="flex w-full flex-1 flex-col items-center justify-center gap-20 px-4 pb-32 pt-24 md:px-16">
+      <main className="flex w-full flex-1 flex-col items-center justify-center gap-20 px-4 pt-12 pb-32 md:px-16">
         {children}
       </main>
     </div>

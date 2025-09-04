@@ -24,7 +24,7 @@ export const Disclosure = ({
         className="bg-secondary ui-open:rounded-t-lg ui-open:border-b-2 ui-open:border-b-slate-200 ui-not-open:rounded-lg flex items-center justify-between gap-4 px-6 py-4 shadow-md focus:outline-hidden"
       >
         {titleComponent}
-        <ChevronDownIcon className="ui-open:rotate-180 h-5 w-5 transform text-cyan-500 hover:cursor-pointer" />
+        <ChevronDownIcon className="ui-open:rotate-180 text-primary h-5 w-5 transform hover:cursor-pointer" />
       </HDisclosureButton>
       <Transition
         enter="transition duration-100 ease-out"

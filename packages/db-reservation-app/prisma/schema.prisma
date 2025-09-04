@@ -125,6 +125,7 @@ model Service {
   id                            Int                           @id @default(autoincrement())
   name                          String                        @db.VarChar(100)
   isPrimary                     Boolean                       @default(false)
+  orderedInUnits                Boolean                       @default(false) // whether the service is ordered in units (e.g., hours) or as a whole
   minNumberOfUnitsIfPrimary     Int?
   minCostIfPrimary              Decimal?                      @db.Money        
   unitId                        Int?                          @unique

@@ -85,7 +85,7 @@ export interface ServiceDetailsSlice extends ServiceDetailsSliceData {
     availableFrequencies: Frequency[]
   ) => void;
   endDate: () => ValidDate;
-  getInitialServiceDetailsFormData: () => OrderServiceInputData;
+  getInitialServiceDetailsFormData: (service: Service) => OrderServiceInputData;
   getOrderedServicesIds: () => Array<Service['id']>;
   resetServiceDetailsData: () => void;
   setAvailableEmployees: (employees: EmployeeAvailabilityData[]) => void;
@@ -242,11 +242,14 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
   },
   onChangeFrequency: (newFrequency, availableFrequencies) => {
     set((state) => {
+      const frequencyDisplayData =
+        availableFrequencies.length > 1
+          ? availableFrequencies.find(
+              (frequency) => newFrequency === frequency.id
+            )
+          : (availableFrequencies[0] ?? null);
       return {
-        frequencyDisplayData:
-          availableFrequencies.find(
-            (frequency) => newFrequency === frequency.id
-          ) ?? null,
+        frequencyDisplayData: frequencyDisplayData,
         hourDate: null,
         orderedServices: resetAssignedEmployees(state.orderedServices),
         isReservationAvailable: checkReservationAvailability(
@@ -301,7 +304,7 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
       };
     });
   },
-  getInitialServiceDetailsFormData: () => {
+  getInitialServiceDetailsFormData: (service) => {
     const {
       orderedServices,
       frequencyDisplayData,
@@ -318,7 +321,10 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
       numberOfUnits: calculateServiceNumberOfUnits(
         orderedServices.find((service) => service?.isMainServiceForReservation)
       ),
-      frequency: frequencyDisplayData?.id ?? null,
+      frequency:
+        service.frequencies.length > 1
+          ? (frequencyDisplayData?.id ?? null)
+          : (service.frequencies[0]?.id ?? null),
       startDate: startDate ? new Date(startDate) : null,
       hourDate: hourDate ? new Date(hourDate) : null,
       extraServices:

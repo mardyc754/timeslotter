@@ -6,6 +6,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
 
 import type { Address } from '@timeslotter/validation-schemas/api/address';
+import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
@@ -16,7 +17,7 @@ import {
   displayTimeInHours
 } from '@timeslotter/date-utils';
 
-export const useSummaryData = (serviceName: string) => {
+export const useSummaryData = (data: Service) => {
   const { companyData } = use(CompanyContext);
 
   const {
@@ -45,35 +46,36 @@ export const useSummaryData = (serviceName: string) => {
       serviceExtraRequirements: state.serviceExtraRequirements,
       frequencyDisplayData: state.frequencyDisplayData,
       getCalculatedDiscount: state.getCalculatedDiscount,
-      // detergentsCost: state.detergentsCost,
       getAssignedEmployees: state.getAssignedEmployees
     }))
   );
 
-  const summaryData = new Map([
-    ['Selected service', `${serviceName}`],
-    ['Visit frequency', `${frequency?.name ?? EMPTY_DATA_PLACEHOLDER}`],
+  const summaryDataMapContent = [
+    ['Selected service', `${data.name ?? EMPTY_DATA_PLACEHOLDER}`],
+    data.frequencies.length > 1
+      ? ['Visit frequency', `${frequency?.name ?? EMPTY_DATA_PLACEHOLDER}`]
+      : [],
     ['Visit duration', `${displayTimeInHours(totalDuration)}`],
     [
-      'First visit date',
+      frequencyDisplayData?.reoccurrenceType
+        ? 'First visit date'
+        : 'Visit date',
       `${displayDayDateAndHourDate(
         startDate as NullableDate,
         hourDate as NullableDate
       )}`
     ],
-    [
-      'Number of assigned employees',
-      `${getAssignedEmployees().length ?? EMPTY_DATA_PLACEHOLDER}`
-    ]
-  ]);
+    ['Assigned employees', `${getAssignedEmployees().length}`]
+  ].filter((item) => item.length > 0) as [string, string][];
 
   return {
     discount: getCalculatedDiscount(),
     discountPercentage: frequencyDisplayData?.discountPercentage ?? 0,
+    frequencyDisplayData,
     costAfterDiscount: totalCost - getCalculatedDiscount(),
     totalCost,
     extraInfo,
-    summaryData,
+    summaryData: new Map(summaryDataMapContent),
     extraRequirements: serviceExtraRequirements,
     contactDetails: { ...clientData },
     addressData: addressData

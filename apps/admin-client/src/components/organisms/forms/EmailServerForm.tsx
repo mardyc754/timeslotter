@@ -40,7 +40,6 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
         placeholder="Port"
         errorLabel={errors.port?.message}
       />
-      <FormCheckbox label="Secure" name="secure" caption="Use SSL" />
       <Textfield
         label="Username"
         name="authUser"
@@ -54,6 +53,7 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
         placeholder="Password"
         errorLabel={errors.authPassword?.message}
       />
+      <FormCheckbox label="Secure" name="secure" caption="Use SSL" />
     </FormCard>
   );
 };

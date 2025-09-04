@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { AdminSignUpForm } from '@/components/organisms/forms/AdminSignUpForm';
 
@@ -7,6 +7,6 @@ export const metadata: Metadata = {
   description: 'Sign in to Timeslotter'
 };
 
-export default async function LoginPage() {
+export default function LoginPage() {
   return <AdminSignUpForm />;
 }

@@ -89,7 +89,7 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
         errorLabel={errors.maximumBookingDaysAhead?.message}
       />
       <MultiSelect
-        caption="Select free weekdays"
+        caption="Free weekdays"
         name="freeWeekdays"
         options={Array.from(
           weekdayNumberToName.entries().map(([key, value]) => ({

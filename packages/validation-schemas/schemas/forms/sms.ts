@@ -4,7 +4,7 @@ import { z } from "zod";
 export const smsGatewaySchema = z.object({
   accountSid: z
     .string()
-    .length(34, { message: "Account SID must be 34 characters" }),
+    .min(34, { message: "Account SID must be 34 characters" }),
   authToken: z.string().min(1, { message: "Auth Token is required" }),
   from: z.string().min(1, { message: "From number is required" }),
 });

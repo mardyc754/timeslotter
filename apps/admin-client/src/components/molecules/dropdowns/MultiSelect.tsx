@@ -28,7 +28,9 @@ export const MultiSelect = <T,>({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <p>{caption}</p>
+      <p className="flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50">
+        {caption}
+      </p>
       <Controller
         name={name}
         control={control}

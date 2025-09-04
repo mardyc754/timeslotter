@@ -44,6 +44,7 @@ export const useChangeServiceData = ({
     defaultValues: {
       name: data.name,
       isPrimary: data.isPrimary,
+      orderedInUnits: data.orderedInUnits,
       unit: {
         fullName: data.unit?.fullName ?? '',
         shortName: data.unit?.shortName ?? '',

@@ -45,9 +45,8 @@ export function useServiceDetailsForm({
       serviceExtraRequirements: state.serviceExtraRequirements
     }))
   );
-
   const methods = useForm<OrderServiceInputData>({
-    defaultValues: getInitialServiceDetailsFormData(),
+    defaultValues: getInitialServiceDetailsFormData(data),
     resolver: serviceDetailsResolver(
       minNumberOfUnitsIfPrimary,
       minCostIfPrimary

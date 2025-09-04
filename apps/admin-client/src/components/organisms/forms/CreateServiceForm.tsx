@@ -30,64 +30,68 @@ export const CreateServiceForm = () => {
 
   return (
     <FormCard
+      cardContentClassName="lg:grid-cols-1 lg:gap-4"
       formId="createServiceForm"
       cardTitle="General data"
       methods={methods}
       onSubmit={onSubmit}
     >
-      <Textfield
-        label="Service name"
-        name="name"
-        placeholder="Service name"
-        errorLabel={errors.name?.message}
-      />
-      <Textfield
-        label="Unit name"
-        name="unit.fullName"
-        placeholder="Unit full name"
-        errorLabel={errors.unit?.fullName?.message}
-      />
-      <Textfield
-        label="Unit short name"
-        name="unit.shortName"
-        placeholder="Unit short name"
-        errorLabel={errors.unit?.shortName?.message}
-      />
-      <Textfield
-        label="Price per unit"
-        name="unit.price"
-        placeholder="Price per unit"
-        errorLabel={errors.unit?.price?.message}
-      />
+      <div>
+        <Textfield
+          label="Service name"
+          name="name"
+          placeholder="Service name"
+          errorLabel={errors.name?.message}
+        />
+        <div className="grid gap-4 lg:grid-cols-2">
+          <FormCheckbox name="isPrimary" caption="Is primary service?" />
+          <FormCheckbox name="orderedInUnits" caption="Is ordered in units?" />
+        </div>
+      </div>
+      <div className="grid gap-y-4 lg:grid-cols-2 lg:gap-x-8">
+        <Textfield
+          label="Unit name"
+          name="unit.fullName"
+          placeholder="Unit full name"
+          errorLabel={errors.unit?.fullName?.message}
+        />
+        <Textfield
+          label="Unit short name"
+          name="unit.shortName"
+          placeholder="Unit short name"
+          errorLabel={errors.unit?.shortName?.message}
+        />
+        <Textfield
+          label="Price per unit"
+          name="unit.price"
+          placeholder="Price per unit"
+          errorLabel={errors.unit?.price?.message}
+        />
 
-      <Textfield
-        type="number"
-        name="unit.duration"
-        label="Duration per unit (in minutes)"
-        min={1}
-        max={480}
-        step={1}
-        errorLabel={errors.unit?.duration?.message}
-      />
-      <FormCheckbox name="isPrimary" caption="Is primary service?" />
-      <Textfield
-        type="number"
-        step={1}
-        name="minNumberOfUnitsIfPrimary"
-        min={1}
-        label="Minimum number of units if primary"
-        max={500}
-        errorLabel={errors.minNumberOfUnitsIfPrimary?.message}
-      />
-      <Textfield
-        label="Minimum required cost if primary"
-        name="minCostIfPrimary"
-        placeholder="Price per unit"
-        errorLabel={errors.minCostIfPrimary?.message}
-      />
-
-      <div className="py-8">
-        <Heading2>Select extra services</Heading2>
+        <Textfield
+          type="number"
+          name="unit.duration"
+          label="Duration per unit (in minutes)"
+          min={1}
+          max={480}
+          step={1}
+          errorLabel={errors.unit?.duration?.message}
+        />
+        <Textfield
+          type="number"
+          step={1}
+          name="minNumberOfUnitsIfPrimary"
+          min={1}
+          label="Minimum number of units if primary"
+          max={500}
+          errorLabel={errors.minNumberOfUnitsIfPrimary?.message}
+        />
+        <Textfield
+          label="Minimum required cost if primary"
+          name="minCostIfPrimary"
+          placeholder="Price per unit"
+          errorLabel={errors.minCostIfPrimary?.message}
+        />
       </div>
       <div className="flex flex-col gap-4">
         <MultiSelect

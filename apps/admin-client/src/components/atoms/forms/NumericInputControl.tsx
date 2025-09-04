@@ -33,7 +33,7 @@ export const NumericInputControl = ({
       <Icon
         // size={variant === 'outlined' ? 16 : 12}
         className={variant === 'outlined' ? 'h-4 w-4' : 'h-3 w-3 text-white'}
-        // className={variant === 'outlined' ? 'text-white' : 'text-cyan-500'}
+        // className={variant === 'outlined' ? 'text-white' : 'text-primary'}
       />
     </button>
   );

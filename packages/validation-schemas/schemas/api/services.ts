@@ -7,6 +7,7 @@ import { frequencySchema } from "./frequency";
 export const basicService = z.object({
   id: z.number().int(),
   name: z.string().max(100),
+  orderedInUnits: z.boolean().default(false),
   unit: z
     .object({
       shortName: z.string().max(40),

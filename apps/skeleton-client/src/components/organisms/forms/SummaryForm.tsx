@@ -1,5 +1,7 @@
 'use client';
 
+import type { Service } from '@timeslotter/validation-schemas/api/services';
+
 import { useOrderServiceFormNavigation } from '@/hooks/orderServiceForm/useOrderServiceFormNavigation';
 import { useOrderServiceFormSubmit } from '@/hooks/orderServiceForm/useOrderServiceFormSubmit';
 import { useSummaryData } from '@/hooks/useSummaryData';
@@ -13,10 +15,10 @@ import { LabeledTypographyList } from '@/components/organisms/layout/LabeledTypo
 import { StepButtons } from '../form-fields/StepButtons';
 
 interface SummaryFormProps {
-  serviceName: string;
+  service: Service;
 }
 
-export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
+export const SummaryForm = ({ service }: SummaryFormProps) => {
   const { onChangeStep } = useOrderServiceFormNavigation();
   const { onSubmit } = useOrderServiceFormSubmit({
     redirectOnSubmit: true,
@@ -32,7 +34,7 @@ export const SummaryForm = ({ serviceName }: SummaryFormProps) => {
     extraRequirements,
     discount,
     discountPercentage
-  } = useSummaryData(serviceName);
+  } = useSummaryData(service);
 
   return (
     <form className="pt-16" onSubmit={onSubmit}>
