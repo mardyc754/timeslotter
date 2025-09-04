@@ -2,6 +2,7 @@
 
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Minus, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
@@ -63,18 +64,34 @@ export const ExtraDataField = ({
         {unit && (
           <p
             className={cn('text-sm', disabled && 'text-slate-400')}
-          >{`${unit.price} PLN/${unit.shortName}`}</p>
+          >{`${unit.price} PLN${data.orderedInUnits ? `/${unit.shortName}` : ''}`}</p>
         )}
       </div>
       {selected ? (
-        <NumericInput
-          initialValue={defaultValue}
-          name={name}
-          min={0}
-          max={50}
-          variant="contained-controls"
-          onChange={onChangeNumberOfUnits}
-        />
+        data.orderedInUnits ? (
+          <NumericInput
+            initialValue={defaultValue}
+            name={name}
+            min={0}
+            max={50}
+            variant="contained-controls"
+            onChange={onChangeNumberOfUnits}
+          />
+        ) : (
+          <div>
+            <Button
+              className="flex h-auto items-center rounded-full p-3"
+              onClick={(e) => {
+                e.preventDefault();
+                setSelected(false);
+                onChangeNumberOfUnits(0);
+              }}
+              disabled={disabled}
+            >
+              <Minus className="h-4 w-4" />
+            </Button>
+          </div>
+        )
       ) : (
         <div>
           <Button
@@ -85,7 +102,7 @@ export const ExtraDataField = ({
             }}
             disabled={disabled}
           >
-            <FontAwesomeIcon icon={faPlus} className="h-3 w-3" />
+            <Plus className="h-4 w-4" />
           </Button>
         </div>
       )}

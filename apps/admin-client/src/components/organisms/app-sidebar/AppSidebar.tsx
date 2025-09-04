@@ -41,7 +41,7 @@ const data = {
     //   icon: Home
     // },
     {
-      title: 'Home page settings',
+      title: 'General settings',
       url: '/general',
       icon: Store
     },

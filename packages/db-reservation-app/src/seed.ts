@@ -3,11 +3,11 @@ import { createSeed } from "./createSeed";
 import { defaultCreatedFrequencies } from "./lookupTableData";
 
 import {
-  // carWorkshopDbSeed,
+  carWorkshopDbSeed,
   exampleCompanyDbSeed,
-  // hairSalonDbSeed,
-  // medicalOfficeDbSeed,
-  // plumberDbSeed,
+  hairSalonDbSeed,
+  medicalOfficeDbSeed,
+  plumberDbSeed,
 } from "./testSeedData";
 
 const prisma = new PrismaClient();
@@ -32,7 +32,16 @@ async function fillUpLookupTables() {
 
 async function main() {
   const createdFrequencies = await fillUpLookupTables();
-  await createSeed(prisma, createdFrequencies, exampleCompanyDbSeed);
+  await createSeed(
+    prisma,
+    createdFrequencies,
+    // // @ts-expect-error
+    // carWorkshopDbSeed
+    // exampleCompanyDbSeed
+    // hairSalonDbSeed
+    // medicalOfficeDbSeed
+    plumberDbSeed,
+  );
 }
 main()
   .then(async () => {

@@ -124,7 +124,8 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
           )
         }
       />
-    ) : secondaryServicesWithUnit.length > 0 ? (
+    ) : secondaryServicesWithUnit.length > 0 &&
+      secondaryServicesWithUnit.some((service) => service.orderedInUnits) ? (
       <ExtraDataMultiSelect
         title="Select services"
         defaultValues={methods.watch('extraServices')}

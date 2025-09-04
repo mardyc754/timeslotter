@@ -1,7 +1,7 @@
 import { LabeledTypography } from '@/components/atoms/typography/labeled-text/LabeledTypography';
 
 type LabeledTypographyListProps = {
-  data: Map<string, string>;
+  data: Map<string, React.ReactNode>;
   name: string;
   labelClasses?: string;
   valueClasses?: string;

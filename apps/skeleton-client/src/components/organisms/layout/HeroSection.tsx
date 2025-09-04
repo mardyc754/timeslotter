@@ -25,7 +25,7 @@ export const HeroSection = ({ companyData }: HeroSectionProps) => {
           filter: 'brightness(0.7) contrast(0.8)'
         }}
       /> */}
-      <div className="z-10 flex w-full flex-1 flex-col justify-evenly space-y-8 md:p-16">
+      <div className="z-10 flex w-full flex-1 flex-col justify-center space-y-8 md:p-16">
         <Heading1 textSize="text-5xl">
           {companyData?.homepageMainTitle ?? ''}
         </Heading1>

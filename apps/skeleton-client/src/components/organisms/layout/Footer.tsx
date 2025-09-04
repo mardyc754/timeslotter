@@ -18,7 +18,7 @@ export const Footer = ({ companyData }: FooterProps) => {
       </div>
       {/* <FooterButtons /> */}
       <div className="border-background flex justify-between border-t-2 px-16 py-4">
-        <SmallTypography>&copy; 2024 All rights reserved</SmallTypography>
+        <SmallTypography>&copy; 2025 All rights reserved</SmallTypography>
         {companyData && (
           <SmallTypography>
             {extractContactDataFromCompany(companyData)}

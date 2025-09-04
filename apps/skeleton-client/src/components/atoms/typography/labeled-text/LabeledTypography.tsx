@@ -1,8 +1,9 @@
 import clsx from 'clsx';
+import React from 'react';
 
 type LabeledTypographyProps = {
   label: string;
-  value: string;
+  value: React.ReactNode;
   contentDistribution?: 'vertical' | 'horizontal' | 'stretch';
   labelClasses?: string;
   valueClasses?: string;
@@ -30,7 +31,7 @@ export const LabeledTypography = ({
       )}
     >
       <p className={labelClasses}>{label}</p>
-      <p className={`font-semibold ${valueClasses}`}>{value}</p>
+      <div className={`font-semibold ${valueClasses}`}>{value}</div>
     </div>
   );
 };

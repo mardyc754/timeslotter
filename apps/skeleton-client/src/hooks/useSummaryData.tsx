@@ -10,6 +10,8 @@ import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServiceFormStore } from '@/stores/orderService/orderServiceFormStore';
 
+import { AvatarWithFullName } from '@/components/molecules/user/AvatarWithFullName';
+
 import type { NullableDate } from '@/types/forms';
 
 import {
@@ -31,6 +33,7 @@ export const useSummaryData = (data: Service) => {
     extraInfo,
     serviceExtraRequirements,
     frequencyDisplayData,
+    orderedServices,
     getCalculatedDiscount,
     getAssignedEmployees
   } = useOrderServiceFormStore(
@@ -45,13 +48,23 @@ export const useSummaryData = (data: Service) => {
       extraInfo: state.extraInfo,
       serviceExtraRequirements: state.serviceExtraRequirements,
       frequencyDisplayData: state.frequencyDisplayData,
+      orderedServices: state.orderedServices,
       getCalculatedDiscount: state.getCalculatedDiscount,
       getAssignedEmployees: state.getAssignedEmployees
     }))
   );
 
   const summaryDataMapContent = [
-    ['Selected service', `${data.name ?? EMPTY_DATA_PLACEHOLDER}`],
+    [
+      orderedServices.length > 1 ? 'Selected services' : 'Selected service',
+      `${
+        orderedServices
+          .filter((service) => !!service)
+          .map((service) => service?.name)
+          .reverse()
+          .join(' + ') ?? EMPTY_DATA_PLACEHOLDER
+      }`
+    ],
     data.frequencies.length > 1
       ? ['Visit frequency', `${frequency?.name ?? EMPTY_DATA_PLACEHOLDER}`]
       : [],
@@ -65,7 +78,15 @@ export const useSummaryData = (data: Service) => {
         hourDate as NullableDate
       )}`
     ],
-    ['Assigned employees', `${getAssignedEmployees().length}`]
+    // ['Assigned employees', `${getAssignedEmployees().length}`]
+    [
+      'Assigned employees',
+      <div className="flex flex-col space-y-2" key="assigned-employees-avatars">
+        {getAssignedEmployees().map((emp) => (
+          <AvatarWithFullName key={emp.id} data={emp} />
+        ))}
+      </div>
+    ]
   ].filter((item) => item.length > 0) as [string, string][];
 
   return {
@@ -75,7 +96,7 @@ export const useSummaryData = (data: Service) => {
     costAfterDiscount: totalCost - getCalculatedDiscount(),
     totalCost,
     extraInfo,
-    summaryData: new Map(summaryDataMapContent),
+    summaryData: new Map<string, React.ReactNode>(summaryDataMapContent),
     extraRequirements: serviceExtraRequirements,
     contactDetails: { ...clientData },
     addressData: addressData
