@@ -81,6 +81,7 @@ export const exampleCompanyDbSeed = {
       isPrimary: true,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: true,
       frequencies: {
         connect: [{ id: createdFrequencies[0]!.id }],
       },
@@ -114,6 +115,7 @@ export const exampleCompanyDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: true,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -150,6 +152,7 @@ export const exampleCompanyDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: 0,
+      orderedInUnits: true,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -314,6 +317,7 @@ export const hairSalonDbSeed = {
       isPrimary: true,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [{ id: createdFrequencies[0]!.id }],
       },
@@ -344,6 +348,7 @@ export const hairSalonDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -380,6 +385,7 @@ export const hairSalonDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -546,6 +552,7 @@ export const medicalOfficeDbSeed = {
       isPrimary: true,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [{ id: createdFrequencies[0]!.id }],
       },
@@ -576,6 +583,7 @@ export const medicalOfficeDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -612,6 +620,7 @@ export const medicalOfficeDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -775,6 +784,7 @@ export const dentalClinicDbSeed = {
       isPrimary: true,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [{ id: createdFrequencies[0]!.id }],
       },
@@ -805,6 +815,7 @@ export const dentalClinicDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -841,6 +852,7 @@ export const dentalClinicDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -1008,6 +1020,7 @@ export const carWorkshopDbSeed = {
       isPrimary: true,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [{ id: createdFrequencies[0]!.id }],
       },
@@ -1038,6 +1051,7 @@ export const carWorkshopDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -1074,6 +1088,7 @@ export const carWorkshopDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [
           { id: createdFrequencies[0]!.id },
@@ -1243,6 +1258,7 @@ export const plumberDbSeed = {
       isPrimary: true,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: undefined,
+      orderedInUnits: false,
       frequencies: {
         connect: [{ id: createdFrequencies[0]!.id }],
       },
@@ -1273,6 +1289,7 @@ export const plumberDbSeed = {
       isPrimary: false,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: 200,
+      orderedInUnits: true,
       frequencies: {
         connect: createdFrequencies.map((f) => ({ id: f.id })),
       },
@@ -1300,6 +1317,7 @@ export const plumberDbSeed = {
       isPrimary: true,
       minNumberOfUnitsIfPrimary: 1,
       minCostIfPrimary: 200,
+      orderedInUnits: true,
       frequencies: {
         connect: createdFrequencies.map((f) => ({ id: f.id })),
       },

@@ -47,54 +47,54 @@ export const exampleAdminSeed = {
   getCompanies: (managers: Manager[], themePalettes: ThemePalette[]) => {
     return [
       {
-        name: "Salon Fryzjerski Glamour",
-        subdomain: "fryzjer",
-        email: "kontakt@salonfryzjerski.pl",
+        name: "Glamour Hair Salon",
+        subdomain: "glamour-hair-salon",
+        email: "contact@glamourhairsalon.com",
         phone: "+48-111-222-333",
-        homepageMainTitle: "Twoje włosy - nasza pasja",
-        homepageSubTitle: "Profesjonalne strzyżenie, koloryzacja i stylizacja",
+        homepageMainTitle: "Your hair - our passion",
+        homepageSubTitle: "Professional haircutting, coloring and styling",
         managerId: managers[0]!.id,
-        themePaletteId: themePalettes[0]!.id,
+        themePaletteId: themePalettes[4]!.id,
       },
       {
-        name: "Gabinet Lekarski Zdrowie",
-        subdomain: "lekarz",
-        email: "kontakt@gabinetlekarza.pl",
+        name: "Health Medical Office",
+        subdomain: "health-medical-office",
+        email: "contact@healthmedicaloffice.com",
         phone: "+48-222-333-444",
-        homepageMainTitle: "Twój lekarz rodzinny",
-        homepageSubTitle: "Dbamy o zdrowie całej rodziny",
+        homepageMainTitle: "Your family doctor",
+        homepageSubTitle: "We care for the health of the whole family",
         managerId: managers[1]!.id,
-        themePaletteId: themePalettes[1]!.id,
-      },
-      // {
-      //   name: "Stomatologia Uśmiech",
-      //   subdomain: "stomatolog",
-      //   email: "kontakt@stomatologia.pl",
-      //   phone: "+48-333-444-555",
-      //   homepageMainTitle: "Zdrowy i piękny uśmiech",
-      //   homepageSubTitle: "Nowoczesna stomatologia dla każdego",
-      //   managerId: managers[2]!.id,
-      //   themePaletteId: themePalettes[2]!.id,
-      // },
-      {
-        name: "Warsztat Samochodowy AutoFix",
-        subdomain: "mechanik",
-        email: "kontakt@autofix.pl",
-        phone: "+48-444-555-666",
-        homepageMainTitle: "Twój samochód w dobrych rękach",
-        homepageSubTitle: "Naprawy, serwis i diagnostyka pojazdów",
-        managerId: managers[2]!.id,
         themePaletteId: themePalettes[2]!.id,
       },
+      // {
+      //   name: "Smile Dentistry",
+      //   subdomain: "smile-dentistry",
+      //   email: "contact@smiledentistry.com",
+      //   phone: "+48-333-444-555",
+      //   homepageMainTitle: "A healthy and beautiful smile",
+      //   homepageSubTitle: "Modern dentistry for everyone",
+      //   managerId: managers[2]!.id,
+      //   themePaletteId: themePalettes[0]!.id,
+      // },
       {
-        name: "Usługi Hydrauliczne AquaFix",
-        subdomain: "hydraulik",
-        email: "kontakt@aquafix.pl",
-        phone: "+48-555-666-777",
-        homepageMainTitle: "Naprawy hydrauliczne 24/7",
-        homepageSubTitle: "Szybko, solidnie i fachowo",
-        managerId: managers[3]!.id,
+        name: "AutoFix Car Workshop",
+        subdomain: "autofix-car-workshop",
+        email: "contact@autofix.com",
+        phone: "+48-444-555-666",
+        homepageMainTitle: "Your car in good hands",
+        homepageSubTitle: "Repairs, servicing and vehicle diagnostics",
+        managerId: managers[2]!.id,
         themePaletteId: themePalettes[3]!.id,
+      },
+      {
+        name: "AquaFix Plumbing Services",
+        subdomain: "aquafix-plumbing-services",
+        email: "contact@aquafix.com",
+        phone: "+48-555-666-777",
+        homepageMainTitle: "Plumbing repairs 24/7",
+        homepageSubTitle: "Fast, reliable and professional",
+        managerId: managers[3]!.id,
+        themePaletteId: themePalettes[1]!.id,
       },
     ];
   },
@@ -109,7 +109,8 @@ export const exampleAdminSeed = {
   getBookingRules: (companies: { id: number; subdomain: string }[]) => {
     return [
       {
-        companyId: companies.find((c) => c.subdomain === "fryzjer")!.id,
+        companyId: companies.find((c) => c.subdomain === "glamour-hair-salon")!
+          .id,
         availableSlotOffset: 15,
         workingFrom: "09:00",
         workingTo: "19:00",
@@ -122,7 +123,9 @@ export const exampleAdminSeed = {
         freeWeekdays: [0, 1],
       },
       {
-        companyId: companies.find((c) => c.subdomain === "lekarz")!.id,
+        companyId: companies.find(
+          (c) => c.subdomain === "health-medical-office",
+        )!.id,
         availableSlotOffset: 30,
         workingFrom: "08:00",
         workingTo: "16:00",
@@ -148,7 +151,9 @@ export const exampleAdminSeed = {
       //   freeWeekdays: [0, 6],
       // },
       {
-        companyId: companies.find((c) => c.subdomain === "mechanik")!.id,
+        companyId: companies.find(
+          (c) => c.subdomain === "autofix-car-workshop",
+        )!.id,
         availableSlotOffset: 30,
         workingFrom: "07:00",
         workingTo: "17:00",
@@ -161,7 +166,9 @@ export const exampleAdminSeed = {
         freeWeekdays: [0],
       },
       {
-        companyId: companies.find((c) => c.subdomain === "hydraulik")!.id,
+        companyId: companies.find(
+          (c) => c.subdomain === "aquafix-plumbing-services",
+        )!.id,
         availableSlotOffset: 60,
         workingFrom: "06:00",
         workingTo: "22:00",
@@ -178,14 +185,17 @@ export const exampleAdminSeed = {
   getCompanyAddresses: (companies: { id: number; subdomain: string }[]) => {
     return [
       {
-        companyId: companies.find((c) => c.subdomain === "fryzjer")!.id,
+        companyId: companies.find((c) => c.subdomain === "glamour-hair-salon")!
+          .id,
         street: "ul. Kwiatowa",
         houseNumber: "12",
         postCode: "02-583",
         city: "Warszawa",
       },
       {
-        companyId: companies.find((c) => c.subdomain === "lekarz")!.id,
+        companyId: companies.find(
+          (c) => c.subdomain === "health-medical-office",
+        )!.id,
         street: "ul. Zdrowia",
         houseNumber: "5A",
         postCode: "30-133",
@@ -199,14 +209,18 @@ export const exampleAdminSeed = {
       //   city: "Gdańsk",
       // },
       {
-        companyId: companies.find((c) => c.subdomain === "mechanik")!.id,
+        companyId: companies.find(
+          (c) => c.subdomain === "autofix-car-workshop",
+        )!.id,
         street: "ul. Motoryzacyjna",
         houseNumber: "8",
         postCode: "61-298",
         city: "Poznań",
       },
       {
-        companyId: companies.find((c) => c.subdomain === "hydraulik")!.id,
+        companyId: companies.find(
+          (c) => c.subdomain === "aquafix-plumbing-services",
+        )!.id,
         street: "ul. Wodna",
         houseNumber: "15",
         postCode: "92-412",
