@@ -242,31 +242,31 @@ export const exampleCompanyDbSeed = {
 export const hairSalonDbSeed = {
   serviceExtraRequirements: [
     {
-      name: "Hair wash",
+      name: "Extra hair protection",
       price: 20,
       serviceExtraRequirementPrices: {
         create: [
           {
-            name: "Basic wash",
+            name: "Extra hair protection",
             unitPrice: 20,
           },
         ],
       },
     },
     {
-      name: "Head massage",
+      name: "Long hair",
       price: 40,
       serviceExtraRequirementPrices: {
         create: [
           {
-            name: "10 min massage",
+            name: "Long hair",
             unitPrice: 40,
           },
         ],
       },
     },
     {
-      name: "Hair mask",
+      name: "Keratin mask",
       price: 30,
       serviceExtraRequirementPrices: {
         create: [
@@ -1372,6 +1372,204 @@ export const plumberDbSeed = {
         lastName: "Lewandowska",
         email: "karolina.lewandowska@example.com",
         phone: "504-444-555",
+        password: hashedPassword,
+      },
+    ];
+  },
+
+  getRatings: (clients: { id: number }[], employees: { id: number }[]) => {
+    return [
+      {
+        clientId: clients[0]!.id,
+        employeeId: employees[0]!.id,
+        rating: 5,
+      },
+      {
+        clientId: clients[1]!.id,
+        employeeId: employees[1]!.id,
+        rating: 4,
+      },
+      {
+        clientId: clients[2]!.id,
+        employeeId: employees[2]!.id,
+        rating: 5,
+      },
+      {
+        clientId: clients[3]!.id,
+        employeeId: employees[0]!.id,
+        rating: 3,
+      },
+    ];
+  },
+};
+
+export const cleaningCompanyDbSeed = {
+  serviceExtraRequirements: [
+    {
+      name: "Include detergents",
+      price: 20,
+      serviceExtraRequirementPrices: {
+        create: [
+          {
+            name: "Include detergents",
+            unitPrice: 20,
+          },
+        ],
+      },
+    },
+    {
+      name: "Door opening",
+      price: undefined,
+      serviceExtraRequirementPrices: {
+        create: [
+          {
+            name: "Door opening",
+            unitPrice: undefined,
+          },
+        ],
+      },
+    },
+  ],
+
+  getEmployees: async () => {
+    const hashedPassword = await bcrypt.hash("qwertyuiop", 8);
+
+    return [
+      {
+        firstName: "Katarzyna",
+        lastName: "Nowak",
+        email: "kasia.nowak@cleaning-services.pl",
+        phone: "111-222-333",
+        password: hashedPassword,
+      },
+      {
+        firstName: "Wojciech",
+        lastName: "Wiśniewski",
+        email: "wojciech.wisniewski@cleaning-services.pl",
+        phone: "444-555-666",
+        password: hashedPassword,
+      },
+      {
+        firstName: "Agnieszka",
+        lastName: "Kowalczyk",
+        email: "agnieszka.kowalczyk@cleaning-services.pl",
+        phone: "777-888-999",
+        password: hashedPassword,
+      },
+    ];
+  },
+
+  getServices: (
+    createdFrequencies: Frequency[],
+    serviceExtraRequirements: ServiceExtraRequirement[],
+    employees: Employee[],
+  ) => [
+    {
+      name: "Home cleaning",
+      isPrimary: true,
+      minNumberOfUnitsIfPrimary: 30,
+      minCostIfPrimary: undefined,
+      orderedInUnits: true,
+      frequencies: {
+        connect: [
+          { id: createdFrequencies[0]!.id },
+          { id: createdFrequencies[1]!.id },
+          { id: createdFrequencies[2]!.id },
+        ],
+      },
+      serviceExtraRequirements: {
+        connect: [
+          { id: serviceExtraRequirements[0]!.id },
+          { id: serviceExtraRequirements[1]!.id },
+        ],
+      },
+      unit: {
+        create: {
+          shortName: "m2",
+          fullName: "Square meter",
+          price: 5,
+          duration: 6,
+        },
+      },
+      servicePrices: {
+        create: [
+          {
+            unitPrice: 6,
+          },
+        ],
+      },
+      employees: {
+        connect: employees.slice(0, 2).map((employee) => ({ id: employee.id })),
+      },
+    },
+    {
+      name: "Window cleaning",
+      isPrimary: true,
+      minNumberOfUnitsIfPrimary: 5,
+      minCostIfPrimary: undefined,
+      orderedInUnits: true,
+      frequencies: {
+        connect: [
+          { id: createdFrequencies[0]!.id },
+          { id: createdFrequencies[3]!.id },
+        ],
+      },
+      serviceExtraRequirements: {
+        connect: [
+          { id: serviceExtraRequirements[0]!.id },
+          { id: serviceExtraRequirements[1]!.id },
+        ],
+      },
+      unit: {
+        create: {
+          shortName: "window",
+          fullName: "Window",
+          price: 50,
+          duration: 30,
+        },
+      },
+      servicePrices: {
+        create: [
+          {
+            unitPrice: 50,
+          },
+        ],
+      },
+      employees: {
+        connect: employees.slice(1, 3).map((employee) => ({ id: employee.id })),
+      },
+    },
+  ],
+  getClients: async () => {
+    const hashedPassword = await bcrypt.hash("qwertyuiop", 8);
+
+    return [
+      {
+        firstName: "Monika",
+        lastName: "Lewandowska",
+        email: "monika.lewandowska@example.com",
+        phone: "600-100-200",
+        password: hashedPassword,
+      },
+      {
+        firstName: "Tomasz",
+        lastName: "Kamiński",
+        email: "tomasz.kaminski@example.com",
+        phone: "600-200-300",
+        password: hashedPassword,
+      },
+      {
+        firstName: "Joanna",
+        lastName: "Wiśniewska",
+        email: "joanna.wisniewska@example.com",
+        phone: "600-300-400",
+        password: hashedPassword,
+      },
+      {
+        firstName: "Adam",
+        lastName: "Kaczmarek",
+        email: "adam.kaczmarek@example.com",
+        phone: "600-400-500",
         password: hashedPassword,
       },
     ];

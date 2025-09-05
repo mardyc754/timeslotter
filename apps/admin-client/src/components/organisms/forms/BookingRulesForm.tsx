@@ -41,7 +41,7 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
         type="number"
         name="minGapBetweenVisits"
         label="Minimum gap between visits (minutes)"
-        min={1}
+        min={0}
         max={120}
         step={1}
         required
@@ -72,7 +72,7 @@ export const BookingRulesForm = ({ companyData }: BookingRulesFormProps) => {
         type="number"
         name="percentageToPayOnCancellation"
         label="Percentage to pay on cancellation"
-        min={1}
+        min={0}
         max={100}
         step={1}
         required

@@ -1071,6 +1071,9 @@ importers:
       '@timeslotter/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
+      '@timeslotter/tailwind-config':
+        specifier: workspace:*
+        version: link:../tailwind-config
       '@timeslotter/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
@@ -1083,6 +1086,9 @@ importers:
       react-email:
         specifier: 3.0.7
         version: 3.0.7(@playwright/test@1.55.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      tailwindcss:
+        specifier: ^4.1.11
+        version: 4.1.12
       type-fest:
         specifier: ^4.38.0
         version: 4.41.0

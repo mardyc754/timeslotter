@@ -35,12 +35,12 @@ async function main() {
   await createSeed(
     prisma,
     createdFrequencies,
-    // // @ts-expect-error
+    // @ts-expect-error
     // carWorkshopDbSeed
     // exampleCompanyDbSeed
     // hairSalonDbSeed
-    // medicalOfficeDbSeed
-    plumberDbSeed,
+    medicalOfficeDbSeed,
+    // plumberDbSeed,
   );
 }
 main()

@@ -28,8 +28,10 @@ export class SmsConfigService {
     client.messages
       .create({
         body,
-        // to, // Text this number
-        to: process.env.TO_PHONE_NUMBER ?? '',
+        to:
+          process.env.NODE_ENV !== 'production'
+            ? (process.env.TO_PHONE_NUMBER ?? '')
+            : to,
         from // From a valid Twilio number
       })
       .then((message) => {
