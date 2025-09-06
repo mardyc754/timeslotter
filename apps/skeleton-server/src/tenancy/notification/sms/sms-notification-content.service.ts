@@ -32,7 +32,7 @@ export class SmsNotificationContentService
     smsParameters?: SmsParameters
   ) {
     const smsNotificationConfig =
-      await this.smsNotificationService.getSmsNotificationByTenantIdAndNotificationEventName(
+      await this.smsNotificationService.getSmsNotificationByTenantIdAndEventName(
         payload.companyData.subdomain,
         notificationType
       );

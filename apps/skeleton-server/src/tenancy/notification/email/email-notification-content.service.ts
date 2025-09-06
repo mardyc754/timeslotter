@@ -48,7 +48,7 @@ export class EmailNotificationContentService
     EmailBodyComponent: JSX.Element
   ) {
     const emailNotificationConfig =
-      await this.emailNotificationService.getEmailNotificationByTenantIdAndNotificationEventName(
+      await this.emailNotificationService.getEmailNotificationByTenantIdAndEventName(
         payload.companyData.subdomain,
         notificationType
       );

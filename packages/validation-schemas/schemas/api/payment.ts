@@ -119,7 +119,7 @@ export type CreatedVisit = z.infer<typeof createdVisitSchema>;
 export type CreatedReservation = z.infer<typeof createdReservationSchema>;
 
 export const createCheckoutSessionSchema = z.object({
-  visits: createdVisitSchema.array(),
+  visit: createdVisitSchema,
   stripeCouponId: z.string().max(100).nullable(),
 });
 

@@ -9,7 +9,7 @@ export class EmailNotificationService {
 
   constructor(private readonly adminApiService: AdminApiService) {}
 
-  async getEmailNotificationByTenantIdAndNotificationEventName(
+  async getEmailNotificationByTenantIdAndEventName(
     tenantId: string,
     notificationEventName: NotificationEvent['name']
   ) {

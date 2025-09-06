@@ -43,7 +43,7 @@ export const OrderServiceCheckoutForm = () => {
         {createdReservation && (
           <CheckoutForm
             stripeCouponId={createdReservation.stripeCouponId}
-            visits={createdReservation.visits}
+            visitData={createdReservation.visits[0] ?? null}
             onPaymentProcessComplete={handleSubmit}
           />
         )}

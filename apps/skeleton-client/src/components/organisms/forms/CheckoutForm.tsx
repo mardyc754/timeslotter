@@ -16,7 +16,7 @@ import type {
 } from '@timeslotter/validation-schemas/api/reservation';
 
 type CheckoutFormProps = {
-  visits: CreatedVisit[];
+  visitData: CreatedVisit | null;
   stripeCouponId: CreatedReservation['stripeCouponId'];
   onPaymentProcessComplete?: VoidFunction;
 };
@@ -45,25 +45,25 @@ const stripePromise = (async function handleStripeLoading() {
 
 export const CheckoutForm = ({
   stripeCouponId,
-  visits,
+  visitData,
   onPaymentProcessComplete
 }: CheckoutFormProps) => {
   const promise = useMemo(async () => {
-    if (!visits) {
+    if (!visitData) {
       return Promise.resolve('');
     }
     return clientRequestHandler()
-      .handle(createCheckoutSession(visits, stripeCouponId))
+      .handle(createCheckoutSession(visitData, stripeCouponId))
       .then((json) => {
         return json.clientSecret ?? '';
       });
-  }, [visits]);
+  }, [visitData]);
 
   return (
     <EmbeddedCheckoutProvider
       stripe={stripePromise}
       options={{
-        fetchClientSecret: (visits?.length ?? 0) > 0 ? () => promise : null,
+        fetchClientSecret: visitData ? () => promise : null,
         onComplete: onPaymentProcessComplete
       }}
     >

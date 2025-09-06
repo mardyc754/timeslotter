@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Headers,
+  Param,
   Post,
   Query,
   RawBody
@@ -46,9 +47,9 @@ export class PaymentController {
     return await this.paymentService.getPublishableKey(headers);
   }
 
-  @Post('webhook')
+  @Post('webhook/:tenantId')
   async handleWebhook(
-    @Query('tenantId') tenantId: string,
+    @Param('tenantId') tenantId: string,
     @RawBody() body: string | Buffer,
     @Headers('stripe-signature') stripeSignature: string
   ) {
