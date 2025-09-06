@@ -1,6 +1,6 @@
 import { PrismaClient } from "../prisma/generated/prisma-admin";
 
-import cleanState from "../color-palettes/clean-state.json";
+import cleanSlate from "../color-palettes/clean-state.json";
 import modernMinimal from "../color-palettes/modern-minimal.json";
 import oceanBreeze from "../color-palettes/ocean-breeze.json";
 import tangerine from "../color-palettes/tangerine.json";
@@ -55,8 +55,8 @@ async function fillLookupTables() {
     createdThemePalettes = await prisma.themePalette.createManyAndReturn({
       data: [
         {
-          name: "Clean State",
-          data: cleanState,
+          name: "Clean Slate",
+          data: cleanSlate,
         },
         {
           name: "Modern Minimal",

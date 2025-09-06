@@ -84,11 +84,19 @@ export function getDefaultServiceExtraRequirementStripeData(service: {
 }
 
 function getSimplifiedServiceData(data: ServiceWithUnitAndExtraRequirements) {
-  const { id, name, unit, isPrimary, serviceExtraRequirements } = data;
+  const {
+    id,
+    name,
+    unit,
+    isPrimary,
+    serviceExtraRequirements,
+    orderedInUnits
+  } = data;
 
   return {
     id,
     name,
+    orderedInUnits,
     unit: unit ? omit(unit, ['id']) : null,
     isPrimary,
     defaultPriceId: getDefaultServicePriceId(data),

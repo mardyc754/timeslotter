@@ -30,6 +30,9 @@ export default function AuthLayout({
       <main className="flex w-full flex-1 flex-col items-center justify-center gap-20 px-4 pt-12 pb-32 md:px-16">
         {children}
       </main>
+      <footer className="border-border/50 bg-background/50 text-muted-foreground mt-auto flex w-full border-t p-4 text-sm">
+        &copy; {new Date().getFullYear()} Timeslotter. All rights reserved.
+      </footer>
     </div>
   );
 }

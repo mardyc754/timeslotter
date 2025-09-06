@@ -4,6 +4,7 @@ import { defaultCreatedFrequencies } from "./lookupTableData";
 
 import {
   carWorkshopDbSeed,
+  cleaningCompanyDbSeed,
   exampleCompanyDbSeed,
   hairSalonDbSeed,
   medicalOfficeDbSeed,
@@ -39,8 +40,9 @@ async function main() {
     // carWorkshopDbSeed
     // exampleCompanyDbSeed
     // hairSalonDbSeed
-    medicalOfficeDbSeed,
+    // medicalOfficeDbSeed,
     // plumberDbSeed,
+    cleaningCompanyDbSeed,
   );
 }
 main()

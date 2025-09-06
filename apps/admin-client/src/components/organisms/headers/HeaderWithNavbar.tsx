@@ -11,7 +11,7 @@ import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton'
 
 export function HeaderWithNavbar() {
   return (
-    <div className="flex w-full items-center justify-between px-4 py-8 md:px-16">
+    <div className="border-border/50 bg-background/50 flex w-full items-center justify-between border-b px-4 py-8 md:px-16">
       <header>
         <Link href="/">
           <h1 className="text-4xl font-bold">Timeslotter</h1>

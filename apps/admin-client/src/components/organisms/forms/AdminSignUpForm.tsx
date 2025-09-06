@@ -31,7 +31,7 @@ export const AdminSignUpForm = ({
   return (
     <FormProvider {...methods}>
       <form className="flex flex-col" onSubmit={onSubmit}>
-        <Card className="space-y-4 px-4">
+        <Card className="space-y-4 p-4">
           <CardHeader>
             <Heading2>Sign up</Heading2>
           </CardHeader>

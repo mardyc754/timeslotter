@@ -58,7 +58,7 @@ export const exampleAdminSeed = {
         subdomain: "glamour-hair-salon",
         email: "contact@glamourhairsalon.com",
         phone: "+48-111-222-333",
-        homepageMainTitle: "Your hair - our passion",
+        homepageMainTitle: "Stylish Haircuts and Color",
         homepageSubTitle: "Professional haircutting, coloring and styling",
         managerId: managers[0]!.id,
         themePaletteId: themePalettes[4]!.id,

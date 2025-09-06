@@ -38,7 +38,7 @@ export const CardWrapper = ({
   return (
     <Card className={cn('space-y-8 px-4', cardWrapperClassName)}>
       {cardTitle && (
-        <CardHeader className="pt-4">
+        <CardHeader className="py-4">
           <Heading2>{cardTitle}</Heading2>
         </CardHeader>
       )}
