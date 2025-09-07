@@ -119,7 +119,7 @@ export const exampleAdminSeed = {
     return companies.map((company) => ({
       companyId: company.id,
       databaseUrl: encrypt(
-        `postgresql://user2:password2@localhost:5434/tenant_${company.subdomain}`,
+        `postgresql://${process.env.SKELETON_DATABASE_USER}:${process.env.SKELETON_DATABASE_PASSWORD}@${process.env.SKELETON_DATABASE_HOST}:${process.env.SKELETON_DATABASE_PORT}/tenant_${company.subdomain}`,
       ),
     }));
   },

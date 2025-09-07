@@ -122,7 +122,7 @@ export const ChangeCompanyDataForm = ({
         <div className="py-8">
           <Heading2>Home page settings</Heading2>
         </div>
-        <div className="max-w-xxl grid grid-rows-2">
+        <div className="max-w-xxl grid grid-rows-2 gap-4">
           <Textfield
             label="Homepage main title"
             name="homepageMainTitle"

@@ -1,5 +1,6 @@
 import type { ThemePalette } from '@timeslotter/validation-schemas/api/company';
 
+import { defaultPalette } from '@/constants/defaultPalette';
 import { themePalette } from '@/constants/mappings';
 
 import { cn } from '@/lib/shadcn';
@@ -26,7 +27,8 @@ export const ThemePaletteRadioGroup = ({
         value: palette.id,
         endSlot: () => {
           const currentPalette =
-            themePalette[palette.name as keyof typeof themePalette];
+            themePalette[palette.name as keyof typeof themePalette] ??
+            defaultPalette;
           return (
             <div
               key={palette.id}

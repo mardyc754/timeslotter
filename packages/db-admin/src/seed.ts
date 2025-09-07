@@ -1,4 +1,4 @@
-import { PrismaClient } from "../prisma/generated/prisma-admin";
+import { PrismaClient, ThemePalette } from "../prisma/generated/prisma-admin";
 
 import cleanSlate from "../color-palettes/clean-state.json";
 import modernMinimal from "../color-palettes/modern-minimal.json";
@@ -49,9 +49,9 @@ async function fillLookupTables() {
     });
   }
   const existingThemePalettes = await prisma.themePalette.findMany();
-  let createdThemePalettes = existingThemePalettes;
+  let createdThemePalettes: ThemePalette[] = [];
   if (existingThemePalettes.length === 0) {
-    console.log("Creating notification events...");
+    console.log("Creating theme palettes...");
     createdThemePalettes = await prisma.themePalette.createManyAndReturn({
       data: [
         {
@@ -87,7 +87,9 @@ async function fillLookupTables() {
 
 async function main() {
   const createdThemePalettes = await fillLookupTables();
-  await createSeed(prisma, createdThemePalettes, exampleAdminSeed);
+  // if (process.env.NODE_ENV !== "production") {
+  //   await createSeed(prisma, createdThemePalettes, exampleAdminSeed);
+  // }
 }
 main()
   .then(async () => {

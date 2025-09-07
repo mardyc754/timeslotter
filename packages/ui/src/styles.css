@@ -1,3 +1,6 @@
 /* Component-level styles for the UI package */
-@import "tailwindcss";
-@import "@timeslotter/tailwind-config";
+/* @import "tailwindcss";
+@import "@timeslotter/tailwind-config"; */
+@source "../../../apps/**/*.{ts,tsx}";
+@source "../../../components/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";

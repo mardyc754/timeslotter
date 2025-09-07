@@ -11,7 +11,6 @@
     "dev": "pnpm nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "db:generate": "prisma generate",
     "db-push": "npx prisma db push",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "test": "jest",
