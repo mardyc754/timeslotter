@@ -9,11 +9,11 @@ import { useAuth } from '../auth/useAuth';
 
 export function useServices() {
   const { currentUser } = useAuth();
-  const tenantId = currentUser?.company?.subdomain;
+  const tenantId = currentUser?.company?.subdomain ?? null;
 
   const { data: services, isLoading } = useQuery({
     // eslint-disable-next-line @tanstack/query/exhaustive-deps
-    queryKey: service.all,
+    queryKey: service.all(tenantId),
     queryFn: tenantId
       ? () =>
           clientRequestHandler({

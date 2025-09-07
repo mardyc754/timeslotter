@@ -1,4 +1,4 @@
-import { VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority';
 import { Circle, CircleCheck } from 'lucide-react';
 
 import { cn } from '@/lib/shadcn';
@@ -25,7 +25,7 @@ const statusIndicatorIcon = {
 type TodoStatusIndicatorProps = VariantProps<typeof statusIndicatorVariants>;
 
 export const TodoStatusIndicator = ({ status }: TodoStatusIndicatorProps) => {
-  const Icon = statusIndicatorIcon[status || 'unknown'];
+  const Icon = statusIndicatorIcon[status ?? 'unknown'];
 
   return <Icon className={cn(statusIndicatorVariants({ status }))} />;
 };

@@ -1,4 +1,4 @@
-import { Company } from '@timeslotter/validation-schemas/api/company';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { TodoListLink } from '@/components/molecules/links/TodoListLink';
 

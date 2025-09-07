@@ -57,7 +57,10 @@ export const getEventsForEmployee = (
   visits: VisitPartWithServiceAndReservation[]
 ) => {
   return visits
-    .filter((visit) => visit.status !== ReservationStatus.CANCELLED)
+    .filter(
+      (visit) =>
+        (visit.status as ReservationStatus) !== ReservationStatus.CANCELLED
+    )
     .map((visit) => {
       return {
         title: createReservationTitleForEmployee(
@@ -80,7 +83,10 @@ export const getEventsForAdmin = (employees: EmployeeWithVisits[]) => {
   return employees.map((employee) => ({
     ...omit(employee, 'visitParts'),
     visits: employee.visitParts
-      .filter((visit) => visit.status !== ReservationStatus.CANCELLED)
+      .filter(
+        (visit) =>
+          (visit.status as ReservationStatus) !== ReservationStatus.CANCELLED
+      )
       .map((visit) => ({
         title: createVisitPartTitleForAdmin(employee, visit),
         start: convertISOStringToDate(visit.startDate),

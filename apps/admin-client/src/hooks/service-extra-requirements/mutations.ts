@@ -64,11 +64,12 @@ export const useChangeServiceExtraRequirementData = ({
       }).handle(changeServiceExtraRequirementData(id, changedService)),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: serviceExtraRequirement.all
+        queryKey: serviceExtraRequirement.all(tenantId ?? null)
       });
       onSuccess?.();
     },
     onError: (error) => {
+      // eslint-disable-next-line no-console
       console.error(error);
     }
   });
@@ -121,7 +122,7 @@ export const useCreateServiceExtraRequirement = ({
       }).handle(createServiceExtraRequirement(data)),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: serviceExtraRequirement.all
+        queryKey: serviceExtraRequirement.all(tenantId ?? null)
       });
       onSuccess?.();
     },

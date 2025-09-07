@@ -1,4 +1,4 @@
-import type { LoginSuccessData } from '@timeslotter/validation-schemas/api/auth';
+import { type LoginSuccessData } from '@timeslotter/validation-schemas/api/auth';
 import type { LoginData } from '@timeslotter/validation-schemas/forms/auth';
 import { AxiosError } from 'axios';
 import { type NextRequest, NextResponse } from 'next/server';
@@ -33,10 +33,11 @@ export async function POST(req: NextRequest) {
 
     return res;
   } catch (error: unknown) {
+    // eslint-disable-next-line no-console
     console.error('Login error:', (error as Error).message);
     if (error instanceof AxiosError) {
       return new NextResponse(
-        `Error: ${error.response?.data?.message ?? error.message}`,
+        `Error: ${(error.response?.data as { message: string })?.message ?? error.message}`,
         {
           status: error.response?.status ?? 500,
           headers: {

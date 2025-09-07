@@ -10,7 +10,7 @@
     "./hooks/*": "./src/hooks/*.ts"
   },
   "scripts": {
-    "build:styles": "@tailwindcss -i ./src/styles.css -o ./dist/index.css",
+    "build:styles": "tailwindcss -i ./src/styles.css -o ./dist/index.css",
     "build:components": "tsc",
     "lint": "eslint . --max-warnings 0",
     "dev:styles": "tailwindcss -i ./src/styles.css -o ./dist/index.css --watch",

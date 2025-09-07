@@ -17,7 +17,6 @@ import { localizer } from '@/lib/dayjs';
 
 import { Button } from '@/components/atoms/buttons/Button';
 
-import { VisitDetailsDialog } from '../dialogs/VisitDetailsDialog';
 import { VisitPartDetailsDialog } from '../dialogs/VisitPartDetailsDialog';
 import './scheduler.css';
 
@@ -38,63 +37,20 @@ export type SchedulerProps = Omit<
   actionsSlot?: React.ReactNode;
   events: VisitEvent[];
   onClickDownloadIcs?: () => Promise<void>;
-  userRole: 'client' | 'employee';
 };
 
-function getRandomBackgroudColor() {
-  const colors = [
-    'bg-red-500',
-    'bg-yellow-500',
-    'bg-green-500',
-    'bg-blue-500',
-    'bg-indigo-500',
-    'bg-purple-500',
-    'bg-pink-500',
-    'bg-rose-500',
-    'bg-fuchsia-500',
-    'bg-cyan-500',
-    'bg-amber-500',
-    'bg-lime-500',
-    'bg-teal-500',
-    'bg-lightBlue-500',
-    'bg-violet-500',
-    'bg-emerald-500',
-    'bg-sky-500'
-  ];
-
-  return colors[Math.floor(Math.random() * colors.length)];
-}
-
-const EmployeeEvent = React.memo(
-  ({ event, ...props }: EventProps<VisitEvent>) => {
-    return (
-      <VisitPartDetailsDialog
-        title={event.resource.serviceFullName}
-        visitId={event.resource.visitId}
-      >
-        <p className="text-left">{event.title}</p>
-      </VisitPartDetailsDialog>
-    );
-  }
-);
+const EmployeeEvent = React.memo(({ event }: EventProps<VisitEvent>) => {
+  return (
+    <VisitPartDetailsDialog
+      title={event.resource.serviceFullName}
+      visitId={event.resource.visitId}
+    >
+      <p className="text-left">{event.title}</p>
+    </VisitPartDetailsDialog>
+  );
+});
 
 EmployeeEvent.displayName = 'EmployeeEvent';
-
-const ClientEvent = React.memo(
-  ({ event, ...props }: EventProps<VisitEvent>) => {
-    return (
-      <VisitDetailsDialog
-        title={event.resource.serviceFullName}
-        visitId={event.resource.visitId}
-        reservationName={event.resource.reservationName ?? ''}
-      >
-        <p className="text-left">{event.title}</p>
-      </VisitDetailsDialog>
-    );
-  }
-);
-
-ClientEvent.displayName = 'ClientEvent';
 
 // function Event({ event, ...props }: EventProps<VisitEvent>) {
 //   const { resource } = event;
@@ -104,14 +60,14 @@ ClientEvent.displayName = 'ClientEvent';
 //   );
 // }
 
-function EventAgenda({ event }: EventProps) {
-  return (
-    // <span className="text-rose-300">
-    <>
-      <span>{event.title}</span>
-    </>
-  );
-}
+// function EventAgenda({ event }: EventProps) {
+//   return (
+//     // <span className="text-rose-300">
+//     <>
+//       <span>{event.title}</span>
+//     </>
+//   );
+// }
 
 // function EventWrapper({
 //   event,
@@ -145,14 +101,13 @@ export const Scheduler = ({
   className,
   actionsSlot,
   events,
-  userRole,
   onClickDownloadIcs,
   ...props
 }: SchedulerProps) => {
   const { components } = useMemo(
     () => ({
       components: {
-        event: userRole === 'employee' ? EmployeeEvent : ClientEvent
+        event: EmployeeEvent
       }
     }),
     []

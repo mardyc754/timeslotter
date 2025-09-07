@@ -1,5 +1,9 @@
-import { FormEventHandler } from 'react';
-import { FieldValues, FormProvider, UseFormReturn } from 'react-hook-form';
+import { type FormEventHandler } from 'react';
+import {
+  type FieldValues,
+  FormProvider,
+  type UseFormReturn
+} from 'react-hook-form';
 
 type FormWrapperProps<T extends FieldValues> = {
   onSubmit: FormEventHandler<HTMLFormElement>;

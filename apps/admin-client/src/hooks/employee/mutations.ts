@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
-  Employee,
-  EmployeeWithServices
+  type Employee,
+  type EmployeeWithServices
 } from '@timeslotter/validation-schemas/api/employee';
-import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import {
-  CreateEmployeeData,
-  CreateEmployeeError,
-  EmployeeChangeData,
+  type CreateEmployeeData,
+  type CreateEmployeeError,
+  type EmployeeChangeData,
   changeEmployeeDataResolver,
   createEmployeeResolver
 } from '@timeslotter/validation-schemas/forms/employee';
@@ -18,10 +18,10 @@ import { employee } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeEmployeeData, createEmployee } from '@/api/employee';
-import { ResponseError } from '@/api/errors/ResponseError';
+import { type ResponseError } from '@/api/errors/ResponseError';
 
 import { useAuth } from '../auth/useAuth';
-import { useServices } from '../useServices';
+import { useServices } from '../service/queries';
 
 type UseChangeEmployeeDataProps = {
   employeeData: EmployeeWithServices;
@@ -84,7 +84,7 @@ export const useChangeEmployeeData = ({
       return toast.promise(
         (async () => {
           await queryClient.invalidateQueries({
-            queryKey: employee.all
+            queryKey: employee.all(tenantId ?? null)
           });
           onSuccess?.();
         })(),
@@ -142,7 +142,7 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
       }).handle(createEmployee(data)),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: employee.all
+        queryKey: employee.all(tenantId ?? null)
       });
       onSuccess?.();
     },
@@ -155,10 +155,10 @@ export const useCreateEmployee = ({ onSuccess }: UseCreateEmployeeProps) => {
     }
   });
 
-  const onSubmit = handleSubmit((formData, e) => {
+  const onSubmit = handleSubmit(async (formData, e) => {
     e?.preventDefault();
 
-    toast.promise(mutation.mutateAsync(formData), {
+    await toast.promise(mutation.mutateAsync(formData), {
       loading: 'Creating employee...',
       success: 'Employee created successfully!',
       error: 'Failed to create employee'

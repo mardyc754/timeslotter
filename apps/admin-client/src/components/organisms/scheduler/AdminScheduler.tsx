@@ -1,7 +1,7 @@
 'use client';
 
 import { daysBetween } from '@timeslotter/date-utils';
-import { AdminUser } from '@timeslotter/validation-schemas/api/auth';
+import type { AdminUser } from '@timeslotter/validation-schemas/api/auth';
 import type { EmployeeWithVisits } from '@timeslotter/validation-schemas/api/reservation';
 import { useMemo, useState } from 'react';
 
@@ -65,7 +65,7 @@ const SchedulerComponent = ({
         name: `${employee.firstName} ${employee.lastName}`
       }))
   ];
-  const [selectedEmployee, setSelectedEmployee] = useState(dropdownOptions[0]!);
+  const [selectedEmployee, setSelectedEmployee] = useState(dropdownOptions[0]);
 
   const visits = useMemo(() => {
     const visits = adminEvents
@@ -97,7 +97,6 @@ const SchedulerComponent = ({
             selectedEmployee.name !== 'You' ? selectedEmployee.name : undefined
         })
       }
-      userRole="employee"
       actionsSlot={
         <LabeledDropdown
           label="Show events for"
@@ -120,8 +119,6 @@ export const AdminScheduler = ({ ...props }: AdminSchedulerProps) => {
   }
 
   return (
-    !isLoading && (
-      <SchedulerComponent currentUser={currentUser as AdminUser} {...props} />
-    )
+    !isLoading && <SchedulerComponent currentUser={currentUser!} {...props} />
   );
 };

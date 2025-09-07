@@ -9,47 +9,6 @@ import { employee } from '@/constants/queryKeys';
 import { ssrRequestHandler } from '@/api/core/ssrRequestHandler';
 import { getAllEmployees, getEmployeeWithServices } from '@/api/employee';
 
-export const fetchEmployeeData = async (
-  tenantId: string,
-  employeeId: string
-) => {
-  const queryClient = new QueryClient();
-
-  if (!employeeId || isNaN(parseInt(employeeId))) {
-    return {
-      dehydratedState: dehydrate(queryClient),
-      employeeData: undefined
-    };
-  }
-
-  let employeeData: EmployeeWithServices | undefined;
-
-  try {
-    employeeData = await queryClient.fetchQuery({
-      // eslint-disable-next-line @tanstack/query/exhaustive-deps
-      queryKey: employee.findServices(parseInt(employeeId)),
-      queryFn: async () => {
-        const requestHandler = await ssrRequestHandler({
-          'x-tenant-id': tenantId
-        });
-
-        const res = await requestHandler.handle(
-          getEmployeeWithServices(employeeId)
-        );
-
-        return res;
-      }
-    });
-  } catch (error) {
-    console.error(error);
-  }
-
-  return {
-    dehydratedState: dehydrate(queryClient),
-    employeeData
-  };
-};
-
 export const prefetchEmployeeDataForPage = async (
   tenantId: string,
   employeeId: string
@@ -68,7 +27,7 @@ export const prefetchEmployeeDataForPage = async (
   try {
     employeeData = await queryClient.fetchQuery({
       // eslint-disable-next-line @tanstack/query/exhaustive-deps
-      queryKey: employee.findServices(parseInt(employeeId)),
+      queryKey: employee.findServices(tenantId, parseInt(employeeId)),
       queryFn: async () => {
         const requestHandler = await ssrRequestHandler({
           'x-tenant-id': tenantId
@@ -82,12 +41,13 @@ export const prefetchEmployeeDataForPage = async (
       }
     });
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error(error);
   }
 
   try {
     allEmployeesData = await queryClient.fetchQuery({
-      queryKey: employee.all,
+      queryKey: employee.all(tenantId),
       queryFn: async () => {
         const requestHandler = await ssrRequestHandler({
           'x-tenant-id': tenantId
@@ -98,6 +58,7 @@ export const prefetchEmployeeDataForPage = async (
       }
     });
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error(error);
   }
 

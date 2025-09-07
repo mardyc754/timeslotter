@@ -6,7 +6,6 @@ import { useCreateService } from '@/hooks/service/mutations';
 
 import { ErrorLabel } from '@/components/atoms/forms/ErrorLabel';
 import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
-import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { MultiSelect } from '@/components/molecules/dropdowns/MultiSelect';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 

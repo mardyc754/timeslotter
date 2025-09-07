@@ -2,10 +2,7 @@
 
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import type {
-  Employee,
-  EmployeeWithRating
-} from '@timeslotter/validation-schemas/api/employee';
+import type { EmployeeWithRating } from '@timeslotter/validation-schemas/api/employee';
 import * as React from 'react';
 
 import { useEmployeesWithRating } from '@/hooks/employee/queries';

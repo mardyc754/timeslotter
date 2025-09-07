@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default async function ChangeEmployeeDataPage({
   params
 }: PageProps<{ id: string }>) {
-  if (!params) {
+  if (!(await params)) {
     return notFound();
   }
 

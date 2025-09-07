@@ -7,7 +7,6 @@ import {
   type RegistrationData,
   registrationDataResolver
 } from '@timeslotter/validation-schemas/forms/auth';
-import { omit } from 'lodash';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';

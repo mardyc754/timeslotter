@@ -12,7 +12,7 @@ export function useServiceExtraRequirements() {
   const tenantId = currentUser?.company?.subdomain;
 
   const { data: servicesExtraRequirements, isLoading } = useQuery({
-    queryKey: serviceExtraRequirement.all,
+    queryKey: serviceExtraRequirement.all(tenantId ?? null),
     queryFn: tenantId
       ? () =>
           clientRequestHandler({

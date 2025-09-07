@@ -1,12 +1,11 @@
 import {
   NavigationMenu,
   NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle
+  NavigationMenuList
 } from '@timeslotter/ui/components/ui/navigation-menu';
 import Link from 'next/link';
 
+import { NavigationButton } from '@/components/atoms/buttons/NavigationButton';
 import { ThemeToggleButton } from '@/components/atoms/buttons/ThemeToggleButton';
 
 export function HeaderWithNavbar() {
@@ -19,22 +18,8 @@ export function HeaderWithNavbar() {
       </header>
       <NavigationMenu>
         <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuLink
-              asChild
-              className={navigationMenuTriggerStyle()}
-            >
-              <Link href="/sign-in">Sign In</Link>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink
-              asChild
-              className={navigationMenuTriggerStyle()}
-            >
-              <Link href="/sign-up">Sign Up</Link>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
+          <NavigationButton href="/sign-in" name="Sign In" />
+          <NavigationButton href="/sign-up" name="Sign Up" />
           <NavigationMenuItem>
             <ThemeToggleButton />
           </NavigationMenuItem>

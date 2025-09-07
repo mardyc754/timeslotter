@@ -1,5 +1,5 @@
 import { HydrationBoundary } from '@tanstack/react-query';
-import { Service } from '@timeslotter/validation-schemas/api/services';
+import { type Service } from '@timeslotter/validation-schemas/api/services';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 
@@ -11,7 +11,7 @@ import { ChangeServiceDataForm } from '@/components/organisms/forms/ChangeServic
 
 import { isAuthenticated } from '@/utils/userUtils';
 
-import { PageProps } from '@/types/general';
+import { type PageProps } from '@/types/general';
 
 export const metadata: Metadata = {
   title: 'Change service data | Timeslotter Admin',
@@ -47,7 +47,7 @@ const ChangeServiceDataPage = async ({
       <WrapperWithHeading title={`Change ${data.name} service data`}>
         <ChangeServiceDataForm
           data={data}
-          allServices={allServiceData as Service[]}
+          allServices={allServiceData}
           allServiceExtraRequirements={allServiceExtraRequirements}
         />
       </WrapperWithHeading>

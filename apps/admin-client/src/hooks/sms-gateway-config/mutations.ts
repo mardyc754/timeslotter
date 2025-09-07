@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
-import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import { type FullCompany } from '@timeslotter/validation-schemas/api/company';
+import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import {
-  SmsGatewayData,
+  type SmsGatewayData,
   smsGatewayDataResolver
 } from '@timeslotter/validation-schemas/forms/sms';
 import { useForm } from 'react-hook-form';
@@ -11,7 +11,7 @@ import toast from 'react-hot-toast';
 import { company } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { ResponseError } from '@/api/errors/ResponseError';
+import { type ResponseError } from '@/api/errors/ResponseError';
 import { changeSmsGatewayConfig } from '@/api/smsNotification';
 
 type UseChangeSmsGatewayConfigProps = {
