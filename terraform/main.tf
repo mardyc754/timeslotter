@@ -67,6 +67,59 @@ resource "google_artifact_registry_repository_iam_member" "cloud_run_service_age
   member     = "serviceAccount:${local.cloud_run_service_agent}"
 }
 
+## admin Cloud SQL
+resource "google_sql_database_instance" "timeslotter_admin_db" {
+  name             = var.admin_db_name
+  database_version = "POSTGRES_15"
+  region           = var.region
+  project          = var.project_id
+  deletion_protection = false
+
+  settings {
+    tier = "db-f1-micro" 
+  }
+
+}
+resource "google_sql_user" "timeslotter_users" {
+  name     = var.admin_db_user
+  instance = google_sql_database_instance.timeslotter_admin_db.name
+  password = var.admin_db_password
+}
+
+resource "google_sql_database" "admin_db" {
+  name     = var.admin_db_instance_name
+  instance = google_sql_database_instance.timeslotter_admin_db.name
+}
+
+## skeleton Cloud SQL
+resource "google_sql_database_instance" "timeslotter_skeleton_db" {
+  name             = var.skeleton_db_name
+  database_version = "POSTGRES_15"
+  region           = var.region
+  project          = var.project_id
+  deletion_protection = false
+
+  settings {
+    tier = "db-f1-micro" 
+  }
+}
+resource "google_sql_user" "skeleton_users" {
+  name     = var.skeleton_db_user
+  instance = google_sql_database_instance.timeslotter_skeleton_db.name
+  password = var.skeleton_db_password 
+}
+
+resource "google_sql_database" "skeleton_db" {
+  name     = var.skeleton_db_instance_name
+  instance = google_sql_database_instance.timeslotter_skeleton_db.name
+}
+
+resource "google_project_iam_member" "cloudsql_client" {
+  project = var.project_id
+  role    = "roles/cloudsql.client"
+  member  = "serviceAccount:${google_service_account.cloud_run_sa.email}"
+}
+
 resource "google_cloud_run_v2_service" "admin_server" {
   location = var.region
   name     = "timeslotter-admin-server"
@@ -106,10 +159,14 @@ resource "google_cloud_run_v2_service" "admin_server" {
 
     }
 
+    annotations = {
+      "run.googleapis.com/cloudsql-instances" = "${google_sql_database_instance.timeslotter_admin_db.connection_name}"
+    }
 
     service_account = google_service_account.cloud_run_sa.email
 
   }
+
 
   depends_on = [
     google_secret_manager_secret_iam_member.cloud_run_secret_access,
@@ -202,9 +259,11 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
           memory = "512Mi"
         }
       }
-
     }
 
+    annotations = {
+      "run.googleapis.com/cloudsql-instances" = "${google_sql_database_instance.timeslotter_skeleton_db.connection_name}"
+    }
 
     service_account = google_service_account.cloud_run_sa.email
 
