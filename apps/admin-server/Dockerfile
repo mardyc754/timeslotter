@@ -20,7 +20,6 @@ FROM base AS installer
 WORKDIR /app
  
 COPY .gitignore .gitignore
-# COPY reset.d.ts reset.d.ts # only if you're using ts-reset library
 COPY --from=builder /app/out/json/ .
 COPY --from=builder /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
 COPY --from=builder /app/out/pnpm-workspace.yaml ./pnpm-workspace.yaml

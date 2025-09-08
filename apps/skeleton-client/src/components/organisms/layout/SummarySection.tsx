@@ -32,7 +32,7 @@ export const SummarySection = ({
   return (
     // <div className="sticky top-8 rounded-lg bg-secondary p-8 shadow-md">
     <Card className="sticky top-8 rounded-lg shadow-md">
-      <CardHeader className="pb-4">
+      <CardHeader>
         <Heading2 className="text-center">Summary</Heading2>
       </CardHeader>
       {/* <div className="flex flex-col"> */}
