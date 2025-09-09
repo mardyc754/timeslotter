@@ -31,7 +31,7 @@ export const AdminSignInForm = ({ redirectOnSuccessTo }: LoginFormProps) => {
   return (
     <FormProvider {...methods}>
       <form className="flex flex-col" onSubmit={onSubmit}>
-        <Card className="space-y-4 p-4">
+        <Card>
           <CardHeader>
             <Heading2>Sign In</Heading2>
           </CardHeader>

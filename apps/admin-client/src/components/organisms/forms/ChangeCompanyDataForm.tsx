@@ -34,7 +34,7 @@ export const ChangeCompanyDataForm = ({
       onSubmit={onSubmit}
     >
       <div>
-        <div className="py-8">
+        <div className="pb-8">
           <Heading2>Company General Data</Heading2>
         </div>
         <div>
@@ -67,7 +67,7 @@ export const ChangeCompanyDataForm = ({
         </div>
       </div>
       <div>
-        <div className="py-8">
+        <div className="pb-8">
           <Heading2>Theme settings</Heading2>
         </div>
         <ThemePaletteRadioGroup

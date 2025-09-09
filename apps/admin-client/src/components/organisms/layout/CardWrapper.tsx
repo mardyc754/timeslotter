@@ -36,9 +36,9 @@ export const CardWrapper = ({
     ContentWrapper ??
     (({ children }: { children: React.ReactNode }) => <>{children}</>);
   return (
-    <Card className={cn('space-y-8 px-4', cardWrapperClassName)}>
+    <Card className={cn('px-4', cardWrapperClassName)}>
       {cardTitle && (
-        <CardHeader className="py-4">
+        <CardHeader>
           <Heading2>{cardTitle}</Heading2>
         </CardHeader>
       )}
@@ -49,7 +49,7 @@ export const CardWrapper = ({
       </Wrapper>
       <CardFooter
         className={cn(
-          'flex-end flex-row-reverse justify-between p-4',
+          'flex-end flex-row-reverse justify-between',
           footerClassName
         )}
       >

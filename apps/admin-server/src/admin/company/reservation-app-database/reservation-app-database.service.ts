@@ -30,7 +30,8 @@ export class ReservationAppDatabaseService {
       host,
       password,
       port,
-      ssl: process.env.NODE_ENV === 'production',
+      // ssl: process.env.NODE_ENV === 'production',
+      ssl: false,
       database: defaultDatabase
     });
 
