@@ -8,13 +8,13 @@ import { CreateCompanyData } from '@timeslotter/validation-schemas/forms/company
 import { parseCompanyData } from '@/utils/companyUtils';
 
 import { defaultBookingRules, emptyCompany } from './constants';
-import { ReservationAppDatabaseService } from './reservation-app-database/reservation-app-database.service';
+import { DatabaseConfigService } from './database/database-config.service';
 
 @Injectable()
 export class CompanyService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly databaseService: ReservationAppDatabaseService
+    private readonly databaseService: DatabaseConfigService
   ) {}
 
   public async getCompanyById(id: Company['id']) {
@@ -80,10 +80,7 @@ export class CompanyService {
       throw new BadRequestException('Failed to create company');
     }
 
-    await this.databaseService.createReservationAppDatabase(
-      data.subdomain,
-      createdCompany.id
-    );
+    await this.databaseService.createReservationAppDatabase(data.subdomain);
 
     return createdCompany;
   }
