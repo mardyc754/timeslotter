@@ -114,11 +114,15 @@ resource "google_sql_database" "skeleton_db" {
   instance = google_sql_database_instance.timeslotter_skeleton_db.name
 }
 
-resource "google_project_iam_member" "cloudsql_client" {
+resource "google_project_iam_binding" "cloudsql_client" {
   project = var.project_id
   role    = "roles/cloudsql.client"
-  member  = "serviceAccount:${google_service_account.cloud_run_sa.email}"
+
+  members = [
+    "serviceAccount:${google_service_account.cloud_run_sa.email}"
+  ]
 }
+
 
 resource "google_cloud_run_v2_service" "admin_server" {
   location = var.region
@@ -140,6 +144,13 @@ resource "google_cloud_run_v2_service" "admin_server" {
       }
     }
 
+    volumes {
+      name = "cloudsql"
+      cloud_sql_instance {
+        instances = [google_sql_database_instance.timeslotter_admin_db.connection_name]
+      }
+    }
+
     containers {
       image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/admin-server"
       ports {
@@ -150,6 +161,11 @@ resource "google_cloud_run_v2_service" "admin_server" {
         mount_path = "/secrets"
       }
 
+      volume_mounts {
+        name       = "cloudsql"
+        mount_path = "/cloudsql"
+      }
+
       resources {
         limits = {
           cpu    = "1000m"
@@ -157,10 +173,6 @@ resource "google_cloud_run_v2_service" "admin_server" {
         }
       }
 
-    }
-
-    annotations = {
-      "run.googleapis.com/cloudsql-instances" = "${google_sql_database_instance.timeslotter_admin_db.connection_name}"
     }
 
     service_account = google_service_account.cloud_run_sa.email
@@ -243,6 +255,13 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
       }
     }
 
+    volumes {
+      name = "cloudsql"
+      cloud_sql_instance {
+        instances = [google_sql_database_instance.timeslotter_skeleton_db.connection_name]
+      }
+    }
+
     containers {
       image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/skeleton-server"
       ports {
@@ -252,6 +271,12 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
         name       = "env-file"
         mount_path = "/secrets"
       }
+
+      volume_mounts {
+        name       = "cloudsql"
+        mount_path = "/cloudsql"
+      }
+
 
       resources {
         limits = {

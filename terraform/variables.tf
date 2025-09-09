@@ -60,7 +60,7 @@ variable "admin_db_name" {
 variable "admin_db_instance_name" {
   description = "The name of the Cloud SQL database instance"
   type        = string
-  default     = "admin-db-instance"
+  default     = "admin-db"
 }
 
 variable "admin_db_user" {
@@ -85,7 +85,7 @@ variable "skeleton_db_name" {
 variable "skeleton_db_instance_name" {
   description = "The name of the Cloud SQL database instance"
   type        = string
-  default     = "skeleton-db-instance"
+  default     = "skeleton-db"
 }
 
 variable "skeleton_db_user" {
