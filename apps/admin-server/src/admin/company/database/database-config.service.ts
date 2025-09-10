@@ -2,10 +2,7 @@ import { PrismaClientExceptionFilter } from '@/prisma/prisma-client-exception.fi
 import { PrismaService } from '@/prisma/prisma.service';
 import { ReservationAppDatabaseService } from '@/tenancy/reservation-app-database/reservation-app-database.service';
 import { Injectable, Logger, UseFilters } from '@nestjs/common';
-import { encrypt } from '@timeslotter/cryptography';
 import { Company, DatabaseConfig } from '@timeslotter/db-admin';
-
-// import { Client } from 'pg';
 
 @UseFilters(PrismaClientExceptionFilter)
 @Injectable()
@@ -28,11 +25,12 @@ export class DatabaseConfigService {
       );
       return databaseConfigId;
     }
-    await this.reservationAppDatabaseService.createReservationAppDatabase(
-      subdomain
-    );
+    const { data: dbUrl } =
+      await this.reservationAppDatabaseService.createReservationAppDatabase(
+        subdomain
+      );
 
-    databaseConfigId = await this.createDatabaseConfig(subdomain);
+    databaseConfigId = await this.createDatabaseConfig(subdomain, dbUrl);
     return databaseConfigId;
   }
 
@@ -48,16 +46,10 @@ export class DatabaseConfigService {
     return config?.id;
   }
 
-  private async createDatabaseConfig(tenantId: string) {
-    const user = process.env.SKELETON_DATABASE_USER;
-    const host = process.env.SKELETON_DATABASE_HOST;
-    const password = process.env.SKELETON_DATABASE_PASSWORD;
-    const port = parseInt(process.env.SKELETON_DATABASE_PORT || '5432', 10);
-    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/tenant_${tenantId}`;
-
+  private async createDatabaseConfig(tenantId: string, dbUrl: string) {
     const databaseConfig = await this.prisma.databaseConfig.create({
       data: {
-        databaseUrl: encrypt(dbUrl),
+        databaseUrl: dbUrl,
         company: {
           connect: {
             subdomain: tenantId

@@ -286,10 +286,6 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
       }
     }
 
-    annotations = {
-      "run.googleapis.com/cloudsql-instances" = "${google_sql_database_instance.timeslotter_skeleton_db.connection_name}"
-    }
-
     service_account = google_service_account.cloud_run_sa.email
 
   }

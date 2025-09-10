@@ -1,50 +1,32 @@
-// import { PrismaClientExceptionFilter } from '@/prisma/prisma-client-exception.filter';
 import { MainPrismaService } from '@/prisma/main-prisma.service';
 import { Injectable, Logger } from '@nestjs/common';
-// import { Company } from '@timeslotter/db-admin';
+import { encrypt } from '@timeslotter/cryptography';
 import { execSync } from 'child_process';
 
-// import { Client } from 'pg';
-
-// @UseFilters(PrismaClientExceptionFilter)
 @Injectable()
 export class AdminReservationAppDatabaseService {
   constructor(private readonly prisma: MainPrismaService) {}
 
   private logger = new Logger(AdminReservationAppDatabaseService.name);
 
-  async createReservationAppDatabase(
-    subdomain: string
-    // companyId: Company['id']
-  ) {
+  async createReservationAppDatabase(subdomain: string) {
     const dbName = `tenant_${subdomain}`;
 
     const result = await this.prisma.$executeRawUnsafe(
       `CREATE DATABASE "${dbName}";`
     );
 
-    console.log('Database creation result:', result);
-    // run migrations, to create the schema and tables for the new database
-    this.runPrismaMigrations(dbName);
+    this.logger.log('Database creation result:', result);
 
-    this.seedData(dbName);
+    const dbUrl = `postgresql://${process.env.SKELETON_DATABASE_USER}:${process.env.SKELETON_DATABASE_PASSWORD}@${process.env.SKELETON_DATABASE_HOST}:${process.env.SKELETON_DATABASE_PORT}/${dbName}${process.env.NODE_ENV === 'production' ? `?host=/cloudsql/${process.env.GCP_SKELETON_CONNECTION_NAME}` : ''}`;
+    this.runPrismaMigrations(dbUrl);
+    this.seedData(dbUrl);
 
-    return result;
+    return encrypt(dbUrl);
   }
 
-  public runPrismaMigrations(dbName: string) {
-    const user = process.env.SKELETON_DATABASE_USER;
-    const host = process.env.SKELETON_DATABASE_HOST;
-    const password = process.env.SKELETON_DATABASE_PASSWORD;
-    const port = parseInt(process.env.SKELETON_DATABASE_PORT || '5432', 10);
-
-    // const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}${process.env.NODE_ENV === 'production' ? '?sslmode=require' : ''}`;
-    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}`;
-
-    console.log('Running Prisma migrations for database:', dbUrl);
-
-    // TODO: we need to give here the path to the schema.prisma file of the skeleton database that is stored in the separate package
-    // maybe there is better way to handle this?
+  private runPrismaMigrations(dbUrl: string) {
+    this.logger.log('Running Prisma migrations for database:', dbUrl);
     const command = `npx prisma migrate deploy --schema=./node_modules/@timeslotter/db-reservation-app/prisma/schema.prisma`;
 
     try {
@@ -75,15 +57,7 @@ export class AdminReservationAppDatabaseService {
     }
   }
 
-  private seedData(dbName: string) {
-    const user = process.env.SKELETON_DATABASE_USER;
-    const host = process.env.SKELETON_DATABASE_HOST;
-    const password = process.env.SKELETON_DATABASE_PASSWORD;
-    const port = parseInt(process.env.SKELETON_DATABASE_PORT || '5432', 10);
-
-    // const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}${process.env.NODE_ENV === 'production' ? '?sslmode=require' : ''}`;
-    const dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}`;
-
+  private seedData(dbUrl: string) {
     console.log('Seeding data for database:', dbUrl);
 
     // TODO: we need to give here the path to the schema.prisma file of the skeleton database that is stored in the separate package
