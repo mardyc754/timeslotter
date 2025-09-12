@@ -40,9 +40,9 @@ async function main() {
   //   // carWorkshopDbSeed
   //   // exampleCompanyDbSeed
   //   // hairSalonDbSeed
-  //   // medicalOfficeDbSeed,
-  //   // plumberDbSeed,
-  //   cleaningCompanyDbSeed,
+  //   // medicalOfficeDbSeed
+  //   // plumberDbSeed
+  //   // cleaningCompanyDbSeed
   // );
 }
 main()

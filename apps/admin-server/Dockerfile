@@ -45,7 +45,6 @@ COPY --from=installer --chown=nodejs:nodejs /app/apps/admin-server/package.json 
 COPY --from=installer --chown=nodejs:nodejs /app/apps/admin-server/entrypoint.sh ./apps/admin-server/entrypoint.sh
 COPY --from=installer --chown=nodejs:nodejs /app/apps/admin-server/dist ./apps/admin-server/dist
 COPY --from=installer --chown=nodejs:nodejs /app/apps/admin-server/node_modules ./apps/admin-server/node_modules
-# COPY --from=installer --chown=nodejs:nodejs /app/packages/db-admin/prisma ./apps/admin-server
 COPY --from=installer --chown=nodejs:nodejs /app/packages ./packages
 
 

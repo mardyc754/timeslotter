@@ -37,7 +37,7 @@ resource "google_secret_manager_secret_version" "env_secret_version" {
   secret_data = var.secret_data
 }
 
-resource "google_service_account" "cloud_run_sa" {
+resource "google_service_account" "cloud_run_service_account" {
   account_id   = "cloud-run-service-account"
   display_name = "Service Account for Cloud Run"
 }
@@ -45,7 +45,7 @@ resource "google_service_account" "cloud_run_sa" {
 resource "google_secret_manager_secret_iam_member" "cloud_run_secret_access" {
   secret_id = google_secret_manager_secret.env_secret.id
   role      = "roles/secretmanager.secretAccessor"
-  member    = "serviceAccount:${google_service_account.cloud_run_sa.email}"
+  member    = "serviceAccount:${google_service_account.cloud_run_service_account.email}"
 }
 
 
@@ -119,7 +119,7 @@ resource "google_project_iam_binding" "cloudsql_client" {
   role    = "roles/cloudsql.client"
 
   members = [
-    "serviceAccount:${google_service_account.cloud_run_sa.email}"
+    "serviceAccount:${google_service_account.cloud_run_service_account.email}"
   ]
 }
 
@@ -175,7 +175,7 @@ resource "google_cloud_run_v2_service" "admin_server" {
 
     }
 
-    service_account = google_service_account.cloud_run_sa.email
+    service_account = google_service_account.cloud_run_service_account.email
 
   }
 
@@ -217,7 +217,7 @@ resource "google_cloud_run_v2_service" "admin_client" {
 
     }
 
-    service_account = google_service_account.cloud_run_sa.email
+    service_account = google_service_account.cloud_run_service_account.email
   }
 
   depends_on = [
@@ -286,7 +286,7 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
       }
     }
 
-    service_account = google_service_account.cloud_run_sa.email
+    service_account = google_service_account.cloud_run_service_account.email
 
   }
 
@@ -337,7 +337,7 @@ resource "google_cloud_run_v2_service" "skeleton_client" {
 
     }
 
-    service_account = google_service_account.cloud_run_sa.email
+    service_account = google_service_account.cloud_run_service_account.email
   }
 
   depends_on = [
