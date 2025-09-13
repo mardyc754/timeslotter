@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { baseAdminURL } from "../../constants";
 
 export class SmsNotificationsPage {
   readonly page: Page;
@@ -8,7 +9,7 @@ export class SmsNotificationsPage {
   }
 
   async goto() {
-    await this.page.goto("http://localhost:3001/admin/notifications/sms");
+    await this.page.goto(`${baseAdminURL}/admin/notifications/sms`);
   }
 
   async assertNotificationEventsVisibility() {

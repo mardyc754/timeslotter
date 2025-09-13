@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { baseReservationAppURL } from "../../constants";
 
 export class EmployeeProfilePage {
   readonly page: Page;
@@ -9,10 +10,10 @@ export class EmployeeProfilePage {
 
   async goto(companyId: string) {
     await this.page.goto(
-      `http://localhost:3000/s/${companyId}/employee/profile`,
+      `${baseReservationAppURL}/s/${companyId}/employee/profile`,
     );
     await this.page.waitForURL(
-      `http://localhost:3000/s/${companyId}/employee/profile`,
+      `${baseReservationAppURL}/s/${companyId}/employee/profile`,
     );
   }
 

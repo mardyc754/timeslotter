@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { AdminHomePage } from "../models/admin/admin-home-page";
 
+test.use({ storageState: { cookies: [], origins: [] } });
+
 test("getting started should contain table of contents", async ({ page }) => {
   const adminHome = new AdminHomePage(page);
   await adminHome.goto();

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { baseAdminURL } from "../../constants";
 
 export class AdminLoggedInHomePage {
   readonly page: Page;
@@ -17,30 +18,30 @@ export class AdminLoggedInHomePage {
   }
 
   async goto() {
-    await this.page.goto("http://localhost:3001/admin");
+    await this.page.goto(`${baseAdminURL}/admin`);
   }
 
   async assertRedirectToSignIn() {
-    expect(this.page.url()).toBe("http://localhost:3001/sign-in");
+    expect(this.page.url()).toBe(`${baseAdminURL}/sign-in`);
   }
 
   async assertSidebarVisibility() {
     const sidebarLinks = [
-      /^Home page settings$/,
-      /^Booking rules$/,
-      /^Payments$/,
-      /^Calendar$/,
-      /^Services$/,
-      /^Service extra requirements$/,
-      /^Email notifications$/,
-      /^SMS notifications$/,
-      /^Discounts$/,
-      /^Employees$/,
-      /^Show booking page preview$/,
+      "General settings",
+      "Booking rules",
+      "Payments",
+      "Calendar",
+      "Services",
+      "Service extra requirements",
+      "Email notifications",
+      "SMS notifications",
+      "Discounts",
+      "Employees",
+      "Show booking page preview",
     ];
 
     for (const linkText of sidebarLinks) {
-      const link = this.page.getByRole("link", { name: linkText });
+      const link = this.page.getByRole("link", { name: linkText, exact: true });
       await expect(link).toBeVisible();
     }
   }

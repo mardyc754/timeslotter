@@ -1,6 +1,7 @@
 import { test } from "@playwright/test";
 import { GeneralSettingsPage } from "../models/admin/general-settings-page";
 import { ReservationAppHomePage } from "../models/reservation-app/home-page";
+import { companyTenantId } from "../constants";
 
 test("changes company data for logged in user", async ({ page }) => {
   const generalSettingsPage = new GeneralSettingsPage(page);
@@ -8,7 +9,7 @@ test("changes company data for logged in user", async ({ page }) => {
 
   await generalSettingsPage.goto();
   await generalSettingsPage.fillOutForm();
-  await reservationAppHomePage.goto("testcompany");
+  await reservationAppHomePage.goto(companyTenantId);
 
   await reservationAppHomePage.assertHeadingToHaveText("Professional services");
   await reservationAppHomePage.assertSubtitleToHaveText(

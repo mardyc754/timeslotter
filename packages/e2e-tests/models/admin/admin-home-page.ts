@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-
+import { baseAdminURL } from "../../constants";
 export class AdminHomePage {
   readonly page: Page;
   readonly startManagingButton: Locator;
@@ -16,7 +16,7 @@ export class AdminHomePage {
   }
 
   async goto() {
-    await this.page.goto("http://localhost:3001/");
+    await this.page.goto(`${baseAdminURL}/`);
   }
 
   async assertVisibility() {

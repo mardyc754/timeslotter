@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { baseAdminURL } from "../../constants";
 
 export class ChangeServiceDataPage {
   readonly page: Page;
@@ -8,7 +9,7 @@ export class ChangeServiceDataPage {
   }
 
   async goto() {
-    await this.page.goto("http://localhost:3001/admin/services/1/change");
+    await this.page.goto(`${baseAdminURL}/admin/services/1/change`);
   }
 
   async assertHeadingToContainServiceName(serviceName: string) {

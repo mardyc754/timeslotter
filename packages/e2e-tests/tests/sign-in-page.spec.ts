@@ -1,17 +1,18 @@
 import { test } from "@playwright/test";
 import { SignInPage } from "../models/admin/sign-in-page";
+import { exampleUser } from "../constants";
 
 test("fills out form correctly", async ({ page }) => {
   const signInPage = new SignInPage(page);
   await signInPage.goto();
   await signInPage.fillOutForm({
-    Email: "test@admin.com",
-    Password: "qwertyuiop",
+    Email: exampleUser.email,
+    Password: exampleUser.password,
   });
 
   await signInPage.assertFormValues({
-    Email: "test@admin.com",
-    Password: "qwertyuiop",
+    Email: exampleUser.email,
+    Password: exampleUser.password,
   });
 });
 
@@ -19,8 +20,8 @@ test("handles successful sign-in", async ({ page }) => {
   const signInPage = new SignInPage(page);
   await signInPage.goto();
   await signInPage.fillOutForm({
-    Email: "test@admin.com",
-    Password: "qwertyuiop",
+    Email: exampleUser.email,
+    Password: exampleUser.password,
   });
   await signInPage.submitForm();
   await signInPage.assertSubmissionSuccess();
@@ -31,7 +32,7 @@ test("handles login failed", async ({ page }) => {
   await signInPage.goto();
   await signInPage.fillOutForm({
     Email: "incorrect@admin.com",
-    Password: "qwertyuiop",
+    Password: exampleUser.password,
   });
   await signInPage.submitForm();
   await signInPage.assertSubmissionFailed();

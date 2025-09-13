@@ -10,7 +10,7 @@ setup("authenticate", async ({ page }) => {
   const adminLoggedInHomePage = new AdminLoggedInHomePage(page);
   await signInPage.goto();
   await signInPage.fillOutForm({
-    email: "test@admin.com",
+    email: "anna.fryzjer@example.com",
     password: "qwertyuiop",
   });
   await signInPage.submitForm();

@@ -1,4 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { exampleUser } from "../../constants";
+import { baseAdminURL } from "../../constants";
 
 export class SignInPage {
   readonly page: Page;
@@ -12,7 +14,7 @@ export class SignInPage {
   }
 
   async goto() {
-    await this.page.goto("http://localhost:3001/sign-in");
+    await this.page.goto(`${baseAdminURL}/sign-in`);
   }
 
   async fillOutForm(data: { [key: string]: string }) {
@@ -49,10 +51,7 @@ export class SignInPage {
 
   async logInSuccessfully() {
     await this.goto();
-    await this.fillOutForm({
-      Email: "test@admin.com",
-      Password: "qwertyuiop",
-    });
+    await this.fillOutForm(exampleUser);
     await this.submitForm();
     await this.assertSubmissionSuccess();
   }

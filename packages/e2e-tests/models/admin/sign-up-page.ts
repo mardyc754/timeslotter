@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { baseAdminURL } from "../../constants";
 
 export class SignUpPage {
   readonly page: Page;
@@ -12,7 +13,7 @@ export class SignUpPage {
   }
 
   async goto() {
-    await this.page.goto("http://localhost:3001/sign-up");
+    await this.page.goto(`${baseAdminURL}/sign-up`);
   }
 
   async fillOutForm(data: { [key: string]: string }) {

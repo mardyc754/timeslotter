@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { baseAdminURL } from "../../constants";
 
 export class ServiceExtraRequirementsPage {
   readonly page: Page;
@@ -8,9 +9,7 @@ export class ServiceExtraRequirementsPage {
   }
 
   async goto() {
-    await this.page.goto(
-      "http://localhost:3001/admin/service-extra-requirements",
-    );
+    await this.page.goto(`${baseAdminURL}/admin/service-extra-requirements`);
   }
 
   async clickAddButton() {

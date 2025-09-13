@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { baseReservationAppURL } from "../../constants";
 
 export class SignInPage {
   readonly page: Page;
@@ -8,8 +9,10 @@ export class SignInPage {
   }
 
   async goto(companyId: string) {
-    await this.page.goto(`http://localhost:3000/s/${companyId}/sign-in`);
-    await this.page.waitForURL(`http://localhost:3000/s/${companyId}/sign-in`);
+    await this.page.goto(`${baseReservationAppURL}/s/${companyId}/sign-in`);
+    await this.page.waitForURL(
+      `${baseReservationAppURL}/s/${companyId}/sign-in`,
+    );
   }
 
   async fillOutForm(data: { [key: string]: string }) {

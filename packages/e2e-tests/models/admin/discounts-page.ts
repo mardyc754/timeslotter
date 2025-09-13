@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { baseAdminURL } from "../../constants";
 
 export class DiscountsPage {
   readonly page: Page;
@@ -8,7 +9,7 @@ export class DiscountsPage {
   }
 
   async goto() {
-    await this.page.goto("http://localhost:3001/admin/discounts");
+    await this.page.goto(`${baseAdminURL}/admin/discounts`);
   }
 
   async clickAddButton() {

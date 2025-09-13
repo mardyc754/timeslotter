@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { baseReservationAppURL } from "../../constants";
 
 export class OrderServiceFormPage {
   readonly page: Page;
@@ -8,9 +9,11 @@ export class OrderServiceFormPage {
   }
 
   async goto(companyId: string) {
-    await this.page.goto(`http://localhost:3000/s/${companyId}/order-service`);
+    await this.page.goto(
+      `${baseReservationAppURL}/s/${companyId}/order-service`,
+    );
     await this.page.waitForURL(
-      `http://localhost:3000/s/${companyId}/order-service`,
+      `${baseReservationAppURL}/s/${companyId}/order-service`,
     );
   }
 

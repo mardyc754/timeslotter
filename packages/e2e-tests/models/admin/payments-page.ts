@@ -1,4 +1,5 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { baseAdminURL } from "../../constants";
 
 export class PaymentsPage {
   readonly page: Page;
@@ -8,7 +9,7 @@ export class PaymentsPage {
   }
 
   async goto() {
-    await this.page.goto("http://localhost:3001/admin/payments");
+    await this.page.goto(`${baseAdminURL}/admin/payments`);
   }
 
   async fillOutForm() {
