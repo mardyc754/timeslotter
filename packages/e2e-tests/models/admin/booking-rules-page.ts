@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
+import { changeCheckboxState } from "../../utils/locatorUtils";
 
 type BookingRulesFillData = {
   availableSlotOffset: string;
@@ -9,7 +10,8 @@ type BookingRulesFillData = {
   hoursWithoutFreeCancellation: string;
   percentageToPayOnCancellation: string;
   maximumBookingDaysAhead: string;
-  freeWeekdays: string[];
+  freeWeekdays?: string[];
+  addressRequired?: boolean;
 };
 
 export class BookingRulesPage {
@@ -46,6 +48,16 @@ export class BookingRulesPage {
       .getByRole("spinbutton", { name: "Maximum booking days ahead" })
       .fill(data.maximumBookingDaysAhead);
 
+    await changeCheckboxState(
+      this.page,
+      "Require address",
+      data.addressRequired ?? false,
+    );
+
+    if (!data.freeWeekdays || data.freeWeekdays.length === 0) {
+      return;
+    }
+
     await this.page.getByText(/Free weekdays/).waitFor();
     await this.page.locator("#bookingRulesForm svg").last().click(); // this is for ensuring the visibility of all options in the multi-select dropdown
     let selectedDays = await this.page
@@ -54,7 +66,8 @@ export class BookingRulesPage {
       })
       .all();
 
-    await this.page.locator("#bookingRulesForm svg").last().click();
+    // await this.page.locator("#bookingRulesForm svg").last().click();
+
     while (selectedDays.length > 0) {
       const dayButton = this.page
         .getByRole("button", {
@@ -115,12 +128,10 @@ export class BookingRulesPage {
       this.page.getByRole("spinbutton", { name: "Maximum booking days ahead" }),
     ).toHaveValue(data.maximumBookingDaysAhead);
 
-    for (const day of data.freeWeekdays) {
+    for (const day of data.freeWeekdays ?? []) {
       await expect(
         this.page.getByRole("button", { name: `Remove ${day}` }),
       ).toBeVisible();
     }
   }
-
-  async assertVisibility() {}
 }

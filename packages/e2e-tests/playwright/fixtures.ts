@@ -1,11 +1,14 @@
 import { test as baseTest, expect } from "@playwright/test";
 import fs from "fs";
 import path from "path";
-import { baseAdminURL } from "../constants";
+import { baseAdminURL, companyTenantId } from "../constants";
 import { SignInPage } from "../models/admin/sign-in-page";
 
 export * from "@playwright/test";
-export const test = baseTest.extend<{}, { workerStorageState: string }>({
+export const test = baseTest.extend<
+  {},
+  { workerStorageState: string; companyTenantId: string }
+>({
   // Use the same storage state for all tests in this worker.
   storageState: ({ workerStorageState }, use) => use(workerStorageState),
 
@@ -46,4 +49,5 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
     },
     { scope: "worker" },
   ],
+  companyTenantId: [companyTenantId, { scope: "worker" }],
 });

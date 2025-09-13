@@ -1,6 +1,11 @@
 import { type Page, expect } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
+type FillOutFormData = {
+  requirementName?: string;
+  description?: string;
+  price?: string;
+};
 export class ChangeServiceExtraRequirementPage {
   readonly page: Page;
 
@@ -14,25 +19,16 @@ export class ChangeServiceExtraRequirementPage {
     );
   }
 
-  async fillOutForm() {
+  async fillOutForm(data: FillOutFormData) {
     await this.page
       .getByRole("textbox", { name: "Name" })
-      .fill("New requirement");
+      .fill(data.requirementName ?? "");
     await this.page
       .getByRole("textbox", { name: "Description" })
-      .fill("This is new requirement description");
+      .fill(data.description ?? "");
     await this.page
       .getByRole("textbox", { name: "Price for requirement" })
-      .fill("10");
-  }
-
-  async fillOutFormWithoutPrice() {
-    await this.page
-      .getByRole("textbox", { name: "Name" })
-      .fill("New requirement");
-    await this.page
-      .getByRole("textbox", { name: "Description" })
-      .fill("This is new requirement description");
+      .fill(data.price ?? "");
   }
 
   async clickSubmitButton() {

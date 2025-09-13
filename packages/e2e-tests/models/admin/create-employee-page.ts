@@ -1,5 +1,15 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
+import { fillPhoneNumberInput } from "../../utils/locatorUtils";
+
+type FillOutFormData = {
+  firstName: string;
+  lastName: string;
+  phone?: string;
+  email?: string;
+  password?: string;
+  confirmPassword?: string;
+};
 
 export class CreateEmployeePage {
   readonly page: Page;
@@ -12,37 +22,48 @@ export class CreateEmployeePage {
     await this.page.goto(`${baseAdminURL}/admin/employees/create`);
   }
 
-  async fillOutForm() {
-    await this.page.getByRole("textbox", { name: "First Name" }).fill("John");
-    await this.page.getByRole("textbox", { name: "Last Name" }).fill("Doe");
-    await this.page
-      .getByRole("textbox", { name: "Email" })
-      .fill("john.doe@example.com");
-    await this.page
-      .getByRole("textbox", { name: "Password" })
-      .fill("password123");
-
-    await this.page
-      .getByRole("textbox", { name: "Confirm Password" })
-      .fill("password123");
+  async assertURL() {
+    await expect(this.page).toHaveURL(/\/admin\/employees\/create$/);
   }
 
-  async assignToPrimaryServices() {
+  async fillOutForm(data: FillOutFormData) {
+    await this.page
+      .getByRole("textbox", { name: "First Name" })
+      .fill(data.firstName);
+    await this.page
+      .getByRole("textbox", { name: "Last Name" })
+      .fill(data.lastName);
+    await this.page
+      .getByRole("textbox", { name: "Email" })
+      .fill(data.email ?? "");
+
+    await fillPhoneNumberInput(this.page, "Phone", data.phone ?? "");
+
+    await this.page
+      .getByRole("textbox", { name: "Password", exact: true })
+      .fill(data.password ?? "");
+
+    await this.page
+      .getByRole("textbox", { name: "Confirm Password", exact: true })
+      .fill(data.confirmPassword ?? "");
+  }
+
+  async assignToPrimaryService(data: string) {
     await this.page
       .locator("div")
       .filter({ hasText: /^Primary servicesSelect\.\.\.$/ })
       .locator("svg")
       .click();
-    await this.page.getByRole("option", { name: "Home Cleaning" }).click();
+    await this.page.getByRole("option", { name: data }).click();
   }
 
-  async assignToSecondaryServices() {
+  async assignToSecondaryServices(data: string) {
     await this.page
       .locator("div")
       .filter({ hasText: /^Secondary servicesSelect\.\.\.$/ })
       .locator("svg")
       .click();
-    await this.page.getByRole("option", { name: "Test service" }).click();
+    await this.page.getByRole("option", { name: data }).click();
   }
 
   async clickSubmitButton() {

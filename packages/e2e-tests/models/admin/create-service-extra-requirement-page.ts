@@ -1,6 +1,11 @@
 import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
+type FillOutFormData = {
+  requirementName?: string;
+  description?: string;
+  price?: string;
+};
 export class CreateServiceExtraRequirementPage {
   readonly page: Page;
 
@@ -14,25 +19,25 @@ export class CreateServiceExtraRequirementPage {
     );
   }
 
-  async fillOutForm() {
-    await this.page
-      .getByRole("textbox", { name: "Name" })
-      .fill("New requirement");
-    await this.page
-      .getByRole("textbox", { name: "Description" })
-      .fill("This is new requirement description");
-    await this.page
-      .getByRole("textbox", { name: "Price for requirement" })
-      .fill("10");
+  async assertURL() {
+    await expect(this.page).toHaveURL(
+      `${baseAdminURL}/admin/service-extra-requirements/create`,
+    );
   }
 
-  async fillOutFormWithoutPrice() {
+  async fillOutForm(data: FillOutFormData) {
     await this.page
       .getByRole("textbox", { name: "Name" })
-      .fill("New requirement");
+      .fill(data.requirementName ?? "");
     await this.page
       .getByRole("textbox", { name: "Description" })
-      .fill("This is new requirement description");
+      .fill(data.description ?? "");
+
+    if (data.price) {
+      await this.page
+        .getByRole("textbox", { name: "Price for requirement" })
+        .fill(data.price ?? "");
+    }
   }
 
   async clickSubmitButton() {
@@ -41,7 +46,7 @@ export class CreateServiceExtraRequirementPage {
 
   async assertFormSubmitted() {
     await expect(
-      this.page.getByText("Service extra requirement created successfully"),
+      this.page.getByText("Service extra requirement created"),
     ).toBeVisible();
   }
 

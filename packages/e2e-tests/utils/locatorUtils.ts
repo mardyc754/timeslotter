@@ -1,6 +1,4 @@
-// import { Locator } from "../playwright/fixtures";
-
-import { Page } from "@playwright/test";
+import { expect, Page } from "@playwright/test";
 
 export async function changeCheckboxState(
   page: Page,
@@ -20,7 +18,30 @@ export async function fillPhoneNumberInput(
   name: string,
   value: string,
 ) {
-  console.log("Filling phone number input:", name, value);
   await page.getByRole("textbox", { name: name }).clear();
   await page.getByRole("textbox", { name }).pressSequentially(value ?? "");
 }
+
+export const selectMultiSelectOption = async (
+  page: Page,
+  selectLabel: string,
+  optionName: string,
+) => {
+  const regex = new RegExp(`^${selectLabel}.+`);
+  await expect(page.getByText(regex)).toBeVisible();
+  let removeButton = page
+    .getByText(regex)
+    .getByRole("button", { name: "Remove" })
+    .first();
+
+  while (await removeButton.isVisible()) {
+    await removeButton.click();
+    removeButton = page
+      .getByText(regex)
+      .getByRole("button", { name: "Remove" })
+      .first();
+  }
+
+  await page.getByText(regex).getByRole("combobox").click();
+  await page.getByRole("option", { name: optionName }).click();
+};

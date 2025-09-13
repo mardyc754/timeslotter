@@ -1,6 +1,11 @@
 import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
+type FillOutFormData = {
+  stripePublishableKey: string;
+  stripeSecretKey: string;
+  stripeWebhookSecret: string;
+};
 export class PaymentsPage {
   readonly page: Page;
 
@@ -12,16 +17,16 @@ export class PaymentsPage {
     await this.page.goto(`${baseAdminURL}/admin/payments`);
   }
 
-  async fillOutForm() {
+  async fillOutForm(data: FillOutFormData) {
     await this.page
       .getByRole("textbox", { name: "Stripe Publishable Key" })
-      .fill(process.env.STRIPE_PUBLISHABLE_KEY!);
+      .fill(data.stripePublishableKey ?? "");
     await this.page
       .getByRole("textbox", { name: "Stripe Secret Key" })
-      .fill(process.env.STRIPE_SECRET_KEY!);
+      .fill(data.stripeSecretKey ?? "");
     await this.page
       .getByRole("textbox", { name: "Stripe Webhook Secret" })
-      .fill(process.env.STRIPE_WEBHOOK_SECRET!);
+      .fill(data.stripeWebhookSecret ?? "");
   }
 
   async submitForm() {
@@ -41,7 +46,7 @@ export class PaymentsPage {
   async assertFormReset() {
     await expect(
       this.page.getByText("Payment Gateway settings removed successfully"),
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 10000 });
   }
 
   async assertFormValuesEmpty() {

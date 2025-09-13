@@ -1,5 +1,12 @@
 import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
+import { fillPhoneNumberInput } from "../../utils/locatorUtils";
+
+type FillOutFormData = {
+  firstName: string;
+  lastName: string;
+  phone?: string;
+};
 
 export class ChangeEmployeeDataPage {
   readonly page: Page;
@@ -8,37 +15,32 @@ export class ChangeEmployeeDataPage {
     this.page = page;
   }
 
-  async goto() {
-    await this.page.goto(`${baseAdminURL}/admin/employees/1/change`);
+  async fillOutForm(data: FillOutFormData) {
+    await this.page
+      .getByRole("textbox", { name: "First Name" })
+      .fill(data.firstName);
+    await this.page
+      .getByRole("textbox", { name: "Last Name" })
+      .fill(data.lastName);
+    await fillPhoneNumberInput(this.page, "Phone", data.phone ?? "");
   }
 
-  async fillOutForm() {
-    await this.page.getByRole("textbox", { name: "First Name" }).fill("John");
-    await this.page.getByRole("textbox", { name: "Last Name" }).fill("Doe");
-    await this.page
-      .getByRole("textbox", { name: "Email" })
-      .fill("john.doe@example.com");
-    await this.page
-      .getByRole("textbox", { name: "Password" })
-      .fill("password123");
-  }
-
-  async assignToPrimaryServices() {
+  async assignToPrimaryService(serviceName: string) {
     await this.page
       .locator("div")
       .filter({ hasText: /^Primary servicesSelect\.\.\.$/ })
       .locator("svg")
       .click();
-    await this.page.getByRole("option", { name: "Home Cleaning" }).click();
+    await this.page.getByRole("option", { name: serviceName }).click();
   }
 
-  async assignToSecondaryServices() {
+  async assignToSecondaryService(serviceName: string) {
     await this.page
       .locator("div")
       .filter({ hasText: /^Secondary servicesSelect\.\.\.$/ })
       .locator("svg")
       .click();
-    await this.page.getByRole("option", { name: "Test service" }).click();
+    await this.page.getByRole("option", { name: serviceName }).click();
   }
 
   async clickSubmitButton() {

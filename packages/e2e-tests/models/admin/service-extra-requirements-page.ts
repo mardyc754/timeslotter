@@ -1,6 +1,11 @@
 import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
+type RecordData = {
+  requirementName?: string;
+  description?: string;
+  price?: string;
+};
 export class ServiceExtraRequirementsPage {
   readonly page: Page;
 
@@ -12,13 +17,19 @@ export class ServiceExtraRequirementsPage {
     await this.page.goto(`${baseAdminURL}/admin/service-extra-requirements`);
   }
 
+  async assertURL() {
+    await this.page.waitForURL(
+      `${baseAdminURL}/admin/service-extra-requirements`,
+    );
+  }
+
   async clickAddButton() {
     await this.page
       .getByRole("button", { name: "Add service extra requirement" })
       .click();
   }
 
-  async clickEditButton() {
+  async clickFirstEditButton() {
     await this.page.getByRole("button", { name: "Edit" }).nth(0).click();
   }
 
@@ -30,13 +41,24 @@ export class ServiceExtraRequirementsPage {
     await this.page.getByRole("button", { name: "Previous" }).click();
   }
 
-  async assertRecordData() {
+  async goToLastPage() {
+    let nextButton = this.page.getByRole("button", { name: "Next" });
+
+    while (await nextButton.isEnabled()) {
+      await nextButton.click();
+      nextButton = this.page.getByRole("button", { name: "Next" });
+    }
+  }
+
+  async assertRecordData(data: RecordData) {
     await expect(this.page.locator("tbody")).toContainText(
-      "Detergents include",
+      data.requirementName ?? "",
     );
     await expect(this.page.locator("tbody")).toContainText(
-      "Include detergents for service",
+      data.description ?? "",
     );
-    await expect(this.page.locator("tbody")).toContainText("10.00");
+    await expect(this.page.locator("tbody")).toContainText(
+      data.price ?? "No description",
+    );
   }
 }

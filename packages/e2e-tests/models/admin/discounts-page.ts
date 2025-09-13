@@ -1,6 +1,10 @@
 import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
+type RecordData = {
+  name: string;
+  discountPercentage?: string;
+};
 export class DiscountsPage {
   readonly page: Page;
 
@@ -32,8 +36,27 @@ export class DiscountsPage {
     }
   }
 
-  async clickEditButton() {
+  async goToLastPage() {
+    let nextButton = this.page.getByRole("button", { name: "Next" });
+
+    while (await nextButton.isEnabled()) {
+      await nextButton.click();
+      nextButton = this.page.getByRole("button", { name: "Next" });
+    }
+  }
+
+  async assertFirstButtonToBeDisabled() {
+    await expect(
+      this.page.getByRole("button", { name: "Edit" }).first(),
+    ).toBeDisabled();
+  }
+
+  async clickSecondEditButton() {
     await this.page.getByRole("button", { name: "Edit" }).nth(1).click();
+  }
+
+  async clickLastEditButton() {
+    await this.page.getByRole("button", { name: "Edit" }).last().click();
   }
 
   async clickNextButton() {
@@ -44,8 +67,10 @@ export class DiscountsPage {
     await this.page.getByRole("button", { name: "Previous" }).click();
   }
 
-  async assertRecordData() {
-    await expect(this.page.locator("tbody")).toContainText("Once a week");
-    await expect(this.page.locator("tbody")).toContainText("None");
+  async assertRecordData(data: RecordData) {
+    await expect(this.page.locator("tbody")).toContainText(data.name);
+    await expect(this.page.locator("tbody")).toContainText(
+      data.discountPercentage || "None",
+    );
   }
 }

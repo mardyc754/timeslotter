@@ -1,5 +1,18 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
+import { changeCheckboxState } from "../../utils/locatorUtils";
+
+type FillOutFormData = {
+  serviceName: string;
+  unitName: string;
+  unitShortName: string;
+  price: string;
+  duration: string;
+  isPrimaryService: boolean;
+  isOrderedInUnits: boolean;
+  minNumberOfUnitsIfPrimary?: string;
+  minRequiredCostIfPrimary?: string;
+};
 
 export class ChangeServiceDataPage {
   readonly page: Page;
@@ -18,41 +31,71 @@ export class ChangeServiceDataPage {
     );
   }
 
-  async clickIsPrimaryServiceCheckbox() {
-    await this.page
-      .getByRole("checkbox", { name: "Is primary service?" })
-      .click();
-  }
-  async fillOutForm() {
-    await this.page.getByRole("textbox", { name: "Service name" }).click();
+  async fillOutForm(data: FillOutFormData) {
     await this.page
       .getByRole("textbox", { name: "Service name" })
-      .fill("Test service");
-    await this.page.getByRole("textbox", { name: "Unit name" }).click();
+      .fill(data.serviceName ?? "");
     await this.page
       .getByRole("textbox", { name: "Unit name" })
-      .fill("square meter");
-    await this.page.getByRole("textbox", { name: "Unit short name" }).click();
+      .fill(data.unitName ?? "");
     await this.page
       .getByRole("textbox", { name: "Unit short name" })
-      .fill("m2");
-    await this.page.getByRole("textbox", { name: "Price per unit" }).click();
-    await this.page.getByRole("textbox", { name: "Price per unit" }).fill("10");
+      .fill(data.unitShortName ?? "");
+    await this.page
+      .getByRole("textbox", { name: "Price per unit" })
+      .fill(data.price ?? "");
     await this.page
       .getByRole("spinbutton", { name: "Duration per unit (in minutes)" })
-      .click();
-    await this.page
-      .getByRole("spinbutton", { name: "Duration per unit (in minutes)" })
-      .fill("18");
-    await this.page
-      .getByRole("spinbutton", { name: "Minimum number of units if" })
-      .click();
-    await this.page
-      .getByRole("spinbutton", { name: "Minimum number of units if" })
-      .fill("10");
+      .fill(data.duration ?? "");
+    await changeCheckboxState(
+      this.page,
+      "Is primary service?",
+      data.isPrimaryService ?? false,
+    );
+    await changeCheckboxState(
+      this.page,
+      "Is ordered in units?",
+      data.isOrderedInUnits ?? false,
+    );
+
+    if (data.minNumberOfUnitsIfPrimary) {
+      await this.page
+        .getByRole("spinbutton", { name: "Minimum number of units if primary" })
+        .fill(data.minNumberOfUnitsIfPrimary ?? "");
+    }
+
+    if (data.minRequiredCostIfPrimary) {
+      await this.page
+        .getByRole("spinbutton", { name: "Minimum required cost if primary" })
+        .fill(data.minRequiredCostIfPrimary ?? "");
+    }
   }
 
-  async clickSubmit() {
+  async selectFirstExtraService() {
+    await expect(this.page.getByText(/Extra services.+/)).toBeVisible();
+
+    let removeButton = this.page
+      .getByText(/Extra services.+/)
+      .getByRole("button", { name: "Remove" })
+      .first();
+
+    while (await removeButton.isVisible()) {
+      await removeButton.click();
+      removeButton = this.page
+        .getByText(/Extra services.+/)
+        .getByRole("button", { name: "Remove" })
+        .first();
+    }
+
+    await this.page
+      .getByText(/Extra services.+/)
+      .getByRole("combobox")
+      .click();
+
+    await this.page.getByRole("option").first().click();
+  }
+
+  async submitForm() {
     await this.page.getByRole("button", { name: "Save" }).click();
   }
 

@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { baseReservationAppURL } from "../../constants";
 
 export class OrderServiceFormPage {
@@ -15,6 +15,49 @@ export class OrderServiceFormPage {
     await this.page.waitForURL(
       `${baseReservationAppURL}/s/${companyId}/order-service`,
     );
+  }
+
+  async gotoService(
+    companyId: string,
+    serviceName: string,
+    currentStep?: number,
+  ) {
+    await this.page.goto(
+      `${baseReservationAppURL}/s/${companyId}/order-service`,
+    );
+    await this.page.waitForURL(
+      `${baseReservationAppURL}/s/${companyId}/order-service`,
+    );
+
+    await this.page.getByRole("link", { name: serviceName }).click();
+
+    if (currentStep) {
+      await expect(this.page.getByText("Configure details")).toBeVisible();
+      const currentUrl = new URL(this.page.url());
+      currentUrl.searchParams.set("currentStep", currentStep.toString());
+      await this.page.goto(currentUrl.toString());
+      await this.page.waitForURL(currentUrl.toString());
+    }
+  }
+
+  async assertServiceVisible(serviceName: string) {
+    await expect(
+      this.page.getByRole("link", { name: serviceName }),
+    ).toBeVisible();
+  }
+
+  async assertServiceNotVisible(serviceName: string) {
+    await expect(
+      this.page.getByRole("link", { name: serviceName }),
+    ).not.toBeVisible();
+  }
+
+  async assertUnitTextfieldVisible(name: string) {
+    await expect(this.page.getByRole("spinbutton", { name })).toBeVisible();
+  }
+
+  async assertUnitTextfieldNotVisible(name: string) {
+    await expect(this.page.getByRole("spinbutton", { name })).not.toBeVisible();
   }
 
   async assertFormIndicatorsWithoutPayment() {
@@ -55,6 +98,26 @@ export class OrderServiceFormPage {
 
   async clickContinueButton() {
     await this.page.getByRole("button", { name: "Continue" }).click();
+  }
+
+  async assertExtraServicesSectionVisible() {
+    await expect(this.page.getByText("Extra services")).toBeVisible();
+  }
+
+  async assertExtraRequirementsSectionVisible() {
+    await expect(this.page.getByText("Extra requirements")).toBeVisible();
+  }
+
+  async assertExtraRequirementVisible(name: string, price: string) {
+    await expect(this.page.getByText(`${name} (+${price} PLN)`)).toBeVisible();
+  }
+
+  async assertVisitFrequencyRadioVisible(name: string) {
+    await expect(this.page.getByRole("radio", { name })).toBeVisible();
+  }
+
+  async clickVisitFrequencyRadio(name: string) {
+    await this.page.getByRole("radio", { name }).click();
   }
 
   async assertSummarySectionContent() {

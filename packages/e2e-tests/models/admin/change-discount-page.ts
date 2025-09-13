@@ -1,6 +1,12 @@
 import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
+type FillOutFormData = {
+  name?: string;
+  reoccurrence?: string;
+  reoccurrenceType?: "Day" | "Week" | "Month";
+  discountPercentage?: string;
+};
 export class ChangeDiscountPage {
   readonly page: Page;
 
@@ -12,16 +18,27 @@ export class ChangeDiscountPage {
     await this.page.goto(`${baseAdminURL}/admin/discounts/2/change`);
   }
 
-  async fillOutForm() {
+  async fillOutForm(data: FillOutFormData) {
     await this.page
       .getByRole("textbox", { name: "Name" })
-      .fill("Every three weeks");
-    await this.page.getByRole("spinbutton", { name: "Reoccurrence" }).fill("3");
-    await this.page.getByRole("combobox").click();
-    await this.page.getByLabel("Week").getByText("Week").click();
+      .fill(data.name ?? "");
+    if (data.reoccurrence !== undefined) {
+      await this.page
+        .getByRole("spinbutton", { name: "Reoccurrence" })
+        .fill(data.reoccurrence);
+    }
+
+    if (data.reoccurrenceType) {
+      await this.page.getByRole("combobox").click();
+      await this.page
+        .getByLabel(data.reoccurrenceType)
+        .getByText(data.reoccurrenceType)
+        .click();
+    }
+
     await this.page
       .getByRole("spinbutton", { name: "Discount percentage" })
-      .fill("40");
+      .fill(data.discountPercentage ?? "");
   }
 
   async clickSubmitButton() {
