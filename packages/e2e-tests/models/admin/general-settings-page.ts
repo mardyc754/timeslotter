@@ -1,6 +1,23 @@
 import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
+type FillOutFormData = {
+  companyName: string;
+  phoneNumber: string;
+  email: string;
+  street: string;
+  houseNumber: string;
+  postcode: string;
+  city: string;
+  homepageMainTitle: string;
+  homepageSubTitle: string;
+  themePalette:
+    | "Clean Slate"
+    | "Modern Minimal"
+    | "Ocean Breeze"
+    | "Tangerine"
+    | "Vintage Paper";
+};
 export class GeneralSettingsPage {
   readonly page: Page;
 
@@ -12,27 +29,42 @@ export class GeneralSettingsPage {
     await this.page.goto(`${baseAdminURL}/admin/general`);
   }
 
-  async fillOutForm() {
-    await this.page
-      .getByRole("textbox", { name: "Company Name" })
-      .fill("New company");
+  async fillOutForm(data: Partial<FillOutFormData> = {}) {
+    await this.page.getByRole("textbox", { name: "Phone Number" }).clear();
     await this.page
       .getByRole("textbox", { name: "Phone Number" })
-      .fill("+48 123-456-789");
+      .pressSequentially(data.phoneNumber ?? "");
+
+    await this.page
+      .getByRole("textbox", { name: "Company Name" })
+      .fill(data.companyName ?? "");
+
+    // await this.page.getByRole("textbox", { name: "Phone Number" }).clear();
+
     await this.page
       .getByRole("textbox", { name: "Email" })
-      .fill("test@company.com");
-    await this.page.getByRole("textbox", { name: "Street" }).fill("Testowa");
-    await this.page.getByRole("textbox", { name: "House number" }).fill("123");
-    await this.page.getByRole("textbox", { name: "Postcode" }).fill("12-345");
-    await this.page.getByRole("textbox", { name: "City" }).fill("Testowo");
+      .fill(data.email ?? "");
+    await this.page
+      .getByRole("textbox", { name: "Street" })
+      .fill(data.street ?? "");
+    await this.page
+      .getByRole("textbox", { name: "House number" })
+      .fill(data.houseNumber ?? "");
+    await this.page
+      .getByRole("textbox", { name: "Postcode" })
+      .fill(data.postcode ?? "");
+    await this.page
+      .getByRole("textbox", { name: "City" })
+      .fill(data.city ?? "");
     await this.page
       .getByRole("textbox", { name: "Homepage main title" })
-      .fill("Profesional services");
+      .fill(data.homepageMainTitle ?? "");
     await this.page
       .getByRole("textbox", { name: "Homepage sub title" })
-      .fill("Order services in our company");
-    await this.page.getByRole("radio", { name: "Ocean Breeze" }).click();
+      .fill(data.homepageSubTitle ?? "");
+    await this.page
+      .getByRole("radio", { name: data.themePalette ?? "" })
+      .click();
   }
 
   async submitForm() {
@@ -41,6 +73,15 @@ export class GeneralSettingsPage {
 
   async assertSubmitSuccessful() {
     await expect(this.page.getByText("Company data changed")).toBeVisible();
+  }
+
+  async assertCompanyCreatedSuccessfully() {
+    await expect(
+      this.page.getByText("Company data created successfully"),
+    ).toBeVisible({ timeout: 15000 });
+    await this.page.waitForURL(`${baseAdminURL}/admin`, {
+      timeout: 15000,
+    });
   }
 
   async assertVisibility() {}

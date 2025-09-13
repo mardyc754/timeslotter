@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { baseReservationAppURL } from "../../constants";
 
 export class ReservationAppHomePage {
@@ -26,16 +26,7 @@ export class ReservationAppHomePage {
     await expect(this.page.getByText(content.phone)).toBeVisible();
   }
 
-  async assertDropdownContent() {
-    await expect(
-      this.page.locator('[id="headlessui-listbox-button-«R1mq7latrl7»"]'),
-    ).toContainText("Home Cleaning");
-  }
-
-  async clickOrderServiceButton() {
-    await this.page
-      .getByRole("main")
-      .getByRole("button", { name: "Order service" })
-      .click();
+  async clickServiceButton(serviceName: string) {
+    await this.page.getByRole("link", { name: serviceName }).click();
   }
 }

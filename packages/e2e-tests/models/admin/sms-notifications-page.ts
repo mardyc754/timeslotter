@@ -1,5 +1,22 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
+import {
+  changeCheckboxState,
+  fillPhoneNumberInput,
+} from "../../utils/locatorUtils";
+
+type SmsGatewayConfigFillData = {
+  accountSid: string;
+  authToken: string;
+  fromNumber: string;
+};
+
+type NotificationEventFillData = {
+  enabledForClient: boolean;
+  enabledForEmployee: boolean;
+  smsBody: string;
+  variableName: string;
+};
 
 export class SmsNotificationsPage {
   readonly page: Page;
@@ -13,47 +30,37 @@ export class SmsNotificationsPage {
   }
 
   async assertNotificationEventsVisibility() {
-    await expect(
-      this.page.getByText("Configure Email Notification"),
-    ).toBeVisible();
-
-    [
-      "Reservation created",
-      "Reservation paid",
-      "Reservation confirmed",
-      "Reservation cancelled",
-      "Visit status changed",
-      "Visit paid",
-      "Visit data changed",
-      "Visit cancelled",
-      "Visit part cancelled",
-    ].forEach(async (event) => {
-      await expect(
-        this.page.getByRole("button", { name: event }),
-      ).toBeVisible();
-    });
-
-    // await expect(page.getByRole('button', { name: 'Reservation created' })).toBeVisible();
-    // await expect(page.getByRole('button', { name: 'Reservation paid' })).toBeVisible();
-    // await expect(page.getByRole('button', { name: 'Reservation confirmed' })).toBeVisible();
-    // await expect(page.getByRole('button', { name: 'Reservation cancelled' })).toBeVisible();
-    // await expect(page.getByRole('button', { name: 'Visit status changed' })).toBeVisible();
-    // await expect(page.getByRole('button', { name: 'Visit paid' })).toBeVisible();
-    // await expect(page.getByRole('button', { name: 'Visit data changed' })).toBeVisible();
-    // await expect(page.getByRole('button', { name: 'Visit cancelled' })).toBeVisible();
-    // await expect(page.getByRole('button', { name: 'Visit part cancelled' })).toBeVisible();
+    await expect(this.page.getByText("Configure SMS Gateway")).toBeVisible();
+    await Promise.all(
+      [
+        "Reservation created",
+        "Reservation paid",
+        "Reservation confirmed",
+        "Reservation cancelled",
+        "Visit status changed",
+        "Visit paid",
+        "Visit data changed",
+        "Visit cancelled",
+        "Visit part cancelled",
+      ].map(async (name) => {
+        await expect(this.page.getByRole("button", { name })).toBeVisible();
+      }),
+    );
   }
 
-  async fillOurSmsGatewayForm() {
+  async fillOurSmsGatewayForm(data: SmsGatewayConfigFillData) {
     await this.page
       .getByRole("textbox", { name: "Enter Account SID" })
-      .fill(process.env.TWILIO_ACCOUNT_SID ?? "");
+      .fill(data.accountSid ?? "");
     await this.page
       .getByRole("textbox", { name: "Enter Auth Token" })
-      .fill(process.env.TWILIO_AUTH_TOKEN ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Enter From Number" })
-      .fill(process.env.FROM_NUMBER ?? "");
+      .fill(data.authToken ?? "");
+
+    await fillPhoneNumberInput(
+      this.page,
+      "Enter From Number",
+      data.fromNumber ?? "",
+    );
   }
 
   async clickSaveSmsGatewayConfig() {
@@ -61,43 +68,55 @@ export class SmsNotificationsPage {
   }
 
   async assertSubmitSuccessfull() {
-    await this.page.getByText("SMS Gateway settings changed").click();
+    await expect(
+      this.page.getByText("SMS Gateway settings changed successfully"),
+    ).toBeVisible();
   }
 
-  async changeVisibilityOfAccordionForm() {
-    await this.page
-      .getByRole("button", { name: "Reservation created" })
-      .click();
+  async changeVisibilityOfAccordionForm(name: string) {
+    await this.page.getByRole("button", { name }).click();
   }
 
-  async fillOutNotificationEventForm() {
-    await this.page
-      .getByRole("checkbox", { name: "Enable SMS notification for client" })
-      .click();
+  async fillOutNotificationEventForm(data: NotificationEventFillData) {
+    await changeCheckboxState(
+      this.page,
+      "Enable SMS notification for client",
+      data.enabledForClient,
+    );
+    await changeCheckboxState(
+      this.page,
+      "Enable SMS notification for employee",
+      data.enabledForEmployee,
+    );
     await this.page
       .getByRole("textbox", { name: "SMS body" })
-      .fill("Reservation was created. The code of the reservation is ");
-    await this.page.getByRole("button", { name: "Select variable" }).click();
-    await this.page.getByRole("menuitem", { name: "Reservation Code" }).click();
+      .fill(data.smsBody ?? "");
+
+    if (data.variableName) {
+      await this.page.getByRole("button", { name: "Select variable" }).click();
+      await this.page
+        .getByRole("menuitem", { name: data.variableName })
+        .click();
+    }
   }
 
-  async assertFilledOutSmsNotificationContent() {
+  async assertFilledOutSmsNotificationContent(expectedBody: string) {
     await expect(
       this.page.getByRole("textbox", { name: "SMS body" }),
-    ).toHaveValue(
-      "Reservation was created. The code of the reservation is {{reservationCode}}",
-    );
+    ).toHaveValue(expectedBody);
   }
 
-  async clickSubmitNotificationEventForm() {
+  async clickSubmitNotificationEventForm(name: string) {
     await this.page
-      .getByLabel("Reservation created")
+      .getByLabel(name)
       .getByRole("button", { name: "Save" })
       .click();
   }
 
   async assertNotificationEventFormSuccessful() {
-    await expect(this.page.getByText("SMS notification config")).toBeVisible();
+    await expect(
+      this.page.getByText("SMS notification config changed successfully"),
+    ).toBeVisible();
   }
 
   async resetNotificationEventForm() {
@@ -119,6 +138,4 @@ export class SmsNotificationsPage {
       })
       .click();
   }
-
-  async assertVisibility() {}
 }

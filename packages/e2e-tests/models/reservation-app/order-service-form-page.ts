@@ -17,7 +17,7 @@ export class OrderServiceFormPage {
     );
   }
 
-  async assertFormIndicatorsWithPayment() {
+  async assertFormIndicatorsWithoutPayment() {
     await expect(this.page.getByText("Select service")).toBeVisible();
     await expect(this.page.getByText("Contact details")).toBeVisible();
     await expect(
@@ -25,12 +25,18 @@ export class OrderServiceFormPage {
     ).toBeVisible();
   }
 
-  async assertFormIndicatorsWithoutPayment() {
+  async assertFormIndicatorsWithPayment() {
     await expect(this.page.getByText("Select service")).toBeVisible();
     await expect(this.page.getByText("Contact details")).toBeVisible();
     await expect(
       this.page.getByRole("paragraph").filter({ hasText: "Payment" }),
     ).toBeVisible();
+  }
+
+  async assertHourTileButtonsVisible(content: string[]) {
+    for (const item of content) {
+      await expect(this.page.getByRole("radio", { name: item })).toBeVisible();
+    }
   }
 
   async fillOutForm() {
@@ -47,7 +53,7 @@ export class OrderServiceFormPage {
       .click();
   }
 
-  async clickCContinueButton() {
+  async clickContinueButton() {
     await this.page.getByRole("button", { name: "Continue" }).click();
   }
 
@@ -121,7 +127,7 @@ export class OrderServiceFormPage {
     await expect(
       this.page.getByText("Testowa 123", { exact: true }),
     ).toBeVisible();
-    await expect(this.page.getByText("-45 Testowo")).toBeVisible();
+    await expect(this.page.getByText("123-45 Testowo")).toBeVisible();
     await expect(
       this.page.getByText("Phone: +48123456789", { exact: true }),
     ).toBeVisible();
