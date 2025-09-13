@@ -2,6 +2,7 @@ import { PrismaClientExceptionFilter } from '@/prisma/prisma-client-exception.fi
 import {
   Body,
   Controller,
+  Delete,
   Param,
   ParseIntPipe,
   Put,
@@ -32,5 +33,10 @@ export class EmailServerConfigController {
       id,
       body
     );
+  }
+
+  @Delete('/:id')
+  async deleteEmailServerConfig(@Param('id', ParseIntPipe) id: Company['id']) {
+    return await this.emailServerConfigService.deleteEmailServerConfig(id);
   }
 }

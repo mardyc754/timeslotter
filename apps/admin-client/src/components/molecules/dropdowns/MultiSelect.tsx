@@ -40,6 +40,7 @@ export const MultiSelect = <T,>({
             name={name}
             options={options}
             isMulti
+
             // onChange={(val) => field.onChange(val)}
           />
         )}

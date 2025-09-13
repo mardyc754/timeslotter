@@ -136,9 +136,9 @@ export const useCreateServiceExtraRequirement = ({
     e?.preventDefault();
 
     await toast.promise(mutation.mutateAsync(formData), {
-      loading: 'Creating service',
-      success: 'Service created',
-      error: 'Failed to create service'
+      loading: 'Creating service extra requirement...',
+      success: 'Service extra requirement created',
+      error: 'Failed to create service extra requirement'
     });
   });
 

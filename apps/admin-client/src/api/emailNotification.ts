@@ -8,7 +8,8 @@ import {
 import { basicError } from '@timeslotter/validation-schemas/common';
 import {
   type EmailNotificationEventData,
-  type EmailServerData
+  type EmailServerData,
+  deleteEmailServerConfigSchema
 } from '@timeslotter/validation-schemas/forms/email';
 
 import { RequestMethod } from './core/constants';
@@ -23,6 +24,15 @@ export const changeEmailServerConfig = (
     successSchema: emailServerConfigSchema,
     errorSchema: basicError,
     data
+  };
+};
+
+export const deleteEmailServerConfig = (companyId: FullCompany['id']) => {
+  return {
+    path: `email-server-config/${companyId}`,
+    method: RequestMethod.DELETE,
+    successSchema: deleteEmailServerConfigSchema,
+    errorSchema: basicError
   };
 };
 

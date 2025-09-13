@@ -22,4 +22,10 @@ export class EmailServerConfigService {
       update: { ...data, authPassword: encrypt(data.authPassword) }
     });
   }
+
+  public async deleteEmailServerConfig(id: Company['id']) {
+    return await this.prisma.emailServerConfig.delete({
+      where: { companyId: id }
+    });
+  }
 }

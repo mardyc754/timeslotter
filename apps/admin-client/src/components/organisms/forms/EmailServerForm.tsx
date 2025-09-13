@@ -2,8 +2,12 @@
 
 import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
-import { useChangeEmailServerConfig } from '@/hooks/email-server-config/mutations';
+import {
+  useChangeEmailServerConfig,
+  useEmailServerFormReset
+} from '@/hooks/email-server-config/mutations';
 
+import { Button } from '@/components/atoms/buttons/Button';
 import { FormCheckbox } from '@/components/atoms/forms/FormCheckbox';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
@@ -17,6 +21,9 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
   const { methods, errors, onSubmit } = useChangeEmailServerConfig({
     companyData
   });
+  const { onReset } = useEmailServerFormReset({
+    companyData
+  });
 
   return (
     <FormCard
@@ -24,6 +31,19 @@ export const EmailServerForm = ({ companyData }: EmailServerFormProps) => {
       cardTitle="Configure Email Server"
       methods={methods}
       onSubmit={onSubmit}
+      additionalFooterContent={
+        <Button
+          variant="destructive"
+          type="button"
+          disabled={!companyData.emailServerConfig}
+          onClick={async () => {
+            await onReset();
+            methods.reset();
+          }}
+        >
+          Reset
+        </Button>
+      }
     >
       <Textfield
         label="Host"

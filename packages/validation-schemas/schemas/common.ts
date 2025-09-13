@@ -8,7 +8,11 @@ export const ISOString = z.string().datetime();
 
 export const decimalToFloat = z
   .string()
-  .transform((val) => parseFloat(val.replace(",", ".")));
+  .transform((val) =>
+    isNaN(parseFloat(val.replace(",", ".")))
+      ? 0
+      : parseFloat(val.replace(",", ".")),
+  );
 
 export const price = z
   .string()

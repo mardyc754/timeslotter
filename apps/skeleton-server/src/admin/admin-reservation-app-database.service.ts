@@ -18,7 +18,7 @@ export class AdminReservationAppDatabaseService {
 
     this.logger.log('Database creation result:', result);
 
-    const dbUrl = `postgresql://${process.env.SKELETON_DATABASE_USER}:${process.env.SKELETON_DATABASE_PASSWORD}@${process.env.SKELETON_DATABASE_HOST}:${process.env.SKELETON_DATABASE_PORT}/${dbName}${process.env.NODE_ENV === 'production' ? `?host=/cloudsql/${process.env.GCP_SKELETON_CONNECTION_NAME}` : ''}`;
+    const dbUrl = `postgresql://${process.env.SKELETON_DATABASE_USER}:${process.env.SKELETON_DATABASE_PASSWORD}@${process.env.SKELETON_DATABASE_HOST}:${process.env.SKELETON_DATABASE_PORT}/${dbName}${process.env.NODE_ENV === 'production' && process.env.GCP_SKELETON_CONNECTION_NAME ? `?host=/cloudsql/${process.env.GCP_SKELETON_CONNECTION_NAME}` : ''}`;
     this.runPrismaMigrations(dbUrl);
     this.seedData(dbUrl);
 

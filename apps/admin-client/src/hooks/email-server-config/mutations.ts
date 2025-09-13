@@ -3,6 +3,7 @@ import { type FullCompany } from '@timeslotter/validation-schemas/api/company';
 import { type EmailServerConfig } from '@timeslotter/validation-schemas/api/emailNotification';
 import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
 import {
+  type DeleteEmailServerConfigData,
   type EmailServerData,
   emailServerDataResolver
 } from '@timeslotter/validation-schemas/forms/email';
@@ -12,7 +13,10 @@ import toast from 'react-hot-toast';
 import { company } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { changeEmailServerConfig } from '@/api/emailNotification';
+import {
+  changeEmailServerConfig,
+  deleteEmailServerConfig
+} from '@/api/emailNotification';
 import { type ResponseError } from '@/api/errors/ResponseError';
 
 type ChangeEmailServerConfigFormProps = {
@@ -74,5 +78,41 @@ export const useChangeEmailServerConfig = ({
     methods,
     errors,
     onSubmit
+  };
+};
+
+export const useEmailServerFormReset = ({
+  companyData
+}: ChangeEmailServerConfigFormProps) => {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation<
+    DeleteEmailServerConfigData,
+    ResponseError<BackendBasicErrorData>
+  >({
+    mutationFn: () =>
+      clientRequestHandler({
+        'x-tenant-id': companyData.subdomain // needed for connecting services to Stripe
+      }).handle(deleteEmailServerConfig(companyData.id)),
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: company.all
+      });
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    }
+  });
+
+  return {
+    mutation,
+    onReset: async () => {
+      await toast.promise(mutation.mutateAsync(), {
+        loading: 'Removing Payment Gateway settings...',
+        success: 'Payment Gateway settings removed successfully',
+        error: 'Failed to remove Payment Gateway settings'
+      });
+    }
   };
 };
