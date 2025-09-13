@@ -43,5 +43,5 @@ export const selectMultiSelectOption = async (
   }
 
   await page.getByText(regex).getByRole("combobox").click();
-  await page.getByRole("option", { name: optionName }).click();
+  await page.getByRole("option", { name: optionName, exact: true }).click();
 };

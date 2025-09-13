@@ -29,7 +29,9 @@ export class OrderServiceFormPage {
       `${baseReservationAppURL}/s/${companyId}/order-service`,
     );
 
-    await this.page.getByRole("link", { name: serviceName }).click();
+    await this.page
+      .getByRole("link", { name: serviceName, exact: true })
+      .click();
 
     if (currentStep) {
       await expect(this.page.getByText("Configure details")).toBeVisible();

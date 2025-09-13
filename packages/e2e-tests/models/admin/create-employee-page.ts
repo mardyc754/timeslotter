@@ -51,16 +51,25 @@ export class CreateEmployeePage {
   async assignToPrimaryService(data: string) {
     await this.page
       .locator("div")
-      .filter({ hasText: /^Primary servicesSelect\.\.\.$/ })
+      .filter({ hasText: /^Primary services.+/ })
       .locator("svg")
       .click();
-    await this.page.getByRole("option", { name: data }).click();
+    await this.page.getByRole("option", { name: data, exact: true }).click();
+  }
+
+  async assignToFirstPrimaryService(data: string) {
+    await this.page
+      .locator("div")
+      .filter({ hasText: /^Primary services.+/ })
+      .locator("svg")
+      .click();
+    await this.page.getByRole("option").first().click();
   }
 
   async assignToSecondaryServices(data: string) {
     await this.page
       .locator("div")
-      .filter({ hasText: /^Secondary servicesSelect\.\.\.$/ })
+      .filter({ hasText: /^Secondary servicesSelect.+/ })
       .locator("svg")
       .click();
     await this.page.getByRole("option", { name: data }).click();
