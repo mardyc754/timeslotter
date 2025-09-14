@@ -3,8 +3,10 @@ import { Company } from '@timeslotter/validation-schemas/api/company';
 
 export type EmailNotificationData = Pick<
   EmailNotification,
-  'subject' | 'emailBody' | 'enabledForClient' | 'enabledForEmployee'
->;
+  'subject' | 'enabledForClient' | 'enabledForEmployee'
+> & {
+  body: string;
+};
 
 export type EmailPayloadSendData = {
   email: string;

@@ -1,7 +1,6 @@
+import { ClientData, NotificationVisit } from '@/tenancy/prisma/prismaTypes';
 import { Frequency, Reservation } from '@timeslotter/skeleton-db';
 import { Company } from '@timeslotter/validation-schemas/api/company';
-
-import { ClientData, NotificationVisit } from '@/common/prismaTypes';
 
 import { NotificationType } from '../common/constants';
 import { NotificationEvent } from './notification.event';

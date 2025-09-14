@@ -2,7 +2,6 @@ import { z } from "zod";
 
 import { addressSchema } from "./address";
 import { Frequency, ReservationStatus } from "../../types/enums";
-import { visitExtraRequirementSchema } from "./reservation";
 
 export const createCheckoutSessionResponseSchema = z.object({
   clientSecret: z.string().nullable(),
@@ -92,11 +91,6 @@ export const createdVisitSchema = z.object({
   payment: paymentSchema,
   visitParts: z.array(createdVisitPartSchema),
   address: addressSchema.nullish(),
-  visitExtraRequirements: z.array(
-    visitExtraRequirementSchema.extend({
-      price: z.number().nullable(),
-    }),
-  ),
 });
 
 export const createdReservationSchema = z.object({

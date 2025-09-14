@@ -1,5 +1,6 @@
 import { StripeService } from '@/admin/stripe.service';
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
+import { includeServiceExtraRequirements } from '@/tenancy/prisma/prismaQuery';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import {
   PrismaClient,
@@ -7,8 +8,6 @@ import {
   ServiceExtraRequirementPrice
 } from '@timeslotter/skeleton-db';
 import stripeModule, { Stripe } from 'stripe';
-
-import { includeServiceExtraRequirements } from '@/common/prismaQuery';
 
 import {
   ServiceWithUnitAndExtraRequirements,
@@ -121,6 +120,7 @@ export class StripeProductService {
       data: {
         serviceExtraRequirementPrices: {
           create: {
+            name: createdServiceExtraRequirement.name,
             stripePriceId:
               createdServicePaymentInfo.default_price?.toString() ?? null,
             stripeProductId: createdServicePaymentInfo.id,

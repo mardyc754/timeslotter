@@ -9,21 +9,15 @@ import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { JwtModule } from '@nestjs/jwt';
 
-import { AdminApiModule } from './admin-api/admin-api.module';
 import { AdminModule } from './admin/admin.module';
 import { SkeletonController } from './app.controller';
 import { SkeletonService } from './app.service';
 import { SkeletonCacheModule } from './common/cache/cache.module';
-import { CompanyModule } from './company/company.module';
-import { CheckIfUserExistsMiddleware } from './middlewares/CheckIfUserExists.middleware';
+import { ExternalApiModule } from './external-api/external-api.module';
 import { NotificationModule } from './notification/notification.module';
-import { PaymentModule } from './payment/payment.module';
-import { ReservationModule } from './reservation/reservation.module';
-import { ServiceModule } from './service/service.module';
-import { TenantModule } from './tenant/tenant.module';
-import { UserModule } from './user/user.module';
-import { VisitPartModule } from './visit-part/visit-part.module';
-import { VisitModule } from './visit/visit.module';
+import { CheckIfUserExistsMiddleware } from './reservation-app/middlewares/CheckIfUserExists.middleware';
+import { ReservationAppModule } from './reservation-app/reservation-app.module';
+import { TenancyModule } from './tenancy/tenancy.module';
 
 @Module({
   imports: [
@@ -37,24 +31,15 @@ import { VisitModule } from './visit/visit.module';
 
     JwtModule,
     EventEmitterModule.forRoot(),
-    TenantModule,
-    VisitModule,
-    VisitPartModule,
-    UserModule,
-    ReservationModule,
-    CompanyModule,
-    ServiceModule,
     NotificationModule,
-    PaymentModule,
     AdminModule,
-    AdminApiModule,
-    SkeletonCacheModule
+    SkeletonCacheModule,
+    ReservationAppModule,
+    TenancyModule,
+    ExternalApiModule
   ],
   controllers: [SkeletonController],
-  providers: [
-    // TenantService,
-    SkeletonService
-  ]
+  providers: [SkeletonService]
 })
 export class SkeletonModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

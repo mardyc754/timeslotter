@@ -1,4 +1,4 @@
-import axios, { AxiosRequestConfig } from 'axios';
+import axios, { type AxiosRequestConfig } from 'axios';
 import { cookies } from 'next/headers';
 
 import { RequestHandler } from './RequestHandler';
@@ -6,7 +6,7 @@ import { RequestHandler } from './RequestHandler';
 const BACKEND_BASE_URL = process.env.SSR_ADMIN_BACKEND_BASE_URL;
 
 const ssrClient = axios.create({
-  baseURL: BACKEND_BASE_URL
+  baseURL: `${BACKEND_BASE_URL}/admin`
 });
 
 /**

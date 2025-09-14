@@ -5,7 +5,7 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*', // get everything after /api/
-        destination: `${process.env.SSR_ADMIN_BACKEND_BASE_URL}/:path*` // send it to your API
+        destination: `${process.env.SSR_ADMIN_BACKEND_BASE_URL}/admin/:path*` // send it to your API
       }
     ];
   }

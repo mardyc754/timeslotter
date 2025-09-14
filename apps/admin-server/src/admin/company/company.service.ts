@@ -1,0 +1,134 @@
+import { PrismaService } from '@/prisma/prisma.service';
+import { includeFullCompanyDetails } from '@/prisma/prismaQueries';
+import { CompanyWithAddress } from '@/prisma/prismaTypes';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { BookingRules, Company, Manager } from '@prisma/admin-client';
+import { CreateCompanyData } from '@timeslotter/validation-schemas/forms/company';
+
+import { parseCompanyData } from '@/utils/companyUtils';
+
+import { defaultBookingRules, emptyCompany } from './constants';
+import { ReservationAppDatabaseService } from './reservation-app-database/reservation-app-database.service';
+
+@Injectable()
+export class CompanyService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly databaseService: ReservationAppDatabaseService
+  ) {}
+
+  public async getCompanyById(id: Company['id']) {
+    const companyData = parseCompanyData(
+      await this.prisma.company.findUnique({
+        where: { id },
+        ...includeFullCompanyDetails
+      })
+    );
+
+    if (!companyData) {
+      return emptyCompany;
+    }
+
+    return companyData;
+  }
+
+  public async getCompanyByTenantId(id: Company['subdomain']) {
+    const companyData = parseCompanyData(
+      await this.prisma.company.findUnique({
+        where: { subdomain: id },
+        ...includeFullCompanyDetails
+      })
+    );
+
+    if (!companyData) {
+      return emptyCompany;
+    }
+
+    return companyData;
+  }
+
+  public async getCompanyByUserId(userId: Manager['id']) {
+    return parseCompanyData(
+      await this.prisma.company.findFirst({
+        where: { managers: { some: { id: userId } } },
+        ...includeFullCompanyDetails
+      })
+    );
+  }
+
+  public async createCompany(
+    data: CreateCompanyData,
+    managerId: Manager['id']
+  ) {
+    const createdCompany = parseCompanyData(
+      await this.prisma.company.create({
+        data: {
+          ...data,
+          companyAddress: {
+            create: data.companyAddress
+          },
+          bookingRules: {
+            create: defaultBookingRules
+          },
+          managers: {
+            connect: { id: managerId }
+          }
+        },
+        ...includeFullCompanyDetails
+      })
+    );
+
+    if (!createdCompany) {
+      throw new BadRequestException('Failed to create company');
+    }
+
+    await this.databaseService.createReservationAppDatabase(
+      data.subdomain,
+      createdCompany.id
+    );
+
+    return createdCompany;
+  }
+
+  public async changeCompanyData(data: Partial<CompanyWithAddress>) {
+    return parseCompanyData(
+      await this.prisma.company.update({
+        where: { id: data.id },
+        data: {
+          ...data,
+          companyAddress: data.companyAddress
+            ? {
+                upsert: {
+                  where: { companyId: data.id },
+                  create: data.companyAddress,
+                  update: data.companyAddress
+                }
+              }
+            : undefined
+        },
+        ...includeFullCompanyDetails
+      })
+    );
+  }
+
+  public async changeBookingRules(
+    companyId: Company['id'],
+    data: Omit<BookingRules, 'id' | 'changed' | 'companyId'>
+  ) {
+    return parseCompanyData(
+      await this.prisma.company.update({
+        where: { id: companyId },
+        data: {
+          bookingRules: {
+            upsert: {
+              where: { companyId: companyId },
+              create: data,
+              update: { ...data, changed: true }
+            }
+          }
+        },
+        ...includeFullCompanyDetails
+      })
+    );
+  }
+}

@@ -1,0 +1,36 @@
+import { PrismaClientExceptionFilter } from '@/prisma/prisma-client-exception.filter';
+import {
+  Body,
+  Controller,
+  Param,
+  ParseIntPipe,
+  Put,
+  UseFilters
+} from '@nestjs/common';
+import { Company } from '@prisma/admin-client';
+import {
+  type EmailServerData,
+  emailServerDataSchema
+} from '@timeslotter/validation-schemas/forms/email';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
+
+import { EmailServerConfigService } from './email-server-config.service';
+
+@UseFilters(PrismaClientExceptionFilter)
+@Controller('admin/email-server-config')
+export class EmailServerConfigController {
+  constructor(private emailServerConfigService: EmailServerConfigService) {}
+
+  @Put('/:id')
+  async createOrUpdateEmailServerConfig(
+    @Param('id', ParseIntPipe) id: Company['id'],
+    @Body(new ZodValidationPipe(emailServerDataSchema))
+    body: EmailServerData
+  ) {
+    return await this.emailServerConfigService.createOrUpdateEmailServerConfig(
+      id,
+      body
+    );
+  }
+}

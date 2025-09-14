@@ -1,4 +1,4 @@
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import { Inject, Injectable } from '@nestjs/common';
 import {
   NotificationEvent,

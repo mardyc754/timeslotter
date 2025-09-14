@@ -1,5 +1,5 @@
 import { StripeService } from '@/admin/stripe.service';
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Frequency, PrismaClient } from '@timeslotter/skeleton-db';
 import stripeModule, { Stripe } from 'stripe';

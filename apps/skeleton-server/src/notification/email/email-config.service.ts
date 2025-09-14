@@ -1,4 +1,4 @@
-import { CompanyService } from '@/company/company.service';
+import { CompanyService } from '@/tenancy/company/company.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 import { createTransport } from 'nodemailer';

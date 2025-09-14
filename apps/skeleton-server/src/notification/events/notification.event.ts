@@ -1,7 +1,6 @@
+import { ClientData } from '@/tenancy/prisma/prismaTypes';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 import { ValueOf } from 'type-fest';
-
-import { ClientData } from '@/common/prismaTypes';
 
 import { NotificationType } from '../common/constants';
 

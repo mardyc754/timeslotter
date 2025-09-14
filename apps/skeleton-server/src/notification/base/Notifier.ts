@@ -17,13 +17,13 @@ export abstract class Notifier {
     this.logger = logger;
   }
 
-  async informAboutCreatedReservation(_: ReservationCreatedEvent) {}
-  async informAboutPaidReservation(_: ReservationPaidEvent) {}
-  async informAboutConfirmedReservation(_: ReservationConfirmedEvent) {}
-  async informAboutCancelledReservation(_: ReservationCancelledEvent) {}
-  async informAboutChangedVisitStatus(_: VisitStatusChangedEvent) {}
-  async informAboutChangedVisitData(_: VisitDataChangedEvent) {}
-  async informAboutPaidVisit(_: VisitPaidEvent) {}
-  async informAboutCancelledVisit(_: VisitCancelledEvent) {}
-  async informAboutCancelledVisitPart(_: VisitPartCancelledEvent) {}
+  async reservationCreated(_: ReservationCreatedEvent) {}
+  async reservationPaid(_: ReservationPaidEvent) {}
+  async reservationConfirmed(_: ReservationConfirmedEvent) {}
+  async reservationCancelled(_: ReservationCancelledEvent) {}
+  async visitStatusChanged(_: VisitStatusChangedEvent) {}
+  async visitDataChanged(_: VisitDataChangedEvent) {}
+  async visitPaid(_: VisitPaidEvent) {}
+  async visitCancelled(_: VisitCancelledEvent) {}
+  async visitPartCancelled(_: VisitPartCancelledEvent) {}
 }

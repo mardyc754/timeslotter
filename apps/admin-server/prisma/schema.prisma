@@ -35,7 +35,7 @@ model DatabaseConfig {
   id                              Int                           @id @default(autoincrement())
   databaseUrl                     String                        @db.VarChar(500)
   companyId                       Int                           @unique
-  company                         Company                       @relation(fields: [companyId], references: [id])
+  company                         Company                       @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }
 
 model Company {
@@ -71,7 +71,7 @@ model BookingRules {
   companyId                       Int                           @unique
   freeWeekdays                    Int[]                         @default([])
   minGapBetweenVisits             Int                           @default(0)
-  company                         Company?                      @relation(fields: [companyId], references: [id])  
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)  
 }
 
 model EmailServerConfig {
@@ -82,7 +82,7 @@ model EmailServerConfig {
   authUser                        String
   authPassword                    String
   companyId                       Int                           @unique
-  company                         Company?                      @relation(fields: [companyId], references: [id])  
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)  
 }
 
 model SmsGatewayConfig {
@@ -91,7 +91,7 @@ model SmsGatewayConfig {
   authToken                       String                        @db.VarChar(200)
   from                            String                        @db.VarChar(50)
   companyId                       Int                           @unique
-  company                         Company?                      @relation(fields: [companyId], references: [id])  
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)  
 }
 
 model StripeGatewayConfig {
@@ -100,7 +100,7 @@ model StripeGatewayConfig {
   stripePublishableKey            String                        @db.VarChar
   stripeWebhookSecret             String                        @db.VarChar
   companyId                       Int                           @unique
-  company                         Company?                      @relation(fields: [companyId], references: [id])  
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)  
 }
 
 model CompanyAddress {
@@ -110,7 +110,7 @@ model CompanyAddress {
   houseNumber                     String                        @db.VarChar(6)
   postCode                        String                        @db.VarChar(6)
   companyId                       Int                           @unique
-  company                         Company?                      @relation(fields: [companyId], references: [id])
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }
 
 model ThemePalette {

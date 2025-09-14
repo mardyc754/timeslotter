@@ -1,7 +1,7 @@
 import {
   ReservationWithDetailedVisitParts,
   VisitWithVisitPartsWithServices
-} from '@/common/prismaTypes';
+} from '@/tenancy/prisma/prismaTypes';
 
 export const getUniqueEmployeesFromReservation = (
   reservation: ReservationWithDetailedVisitParts

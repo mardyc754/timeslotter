@@ -1,4 +1,5 @@
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
+import { includeServiceExtraRequirements } from '@/tenancy/prisma/prismaQuery';
 import { Inject, Injectable } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 import {
@@ -7,7 +8,6 @@ import {
 } from '@timeslotter/skeleton-db';
 import { type ParsedCreateServiceExtraRequirementData } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
 
-import { includeServiceExtraRequirements } from '@/common/prismaQuery';
 import type { AggregatedByTenantIdRequest } from '@/common/types';
 
 import { simplifyServiceExtraRequirement } from '@/utils/services';

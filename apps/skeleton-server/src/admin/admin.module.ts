@@ -1,13 +1,12 @@
-import { AdminApiModule } from '@/admin-api/admin-api.module';
 import { StripeProductService } from '@/admin/stripe-product.service';
-import { CompanyModule } from '@/company/company.module';
-import { PaymentModule } from '@/payment/payment.module';
-import { TenantModule } from '@/tenant/tenant.module';
-import { AdminJwtModule } from '@/user/auth/admin-jwt/admin-jwt.module';
+import { AdminApiModule } from '@/external-api/admin-api/admin-api.module';
+import { CompanyModule } from '@/tenancy/company/company.module';
+import { PrismaModule } from '@/tenancy/prisma/prisma.module';
 import { Module } from '@nestjs/common';
 
 import { AdminEmployeeService } from './admin-employee.service';
 import { AdminFrequencyService } from './admin-frequency.service';
+import { AdminJwtModule } from './admin-jwt/admin-jwt.module';
 import { AdminServiceExtraRequirementsService } from './admin-service-extra-requirements.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
@@ -20,13 +19,7 @@ import { StripeCouponService } from './stripe-coupon.service';
 import { StripeService } from './stripe.service';
 
 @Module({
-  imports: [
-    PaymentModule,
-    CompanyModule,
-    TenantModule,
-    AdminJwtModule,
-    AdminApiModule
-  ],
+  imports: [CompanyModule, PrismaModule, AdminJwtModule, AdminApiModule],
   providers: [
     EmailNotificationConfigService,
     LookupTableService,

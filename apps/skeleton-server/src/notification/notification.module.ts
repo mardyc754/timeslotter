@@ -1,5 +1,5 @@
-import { CompanyModule } from '@/company/company.module';
-import { TenantModule } from '@/tenant/tenant.module';
+import { CompanyModule } from '@/tenancy/company/company.module';
+import { PrismaModule } from '@/tenancy/prisma/prisma.module';
 import { Module } from '@nestjs/common';
 
 import { EmailConfigService } from './email/email-config.service';
@@ -13,7 +13,7 @@ import { SmsConfigService } from './sms/sms-config.service';
 import { SmsNotificationContentService } from './sms/sms-notification-content.service';
 
 @Module({
-  imports: [TenantModule, CompanyModule],
+  imports: [PrismaModule, CompanyModule],
   providers: [
     NotificationListener,
     ClientEmailNotifier,

@@ -1,4 +1,4 @@
-import { CompanyService } from '@/company/company.service';
+import { CompanyService } from '@/tenancy/company/company.service';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import type { Company } from '@timeslotter/validation-schemas/api/company';
 import twilio from 'twilio';
@@ -9,7 +9,7 @@ export class SmsConfigService {
 
   constructor(private companyService: CompanyService) {}
 
-  async sendSms(sendTo: string, body: string, companyId: Company['id']) {
+  async sendSms(to: string, body: string, companyId: Company['id']) {
     const companyData =
       await this.companyService.getFullCompanyDataById(companyId);
 
@@ -19,22 +19,9 @@ export class SmsConfigService {
       );
     }
 
-    const { smsGatewayConfig } = companyData;
-
-    const { accountSid, authToken, from, to } =
-      process.env.NODE_ENV === 'production'
-        ? {
-            from: smsGatewayConfig.from,
-            accountSid: smsGatewayConfig.accountSid,
-            authToken: smsGatewayConfig.authToken,
-            to: sendTo
-          }
-        : {
-            accountSid: process.env.TWILIO_ACCOUNT_SID!,
-            authToken: process.env.TWILIO_AUTH_TOKEN!,
-            from: process.env.FROM_PHONE_NUMBER!,
-            to: process.env.TO_PHONE_NUMBER!
-          };
+    const {
+      smsGatewayConfig: { from, accountSid, authToken }
+    } = companyData;
 
     const client = twilio(accountSid, authToken);
 

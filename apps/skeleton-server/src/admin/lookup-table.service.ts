@@ -1,4 +1,4 @@
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaClient, ReoccurrenceType } from '@timeslotter/skeleton-db';
 

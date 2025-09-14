@@ -48,6 +48,13 @@ export const login = (data: LoginData) => {
   };
 };
 
+export const googleRedirect = () => {
+  return {
+    path: '/auth/login/google',
+    method: RequestMethod.GET
+  };
+};
+
 export const getCurrentUser = () => {
   return {
     path: '/auth/user',

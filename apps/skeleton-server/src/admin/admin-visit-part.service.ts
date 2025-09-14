@@ -1,16 +1,15 @@
-import { CompanyService } from '@/company/company.service';
 import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancelled.event';
-import { PRISMA_CLIENT } from '@/tenant/tenant.module';
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaClient, Status, VisitPart } from '@timeslotter/skeleton-db';
-import { omit } from 'lodash';
-
+import { CompanyService } from '@/tenancy/company/company.service';
+import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import {
   selectClientWithCompany,
   selectEmployee,
   serviceWithUnit
-} from '@/common/prismaQuery';
+} from '@/tenancy/prisma/prismaQuery';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { PrismaClient, Status, VisitPart } from '@timeslotter/skeleton-db';
+import { omit } from 'lodash';
 
 @Injectable()
 export class AdminVisitPartService {

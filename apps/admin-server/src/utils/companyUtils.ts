@@ -1,6 +1,5 @@
+import { FullCompanyData } from '@/prisma/prismaTypes';
 import { decrypt } from '@timeslotter/cryptography';
-
-import { FullCompanyData } from '@/common/prismaTypes';
 
 export function parseCompanyData(company: FullCompanyData | null) {
   if (!company) return null;
