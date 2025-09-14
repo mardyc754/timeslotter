@@ -181,7 +181,7 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
               {serviceExtraRequirements.map((requirement) => (
                 <FormCheckbox
                   key={`ServiceExtraRequirement_${requirement.id}`}
-                  caption={`${requirement.name}${requirement.price ? ` (+${requirement.price} PLN)` : ''}`}
+                  caption={`${requirement.name}${requirement.price ? ` (+${requirement.price.toFixed(2)} PLN)` : ''}`}
                   name={`serviceExtraRequirements.${requirement.id}`}
                   onChange={(newValue) => {
                     onChangeServiceExtraRequirements(requirement, newValue);

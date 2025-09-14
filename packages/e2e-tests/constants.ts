@@ -1,5 +1,10 @@
-export const exampleUser = {
+export const exampleAdminUser = {
   email: "anna.fryzjer@example.com",
+  password: "qwertyuiop",
+};
+
+export const exampleReservationAppUser = {
+  email: "jan.kowalski@example.com",
   password: "qwertyuiop",
 };
 

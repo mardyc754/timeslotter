@@ -33,6 +33,12 @@ export class ServiceExtraRequirementsPage {
     await this.page.getByRole("button", { name: "Edit" }).nth(0).click();
   }
 
+  async waitForEditButtonToBeVisible() {
+    await expect(
+      this.page.getByRole("button", { name: "Edit" }).first(),
+    ).toBeVisible();
+  }
+
   async clickNextButton() {
     await this.page.getByRole("button", { name: "Next" }).click();
   }

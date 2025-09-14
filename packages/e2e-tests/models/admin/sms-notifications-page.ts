@@ -49,18 +49,17 @@ export class SmsNotificationsPage {
   }
 
   async fillOurSmsGatewayForm(data: SmsGatewayConfigFillData) {
+    await fillPhoneNumberInput(
+      this.page,
+      "Enter From Number",
+      data.fromNumber ?? "",
+    );
     await this.page
       .getByRole("textbox", { name: "Enter Account SID" })
       .fill(data.accountSid ?? "");
     await this.page
       .getByRole("textbox", { name: "Enter Auth Token" })
       .fill(data.authToken ?? "");
-
-    await fillPhoneNumberInput(
-      this.page,
-      "Enter From Number",
-      data.fromNumber ?? "",
-    );
   }
 
   async clickSaveSmsGatewayConfig() {

@@ -41,6 +41,18 @@ test("change SMS notification config properly", async ({ page }) => {
   await smsNotificationsPage.assertFilledOutSmsNotificationContent(
     "Reservation was created. The code of the reservation is {{reservationCode}}",
   );
+
+  // clean up
+  await smsNotificationsPage.fillOutNotificationEventForm({
+    enabledForClient: false,
+    enabledForEmployee: false,
+    smsBody: "Reservation was created. The code of the reservation is",
+    variableName: "Reservation Code",
+  });
+  await smsNotificationsPage.clickSubmitNotificationEventForm(
+    "Reservation created",
+  );
+  await smsNotificationsPage.assertNotificationEventFormSuccessful();
 });
 
 // TODO: handle sms gateway form reset after submission

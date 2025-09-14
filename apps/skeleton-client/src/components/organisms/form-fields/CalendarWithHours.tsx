@@ -55,7 +55,7 @@ export const CalendarWithHours = ({
   const currentDate = useWatch({ name: calendarInputName }) as ValidDate;
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col" aria-label="Calendar with hours selection">
       <MediumTypography className="py-1">{label}</MediumTypography>
       <div
         className={clsx(

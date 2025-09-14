@@ -22,11 +22,7 @@ export async function fillPhoneNumberInput(
   await page.getByRole("textbox", { name }).pressSequentially(value ?? "");
 }
 
-export const selectMultiSelectOption = async (
-  page: Page,
-  selectLabel: string,
-  optionName: string,
-) => {
+export async function clearMultiSelectOptions(page: Page, selectLabel: string) {
   const regex = new RegExp(`^${selectLabel}.+`);
   await expect(page.getByText(regex)).toBeVisible();
   let removeButton = page
@@ -41,7 +37,14 @@ export const selectMultiSelectOption = async (
       .getByRole("button", { name: "Remove" })
       .first();
   }
+}
 
-  await page.getByText(regex).getByRole("combobox").click();
+export const selectMultiSelectOption = async (
+  page: Page,
+  selectLabel: string,
+  optionName: string,
+) => {
+  const regex = new RegExp(`^${selectLabel}.+`);
+  await page.getByText(regex).first().getByRole("combobox").click();
   await page.getByRole("option", { name: optionName, exact: true }).click();
 };

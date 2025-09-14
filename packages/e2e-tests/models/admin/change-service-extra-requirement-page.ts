@@ -1,4 +1,4 @@
-import { type Page, expect } from "@playwright/test";
+import { type Page, type Locator, expect } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
 type FillOutFormData = {
@@ -8,9 +8,19 @@ type FillOutFormData = {
 };
 export class ChangeServiceExtraRequirementPage {
   readonly page: Page;
+  readonly nameInput: Locator;
+  readonly descriptionInput: Locator;
+  readonly priceInput: Locator;
+  readonly saveButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.nameInput = page.getByRole("textbox", { name: "Name" });
+    this.descriptionInput = page.getByRole("textbox", { name: "Description" });
+    this.priceInput = page.getByRole("textbox", {
+      name: "Price for requirement",
+    });
+    this.saveButton = page.getByRole("button", { name: "Save" });
   }
 
   async goto() {
@@ -20,15 +30,9 @@ export class ChangeServiceExtraRequirementPage {
   }
 
   async fillOutForm(data: FillOutFormData) {
-    await this.page
-      .getByRole("textbox", { name: "Name" })
-      .fill(data.requirementName ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Description" })
-      .fill(data.description ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Price for requirement" })
-      .fill(data.price ?? "");
+    await this.nameInput.fill(data.requirementName ?? "");
+    await this.descriptionInput.fill(data.description ?? "");
+    await this.priceInput.fill(data.price ?? "");
   }
 
   async clickSubmitButton() {

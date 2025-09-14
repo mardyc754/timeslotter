@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
 type FillOutFormData = {
@@ -9,9 +9,23 @@ type FillOutFormData = {
 };
 export class CreateDiscountPage {
   readonly page: Page;
+  readonly nameInput: Locator;
+  readonly reoccurrenceInput: Locator;
+  readonly reoccurrenceTypeSelect: Locator;
+  readonly discountPercentageInput: Locator;
+  readonly saveButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.nameInput = page.getByRole("textbox", { name: "Name" });
+    this.reoccurrenceInput = page.getByRole("spinbutton", {
+      name: "Reoccurrence",
+    });
+    this.reoccurrenceTypeSelect = page.getByRole("combobox");
+    this.discountPercentageInput = page.getByRole("spinbutton", {
+      name: "Discount percentage",
+    });
+    this.saveButton = page.getByRole("button", { name: "Save" });
   }
 
   async goto() {
@@ -23,24 +37,15 @@ export class CreateDiscountPage {
   }
 
   async fillOutForm(data: FillOutFormData) {
-    await this.page
-      .getByRole("textbox", { name: "Name" })
-      .fill(data.name || "");
-    await this.page
-      .getByRole("spinbutton", { name: "Reoccurrence" })
-      .fill(data.reoccurrence || "");
-    await this.page.getByRole("combobox").click();
-    await this.page
-      .getByLabel(data.reoccurrenceType || "")
-      .getByText(data.reoccurrenceType || "Month")
-      .click();
-    await this.page
-      .getByRole("spinbutton", { name: "Discount percentage" })
-      .fill(data.discountPercentage || "");
+    await this.nameInput.fill(data.name || "");
+    await this.reoccurrenceInput.fill(data.reoccurrence || "");
+    await this.reoccurrenceTypeSelect.click();
+    await this.page.getByLabel(data.reoccurrenceType || "").click();
+    await this.discountPercentageInput.fill(data.discountPercentage || "");
   }
 
   async clickSubmitButton() {
-    await this.page.getByRole("button", { name: "Save" }).click();
+    await this.saveButton.click();
   }
 
   async assertSuccessMessage() {

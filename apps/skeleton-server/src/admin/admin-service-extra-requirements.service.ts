@@ -13,6 +13,7 @@ import type { AggregatedByTenantIdRequest } from '@/common/types';
 import { simplifyServiceExtraRequirement } from '@/utils/services';
 
 import { StripeProductService } from './stripe-product.service';
+import { getNewPriceVersion } from './utils/stripeUtils';
 
 export type AllServicesQueryOptions = {
   primaryOnly: boolean;
@@ -40,7 +41,16 @@ export class AdminServiceExtraRequirementsService {
     data: ParsedCreateServiceExtraRequirementData
   ) {
     let newRequirement = await this.prisma.serviceExtraRequirement.create({
-      data,
+      data: {
+        ...data,
+        serviceExtraRequirementPrices: {
+          create: {
+            name: data.name,
+            unitPrice: data.price,
+            version: 1
+          }
+        }
+      },
       ...includeServiceExtraRequirements
     });
 
@@ -97,7 +107,20 @@ export class AdminServiceExtraRequirementsService {
 
     let updatedRequirement = await this.prisma.serviceExtraRequirement.update({
       where: { id },
-      data,
+      data: {
+        ...data,
+        serviceExtraRequirementPrices: data.price
+          ? {
+              create: {
+                name: data.name,
+                unitPrice: data.price,
+                version: getNewPriceVersion(
+                  existingRequirement.serviceExtraRequirementPrices
+                )
+              }
+            }
+          : undefined
+      },
       ...includeServiceExtraRequirements
     });
 

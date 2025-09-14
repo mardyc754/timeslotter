@@ -27,6 +27,8 @@ export class ReservationAppHomePage {
   }
 
   async clickServiceButton(serviceName: string) {
-    await this.page.getByRole("link", { name: serviceName }).click();
+    await this.page
+      .getByRole("link", { name: serviceName, exact: true })
+      .click();
   }
 }

@@ -1,6 +1,9 @@
-import { expect, type Page } from "@playwright/test";
-import { baseAdminURL } from "../../constants";
-import { fillPhoneNumberInput } from "../../utils/locatorUtils";
+import { expect, Locator, type Page } from "@playwright/test";
+
+import {
+  fillPhoneNumberInput,
+  selectMultiSelectOption,
+} from "../../utils/locatorUtils";
 
 type FillOutFormData = {
   firstName: string;
@@ -10,40 +13,32 @@ type FillOutFormData = {
 
 export class ChangeEmployeeDataPage {
   readonly page: Page;
+  readonly firstNameInput: Locator;
+  readonly lastNameInput: Locator;
+  readonly saveButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.firstNameInput = page.getByRole("textbox", { name: "First Name" });
+    this.lastNameInput = page.getByRole("textbox", { name: "Last Name" });
+    this.saveButton = page.getByRole("button", { name: "Save" });
   }
 
   async fillOutForm(data: FillOutFormData) {
-    await this.page
-      .getByRole("textbox", { name: "First Name" })
-      .fill(data.firstName);
-    await this.page
-      .getByRole("textbox", { name: "Last Name" })
-      .fill(data.lastName);
+    await this.firstNameInput.fill(data.firstName);
+    await this.lastNameInput.fill(data.lastName);
     await fillPhoneNumberInput(this.page, "Phone", data.phone ?? "");
   }
 
   async assignToPrimaryService(serviceName: string) {
-    await this.page
-      .locator("div")
-      .filter({ hasText: /^Primary servicesSelect\.\.\.$/ })
-      .locator("svg")
-      .click();
-    await this.page.getByRole("option", { name: serviceName }).click();
+    await selectMultiSelectOption(this.page, "Primary services", serviceName);
   }
 
   async assignToSecondaryService(serviceName: string) {
-    await this.page
-      .locator("div")
-      .filter({ hasText: /^Secondary servicesSelect\.\.\.$/ })
-      .locator("svg")
-      .click();
-    await this.page.getByRole("option", { name: serviceName }).click();
+    await selectMultiSelectOption(this.page, "Secondary services", serviceName);
   }
 
-  async clickSubmitButton() {
+  async clickSaveButton() {
     await this.page.getByRole("button", { name: "Save" }).click();
   }
 

@@ -27,7 +27,11 @@ export const usePaymentGatewayFormSubmit = ({
 
   const methods = useForm<PaymentGatewayConfigData>({
     defaultValues: {
-      ...companyData.stripeGatewayConfig
+      stripePublishableKey:
+        companyData.stripeGatewayConfig?.stripePublishableKey ?? '',
+      stripeSecretKey: companyData.stripeGatewayConfig?.stripeSecretKey ?? '',
+      stripeWebhookSecret:
+        companyData.stripeGatewayConfig?.stripeWebhookSecret ?? ''
     },
     resolver: paymentGatewayConfigResolver
   });

@@ -155,6 +155,7 @@ test("handles extra services properly", async ({ page, companyTenantId }) => {
   const orderServiceFormPage = new OrderServiceFormPage(page);
   await servicesPage.goto();
   await servicesPage.clickFirstEditButton();
+  await createServicePage.selectFirstExtraService();
   await createServicePage.fillOutForm({
     serviceName,
     unitName: "Area size (m2)",
@@ -166,7 +167,6 @@ test("handles extra services properly", async ({ page, companyTenantId }) => {
     minNumberOfUnitsIfPrimary: "30",
   });
 
-  await createServicePage.selectFirstExtraService();
   await createServicePage.submitForm();
   await createServicePage.assertServiceDataChanged();
 

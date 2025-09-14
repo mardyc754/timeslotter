@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, Locator, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 import {
   changeCheckboxState,
@@ -19,9 +19,41 @@ type FillOutFormData = {
 
 export class CreateServicePage {
   readonly page: Page;
+  readonly durationInput: Locator;
+  readonly serviceNameInput: Locator;
+  readonly unitNameInput: Locator;
+  readonly unitShortNameInput: Locator;
+  readonly priceInput: Locator;
+  readonly isPrimaryServiceCheckbox: Locator;
+  readonly isOrderedInUnitsCheckbox: Locator;
+  readonly minNumberOfUnitsIfPrimaryInput: Locator;
+  readonly minRequiredCostIfPrimaryInput: Locator;
+  readonly saveButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.durationInput = page.getByRole("spinbutton", {
+      name: "Duration per unit (in minutes)",
+    });
+    this.serviceNameInput = page.getByRole("textbox", { name: "Service name" });
+    this.unitNameInput = page.getByRole("textbox", { name: "Unit name" });
+    this.unitShortNameInput = page.getByRole("textbox", {
+      name: "Unit short name",
+    });
+    this.priceInput = page.getByRole("textbox", { name: "Price per unit" });
+    this.isPrimaryServiceCheckbox = page.getByRole("checkbox", {
+      name: "Is primary service?",
+    });
+    this.isOrderedInUnitsCheckbox = page.getByRole("checkbox", {
+      name: "Is ordered in units?",
+    });
+    this.minNumberOfUnitsIfPrimaryInput = page.getByRole("spinbutton", {
+      name: "Minimum number of units if primary",
+    });
+    this.minRequiredCostIfPrimaryInput = page.getByRole("spinbutton", {
+      name: "Minimum required cost if primary",
+    });
+    this.saveButton = page.getByRole("button", { name: "Save" });
   }
 
   async goto() {
@@ -32,33 +64,11 @@ export class CreateServicePage {
     await expect(this.page).toHaveURL(/\/admin\/services\/create$/);
   }
 
-  async fillOutForm(data: FillOutFormData) {
-    await this.page
-      .getByRole("textbox", { name: "Service name" })
-      .fill(data.serviceName ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Unit name" })
-      .fill(data.unitName ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Unit short name" })
-      .fill(data.unitShortName ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Price per unit" })
-      .fill(data.price ?? "");
-    await this.page
-      .getByRole("spinbutton", { name: "Duration per unit (in minutes)" })
-      .fill(data.duration ?? "");
-    await changeCheckboxState(
-      this.page,
-      "Is primary service?",
-      data.isPrimaryService ?? false,
-    );
-    await changeCheckboxState(
-      this.page,
-      "Is ordered in units?",
-      data.isOrderedInUnits ?? false,
-    );
+  async hasFormErrors() {
+    return this.page.getByText("This field is required").isVisible();
+  }
 
+  async fillOutForm(data: FillOutFormData) {
     if (data.minNumberOfUnitsIfPrimary) {
       await this.page
         .getByRole("spinbutton", { name: "Minimum number of units if primary" })
@@ -70,48 +80,28 @@ export class CreateServicePage {
         .getByRole("spinbutton", { name: "Minimum required cost if primary" })
         .fill(data.minRequiredCostIfPrimary ?? "");
     }
+    await changeCheckboxState(
+      this.page,
+      "Is primary service?",
+      data.isPrimaryService ?? false,
+    );
+    await changeCheckboxState(
+      this.page,
+      "Is ordered in units?",
+      data.isOrderedInUnits ?? false,
+    );
+    await this.durationInput.fill(data.duration ?? "");
+    await this.serviceNameInput.fill(data.serviceName ?? "");
+    await this.unitNameInput.fill(data.unitName ?? "");
+    await this.unitShortNameInput.fill(data.unitShortName ?? "");
+    await this.priceInput.fill(data.price ?? "");
   }
 
   async submitForm() {
-    await this.page.getByRole("button", { name: "Save" }).click();
+    await this.saveButton.click();
   }
 
-  // async fillOutMultiSelects() {
-  //   await this.page.locator(".css-19bb58m").first().click();
-  //   await this.page.locator(".css-19bb58m").first().click();
-  //   await this.page
-  //     .locator(".css-13cymwt-control > .css-hlgwow > .css-19bb58m")
-  //     .first()
-  //     .click();
-  //   await this.page.getByRole("option", { name: "Once", exact: true }).click();
-  //   await this.page
-  //     .locator(
-  //       "div:nth-child(3) > .css-b62m3t-container > .css-13cymwt-control > .css-hlgwow > .css-19bb58m"
-  //     )
-  //     .click();
-  //   await this.page.getByRole("option", { name: "Detergents include" }).click();
-  // }
-
   async selectFrequency(name: string) {
-    // await expect(this.page.getByText(/Available frequencies.+/)).toBeVisible();
-    // let removeButton = this.page
-    //   .getByText(/Available frequencies.+/)
-    //   .getByRole("button", { name: "Remove" })
-    //   .first();
-
-    // while (await removeButton.isVisible()) {
-    //   await removeButton.click();
-    //   removeButton = this.page
-    //     .getByText(/Available frequencies.+/)
-    //     .getByRole("button", { name: "Remove" })
-    //     .first();
-    // }
-
-    // await this.page
-    //   .getByText(/Available frequencies.+/)
-    //   .getByRole("combobox")
-    //   .click();
-    // await this.page.getByRole("option", { name }).click();
     await selectMultiSelectOption(this.page, "Available frequencies", name);
   }
 
@@ -127,27 +117,6 @@ export class CreateServicePage {
   }
 
   async selectRequirement(name: string) {
-    // await expect(
-    //   this.page.getByText(/Available extra requirements.+/)
-    // ).toBeVisible();
-    // let removeButton = this.page
-    //   .getByText(/Available extra requirements.+/)
-    //   .getByRole("button", { name: "Remove" })
-    //   .first();
-
-    // while (await removeButton.isVisible()) {
-    //   await removeButton.click();
-    //   removeButton = this.page
-    //     .getByText(/Available extra requirements.+/)
-    //     .getByRole("button", { name: "Remove" })
-    //     .first();
-    // }
-
-    // await this.page
-    //   .getByText(/Available extra requirements.+/)
-    //   .getByRole("combobox")
-    //   .click();
-    // await this.page.getByRole("option", { name }).click();
     await selectMultiSelectOption(
       this.page,
       "Available extra requirements",

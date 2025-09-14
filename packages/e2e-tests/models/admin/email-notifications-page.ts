@@ -105,7 +105,9 @@ export class EmailNotificationsPage {
 
   async assertNotificationEventSubmitSuccessful() {
     await expect(
-      this.page.getByText("Email notification config changed successfully"),
+      this.page
+        .getByText("Email notification config changed successfully")
+        .first(),
     ).toBeVisible();
   }
 }

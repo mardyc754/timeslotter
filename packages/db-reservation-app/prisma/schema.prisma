@@ -170,7 +170,7 @@ model Frequency {
   reservations                  Reservation[]                 // Link to reservations that use this frequency
   stripeCouponId                String?                       @db.VarChar(100)
 
-  @@unique([reoccurrence, reoccurrenceType]) // Ensure unique frequency combinations
+  @@unique([reoccurrence, reoccurrenceType, name]) // Ensure unique frequency combinations
 }
 
 model ReservationService {

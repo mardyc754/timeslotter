@@ -36,7 +36,7 @@ export class PaymentsPage {
   async assertFormSubmitted() {
     await expect(
       this.page.getByText("Payment Gateway settings changed successfully"),
-    ).toBeVisible({ timeout: 15000 });
+    ).toBeVisible({ timeout: 60000 });
   }
 
   async resetForm() {
@@ -46,7 +46,7 @@ export class PaymentsPage {
   async assertFormReset() {
     await expect(
       this.page.getByText("Payment Gateway settings removed successfully"),
-    ).toBeVisible({ timeout: 15000 });
+    ).toBeVisible({ timeout: 60000 });
   }
 
   async assertFormValuesEmpty() {

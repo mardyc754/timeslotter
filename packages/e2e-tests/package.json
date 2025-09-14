@@ -6,6 +6,7 @@
   },
   "scripts": {},
   "dependencies": {
+    "@timeslotter/date-utils": "workspace:^",
     "dotenv": "^16.5.0"
   }
 }
