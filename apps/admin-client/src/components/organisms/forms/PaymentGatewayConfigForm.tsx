@@ -27,7 +27,7 @@ export const PaymentGatewayConfigForm = ({
     formState: { errors }
   } = methods;
 
-  const { mutation: deletePaymentGatewayConfig } = usePaymentGatewayFormReset({
+  const { onReset: deletePaymentGatewayConfig } = usePaymentGatewayFormReset({
     companyData
   });
 
@@ -41,8 +41,8 @@ export const PaymentGatewayConfigForm = ({
         <Button
           variant="destructive"
           type="button"
-          onClick={() => {
-            deletePaymentGatewayConfig.mutate();
+          onClick={async () => {
+            await deletePaymentGatewayConfig();
             methods.reset();
           }}
         >

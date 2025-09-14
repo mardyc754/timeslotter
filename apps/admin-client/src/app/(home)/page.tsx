@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { getCurrentUserSsr } from '@/server/user';
 
@@ -16,9 +16,9 @@ export default async function Home() {
   const userData = await getCurrentUserSsr();
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
+    <div className="bg-background flex min-h-screen w-full flex-col">
       <HeaderWithNavbar />
-      <main className="flex flex-col gap-20 px-4 pb-32 pt-24 md:px-16">
+      <main className="flex flex-col gap-20 px-4 pt-24 pb-32 md:px-16">
         <div>
           <h2 className="text-5xl font-semibold">
             Welcome to the Timeslotter!
@@ -34,6 +34,9 @@ export default async function Home() {
           </Button>
         </div>
       </main>
+      <footer className="border-border/50 bg-background/50 text-muted-foreground mt-auto flex w-full border-t p-4 text-sm">
+        &copy; {new Date().getFullYear()} Timeslotter. All rights reserved.
+      </footer>
     </div>
   );
 }

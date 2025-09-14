@@ -6,7 +6,7 @@ import {
   PrismaClient,
   ServiceExtraRequirement,
   ServiceExtraRequirementPrice
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import stripeModule, { Stripe } from 'stripe';
 
 import {

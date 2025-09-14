@@ -31,7 +31,7 @@ export function getVisitStartEndDates(visit: Visit) {
   );
 
   return {
-    startDate: visitParts[0]!.startDate,
+    startDate: visitParts[0].startDate,
     endDate: visitParts.at(-1)!.endDate
   };
 }
@@ -69,7 +69,7 @@ export const getCumulatedStatus = (statuses: ReservationStatus[]) => {
         status === ReservationStatus.CANCELLED
     )
   ) {
-    return statuses[0]!;
+    return statuses[0];
   }
 
   return ReservationStatus.UNKNOWN;
@@ -119,7 +119,7 @@ export const getServicesWithNumberOfUnitsFromReservation = (
   data: ReservationWithExtendedVisits
 ) => {
   const { visits, services } = data;
-  const visit = visits[0]!;
+  const visit = visits[0];
   const servicesForVisit = Array.from(
     new Set(visit.visitParts.map((visitPart) => visitPart.serviceId))
   );

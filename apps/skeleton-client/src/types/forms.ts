@@ -5,7 +5,7 @@ export type RadioFieldOption = {
   endSlot?: () => React.ReactNode;
 };
 
-export type SummaryData = Map<string, string>;
+export type SummaryData = Map<string, React.ReactNode>;
 
 export type StepIndicator = {
   name: string;

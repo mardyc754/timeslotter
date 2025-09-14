@@ -1,5 +1,5 @@
-import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancelled.event';
 import { CompanyService } from '@/tenancy/company/company.service';
+import { VisitPartCancelledEvent } from '@/tenancy/notification/events/visit-part-cancelled.event';
 import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import {
   selectClientWithCompany,
@@ -8,7 +8,11 @@ import {
 } from '@/tenancy/prisma/prismaQuery';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PrismaClient, Status, VisitPart } from '@timeslotter/skeleton-db';
+import {
+  PrismaClient,
+  Status,
+  VisitPart
+} from '@timeslotter/db-reservation-app';
 import { omit } from 'lodash';
 
 @Injectable()

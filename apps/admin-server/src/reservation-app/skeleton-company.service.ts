@@ -8,7 +8,7 @@ import {
   Injectable,
   NotFoundException
 } from '@nestjs/common';
-import { Company, DatabaseConfig, Manager } from '@prisma/admin-client';
+import { Company, DatabaseConfig, Manager } from '@timeslotter/db-admin';
 
 @Injectable()
 export class SkeletonCompanyService {
@@ -23,7 +23,7 @@ export class SkeletonCompanyService {
         },
         include: {
           ...companyInclude,
-          managers: {
+          manager: {
             select: {
               id: true,
               email: true
@@ -45,13 +45,13 @@ export class SkeletonCompanyService {
   ) {
     if (includeManagers) {
       return await this.prisma.company.findFirst({
-        where: { managers: { some: { id: userId } } },
+        where: { manager: { is: { id: userId } } },
         omit: {
           databaseConfigId: true
         },
         include: {
           ...companyInclude,
-          managers: {
+          manager: {
             select: {
               id: true,
               email: true
@@ -62,7 +62,7 @@ export class SkeletonCompanyService {
     }
 
     return await this.prisma.company.findFirst({
-      where: { managers: { some: { id: userId } } },
+      where: { manager: { is: { id: userId } } },
       ...includeFullCompanyDetails
     });
   }

@@ -1,5 +1,5 @@
-import { VisitPartCancelledEvent } from '@/notification/events/visit-part-cancelled.event';
 import { CompanyService } from '@/tenancy/company/company.service';
+import { VisitPartCancelledEvent } from '@/tenancy/notification/events/visit-part-cancelled.event';
 import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import {
   selectClientWithCompany,
@@ -14,7 +14,7 @@ import {
   Status,
   type Visit,
   VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { omit } from 'lodash';
 
 @Injectable()

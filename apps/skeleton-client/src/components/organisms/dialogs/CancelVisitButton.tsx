@@ -1,8 +1,9 @@
 'use client';
 
+import { CompanyContext } from '@/providers/CompanyProvider';
 import { VisitDataContext } from '@/providers/VisitDataProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useContext } from 'react';
+import { use, useContext } from 'react';
 import toast from 'react-hot-toast';
 
 import { reservation, visit } from '@/constants/queryKeys';
@@ -18,6 +19,7 @@ import { Button } from '@/components/atoms/buttons/Button';
 
 import {
   displayDateWithHours,
+  isAtLeastHoursBetween,
   isAtLeastOneDayBetween
 } from '@timeslotter/date-utils';
 import { DialogFooter } from '@timeslotter/ui/components/ui/dialog';
@@ -32,6 +34,7 @@ export const CancelVisitButton = (
 ) => {
   const queryClient = useQueryClient();
   const { currentUser } = useAuth();
+  const { companyData } = use(CompanyContext);
 
   const { visitData, reservationName } = useContext(VisitDataContext);
 
@@ -85,21 +88,29 @@ export const CancelVisitButton = (
       ]}
       className="w-full max-w-lg"
     >
-      <p>{`The start date of this visit is ${displayDateWithHours(
-        visitStartDate
-      )}.`}</p>
+      {(companyData?.bookingRules?.hoursWithoutFreeCancellation ?? 0) > 0 && (
+        <p>{`The start date of this visit is ${displayDateWithHours(
+          visitStartDate
+        )}.`}</p>
+      )}
 
       <p>
-        {`That means, ${
-          isAtLeastOneDayBetween(visitStartDate, Date.now())
-            ? 'you can cancel visit for free.'
-            : 'you will be charged the half of the visit cost'
+        {`${
+          isAtLeastHoursBetween(
+            visitStartDate,
+            Date.now(),
+            companyData?.bookingRules?.hoursWithoutFreeCancellation ?? 0
+          )
+            ? 'You can cancel visit for free.'
+            : `You will be charged the ${companyData?.bookingRules?.percentageToPayOnCancellation ?? 0}% of the visit cost`
         }`}
       </p>
-      <p className="text-xs">
-        Remember, that you can cancel visit for free up to 24 hours before the
-        visit. After that time, you will be charged the half of the full amount.
-      </p>
+      {(companyData?.bookingRules?.hoursWithoutFreeCancellation ?? 0) > 0 && (
+        <p className="text-xs">
+          {`Remember, that you can cancel visit for free up to ${companyData?.bookingRules?.hoursWithoutFreeCancellation ?? 0} hours before the
+        visit. After that time, you will be charged the ${companyData?.bookingRules?.percentageToPayOnCancellation ?? 0}% of the full amount.`}
+        </p>
+      )}
 
       <DialogFooter className="flex justify-end">
         <Button

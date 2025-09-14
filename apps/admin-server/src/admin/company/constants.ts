@@ -1,4 +1,4 @@
-import { BookingRules } from '@prisma/admin-client';
+import { BookingRules } from '@timeslotter/db-admin';
 import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
 
 export const defaultBookingRules = {
@@ -11,7 +11,7 @@ export const defaultBookingRules = {
   maximumBookingDaysAhead: 180,
   minGapBetweenVisits: 30,
   changed: false,
-  freeWeekdays: []
+  freeWeekdays: [0, 6]
 } satisfies Omit<BookingRules, 'companyId' | 'id'>;
 
 export const emptyCompany = {

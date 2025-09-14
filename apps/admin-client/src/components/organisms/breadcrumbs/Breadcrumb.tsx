@@ -27,7 +27,7 @@ export const Breadcrumb = () => {
           <BreadcrumbSeparator className="hidden md:block" />
         )}
         {pathNames.map((link, index) => {
-          let href = `/${pathNames.slice(0, index + 1).join('/')}`;
+          const href = `/${pathNames.slice(0, index + 1).join('/')}`;
           return (
             <React.Fragment key={index}>
               <BreadcrumbItem className="hidden md:block">

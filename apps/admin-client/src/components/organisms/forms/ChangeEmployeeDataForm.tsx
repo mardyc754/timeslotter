@@ -38,26 +38,32 @@ export const ChangeEmployeeDataForm = ({
     <FormCard
       formId="changeEmployeeDataForm"
       cardTitle="General data"
+      cardContentClassName="lg:grid-cols-1"
       methods={methods}
       onSubmit={onSubmit}
     >
-      <Textfield
-        label="First Name"
-        name="firstName"
-        placeholder="First Name"
-        errorLabel={errors.firstName?.message}
-      />
-      <Textfield
-        label="Last Name"
-        name="lastName"
-        placeholder="Last Name"
-        errorLabel={errors.lastName?.message}
-      />
-      <PhoneNumberInput label="Phone" name="phone" placeholder="Phone" />
-      <div className="py-8">
-        <Heading2>Assigned services</Heading2>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8">
+        <Textfield
+          label="First Name"
+          name="firstName"
+          placeholder="First Name"
+          errorLabel={errors.firstName?.message}
+        />
+        <Textfield
+          label="Last Name"
+          name="lastName"
+          placeholder="Last Name"
+          errorLabel={errors.lastName?.message}
+        />
+        <PhoneNumberInput label="Phone" name="phone" placeholder="Phone" />
       </div>
-      <ServicesMultiSelect allServices={allServices ?? []} name="services" />
+      <div>
+        <div className="py-8">
+          <Heading2>Assigned services</Heading2>
+        </div>
+        <ServicesMultiSelect allServices={allServices ?? []} name="services" />
+      </div>
+
       {errors.services?.root?.message && (
         <ErrorLabel>{errors.services.root?.message}</ErrorLabel>
       )}

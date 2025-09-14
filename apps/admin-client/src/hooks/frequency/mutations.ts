@@ -66,6 +66,7 @@ export const useChangeFrequencyData = ({
       onSuccess?.();
     },
     onError: (error) => {
+      // eslint-disable-next-line no-console
       console.error(error);
     }
   });

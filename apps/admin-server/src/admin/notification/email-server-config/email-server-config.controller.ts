@@ -2,12 +2,13 @@ import { PrismaClientExceptionFilter } from '@/prisma/prisma-client-exception.fi
 import {
   Body,
   Controller,
+  Delete,
   Param,
   ParseIntPipe,
   Put,
   UseFilters
 } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
+import { Company } from '@timeslotter/db-admin';
 import {
   type EmailServerData,
   emailServerDataSchema
@@ -32,5 +33,10 @@ export class EmailServerConfigController {
       id,
       body
     );
+  }
+
+  @Delete('/:id')
+  async deleteEmailServerConfig(@Param('id', ParseIntPipe) id: Company['id']) {
+    return await this.emailServerConfigService.deleteEmailServerConfig(id);
   }
 }

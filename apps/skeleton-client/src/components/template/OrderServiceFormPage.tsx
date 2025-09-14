@@ -3,8 +3,6 @@
 import { CompanyContext } from '@/providers/CompanyProvider';
 import { use, useMemo } from 'react';
 
-import { EMPTY_DATA_PLACEHOLDER } from '@/constants/primitives';
-
 import type { Service } from '@timeslotter/validation-schemas/api/services';
 
 import { useOrderServicePageLoading } from '@/hooks/orderServiceForm/useOrderServicePageLoading';
@@ -14,11 +12,16 @@ import { Heading1 } from '@/components/atoms/typography/headings/Heading1';
 import { MultiStepFormIndicator } from '@/components/molecules/MultiStepFormIndicator';
 import { SummarySection } from '@/components/organisms/layout/SummarySection';
 
+import {
+  Card,
+  CardContent,
+  CardHeader
+} from '@timeslotter/ui/components/ui/card';
+
 import { ContactDetailsForm } from '../organisms/forms/ContactDetailsForm';
 import { OrderServiceCheckoutForm } from '../organisms/forms/OrderServiceCheckoutForm';
 import { ServiceDetailsForm } from '../organisms/forms/ServiceDetailsForm';
 import { SummaryForm } from '../organisms/forms/SummaryForm';
-import { Card, CardContent, CardHeader } from '../shadcn/ui/card';
 
 type OrderServiceFormPageProps = {
   currentStep: number;
@@ -56,7 +59,7 @@ function getCurrentStepComponent(
         : {
             heading: 'Summary',
             stepColorClasses: ['bg-secondary/50', 'bg-secondary', 'bg-primary'],
-            stepComponent: () => <SummaryForm serviceName={data?.name ?? ''} />
+            stepComponent: () => <SummaryForm service={data} />
           };
       break;
     case 1:
@@ -110,22 +113,28 @@ export const OrderServiceFormPage = ({
     [currentStep, data]
   );
 
-  const { totalCost, summaryData, discount, discountPercentage } =
-    useSummaryData(data?.name ?? EMPTY_DATA_PLACEHOLDER);
+  const {
+    totalCost,
+    summaryData,
+    discount,
+    discountPercentage,
+    frequencyDisplayData
+  } = useSummaryData(data);
 
   return (
     <div className="flex flex-col px-8 py-16 md:px-16">
       <MultiStepFormIndicator stepIndicatorData={stepIndicatorData} />
       <div className="flex flex-col justify-evenly py-16 md:gap-12 lg:flex-row">
-        <Card className="flex flex-1 flex-col py-4 md:px-8">
+        <Card className="flex flex-1 flex-col gap-0 py-4 md:px-8">
           <CardHeader>
-            <Heading1>{heading}</Heading1>
+            <Heading1 className="pt-6">{heading}</Heading1>
           </CardHeader>
           <CardContent>{serviceIdChecked && <StepComponent />}</CardContent>
         </Card>
         {(currentStep < 3 || (currentStep === 3 && withPaymentForm)) && (
           <div className="md:min-w-[24rem]">
             <SummarySection
+              frequency={frequencyDisplayData}
               data={summaryData}
               totalCost={totalCost}
               discount={discount}

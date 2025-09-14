@@ -21,10 +21,10 @@ type useEmployeeVisitsOptions = {
 
 export function useEmployeeListWithVisits() {
   const { currentUser } = useAuth();
-  const tenantId = currentUser?.company?.subdomain;
+  const tenantId = currentUser?.company?.subdomain ?? null;
 
   const { data: employeeList, isLoading } = useQuery({
-    queryKey: employee.filters({ includeVisits: true }),
+    queryKey: employee.filters(tenantId, { includeVisits: true }),
     queryFn: tenantId
       ? () =>
           clientRequestHandler({
@@ -41,10 +41,10 @@ export function useEmployeeListWithVisits() {
 
 export function useEmployeesWithRating() {
   const { currentUser } = useAuth();
-  const tenantId = currentUser?.company?.subdomain;
+  const tenantId = currentUser?.company?.subdomain ?? null;
 
   const { data: employeeList, isLoading } = useQuery({
-    queryKey: employee.filters(),
+    queryKey: employee.filters(tenantId),
     queryFn: tenantId
       ? () =>
           clientRequestHandler({
@@ -61,10 +61,10 @@ export function useEmployeesWithRating() {
 
 export function useEmployeeVisits({ employeeId }: useEmployeeVisitsOptions) {
   const { currentUser } = useAuth();
-  const tenantId = currentUser?.company?.subdomain;
+  const tenantId = currentUser?.company?.subdomain ?? null;
 
   const { data: visitList, isLoading } = useQuery({
-    queryKey: visit.employee(employeeId),
+    queryKey: visit.employee(tenantId, employeeId),
     queryFn: tenantId
       ? () =>
           clientRequestHandler({
@@ -75,7 +75,7 @@ export function useEmployeeVisits({ employeeId }: useEmployeeVisitsOptions) {
   });
 
   const { data: reservationList } = useQuery({
-    queryKey: reservation.employee(employeeId),
+    queryKey: reservation.employee(tenantId, employeeId),
     queryFn: tenantId
       ? () =>
           clientRequestHandler({

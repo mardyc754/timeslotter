@@ -45,24 +45,26 @@ export const Textfield = ({
     <div
       className={cn(
         'flex flex-col gap-1.5',
-        !errorLabel && 'pb-4',
+        // errorLabel && 'pb-4',
         wrapperProps
       )}
     >
       <Label htmlFor={name}>{label}</Label>
-      <Input
-        id={name}
-        placeholder={label}
-        {...register(name)}
-        onChange={(e) => {
-          const newValue = e.target.value;
-          setValue(name, newValue);
-          onChange?.(newValue);
-        }}
-        className={cn('p-2', className, errorLabel && 'border-destructive')}
-        {...props}
-      />
-      <ErrorLabel>{errorLabel ?? ''}</ErrorLabel>
+      <div className={cn('flex flex-col', !errorLabel ? 'pb-4' : 'pb-2')}>
+        <Input
+          id={name}
+          placeholder={label}
+          {...register(name)}
+          onChange={(e) => {
+            const newValue = e.target.value;
+            setValue(name, newValue);
+            onChange?.(newValue);
+          }}
+          className={cn('p-2', className, errorLabel && 'border-destructive')}
+          {...props}
+        />
+        <ErrorLabel>{errorLabel ?? ''}</ErrorLabel>
+      </div>
     </div>
   );
 };

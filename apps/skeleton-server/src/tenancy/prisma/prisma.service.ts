@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { decrypt } from '@timeslotter/cryptography';
-import { PrismaClient } from '@timeslotter/skeleton-db';
+import { PrismaClient } from '@timeslotter/db-reservation-app';
 import { Company } from '@timeslotter/validation-schemas/api/company';
 
 import { CacheService } from '@/common/cache/cache.service';

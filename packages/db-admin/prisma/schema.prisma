@@ -1,0 +1,158 @@
+// // This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/prisma-admin"
+}
+
+datasource db {
+  provider            = "postgresql"
+  url                 = env("DATABASE_URL")
+  // shadowDatabaseUrl   = env("SHADOW_DATABASE_URL")
+}
+
+
+enum AuthType {
+  LOCAL
+  GOOGLE
+}
+
+model Manager {
+  id                              Int                           @id @default(autoincrement())
+  firstName                       String?                       @db.VarChar(50)
+  lastName                        String?                       @db.VarChar(50)
+  email                           String                        @unique @db.VarChar(40)
+  password                        String?                       @db.VarChar(60) // empty for OAuth clients
+  phone                           String?                       @db.VarChar(15)
+  authType                        AuthType                      @default(LOCAL)
+  oauthId                         String?                       @db.VarChar(100) @unique
+  companyId                       Int?                           
+  company                         Company?                      
+}
+
+model DatabaseConfig {
+  id                              Int                           @id @default(autoincrement())
+  databaseUrl                     String                        @db.VarChar(500) @unique
+  companyId                       Int                           @unique
+  company                         Company                       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model Company {
+  id                              Int                           @id @default(autoincrement())
+  name                            String                        @db.VarChar(100)
+  phone                           String                        @db.VarChar(15)
+  email                           String                        @db.VarChar(40)
+  homepageMainTitle               String                        @db.VarChar(100)
+  homepageSubTitle                String                        @db.VarChar(100)
+  subdomain                       String                        @db.VarChar(50) @unique
+  databaseConfigId                Int?                          @unique
+  databaseConfig                  DatabaseConfig?
+  manager                         Manager?                      @relation(fields: [managerId], references: [id], onDelete: Cascade)
+  managerId                       Int                           @unique
+  bookingRules                    BookingRules?
+  emailServerConfig               EmailServerConfig?
+  smsGatewayConfig                SmsGatewayConfig?
+  stripeGatewayConfig             StripeGatewayConfig?
+  companyAddress                  CompanyAddress?
+  themePaletteId                  Int?                           @default(1)
+  themePalette                    ThemePalette?                  @relation(fields: [themePaletteId], references: [id])
+  emailNotifications              EmailNotification[]
+  smsNotifications                SmsNotification[]
+}
+
+model BookingRules {
+  id                              Int                           @id @default(autoincrement())
+  changed                         Boolean                       @default(false) 
+  availableSlotOffset             Int                           @default(0)
+  workingFrom                     String                        
+  workingTo                       String                        
+  hoursWithoutFreeCancellation    Int                           @default(0)
+  percentageToPayOnCancellation   Int                           @default(0)
+  addressRequired                 Boolean                       @default(false)
+  maximumBookingDaysAhead         Int                           @default(30)
+  companyId                       Int                           @unique
+  freeWeekdays                    Int[]                         @default([])
+  minGapBetweenVisits             Int                           @default(0)
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)  
+}
+
+model EmailServerConfig {
+  id                              Int                           @id @default(autoincrement())
+  host                            String                        
+  port                            Int
+  secure                          Boolean
+  authUser                        String
+  authPassword                    String
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)  
+}
+
+model SmsGatewayConfig {
+  id                              Int                           @id @default(autoincrement())
+  accountSid                      String                        @db.VarChar(100)
+  authToken                       String                        @db.VarChar(200)
+  from                            String                        @db.VarChar(50)
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)  
+}
+
+model StripeGatewayConfig {
+  id                              Int                           @id @default(autoincrement())
+  stripeSecretKey                 String                        @db.VarChar
+  stripePublishableKey            String                        @db.VarChar
+  stripeWebhookSecret             String                        @db.VarChar
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)  
+}
+
+model CompanyAddress {
+  id                              Int                           @id @default(autoincrement())
+  street                          String                        @db.VarChar(100)
+  city                            String                        @db.VarChar(100)
+  houseNumber                     String                        @db.VarChar(6)
+  postCode                        String                        @db.VarChar(6)
+  companyId                       Int                           @unique
+  company                         Company?                      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model ThemePalette {
+  id                              Int                           @id @default(autoincrement())
+  name                            String                        @db.VarChar(100) @unique
+  data                            Json
+  companies                       Company[]                    
+}
+
+model EmailNotification {
+  id                              Int                           @id @default(autoincrement())
+  subject                         String                        @db.VarChar(100)
+  notificationEventId             Int                           @unique 
+  notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
+  enabledForClient                Boolean                       @default(false)
+  enabledForEmployee              Boolean                       @default(false)
+  companyId                       Int
+  company                         Company                       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationEventId, companyId])
+}
+
+
+model SmsNotification {
+  id                              Int                           @id @default(autoincrement())
+  body                            String                        @db.Text
+  notificationEventId             Int                           @unique 
+  notificationEvent               NotificationEvent             @relation(fields: [notificationEventId], references: [id])
+  enabledForClient                Boolean                       @default(false)
+  enabledForEmployee              Boolean                       @default(false)
+  companyId                       Int
+  company                         Company                       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationEventId, companyId])
+}
+
+model NotificationEvent {
+  id                              Int                           @id @default(autoincrement())
+  name                            String                        @db.VarChar(100) @unique
+  emailNotifications              EmailNotification[]
+  smsNotifications                SmsNotification[]
+}

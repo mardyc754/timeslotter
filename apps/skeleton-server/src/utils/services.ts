@@ -6,7 +6,7 @@ import {
   ServiceExtraRequirementPrice,
   ServicePrice,
   type Unit
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { omit } from 'lodash';
 
 export type ServiceWithUnitAndExtraRequirements = Service & {
@@ -84,11 +84,19 @@ export function getDefaultServiceExtraRequirementStripeData(service: {
 }
 
 function getSimplifiedServiceData(data: ServiceWithUnitAndExtraRequirements) {
-  const { id, name, unit, isPrimary, serviceExtraRequirements } = data;
+  const {
+    id,
+    name,
+    unit,
+    isPrimary,
+    serviceExtraRequirements,
+    orderedInUnits
+  } = data;
 
   return {
     id,
     name,
+    orderedInUnits,
     unit: unit ? omit(unit, ['id']) : null,
     isPrimary,
     defaultPriceId: getDefaultServicePriceId(data),

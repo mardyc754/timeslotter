@@ -14,7 +14,7 @@ export const Navbar = ({ companyData }: NavbarProps) => {
   // const { isMobile } = useMobileCheck();
 
   return (
-    <header className="bg-secondary flex items-center justify-end px-16 py-4 shadow-md">
+    <header className="border-b-secondary flex items-center justify-end border-b-2 px-16 py-4 shadow-md">
       <div
         // className={cn(
         //   'flex',

@@ -17,3 +17,13 @@ output "skeleton_server_url" {
 output "docker_repository_url" {
   value = "https://${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/"
 }
+
+# output "admin_db_url" {
+#   # sensitive = true
+#   value = "postgresql://${google_sql_user.timeslotter_users.name}:${google_sql_user.timeslotter_users.password}@${google_sql_database_instance.timeslotter_admin_db.public_ip_address}:5432/${google_sql_database.admin_db.name}"
+# }
+
+# output "skeleton_db_url" {
+#   # sensitive = true
+#   value = "postgresql://${google_sql_user.skeleton_users.name}:${google_sql_user.skeleton_users.password}@${google_sql_database_instance.timeslotter_skeleton_db.public_ip_address}:5432/${google_sql_database.skeleton_db.name}"
+# }

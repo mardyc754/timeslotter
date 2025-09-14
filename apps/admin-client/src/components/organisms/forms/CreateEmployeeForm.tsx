@@ -25,44 +25,48 @@ export const CreateEmployeeForm = () => {
     <FormCard
       formId="createEmployeeForm"
       cardTitle="General data"
+      cardContentClassName="lg:grid-cols-1"
       methods={methods}
       onSubmit={onSubmit}
     >
-      <Textfield
-        label="First Name"
-        name="firstName"
-        placeholder="First Name"
-        errorLabel={errors.firstName?.message}
-      />
-      <Textfield
-        label="Last Name"
-        name="lastName"
-        placeholder="Last Name"
-        errorLabel={errors.lastName?.message}
-      />
-      <Textfield
-        label="Email"
-        name="email"
-        type="email"
-        placeholder="Email"
-        errorLabel={errors.email?.message}
-      />
-      <PhoneNumberInput label="Phone" name="phone" placeholder="Phone" />
-      <Textfield
-        type="password"
-        label="Password"
-        name="password"
-        placeholder="Password"
-        errorLabel={errors.password?.message}
-      />
-      <Textfield
-        type="password"
-        label="Confirm Password"
-        name="confirmPassword"
-        placeholder="Confirm Password"
-        errorLabel={errors.confirmPassword?.message}
-      />
-      <div className="py-8">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8">
+        <Textfield
+          label="First Name"
+          name="firstName"
+          placeholder="First Name"
+          errorLabel={errors.firstName?.message}
+        />
+        <Textfield
+          label="Last Name"
+          name="lastName"
+          placeholder="Last Name"
+          errorLabel={errors.lastName?.message}
+        />
+        <Textfield
+          label="Email"
+          name="email"
+          type="email"
+          placeholder="Email"
+          errorLabel={errors.email?.message}
+        />
+        <PhoneNumberInput label="Phone" name="phone" placeholder="Phone" />
+        <Textfield
+          type="password"
+          label="Password"
+          name="password"
+          placeholder="Password"
+          errorLabel={errors.password?.message}
+        />
+        <Textfield
+          type="password"
+          label="Confirm Password"
+          name="confirmPassword"
+          placeholder="Confirm Password"
+          errorLabel={errors.confirmPassword?.message}
+        />
+      </div>
+
+      <div className="py-4">
         <Heading2>Assigned services</Heading2>
       </div>
 

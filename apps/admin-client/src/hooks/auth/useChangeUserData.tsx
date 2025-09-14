@@ -13,15 +13,19 @@ import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 
 import { useAuth } from '@/hooks/auth/useAuth';
 
-export const useChangeUserData = () => {
+type UseChangeUserDataProps = {
+  initialData?: ChangeUserData;
+};
+
+export const useChangeUserData = ({ initialData }: UseChangeUserDataProps) => {
   const queryClient = useQueryClient();
   const { currentUser } = useAuth();
 
   const methods = useForm<ChangeUserData>({
     defaultValues: {
-      firstName: currentUser?.firstName ?? '',
-      lastName: currentUser?.lastName ?? '',
-      phone: currentUser?.phone
+      firstName: currentUser?.firstName ?? initialData?.firstName ?? '',
+      lastName: currentUser?.lastName ?? initialData?.lastName ?? '',
+      phone: currentUser?.phone ?? initialData?.phone ?? ''
     },
     resolver: changeUserDataResolver
   });

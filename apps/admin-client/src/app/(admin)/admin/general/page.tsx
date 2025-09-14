@@ -19,7 +19,7 @@ export default async function GeneralInfo() {
   const themePalettes = await getAllThemePalettesSsr();
 
   return (
-    <WrapperWithHeading title="General Info">
+    <WrapperWithHeading title="General Settings">
       {isAuthenticated(userData) && userData?.company ? (
         <ChangeCompanyDataForm
           companyData={userData?.company}

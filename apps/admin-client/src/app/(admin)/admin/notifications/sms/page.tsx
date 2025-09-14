@@ -17,18 +17,17 @@ export const metadata: Metadata = {
 const SmSSettingsForm = async () => {
   const { companyData } = await getCurrentUserAndCompanySsr();
 
-  const tenantId = companyData?.subdomain;
+  const companyId = companyData?.id;
 
-  if (!tenantId) {
+  if (!companyId) {
     return redirect('/admin');
   }
 
-  const notificationEvents = await getAllNotificationEventsSsr(tenantId);
+  const notificationEvents = await getAllNotificationEventsSsr();
 
   return (
     <WrapperWithHeading title="SMS notification settings">
       <SMSGatewayForm companyData={companyData} />
-
       <NotificationEventsCard
         title="Configure SMS Notification Events"
         accordionComponent={SmsNotificationAccordion}

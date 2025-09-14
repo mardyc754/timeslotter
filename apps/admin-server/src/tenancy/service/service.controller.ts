@@ -11,7 +11,7 @@ import {
   UsePipes
 } from '@nestjs/common';
 import { Query } from '@nestjs/common';
-import { Service } from '@timeslotter/skeleton-db';
+import { Service } from '@timeslotter/db-reservation-app';
 import {
   type BackendChangeServiceData,
   type BackendCreateServiceData,

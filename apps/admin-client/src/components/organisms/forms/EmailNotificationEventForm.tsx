@@ -41,7 +41,7 @@ export const EmailNotificationEventForm = ({
   } = methods;
 
   const mutation = useChangeEmailNotificationMutation({
-    tenantId: companyData.subdomain,
+    companyId: companyData.id,
     notificationEventId: notificationEventId
   });
 

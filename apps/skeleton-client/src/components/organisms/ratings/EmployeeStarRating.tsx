@@ -27,7 +27,7 @@ export const EmployeeStarRating = ({
   return (
     <StarRatingWithValue
       {...props}
-      disabled={currentUser?.role !== UserRole.CLIENT}
+      disabled={(currentUser?.role as UserRole) !== UserRole.CLIENT}
       numberOfRatings={numberOfRatings ?? 0}
       rating={rating ?? 0}
       size={30}

@@ -1,8 +1,8 @@
 import { ReservationAppApiService } from '@/external-api/reservation-app-api/reservation-app-api.service';
 import { PrismaService } from '@/prisma/prisma.service';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
-import { Company } from '@prisma/admin-client';
 import { encrypt } from '@timeslotter/cryptography';
+import { Company } from '@timeslotter/db-admin';
 import { PaymentGatewayConfigData } from '@timeslotter/validation-schemas/forms/payment';
 
 @Injectable()

@@ -28,7 +28,8 @@ COPY --from=builder /app/out/full/ .
 RUN pnpm install --frozen-lockfile
 COPY turbo.json turbo.json
 
-RUN npx prisma generate --schema apps/skeleton-server/prisma/schema.prisma
+RUN turbo run db:generate
+
 RUN turbo run build --filter=skeleton-server...
  
 FROM node:22-alpine AS runner
@@ -41,24 +42,25 @@ adduser --system --uid 1001 nodejs
 COPY --from=installer --chown=nodejs:nodejs /app/package.json ./package.json
 COPY --from=installer --chown=nodejs:nodejs /app/node_modules ./node_modules
 COPY --from=installer --chown=nodejs:nodejs /app/apps/skeleton-server/package.json ./apps/skeleton-server/package.json
+COPY --from=installer --chown=nodejs:nodejs /app/apps/skeleton-server/entrypoint.sh ./apps/skeleton-server/entrypoint.sh
 COPY --from=installer --chown=nodejs:nodejs /app/apps/skeleton-server/dist ./apps/skeleton-server/dist
 COPY --from=installer --chown=nodejs:nodejs /app/apps/skeleton-server/node_modules ./apps/skeleton-server/node_modules
-COPY --from=installer --chown=nodejs:nodejs /app/apps/skeleton-server/prisma ./apps/skeleton-server/prisma
+# COPY --from=installer --chown=nodejs:nodejs /app/apps/skeleton-server/prisma ./apps/skeleton-server/prisma
 COPY --from=installer --chown=nodejs:nodejs /app/packages ./packages
 
-RUN echo '#!/bin/sh' > entrypoint.sh && \
-    echo 'if [ -d "/secrets" ] && [ -f "/secrets/.env" ]; then' >> /app/apps/skeleton-server/entrypoint.sh && \
-    echo '  cp /secrets/.env /app/apps/skeleton-server/.env' >> /app/apps/skeleton-server/entrypoint.sh && \
-    echo '  echo "Loaded environment from mounted secret"' >> /app/apps/skeleton-server/entrypoint.sh && \
-    echo 'fi' >> /app/apps/skeleton-server/entrypoint.sh && \
-    echo 'exec node dist/main.js' >> /app/apps/skeleton-server/entrypoint.sh && \
-    chmod +x /app/apps/skeleton-server/entrypoint.sh
+# RUN echo '#!/bin/sh' > entrypoint.sh && \
+#     echo 'if [ -d "/secrets" ] && [ -f "/secrets/.env" ]; then' >> /app/apps/skeleton-server/entrypoint.sh && \
+#     echo '  cp /secrets/.env /app/apps/skeleton-server/.env' >> /app/apps/skeleton-server/entrypoint.sh && \
+#     echo '  echo "Loaded environment from mounted secret"' >> /app/apps/skeleton-server/entrypoint.sh && \
+#     echo 'fi' >> /app/apps/skeleton-server/entrypoint.sh && \
+#     echo 'exec node dist/main.js' >> /app/apps/skeleton-server/entrypoint.sh && \
+#     chmod +x /app/apps/skeleton-server/entrypoint.sh
 
 USER nodejs
 
 WORKDIR /app/apps/skeleton-server
 
-RUN npx prisma generate
+# RUN npx prisma generate
 
 # CMD node dist/main.js
 CMD /app/apps/skeleton-server/entrypoint.sh

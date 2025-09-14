@@ -35,7 +35,7 @@ interface ServiceDetailsFormProps {
 
 export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
   const { companyData } = use(CompanyContext);
-  const { unit, id, serviceExtraRequirements } = data;
+  const { unit, id, serviceExtraRequirements, orderedInUnits } = data;
   const { onChangeStep, returnToHomePage } = useOrderServiceFormNavigation();
 
   const [period, setPeriod] = useState<string | undefined>(undefined);
@@ -105,37 +105,39 @@ export const ServiceDetailsForm = ({ data }: ServiceDetailsFormProps) => {
     }
   }, [busyHoursData, setAvailableEmployees]);
 
-  const mainSlot = unit ? (
-    <Textfield
-      type="number"
-      min={0}
-      max={500}
-      step={1}
-      name="numberOfUnits"
-      label={unit.fullName}
-      errorLabel={errors.numberOfUnits?.message}
-      onChange={(value: string) =>
-        onChangeServiceNumberOfUnits(
-          parseInt(value === '' ? '0' : value),
-          true,
-          data,
-          secondaryServicesWithUnit.length
-        )
-      }
-    />
-  ) : secondaryServicesWithUnit.length > 0 ? (
-    <ExtraDataMultiSelect
-      title="Select services"
-      defaultValues={methods.watch('extraServices')}
-      name="extraServices"
-      data={
-        secondaryServicesWithUnit.filter(
-          (service) => service.unit !== null
-        ) as SetNonNullable<BasicServiceWithDefaultPrice, 'unit'>[]
-      }
-      onChangeNumberOfUnits={onChangeServiceNumberOfUnits}
-    />
-  ) : null;
+  const mainSlot =
+    unit && orderedInUnits ? (
+      <Textfield
+        type="number"
+        min={0}
+        max={500}
+        step={1}
+        name="numberOfUnits"
+        label={unit.fullName}
+        errorLabel={errors.numberOfUnits?.message}
+        onChange={(value: string) =>
+          onChangeServiceNumberOfUnits(
+            parseInt(value === '' ? '0' : value),
+            true,
+            data,
+            secondaryServicesWithUnit.length
+          )
+        }
+      />
+    ) : secondaryServicesWithUnit.length > 0 &&
+      secondaryServicesWithUnit.some((service) => service.orderedInUnits) ? (
+      <ExtraDataMultiSelect
+        title="Select services"
+        defaultValues={methods.watch('extraServices')}
+        name="extraServices"
+        data={
+          secondaryServicesWithUnit.filter(
+            (service) => service.unit !== null
+          ) as SetNonNullable<BasicServiceWithDefaultPrice, 'unit'>[]
+        }
+        onChangeNumberOfUnits={onChangeServiceNumberOfUnits}
+      />
+    ) : null;
 
   return (
     <FormProvider {...methods}>

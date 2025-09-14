@@ -2,19 +2,19 @@ import { PrismaService } from '@/prisma/prisma.service';
 import { includeFullCompanyDetails } from '@/prisma/prismaQueries';
 import { CompanyWithAddress } from '@/prisma/prismaTypes';
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { BookingRules, Company, Manager } from '@prisma/admin-client';
+import { BookingRules, Company, Manager } from '@timeslotter/db-admin';
 import { CreateCompanyData } from '@timeslotter/validation-schemas/forms/company';
 
 import { parseCompanyData } from '@/utils/companyUtils';
 
 import { defaultBookingRules, emptyCompany } from './constants';
-import { ReservationAppDatabaseService } from './reservation-app-database/reservation-app-database.service';
+import { DatabaseConfigService } from './database/database-config.service';
 
 @Injectable()
 export class CompanyService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly databaseService: ReservationAppDatabaseService
+    private readonly databaseService: DatabaseConfigService
   ) {}
 
   public async getCompanyById(id: Company['id']) {
@@ -50,7 +50,7 @@ export class CompanyService {
   public async getCompanyByUserId(userId: Manager['id']) {
     return parseCompanyData(
       await this.prisma.company.findFirst({
-        where: { managers: { some: { id: userId } } },
+        where: { manager: { is: { id: userId } } },
         ...includeFullCompanyDetails
       })
     );
@@ -70,9 +70,7 @@ export class CompanyService {
           bookingRules: {
             create: defaultBookingRules
           },
-          managers: {
-            connect: { id: managerId }
-          }
+          managerId
         },
         ...includeFullCompanyDetails
       })
@@ -82,10 +80,7 @@ export class CompanyService {
       throw new BadRequestException('Failed to create company');
     }
 
-    await this.databaseService.createReservationAppDatabase(
-      data.subdomain,
-      createdCompany.id
-    );
+    await this.databaseService.createReservationAppDatabase(data.subdomain);
 
     return createdCompany;
   }

@@ -2,7 +2,6 @@ import { Separator } from '@timeslotter/ui/components/ui/separator';
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -21,7 +20,6 @@ import {
   ListCheck,
   Mail,
   MessageCircle,
-  MessageSquareDot,
   Percent,
   Store,
   Users
@@ -29,13 +27,9 @@ import {
 
 import { getCurrentUserSsr } from '@/server/user';
 
-import { UserDropdown } from '@/components/organisms/app-sidebar/UserDropdown';
-
-import { isAuthenticated } from '@/utils/userUtils';
-
 import { AppLogo } from './AppLogo';
 import { SidebarButton } from './SidebarButton';
-import { SidebarDropdown } from './SidebarDropdown';
+import { SidebarFooter } from './SidebarFooter';
 
 // here will be the sidebar item configuration
 const data = {
@@ -47,7 +41,7 @@ const data = {
     //   icon: Home
     // },
     {
-      title: 'Home page settings',
+      title: 'General settings',
       url: '/general',
       icon: Store
     },
@@ -56,24 +50,24 @@ const data = {
       url: '/booking-rules',
       icon: CalendarCog
     },
+    // {
+    //   title: 'Notification settings',
+    //   url: '/notifications',
+    //   icon: MessageSquareDot,
+    //   // isActive: true,
+    //   items: [
     {
-      title: 'Notification settings',
-      url: '/notifications',
-      icon: MessageSquareDot,
-      // isActive: true,
-      items: [
-        {
-          title: 'Email notifications',
-          url: '/notifications/email',
-          Icon: Mail
-        },
-        {
-          title: 'SMS notifications',
-          url: '/notifications/sms',
-          Icon: MessageCircle
-        }
-      ]
+      title: 'Email notifications',
+      url: '/notifications/email',
+      icon: Mail
     },
+    {
+      title: 'SMS notifications',
+      url: '/notifications/sms',
+      icon: MessageCircle
+    },
+    //   ]
+    // },
     {
       title: 'Payments',
       url: '/payments',
@@ -161,17 +155,18 @@ export async function AppSidebar() {
           <SidebarGroupLabel>Page settings</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {data.navMain.map((item) =>
-                item.items ? (
-                  <SidebarDropdown
-                    baseUrl={data.baseUrl}
-                    url={item.url}
-                    key={item.title}
-                    title={item.title}
-                    icon={item.icon}
-                    items={item.items}
-                  />
-                ) : (
+              {data.navMain.map(
+                (item) => (
+                  // item.items ? (
+                  //   <SidebarDropdown
+                  //     baseUrl={data.baseUrl}
+                  //     url={item.url}
+                  //     key={item.title}
+                  //     title={item.title}
+                  //     icon={item.icon}
+                  //     items={item.items}
+                  //   />
+                  // ) : (
                   <SidebarButton
                     key={item.title}
                     title={item.title}
@@ -179,6 +174,7 @@ export async function AppSidebar() {
                     icon={item.icon}
                   />
                 )
+                // )
               )}
             </SidebarMenu>
           </SidebarGroupContent>
@@ -213,9 +209,7 @@ export async function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
-        {isAuthenticated(userData) && <UserDropdown userData={userData} />}
-      </SidebarFooter>
+      <SidebarFooter initialUserData={userData} />
     </Sidebar>
   );
 }

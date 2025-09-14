@@ -35,6 +35,16 @@ export const CreateFrequencyForm = () => {
       />
       <Textfield
         type="number"
+        name="discountPercentage"
+        label="Discount percentage"
+        min={1}
+        max={100}
+        step={1}
+        required
+        errorLabel={errors.discountPercentage?.message}
+      />
+      <Textfield
+        type="number"
         name="reoccurrence"
         label="Reoccurrence"
         min={1}
@@ -53,16 +63,6 @@ export const CreateFrequencyForm = () => {
           })
         )}
         errorLabel={errors.reoccurrenceType?.message}
-      />
-      <Textfield
-        type="number"
-        name="discountPercentage"
-        label="Discount percentage"
-        min={1}
-        max={100}
-        step={1}
-        required
-        errorLabel={errors.discountPercentage?.message}
       />
     </FormCard>
   );

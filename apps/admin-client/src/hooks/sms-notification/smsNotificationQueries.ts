@@ -1,23 +1,25 @@
 import { useQuery } from '@tanstack/react-query';
+import type { Company } from '@timeslotter/validation-schemas/api/company';
 import type { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 
-import { emailNotificationEvent } from '@/constants/queryKeys';
+import { smsNotificationEvent } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
-import { getSmsNotificationConfigByTenantAndEventId } from '@/api/smsNotification';
+import { getSmsNotificationConfigByCompanyAndEventId } from '@/api/smsNotification';
 
 export const useSmsNotificationEvent = (
-  tenantId: string,
+  companyId: Company['id'],
   notificationEventId: NotificationEvent['id'],
   enabled = false
 ) => {
   const query = useQuery({
-    queryKey: emailNotificationEvent.find(tenantId, notificationEventId),
+    queryKey: smsNotificationEvent.find(companyId, notificationEventId),
     queryFn: () =>
-      clientRequestHandler({
-        'x-tenant-id': tenantId
-      }).handle(
-        getSmsNotificationConfigByTenantAndEventId(notificationEventId)
+      clientRequestHandler().handle(
+        getSmsNotificationConfigByCompanyAndEventId(
+          companyId,
+          notificationEventId
+        )
       ),
     enabled
   });

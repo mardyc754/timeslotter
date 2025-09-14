@@ -64,11 +64,12 @@ export const useChangeServiceExtraRequirementData = ({
       }).handle(changeServiceExtraRequirementData(id, changedService)),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: serviceExtraRequirement.all
+        queryKey: serviceExtraRequirement.all(tenantId ?? null)
       });
       onSuccess?.();
     },
     onError: (error) => {
+      // eslint-disable-next-line no-console
       console.error(error);
     }
   });
@@ -121,7 +122,7 @@ export const useCreateServiceExtraRequirement = ({
       }).handle(createServiceExtraRequirement(data)),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: serviceExtraRequirement.all
+        queryKey: serviceExtraRequirement.all(tenantId ?? null)
       });
       onSuccess?.();
     },
@@ -135,9 +136,9 @@ export const useCreateServiceExtraRequirement = ({
     e?.preventDefault();
 
     await toast.promise(mutation.mutateAsync(formData), {
-      loading: 'Creating service',
-      success: 'Service created',
-      error: 'Failed to create service'
+      loading: 'Creating service extra requirement...',
+      success: 'Service extra requirement created',
+      error: 'Failed to create service extra requirement'
     });
   });
 

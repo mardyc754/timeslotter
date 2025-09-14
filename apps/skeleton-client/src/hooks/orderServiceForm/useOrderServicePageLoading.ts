@@ -21,14 +21,19 @@ export const useOrderServicePageLoading = ({
 }: UseOrderServicePageLoadingProps) => {
   const [serviceIdChecked, setServiceIdChecked] = useState(false);
 
-  const { initializeWithNewServiceId, onChangeFrequency, onChangeAddressData } =
-    useOrderServiceFormStore(
-      useShallow((state) => ({
-        initializeWithNewServiceId: state.initializeWithNewServiceId,
-        onChangeFrequency: state.onChangeFrequency,
-        onChangeAddressData: state.onChangeAddressData
-      }))
-    );
+  const {
+    initializeWithNewServiceId,
+    onChangeFrequency,
+    onChangeAddressData,
+    onChangeServiceNumberOfUnits
+  } = useOrderServiceFormStore(
+    useShallow((state) => ({
+      initializeWithNewServiceId: state.initializeWithNewServiceId,
+      onChangeFrequency: state.onChangeFrequency,
+      onChangeAddressData: state.onChangeAddressData,
+      onChangeServiceNumberOfUnits: state.onChangeServiceNumberOfUnits
+    }))
+  );
 
   // if address is required, set the city
   // because it is not possible to select it later in the form
@@ -45,11 +50,27 @@ export const useOrderServicePageLoading = ({
     setServiceIdChecked(true);
   }, [data?.id, initializeWithNewServiceId, data]);
 
+  // set default frequency if there is only one option and we are on the first step
   useEffect(() => {
-    if (data?.frequencies?.length == 1 && currentStep === 1) {
+    if (data && !data.orderedInUnits) {
+      onChangeServiceNumberOfUnits(
+        1,
+        true,
+        data,
+        data.secondaryServices?.filter((service) => !!service.unit).length ?? 0
+      );
+    }
+
+    if (data?.frequencies?.length === 1 && currentStep === 0) {
       onChangeFrequency(data.frequencies[0]!.id, data.frequencies);
     }
-  }, [data?.frequencies, onChangeFrequency, currentStep]);
+  }, [
+    data?.frequencies,
+    onChangeFrequency,
+    currentStep,
+    data,
+    onChangeServiceNumberOfUnits
+  ]);
 
   return { serviceIdChecked };
 };

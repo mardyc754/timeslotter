@@ -11,7 +11,7 @@ import {
   Client,
   PrismaClient,
   Status
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import {
   ChangeUserData,
   GoogleUser,

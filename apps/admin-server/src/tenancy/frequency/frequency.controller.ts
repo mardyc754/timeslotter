@@ -7,7 +7,7 @@ import {
   Post,
   Put
 } from '@nestjs/common';
-import { Frequency } from '@timeslotter/skeleton-db';
+import { Frequency } from '@timeslotter/db-reservation-app';
 import {
   type CreateOrChangeFrequencyData,
   createOrChangeFrequencySchema

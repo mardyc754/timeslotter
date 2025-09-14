@@ -1,9 +1,9 @@
-import { reservationEvent } from '@/notification/base/constants';
-import { ReservationCancelledEvent } from '@/notification/events/reservation-cancelled.event';
-import { ReservationConfirmedEvent } from '@/notification/events/reservation-confirmed.event';
-import { ReservationCreatedEvent } from '@/notification/events/reservation-created.event';
 import { BookingRulesService } from '@/tenancy/booking-rules/booking-rules.service';
 import { CompanyService } from '@/tenancy/company/company.service';
+import { reservationEvent } from '@/tenancy/notification/base/constants';
+import { ReservationCancelledEvent } from '@/tenancy/notification/events/reservation-cancelled.event';
+import { ReservationConfirmedEvent } from '@/tenancy/notification/events/reservation-confirmed.event';
+import { ReservationCreatedEvent } from '@/tenancy/notification/events/reservation-created.event';
 import { PRISMA_CLIENT } from '@/tenancy/prisma/prisma.module';
 import {
   includeFullPaymentData,
@@ -30,7 +30,7 @@ import {
   PrismaClient,
   type Reservation,
   Status
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import type { BackendReservationCreationData } from '@timeslotter/validation-schemas/forms/orderService';
 import type { RequireAtLeastOne } from 'type-fest';
 

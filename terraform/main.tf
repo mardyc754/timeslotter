@@ -37,7 +37,7 @@ resource "google_secret_manager_secret_version" "env_secret_version" {
   secret_data = var.secret_data
 }
 
-resource "google_service_account" "cloud_run_sa" {
+resource "google_service_account" "cloud_run_service_account" {
   account_id   = "cloud-run-service-account"
   display_name = "Service Account for Cloud Run"
 }
@@ -45,7 +45,7 @@ resource "google_service_account" "cloud_run_sa" {
 resource "google_secret_manager_secret_iam_member" "cloud_run_secret_access" {
   secret_id = google_secret_manager_secret.env_secret.id
   role      = "roles/secretmanager.secretAccessor"
-  member    = "serviceAccount:${google_service_account.cloud_run_sa.email}"
+  member    = "serviceAccount:${google_service_account.cloud_run_service_account.email}"
 }
 
 
@@ -67,6 +67,63 @@ resource "google_artifact_registry_repository_iam_member" "cloud_run_service_age
   member     = "serviceAccount:${local.cloud_run_service_agent}"
 }
 
+## admin Cloud SQL
+resource "google_sql_database_instance" "timeslotter_admin_db" {
+  name             = var.admin_db_name
+  database_version = "POSTGRES_15"
+  region           = var.region
+  project          = var.project_id
+  deletion_protection = false
+
+  settings {
+    tier = "db-f1-micro" 
+  }
+
+}
+resource "google_sql_user" "timeslotter_users" {
+  name     = var.admin_db_user
+  instance = google_sql_database_instance.timeslotter_admin_db.name
+  password = var.admin_db_password
+}
+
+resource "google_sql_database" "admin_db" {
+  name     = var.admin_db_instance_name
+  instance = google_sql_database_instance.timeslotter_admin_db.name
+}
+
+## skeleton Cloud SQL
+resource "google_sql_database_instance" "timeslotter_skeleton_db" {
+  name             = var.skeleton_db_name
+  database_version = "POSTGRES_15"
+  region           = var.region
+  project          = var.project_id
+  deletion_protection = false
+
+  settings {
+    tier = "db-f1-micro" 
+  }
+}
+resource "google_sql_user" "skeleton_users" {
+  name     = var.skeleton_db_user
+  instance = google_sql_database_instance.timeslotter_skeleton_db.name
+  password = var.skeleton_db_password 
+}
+
+resource "google_sql_database" "skeleton_db" {
+  name     = var.skeleton_db_instance_name
+  instance = google_sql_database_instance.timeslotter_skeleton_db.name
+}
+
+resource "google_project_iam_binding" "cloudsql_client" {
+  project = var.project_id
+  role    = "roles/cloudsql.client"
+
+  members = [
+    "serviceAccount:${google_service_account.cloud_run_service_account.email}"
+  ]
+}
+
+
 resource "google_cloud_run_v2_service" "admin_server" {
   location = var.region
   name     = "timeslotter-admin-server"
@@ -87,6 +144,13 @@ resource "google_cloud_run_v2_service" "admin_server" {
       }
     }
 
+    volumes {
+      name = "cloudsql"
+      cloud_sql_instance {
+        instances = [google_sql_database_instance.timeslotter_admin_db.connection_name]
+      }
+    }
+
     containers {
       image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/admin-server"
       ports {
@@ -95,6 +159,11 @@ resource "google_cloud_run_v2_service" "admin_server" {
       volume_mounts {
         name       = "env-file"
         mount_path = "/secrets"
+      }
+
+      volume_mounts {
+        name       = "cloudsql"
+        mount_path = "/cloudsql"
       }
 
       resources {
@@ -106,10 +175,10 @@ resource "google_cloud_run_v2_service" "admin_server" {
 
     }
 
-
-    service_account = google_service_account.cloud_run_sa.email
+    service_account = google_service_account.cloud_run_service_account.email
 
   }
+
 
   depends_on = [
     google_secret_manager_secret_iam_member.cloud_run_secret_access,
@@ -148,7 +217,7 @@ resource "google_cloud_run_v2_service" "admin_client" {
 
     }
 
-    service_account = google_service_account.cloud_run_sa.email
+    service_account = google_service_account.cloud_run_service_account.email
   }
 
   depends_on = [
@@ -186,6 +255,13 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
       }
     }
 
+    volumes {
+      name = "cloudsql"
+      cloud_sql_instance {
+        instances = [google_sql_database_instance.timeslotter_skeleton_db.connection_name]
+      }
+    }
+
     containers {
       image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/skeleton-server"
       ports {
@@ -196,17 +272,21 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
         mount_path = "/secrets"
       }
 
+      volume_mounts {
+        name       = "cloudsql"
+        mount_path = "/cloudsql"
+      }
+
+
       resources {
         limits = {
           cpu    = "1000m"
           memory = "512Mi"
         }
       }
-
     }
 
-
-    service_account = google_service_account.cloud_run_sa.email
+    service_account = google_service_account.cloud_run_service_account.email
 
   }
 
@@ -257,7 +337,7 @@ resource "google_cloud_run_v2_service" "skeleton_client" {
 
     }
 
-    service_account = google_service_account.cloud_run_sa.email
+    service_account = google_service_account.cloud_run_service_account.email
   }
 
   depends_on = [

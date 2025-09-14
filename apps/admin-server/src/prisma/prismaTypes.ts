@@ -1,4 +1,4 @@
-import { Company, CompanyAddress, Prisma } from '@prisma/admin-client';
+import { Company, CompanyAddress, Prisma } from '@timeslotter/db-admin';
 
 export type CompanyWithEmailServerConfig = Company &
   Prisma.CompanyGetPayload<{

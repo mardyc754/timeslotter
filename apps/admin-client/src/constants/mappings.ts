@@ -86,7 +86,7 @@ export const weekdayNumberToName = new Map<number, string>([
 ]);
 
 export const themePalette = {
-  'Clean State': {
+  'Clean Slate': {
     primary: 'bg-[#6467f2] dark:bg-[#828df8]',
     secondary: 'bg-[#e5e7eb] dark:bg-[#2d3748]',
     background: 'bg-[#f8fafc] dark:bg-[#0f172a]'

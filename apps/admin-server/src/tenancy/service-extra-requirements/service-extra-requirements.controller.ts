@@ -9,7 +9,7 @@ import {
   Post,
   Put
 } from '@nestjs/common';
-import { ServiceExtraRequirement } from '@timeslotter/skeleton-db';
+import { ServiceExtraRequirement } from '@timeslotter/db-reservation-app';
 import {
   type ParsedCreateServiceExtraRequirementData,
   parsedCreateServiceExtraRequirementSchema

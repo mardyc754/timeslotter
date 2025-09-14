@@ -4,8 +4,7 @@ import {
   Card,
   CardContent,
   CardFooter,
-  CardHeader,
-  CardTitle
+  CardHeader
 } from '@timeslotter/ui/components/ui/card';
 import { FormProvider } from 'react-hook-form';
 
@@ -13,6 +12,7 @@ import { useLogin } from '@/hooks/auth/useLogin';
 
 import { Button } from '@/components/atoms/buttons/Button';
 import { RegularLink } from '@/components/atoms/links/RegularLink';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 interface LoginFormProps {
@@ -31,9 +31,9 @@ export const AdminSignInForm = ({ redirectOnSuccessTo }: LoginFormProps) => {
   return (
     <FormProvider {...methods}>
       <form className="flex flex-col" onSubmit={onSubmit}>
-        <Card className="items-center space-y-1 px-4">
+        <Card>
           <CardHeader>
-            <CardTitle>Sign In</CardTitle>
+            <Heading2>Sign In</Heading2>
           </CardHeader>
           <CardContent>
             <Textfield

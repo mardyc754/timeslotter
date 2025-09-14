@@ -3,6 +3,7 @@
 import type { FullCompany } from '@timeslotter/validation-schemas/api/company';
 import { useState } from 'react';
 
+import { useCompany } from '@/hooks/company/queries';
 import { useEmailNotificationEvent } from '@/hooks/email-notifcation/emailNotificationQueries';
 
 import { Spinner } from '@/components/molecules/status-indicators/Spinner';
@@ -21,16 +22,29 @@ export const EmailNotificationAccordion = ({
   name,
   notificationEventId
 }: EmailNotificationAccordionProps) => {
+  const { data: updatedCompanyData } = useCompany(companyData?.subdomain);
+
   const [enabled, setEnabled] = useState(false);
 
   const {
     data: emailNotificationEventsData,
     isLoading,
     refetch
-  } = useEmailNotificationEvent(
-    companyData.subdomain,
-    notificationEventId,
-    enabled
+  } = useEmailNotificationEvent(companyData.id, notificationEventId, enabled);
+
+  const formComponent = updatedCompanyData?.emailServerConfig ? (
+    <EmailNotificationEventForm
+      companyData={companyData}
+      notificationEventName={name}
+      notificationEventId={notificationEventId}
+      emailNotificationData={
+        //  ternary operator to handle empty string
+        // for some reason, ts throws an error if we pass an empty string
+        !!emailNotificationEventsData ? emailNotificationEventsData : undefined
+      }
+    />
+  ) : (
+    <p>Configure email server first to edit email notifications</p>
   );
 
   return (
@@ -44,22 +58,7 @@ export const EmailNotificationAccordion = ({
         }
       }}
     >
-      {isLoading ? (
-        <Spinner />
-      ) : (
-        <EmailNotificationEventForm
-          companyData={companyData}
-          notificationEventName={name}
-          notificationEventId={notificationEventId}
-          emailNotificationData={
-            //  ternary operator to handle empty string
-            // for some reason, ts throws an error if we pass an empty string
-            !!emailNotificationEventsData
-              ? emailNotificationEventsData
-              : undefined
-          }
-        />
-      )}
+      {isLoading ? <Spinner /> : formComponent}
     </Accordion>
   );
 };

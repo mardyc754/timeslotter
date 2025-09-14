@@ -8,6 +8,7 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith('/api')) {
+    // eslint-disable-next-line no-console
     console.log('Middleware: API request detected', pathname);
     // if sending a request to /api/...
     const newResponse = NextResponse.next(); // prepare a new response

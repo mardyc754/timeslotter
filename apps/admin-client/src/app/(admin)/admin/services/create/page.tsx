@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Professional services'
 };
 
-const CreateServicePage = async () => {
+const CreateServicePage = () => {
   return (
     <WrapperWithHeading title="Create Service">
       <CreateServiceForm />

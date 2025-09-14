@@ -1,6 +1,6 @@
 // import prisma from '@/lib/prisma';
 // import { AllServicesQueryOptions } from '@/services/TypesOfCleaningService';
-import { Prisma, Service, Status } from '@timeslotter/skeleton-db';
+import { Prisma, Service, Status } from '@timeslotter/db-reservation-app';
 
 import { prismaExclude } from '@/lib/prismaExclude';
 

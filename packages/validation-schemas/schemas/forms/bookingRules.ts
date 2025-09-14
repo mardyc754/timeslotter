@@ -14,14 +14,14 @@ export const changeBookingRulesSchema = z.object({
   hoursWithoutFreeCancellation: z
     .number({ coerce: true })
     .int()
-    .min(1, { message: "Hours without free cancellation must be at least 1" })
+    .min(0)
     .max(120, {
       message: "Hours without free cancellation must be at most 120",
     }),
   percentageToPayOnCancellation: z
     .number({ coerce: true })
     .int()
-    .min(1)
+    .min(0)
     .max(100),
   addressRequired: z.boolean().default(false),
   maximumBookingDaysAhead: z

@@ -1,6 +1,6 @@
-import { visitEvent } from '@/notification/base/constants';
-import { VisitPaidEvent } from '@/notification/events/visit-paid.event';
 import { CompanyService } from '@/tenancy/company/company.service';
+import { visitEvent } from '@/tenancy/notification/base/constants';
+import { VisitPaidEvent } from '@/tenancy/notification/events/visit-paid.event';
 import { PrismaService } from '@/tenancy/prisma/prisma.service';
 import {
   selectClientWithCompany,
@@ -13,7 +13,7 @@ import {
   NotFoundException
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { PaymentStatus } from '@timeslotter/skeleton-db';
+import { PaymentStatus } from '@timeslotter/db-reservation-app';
 import { CreateCheckoutSessionData } from '@timeslotter/validation-schemas/api/payment';
 import stripeModule, { Stripe } from 'stripe';
 
@@ -81,25 +81,25 @@ export class PaymentService {
     checkoutSessionData: CreateCheckoutSessionData,
     headers: Record<string, string>
   ) {
-    const { visits, stripeCouponId } = checkoutSessionData;
+    const { visit, stripeCouponId } = checkoutSessionData;
 
-    if (!visits || visits.length === 0) {
+    if (!visit) {
       this.logger.warn(
-        `No visits provided for checkout session creation for company ${headers['x-tenant-id']}`
+        `No visit provided for checkout session creation for company ${headers['x-tenant-id']}`
       );
       return { clientSecret: null };
     }
 
     const lineItems: Array<Stripe.Checkout.SessionCreateParams.LineItem> = [];
 
-    const payment = visits[0]!.payment;
+    const payment = visit.payment;
     const servicePayments = payment.servicePayments;
     const serviceExtraRequirementPayments =
       payment.serviceExtraRequirementPayments;
 
     // create line items for each service based on the quantity for a given service
     // in visit parts
-    for (const part of visits[0]!.visitParts) {
+    for (const part of visit.visitParts) {
       const serviceId = part.serviceId;
 
       const servicePayment = servicePayments.find(
@@ -143,7 +143,7 @@ export class PaymentService {
         // return_url: `${process.env.FRONTEND_BASE_URL}/order-service/success?session_id={CHECKOUT_SESSION_ID}`
         // return_url: 'http://localhost:3000/order-service/success'
         metadata: {
-          visitIds: visits.map((visit) => visit.id).join(',')
+          visitIds: visit.id.toString()
         } // store visitIds to update payment status later
       });
 

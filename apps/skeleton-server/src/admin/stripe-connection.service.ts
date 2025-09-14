@@ -7,7 +7,7 @@ import {
   Injectable,
   Logger
 } from '@nestjs/common';
-import { PrismaClient } from '@timeslotter/skeleton-db';
+import { PrismaClient } from '@timeslotter/db-reservation-app';
 import { UpdateStripeServicesForNewGatewayConfigData } from '@timeslotter/validation-schemas/api/payment';
 import stripeModule from 'stripe';
 

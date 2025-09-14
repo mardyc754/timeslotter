@@ -14,23 +14,17 @@ import {
   UsePipes
 } from '@nestjs/common';
 import {
-  EmailNotification,
   Employee,
   Frequency,
-  NotificationEvent,
   Service,
   ServiceExtraRequirement,
   Status,
   VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import {
   type UpdateStripeServicesForNewGatewayConfigData,
   updateStripeServicesForNewGatewayConfigSchema
 } from '@timeslotter/validation-schemas/api/payment';
-import {
-  type EmailNotificationEventData,
-  emailNotificationEventDataSchema
-} from '@timeslotter/validation-schemas/forms/email';
 import {
   type BackendCreateEmployeeData,
   type BackendEmployeeChangeData,
@@ -53,10 +47,6 @@ import {
   type ParsedCreateServiceExtraRequirementData,
   parsedCreateServiceExtraRequirementSchema
 } from '@timeslotter/validation-schemas/forms/serviceExtraRequirement';
-import {
-  type SmsNotificationData,
-  smsNotificationSchema
-} from '@timeslotter/validation-schemas/forms/sms';
 import { omit } from 'lodash';
 
 import { ZodValidationPipe } from '@/common/zod.pipe';
@@ -66,19 +56,13 @@ import { AdminFrequencyService } from './admin-frequency.service';
 import { AdminServiceExtraRequirementsService } from './admin-service-extra-requirements.service';
 import { AdminServiceService } from './admin-service.service';
 import { AdminVisitPartService } from './admin-visit-part.service';
-import { EmailNotificationConfigService } from './email-notification-config.service';
 import { AdminJwtGuard } from './guards/admin-jwt.guard';
-import { LookupTableService } from './lookup-table.service';
-import { SmsNotificationConfigService } from './sms-notification-config.service';
 import { StripeConnectionService } from './stripe-connection.service';
 
 @Controller('admin')
 @UseGuards(AdminJwtGuard)
 export class AdminController {
   constructor(
-    private emailNotificationConfigService: EmailNotificationConfigService,
-    private lookupTableService: LookupTableService,
-    private smsNotificationConfigService: SmsNotificationConfigService,
     private stripeProductService: StripeConnectionService,
     private adminServiceService: AdminServiceService,
     private adminEmployeeService: AdminEmployeeService,
@@ -86,63 +70,6 @@ export class AdminController {
     private adminServiceExtraRequirementsService: AdminServiceExtraRequirementsService,
     private adminFrequencyService: AdminFrequencyService
   ) {}
-
-  @Get('email-notification-config/:notificationEventId')
-  async getEmailNotificationConfig(
-    @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: EmailNotification['id']
-  ) {
-    return await this.emailNotificationConfigService.getEmailNotificationConfig(
-      notificationEventId
-    );
-  }
-
-  @Put('email-notification-config/:notificationEventId')
-  async createOrUpdateEmailNotificationConfig(
-    @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: EmailNotification['id'],
-    @Body(new ZodValidationPipe(emailNotificationEventDataSchema))
-    body: EmailNotificationEventData
-  ) {
-    return await this.emailNotificationConfigService.createOrUpdateEmailNotificationConfig(
-      notificationEventId,
-      body
-    );
-  }
-
-  @Post('lookup-tables')
-  @HttpCode(201)
-  async fillLookupTablesWithData() {
-    return await this.lookupTableService.fillLookupTablesWithData();
-  }
-
-  @Get('lookup-tables/notification-events')
-  async getAllNotificationEvents() {
-    return await this.lookupTableService.getAllNotificationEvents();
-  }
-
-  @Get('sms-notification-config/:notificationEventId')
-  async getSmsNotificationConfig(
-    @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: NotificationEvent['id']
-  ) {
-    return await this.smsNotificationConfigService.getSmsNotificationConfig(
-      notificationEventId
-    );
-  }
-
-  @Put('sms-notification-config/:notificationEventId')
-  async createOrUpdateSmsNotificationConfig(
-    @Param('notificationEventId', ParseIntPipe)
-    notificationEventId: NotificationEvent['id'],
-    @Body(new ZodValidationPipe(smsNotificationSchema))
-    body: SmsNotificationData
-  ) {
-    return await this.smsNotificationConfigService.createOrUpdateSmsNotificationConfig(
-      notificationEventId,
-      body
-    );
-  }
 
   @Put('stripe-connection')
   async updateServicesToGatewayConfig(

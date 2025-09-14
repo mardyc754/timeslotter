@@ -42,6 +42,7 @@ export const createServiceDataSchema = z
       .strict()
       .optional(),
     isPrimary: z.boolean(),
+    orderedInUnits: z.boolean(),
     minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()
@@ -150,6 +151,7 @@ export const changeServiceDataSchema = z
       .strict()
       .optional(),
     isPrimary: z.boolean(),
+    orderedInUnits: z.boolean(),
     minNumberOfUnitsIfPrimary: z.coerce
       .number()
       .int()
@@ -221,6 +223,7 @@ export const backendChangeServiceDataSchema = z
   .object({
     name: z.string().max(100),
     isPrimary: z.boolean().optional(),
+    orderedInUnits: z.boolean().optional(),
     unit: z
       .object({
         shortName: z.string().max(12),
@@ -259,6 +262,7 @@ export type BackendChangeServiceData = z.infer<
 export const backendCreateServiceSchema = z.object({
   name: z.string().max(100),
   isPrimary: z.boolean().optional(),
+  orderedInUnits: z.boolean().optional(),
   unit: z
     .object({
       shortName: z.string().max(40),

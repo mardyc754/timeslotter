@@ -1,8 +1,7 @@
 import React from 'react';
 
-import { Avatar } from '@/components/atoms/avatars/Avatar';
+import { AvatarWithFullName } from '@/components/molecules/user/AvatarWithFullName';
 
-import { getUserFullName } from '@/utils/userUtils';
 import type { getVisitEmployeesWithStatuses } from '@/utils/visitUtils';
 
 import { EmployeeDetailsDialogContent } from '../dialog-contents/EmployeeDetailsDialogContent';
@@ -23,20 +22,11 @@ export const EmployeeDetailsDialog = ({
   return (
     <DialogTriggerButton
       {...props}
-      // // if including employee services
-      // className="max-h-[80vh] overflow-y-auto sm:max-w-[60vw]"
       className="max-h-[80vh] overflow-y-auto sm:max-w-[50vw]"
       variant="ghost"
       dialogTitle="Employee Details"
       buttonClassName="p-0 hover:bg-transparent hover:text-primary"
-      buttonLabel={
-        <>
-          <Avatar data={employeeData} />
-          <span className="cursor-pointer truncate font-semibold">
-            {getUserFullName(employeeData) ?? 'Unknown User'}
-          </span>
-        </>
-      }
+      buttonLabel={<AvatarWithFullName data={employeeData} />}
       actions={[
         {
           children: 'Save changes',

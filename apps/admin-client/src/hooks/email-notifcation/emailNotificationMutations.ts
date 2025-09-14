@@ -1,22 +1,23 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
-import { BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
-import { EmailNotificationEventData } from '@timeslotter/validation-schemas/forms/email';
+import { type Company } from '@timeslotter/validation-schemas/api/company';
+import { type NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import { type BackendBasicErrorData } from '@timeslotter/validation-schemas/common';
+import { type EmailNotificationEventData } from '@timeslotter/validation-schemas/forms/email';
 import toast from 'react-hot-toast';
 
 import { emailNotificationEvent } from '@/constants/queryKeys';
 
 import { clientRequestHandler } from '@/api/core/clientRequestHandler';
 import { changeEmailNotificationConfig } from '@/api/emailNotification';
-import { ResponseError } from '@/api/errors/ResponseError';
+import { type ResponseError } from '@/api/errors/ResponseError';
 
 type ChangeEmailNotificationMutationOptions = {
-  tenantId: string;
+  companyId: Company['id'];
   notificationEventId: NotificationEvent['id'];
 };
 
 export const useChangeEmailNotificationMutation = ({
-  tenantId,
+  companyId,
   notificationEventId
 }: ChangeEmailNotificationMutationOptions) => {
   const queryClient = useQueryClient();
@@ -27,14 +28,17 @@ export const useChangeEmailNotificationMutation = ({
     EmailNotificationEventData
   >({
     mutationFn: (data: EmailNotificationEventData) =>
-      clientRequestHandler({
-        'x-tenant-id': tenantId
-      }).handle(changeEmailNotificationConfig(notificationEventId, data)),
+      clientRequestHandler().handle(
+        changeEmailNotificationConfig(companyId, notificationEventId, data)
+      ),
     onSuccess: () => {
       return toast.promise(
         (async () => {
           await queryClient.invalidateQueries({
-            queryKey: emailNotificationEvent.find(tenantId, notificationEventId)
+            queryKey: emailNotificationEvent.find(
+              companyId,
+              notificationEventId
+            )
           });
           // router.refresh();
         })(),

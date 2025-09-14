@@ -30,7 +30,7 @@ export const FormPageTemplate = ({
           }}
         />
       </div> */}
-      <div className="ml-auto mr-auto flex flex-col items-center justify-center py-16 lg:w-1/2 lg:px-16">
+      <div className="mr-auto ml-auto flex flex-col items-center justify-center py-16 lg:w-1/2 lg:px-16">
         <div className="p-4">
           <Heading1>{headingTitle}</Heading1>
         </div>

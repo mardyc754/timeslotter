@@ -4,7 +4,7 @@ import type {
   Unit,
   Visit,
   VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { omit } from 'lodash';
 
 import { getDefaultServicePriceId } from './services';

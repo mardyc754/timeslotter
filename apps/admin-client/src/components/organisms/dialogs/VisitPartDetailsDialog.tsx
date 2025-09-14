@@ -36,14 +36,14 @@ export const VisitPartDetailsDialog = ({
   title
 }: VisitPartDetailsDialogProps) => {
   const { currentUser } = useAuth();
-
+  const tenantId = currentUser?.company?.subdomain ?? null;
   const queryClient = useQueryClient();
 
   const { data, isLoading, refetch } = useQuery({
-    queryKey: visitPart.detail(visitId, { includeEmployee: true }),
+    queryKey: visitPart.detail(visitId, tenantId, { includeEmployee: true }),
     queryFn: () =>
       clientRequestHandler({
-        'x-tenant-id': currentUser?.company?.subdomain ?? null
+        'x-tenant-id': tenantId
       }).handle(getVisitPartById(visitId)),
     enabled: false
   });
@@ -51,17 +51,19 @@ export const VisitPartDetailsDialog = ({
   const cancelVisitPartMutation = useMutation({
     mutationFn: () =>
       clientRequestHandler({
-        'x-tenant-id': currentUser?.company?.subdomain ?? null
+        'x-tenant-id': tenantId
       }).handle(cancelVisitPart(visitId)),
     onSuccess: () => {
       return toast.promise(
         (async () => {
           await queryClient.invalidateQueries({
-            queryKey: visit.employee(currentUser!.id)
+            queryKey: visit.employee(tenantId, currentUser!.id)
           });
 
           await queryClient.invalidateQueries({
-            queryKey: visitPart.detail(visitId, { includeEmployee: true })
+            queryKey: visitPart.detail(visitId, tenantId, {
+              includeEmployee: true
+            })
           });
         })(),
         {

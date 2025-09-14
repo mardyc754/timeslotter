@@ -44,6 +44,7 @@ export const useChangeServiceData = ({
     defaultValues: {
       name: data.name,
       isPrimary: data.isPrimary,
+      orderedInUnits: data.orderedInUnits,
       unit: {
         fullName: data.unit?.fullName ?? '',
         shortName: data.unit?.shortName ?? '',
@@ -93,7 +94,7 @@ export const useChangeServiceData = ({
       }).handle(changeServiceData(data.id, changedService)),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: service.all
+        queryKey: service.all(tenantId ?? null)
       });
 
       onSuccess?.();
@@ -174,11 +175,12 @@ export const useCreateService = ({ onSuccess }: useCreateServiceProps) => {
       }).handle(createService(data)),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: service.all
+        queryKey: service.all(tenantId ?? null)
       });
       onSuccess?.();
     },
     onError: (error) => {
+      // eslint-disable-next-line no-console
       console.error('Error creating service:', error);
       // need to throw an error or at least reject the promise
       if (error.data.affectedField) {

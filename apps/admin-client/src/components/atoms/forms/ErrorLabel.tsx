@@ -3,5 +3,5 @@ type ErrorLabelProps = {
 };
 
 export const ErrorLabel = ({ children }: ErrorLabelProps) => {
-  return <p className="mt-1 text-xs text-red-500">{children}</p>;
+  return <p className="text-destructive mt-1 text-xs">{children}</p>;
 };

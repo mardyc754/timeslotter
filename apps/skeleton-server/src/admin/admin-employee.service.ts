@@ -12,7 +12,7 @@ import {
   PrismaClient,
   Status,
   VisitPart
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import {
   BackendCreateEmployeeData,
   BackendEmployeeChangeData

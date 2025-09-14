@@ -13,7 +13,7 @@ import { basicError } from '@timeslotter/validation-schemas/common';
 import { RequestMethod } from './core/constants';
 
 export const createCheckoutSession = (
-  visits: CreatedVisit[],
+  visit: CreatedVisit,
   stripeCouponId: CreatedReservation['stripeCouponId']
 ) => {
   return {
@@ -21,7 +21,7 @@ export const createCheckoutSession = (
     method: RequestMethod.POST,
     successSchema: createCheckoutSessionResponseSchema,
     errorSchema: basicError,
-    data: { visits, stripeCouponId }
+    data: { visit, stripeCouponId }
   };
 };
 

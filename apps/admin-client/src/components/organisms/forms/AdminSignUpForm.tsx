@@ -4,8 +4,7 @@ import {
   Card,
   CardContent,
   CardFooter,
-  CardHeader,
-  CardTitle
+  CardHeader
 } from '@timeslotter/ui/components/ui/card';
 import { FormProvider } from 'react-hook-form';
 
@@ -13,6 +12,7 @@ import { useRegister } from '@/hooks/auth/useRegister';
 
 import { Button } from '@/components/atoms/buttons/Button';
 import { RegularLink } from '@/components/atoms/links/RegularLink';
+import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
 import { Textfield } from '@/components/molecules/form-fields/Textfield';
 
 interface RegistrationFormProps {
@@ -31,9 +31,9 @@ export const AdminSignUpForm = ({
   return (
     <FormProvider {...methods}>
       <form className="flex flex-col" onSubmit={onSubmit}>
-        <Card className="items-center space-y-1 px-4">
+        <Card>
           <CardHeader>
-            <CardTitle>Sign up</CardTitle>
+            <Heading2>Sign up</Heading2>
           </CardHeader>
           <CardContent className="grid grid-cols-6 grid-rows-4 gap-2">
             <Textfield

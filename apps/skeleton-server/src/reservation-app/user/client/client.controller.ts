@@ -14,7 +14,7 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common';
-import { Status } from '@timeslotter/skeleton-db';
+import { Status } from '@timeslotter/db-reservation-app';
 import {
   type CreateAnonymousClientData,
   createAnonymousClientSchema

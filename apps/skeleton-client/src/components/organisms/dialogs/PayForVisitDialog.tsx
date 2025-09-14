@@ -35,17 +35,15 @@ export const PayForVisitDialog = (props: PayForVisitDialogProps) => {
       {visitData?.reservationId && (
         <CheckoutForm
           stripeCouponId={stripeCouponId}
-          visits={[
-            {
-              ...visitData,
-              visitParts: visitData.visitParts.map((part) => ({
-                ...part,
-                service: services.find(
-                  (service) => service.id === part.serviceId
-                ) as BasicServiceData
-              }))
-            }
-          ]}
+          visitData={{
+            ...visitData,
+            visitParts: visitData.visitParts.map((part) => ({
+              ...part,
+              service: services.find(
+                (service) => service.id === part.serviceId
+              ) as BasicServiceData
+            }))
+          }}
           onPaymentProcessComplete={() => {
             router.refresh();
           }}

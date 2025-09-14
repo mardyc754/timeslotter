@@ -8,10 +8,9 @@ import {
 import { cn } from '@/lib/shadcn';
 
 import { Heading2 } from '@/components/atoms/typography/headings/Heading2';
-import { CardTitle } from '@/components/ui/card';
 
 export type CardWrapperProps = {
-  cardTitle: string;
+  cardTitle?: string;
   cardWrapperClassName?: string;
   cardContentClassName?: string;
   footerClassName?: string;
@@ -37,10 +36,12 @@ export const CardWrapper = ({
     ContentWrapper ??
     (({ children }: { children: React.ReactNode }) => <>{children}</>);
   return (
-    <Card className={cn('space-y-8 px-4', cardWrapperClassName)}>
-      <CardHeader>
-        <Heading2>{cardTitle}</Heading2>
-      </CardHeader>
+    <Card className={cn('px-4', cardWrapperClassName)}>
+      {cardTitle && (
+        <CardHeader>
+          <Heading2>{cardTitle}</Heading2>
+        </CardHeader>
+      )}
       <Wrapper>
         <CardContent className={cn('grid', cardContentClassName)}>
           {children}
@@ -48,7 +49,7 @@ export const CardWrapper = ({
       </Wrapper>
       <CardFooter
         className={cn(
-          'flex-end flex-row-reverse justify-between p-4',
+          'flex-end flex-row-reverse justify-between',
           footerClassName
         )}
       >

@@ -26,16 +26,10 @@ export const usePaymentGatewayFormReset = ({
     ResponseError<BackendBasicErrorData>
   >({
     mutationFn: () =>
-      toast.promise(
-        clientRequestHandler({
-          'x-tenant-id': companyData.subdomain // needed for connecting services to Stripe
-        }).handle(deleteStripeGatewayConfig(companyData.id)),
-        {
-          loading: 'Removing Payment Gateway settings...',
-          success: 'Payment Gateway settings removed successfully',
-          error: 'Failed to remove Payment Gateway settings'
-        }
-      ),
+      clientRequestHandler({
+        'x-tenant-id': companyData.subdomain // needed for connecting services to Stripe
+      }).handle(deleteStripeGatewayConfig(companyData.id)),
+
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: company.all
@@ -47,6 +41,12 @@ export const usePaymentGatewayFormReset = ({
   });
 
   return {
-    mutation
+    onReset: async () => {
+      await toast.promise(mutation.mutateAsync(), {
+        loading: 'Removing Payment Gateway settings...',
+        success: 'Payment Gateway settings removed successfully',
+        error: 'Failed to remove Payment Gateway settings'
+      });
+    }
   };
 };

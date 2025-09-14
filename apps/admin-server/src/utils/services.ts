@@ -2,7 +2,7 @@ import type {
   ReservationService,
   Service,
   Unit
-} from '@timeslotter/skeleton-db';
+} from '@timeslotter/db-reservation-app';
 import { omit } from 'lodash';
 
 type ReservationServiceNested = ReservationService & {

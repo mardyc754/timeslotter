@@ -1,23 +1,21 @@
+import {
+  NavigationMenuItem,
+  NavigationMenuLink,
+  navigationMenuTriggerStyle
+} from '@timeslotter/ui/components/ui/navigation-menu';
 import Link from 'next/link';
 
 export type NavigationButtonProps = {
+  href: string;
   name: string;
-  navigateOnClickTo: string;
-  className?: string;
 };
 
-export const NavigationButton = ({
-  name,
-  navigateOnClickTo,
-  className = ''
-}: NavigationButtonProps) => {
+export const NavigationButton = ({ href, name }: NavigationButtonProps) => {
   return (
-    <Link href={navigateOnClickTo}>
-      <button
-        className={`rounded-full bg-cyan-500 px-10 py-2 font-emphasize text-base text-white shadow-md ${className}`}
-      >
-        {name}
-      </button>
-    </Link>
+    <NavigationMenuItem>
+      <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+        <Link href={href}>{name}</Link>
+      </NavigationMenuLink>
+    </NavigationMenuItem>
   );
 };

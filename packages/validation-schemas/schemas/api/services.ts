@@ -7,6 +7,7 @@ import { frequencySchema } from "./frequency";
 export const basicService = z.object({
   id: z.number().int(),
   name: z.string().max(100),
+  orderedInUnits: z.boolean().default(false),
   unit: z
     .object({
       shortName: z.string().max(40),
@@ -37,7 +38,7 @@ export const serviceExtraRequirementSchema = z.object({
   name: z.string().max(100),
   description: z.string().max(500).nullable(),
   price: decimalToFloat.nullable(),
-  defaultPriceId: z.number().int().nullable(),
+  defaultPriceId: z.number().int().nullish(),
 });
 
 export const service = basicService.extend({

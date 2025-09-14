@@ -13,7 +13,7 @@ import {
   UseFilters,
   UseGuards
 } from '@nestjs/common';
-import { Company, Manager } from '@prisma/admin-client';
+import { Company, Manager } from '@timeslotter/db-admin';
 import { type ChangeBookingRules } from '@timeslotter/validation-schemas/forms/bookingRules';
 import {
   type CompanyChangeData,

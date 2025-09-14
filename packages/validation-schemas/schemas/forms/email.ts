@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { deletePaymentGatewayConfigSchema } from "./payment";
 
 export const emailServerDataSchema = z.object({
   host: z.string().min(1, { message: "Host is required" }),
@@ -28,3 +29,9 @@ export type EmailNotificationEventData = z.infer<
 export const emailNotificationEventResolver = zodResolver(
   emailNotificationEventDataSchema,
 );
+
+export const deleteEmailServerConfigSchema = z.literal("");
+
+export type DeleteEmailServerConfigData = z.infer<
+  typeof deleteEmailServerConfigSchema
+>;

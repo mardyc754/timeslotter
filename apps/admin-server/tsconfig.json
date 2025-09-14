@@ -4,7 +4,6 @@
     "baseUrl": "./",
     "outDir": "./dist",
     "paths": {
-      "@prisma/admin-client": ["./prisma/generated/prisma-admin"],
       "@/*": ["./src/*"]
     }
   }

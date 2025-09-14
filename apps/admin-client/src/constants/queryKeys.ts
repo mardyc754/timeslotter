@@ -1,8 +1,5 @@
 import type { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
-import type {
-  Reservation,
-  Visit
-} from '@timeslotter/validation-schemas/api/reservation';
+import type { Visit } from '@timeslotter/validation-schemas/api/reservation';
 
 import type { AllEmployeesQueryOptions } from '@/api/employee';
 import type {
@@ -12,40 +9,24 @@ import type {
   VisitQueryOptions
 } from '@/api/types';
 
-import type { ReservationStatus } from '@/types/enums';
-
 export const user = ['user'];
 
 export const employee = {
-  all: ['employees'] as const,
-  filters: (filters?: AllEmployeesQueryOptions) =>
-    [...employee.all, 'filters', { filters }] as const,
-
-  find: (id: number) => [...employee.all, { id }] as const,
-  findServices: (id: number) => [...employee.find(id), 'services'] as const
+  base: ['employee'] as const,
+  all: (tenantId: string | null) => [...employee.base, tenantId] as const,
+  filters: (tenantId: string | null, filters?: AllEmployeesQueryOptions) =>
+    [...employee.all(tenantId), 'filters', { filters }] as const,
+  find: (tenantId: string | null, id: number) =>
+    [...employee.all(tenantId), { id }] as const,
+  findServices: (tenantId: string | null, id: number) =>
+    [...employee.find(tenantId, id), 'services'] as const
 };
 
 export const reservation = {
   all: ['reservations'] as const,
   find: () => [...reservation.all, 'find'] as const,
-  byName: (reservationName: Reservation['name']) =>
-    [
-      ...reservation.find(),
-      reservationName,
-      {
-        includeVisits: true,
-        includeServices: true,
-        includeAddress: true
-      }
-    ] as const,
-  client: (email: string) =>
-    [...reservation.find(), 'client', { email }] as const,
-  employee: (id: number) =>
-    [...reservation.find(), 'employee', { id }] as const,
-  employeeWithStatus: (id: number, status: ReservationStatus) =>
-    [...reservation.employee(id), { status }] as const,
-  lists: () => [...reservation.all, 'list'] as const,
-  list: (filters: string) => [...reservation.lists(), { filters }] as const,
+  employee: (tenantId: string | null, id: number) =>
+    [...reservation.find(), tenantId, 'employee', { id }] as const,
   details: () => [...reservation.all, 'detail'] as const,
   detail: (name: string, options?: ReservationQueryOptions) =>
     [...reservation.details(), name, options] as const
@@ -56,7 +37,8 @@ export const visit = {
   find: () => [...visit.all, 'find'] as const,
   lists: () => [...visit.all, 'list'] as const,
   client: (id: number) => [...visit.find(), 'client', { id }] as const,
-  employee: (id: number) => [...visit.find(), 'employee', id] as const,
+  employee: (tenantId: string | null, id: number) =>
+    [...visit.find(), tenantId, 'employee', id] as const,
   list: (filters: string) => [...visit.lists(), { filters }] as const,
   details: () => [...visit.all, 'detail'] as const,
   detail: (id: number, options?: VisitQueryOptions) =>
@@ -74,24 +56,30 @@ export const visitPart = {
   employee: (id: number) => [...visit.find(), 'employee', id] as const,
   list: (filters: string) => [...visit.lists(), { filters }] as const,
   details: () => [...visit.all, 'detail'] as const,
-  detail: (id: number, options?: VisitQueryOptions) =>
-    [...visit.details(), id, { options }] as const,
+  detail: (id: number, subdomain: string | null, options?: VisitQueryOptions) =>
+    [...visit.details(), subdomain, id, { options }] as const,
   reservationVisitDetail: (id: number) =>
     [...reservation.details(), ...visit.detail(id)] as const,
   change: (id: Visit['id']) => [...visit.detail(id), 'change'] as const
 };
 
 export const service = {
-  all: ['services'] as const,
-  filter: (filters?: ServiceQueryOptions | AllServicesQueryOptions) =>
-    [...service.all, 'filter', { filters }] as const,
-  find: (id: number) => [...service.all, 'find', { id }] as const,
-  employees: () => [...service.all, 'employees'] as const,
-  employeesWithFilters: (
+  base: ['services'] as const,
+  all: (tenantId: string | null) => [...service.base, tenantId] as const,
+  filter: (
+    tenantId: string | null,
     filters?: ServiceQueryOptions | AllServicesQueryOptions
-  ) => [...service.filter(filters), 'employees'] as const,
-  singleServiceEmployees: (id: number) =>
-    [...service.find(id), 'employees'] as const
+  ) => [...service.all(tenantId), 'filter', { filters }] as const,
+  find: (tenantId: string | null, id: number) =>
+    [...service.all(tenantId), 'find', { id }] as const,
+  employees: (tenantId: string | null) =>
+    [...service.all(tenantId), 'employees'] as const,
+  employeesWithFilters: (
+    tenantId: string | null,
+    filters?: ServiceQueryOptions | AllServicesQueryOptions
+  ) => [...service.filter(tenantId, filters), 'employees'] as const,
+  singleServiceEmployees: (tenantId: string | null, id: number) =>
+    [...service.find(tenantId, id), 'employees'] as const
 };
 
 export const frequency = {
@@ -100,11 +88,15 @@ export const frequency = {
 };
 
 export const serviceExtraRequirement = {
-  all: ['serviceExtraRequirements'] as const,
-  filter: (filters?: ServiceQueryOptions | AllServicesQueryOptions) =>
-    [...serviceExtraRequirement.all, 'filter', { filters }] as const,
-  find: (id: number) =>
-    [...serviceExtraRequirement.all, 'find', { id }] as const
+  all: (tenantId: string | null) =>
+    ['serviceExtraRequirements', tenantId] as const,
+  filter: (
+    tenantId: string | null,
+    filters?: ServiceQueryOptions | AllServicesQueryOptions
+  ) =>
+    [...serviceExtraRequirement.all(tenantId), 'filter', { filters }] as const,
+  find: (tenantId: string | null, id: number) =>
+    [...serviceExtraRequirement.all(tenantId), 'find', { id }] as const
 };
 
 export const company = {
@@ -114,14 +106,14 @@ export const company = {
 
 export const emailNotificationEvent = {
   all: ['emailNotificationEvents'] as const,
-  find: (tenantId: string, notificationEventId: NotificationEvent['id']) =>
-    [...emailNotificationEvent.all, { tenantId, notificationEventId }] as const
+  find: (companyId: number, notificationEventId: NotificationEvent['id']) =>
+    [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
 };
 
 export const smsNotificationEvent = {
   all: ['smsNotificationEvents'] as const,
-  find: (tenantId: string, notificationEventId: NotificationEvent['id']) =>
-    [...emailNotificationEvent.all, { tenantId, notificationEventId }] as const
+  find: (companyId: number, notificationEventId: NotificationEvent['id']) =>
+    [...emailNotificationEvent.all, { companyId, notificationEventId }] as const
 };
 
 export const notificationEvent = {

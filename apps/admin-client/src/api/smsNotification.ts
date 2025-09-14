@@ -1,13 +1,16 @@
-import { FullCompany } from '@timeslotter/validation-schemas/api/company';
-import { NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
+import {
+  type Company,
+  type FullCompany
+} from '@timeslotter/validation-schemas/api/company';
+import { type NotificationEvent } from '@timeslotter/validation-schemas/api/emailNotification';
 import {
   nullableSmsNotificationConfigSchema,
   smsNotificationConfigSchema
 } from '@timeslotter/validation-schemas/api/smsNotification';
 import { basicError } from '@timeslotter/validation-schemas/common';
 import {
-  SmsGatewayData,
-  SmsNotificationData,
+  type SmsGatewayData,
+  type SmsNotificationData,
   smsGatewaySchema
 } from '@timeslotter/validation-schemas/forms/sms';
 
@@ -27,11 +30,12 @@ export const changeSmsGatewayConfig = (
 };
 
 export const changeSmsNotificationConfig = (
+  companyId: Company['id'],
   notificationEventId: NotificationEvent['id'],
   data: SmsNotificationData
 ) => {
   return {
-    path: `sms-notifications/config/${notificationEventId}`,
+    path: `sms-notifications/config/${companyId}/${notificationEventId}`,
     method: RequestMethod.PUT,
     successSchema: smsNotificationConfigSchema,
     errorSchema: basicError,
@@ -39,11 +43,12 @@ export const changeSmsNotificationConfig = (
   };
 };
 
-export const getSmsNotificationConfigByTenantAndEventId = (
+export const getSmsNotificationConfigByCompanyAndEventId = (
+  companyId: Company['id'],
   notificationEventId: NotificationEvent['id']
 ) => {
   return {
-    path: `sms-notifications/config/${notificationEventId}`,
+    path: `sms-notifications/config/${companyId}/${notificationEventId}`,
     method: RequestMethod.GET,
     successSchema: nullableSmsNotificationConfigSchema,
     errorSchema: basicError

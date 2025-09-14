@@ -2,7 +2,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
 export const smsGatewaySchema = z.object({
-  accountSid: z.string().min(1, { message: "Account SID is required" }),
+  accountSid: z
+    .string()
+    .min(34, { message: "Account SID must be 34 characters" }),
   authToken: z.string().min(1, { message: "Auth Token is required" }),
   from: z.string().min(1, { message: "From number is required" }),
 });
