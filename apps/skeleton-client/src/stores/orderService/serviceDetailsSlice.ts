@@ -141,6 +141,7 @@ export const createServiceDetailsSlice: StateCreator<ServiceDetailsSlice> = (
   availableEmployees: [],
   isReservationAvailable: false,
   onChangeServiceExtraRequirements: (requirement, checked) => {
+    // console.log('requirement', requirement, 'checked', checked);
     set(() => ({
       serviceExtraRequirements: checked
         ? [...get().serviceExtraRequirements, requirement]

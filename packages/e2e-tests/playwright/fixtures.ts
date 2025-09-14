@@ -1,4 +1,4 @@
-import { test as baseTest, expect } from "@playwright/test";
+import { test as baseTest } from "@playwright/test";
 import fs from "fs";
 import path from "path";
 import { baseAdminURL, companyTenantId } from "../constants";
@@ -6,7 +6,7 @@ import { SignInPage } from "../models/admin/sign-in-page";
 
 export * from "@playwright/test";
 export const test = baseTest.extend<
-  {},
+  { afterEachTest: void },
   { workerStorageState: string; companyTenantId: string }
 >({
   // Use the same storage state for all tests in this worker.
@@ -50,4 +50,18 @@ export const test = baseTest.extend<
     { scope: "worker" },
   ],
   companyTenantId: [companyTenantId, { scope: "worker" }],
+  afterEachTest: [
+    async ({ page }, use) => {
+      await use();
+      // make the tests work on webkit too
+      const id = test.info().parallelIndex;
+      const fileName = path.resolve(
+        test.info().project.outputDir,
+        `.auth/worker-${id}.json`,
+      );
+      // Save the storage state after each test.
+      await page.context().storageState({ path: fileName });
+    },
+    { auto: true, scope: "test" }, // Automatically run after each test
+  ],
 });

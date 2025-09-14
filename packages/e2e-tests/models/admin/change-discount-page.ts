@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, Locator, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
 
 type FillOutFormData = {
@@ -9,9 +9,23 @@ type FillOutFormData = {
 };
 export class ChangeDiscountPage {
   readonly page: Page;
+  readonly nameInput: Locator;
+  readonly reoccurrenceInput: Locator;
+  readonly reoccurrenceTypeSelect: Locator;
+  readonly discountPercentageInput: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.nameInput = page.getByRole("textbox", { name: "Name" });
+    this.reoccurrenceInput = page.getByRole("spinbutton", {
+      name: "Reoccurrence",
+    });
+    this.reoccurrenceTypeSelect = page.getByRole("combobox", {
+      name: "Reoccurrence type",
+    });
+    this.discountPercentageInput = page.getByRole("spinbutton", {
+      name: "Discount percentage",
+    });
   }
 
   async goto() {
@@ -19,26 +33,20 @@ export class ChangeDiscountPage {
   }
 
   async fillOutForm(data: FillOutFormData) {
-    await this.page
-      .getByRole("textbox", { name: "Name" })
-      .fill(data.name ?? "");
+    await this.nameInput.fill(data.name ?? "");
     if (data.reoccurrence !== undefined) {
-      await this.page
-        .getByRole("spinbutton", { name: "Reoccurrence" })
-        .fill(data.reoccurrence);
+      await this.reoccurrenceInput.fill(data.reoccurrence);
     }
 
     if (data.reoccurrenceType) {
-      await this.page.getByRole("combobox").click();
+      await this.reoccurrenceTypeSelect.click();
       await this.page
         .getByLabel(data.reoccurrenceType)
         .getByText(data.reoccurrenceType)
         .click();
     }
 
-    await this.page
-      .getByRole("spinbutton", { name: "Discount percentage" })
-      .fill(data.discountPercentage ?? "");
+    await this.discountPercentageInput.fill(data.discountPercentage ?? "");
   }
 
   async clickSubmitButton() {

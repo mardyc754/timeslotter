@@ -9,10 +9,8 @@ export class SignInPage {
   }
 
   async goto(companyId: string) {
+    console.log("Navigating to sign-in page", companyId);
     await this.page.goto(`${baseReservationAppURL}/s/${companyId}/sign-in`);
-    await this.page.waitForURL(
-      `${baseReservationAppURL}/s/${companyId}/sign-in`,
-    );
   }
 
   async fillOutForm(data: { [key: string]: string }) {
@@ -38,5 +36,11 @@ export class SignInPage {
 
   async assertSubmissionSuccess() {
     await expect(this.page.getByText("Login success")).toBeVisible();
+  }
+
+  async signInUser(data: { [key: string]: string }) {
+    await this.fillOutForm(data);
+    await this.submitForm();
+    await this.assertSubmissionSuccess();
   }
 }

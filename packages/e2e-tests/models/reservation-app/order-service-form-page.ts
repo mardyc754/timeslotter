@@ -1,5 +1,17 @@
 import { expect, type Page } from "@playwright/test";
 import { baseReservationAppURL } from "../../constants";
+import {
+  changeCheckboxState,
+  fillPhoneNumberInput,
+} from "../../utils/locatorUtils";
+
+type ContactDetailsFormData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  extraData: string;
+};
 
 export class OrderServiceFormPage {
   readonly page: Page;
@@ -46,6 +58,58 @@ export class OrderServiceFormPage {
     await expect(
       this.page.getByRole("link", { name: serviceName }),
     ).toBeVisible();
+  }
+
+  async pickFirstFreeDayCell() {
+    let firstEnabledDayCell = this.page
+      .getByRole("gridcell")
+      .getByRole("button", { disabled: false })
+      .first();
+    // while (!(await enabledHourTiles.isVisible())) {
+    while (!(await firstEnabledDayCell.isVisible())) {
+      await this.page
+        .getByRole("button", { name: "Go to the Next Month" })
+        .click();
+      firstEnabledDayCell = this.page
+        .getByRole("gridcell")
+        .getByRole("button", { disabled: false })
+        .first();
+    }
+    await firstEnabledDayCell.click();
+    //   enabledHourTiles = this.page
+    //     .getByRole("radio", { disabled: false })
+    //     .first();
+    // }
+  }
+
+  async pickNthFreeDayCell(index: number) {
+    return await this.page
+      .getByRole("gridcell")
+      .getByRole("button", { disabled: false })
+      .nth(index)
+      .click();
+  }
+
+  async pickFirstAvailableHourTile() {
+    let firstAvailableHourTile = this.page
+      .getByRole("radio", {
+        disabled: false,
+        name: /^([01]\d|2[0-3]):[0-5]\d$/,
+      })
+      .first();
+    let index = 0;
+    while (!(await firstAvailableHourTile.isVisible())) {
+      await this.pickNthFreeDayCell(index);
+      firstAvailableHourTile = this.page
+        .getByRole("radio", {
+          disabled: false,
+          name: /^([01]\d|2[0-3]):[0-5]\d$/,
+        })
+        .first();
+      index++;
+    }
+
+    await firstAvailableHourTile.click();
   }
 
   async assertServiceNotVisible(serviceName: string) {
@@ -156,15 +220,18 @@ export class OrderServiceFormPage {
     ).not.toBeVisible();
   }
 
-  async fillOutContactDetailsForm() {
-    await this.page.getByRole("textbox", { name: "First name" }).fill("Jan");
-    await this.page.getByRole("textbox", { name: "Last name" }).fill("Testowy");
+  async fillOutContactDetailsForm(data: ContactDetailsFormData) {
     await this.page
-      .getByRole("textbox", { name: "Email" })
-      .fill("test@example.com");
+      .getByRole("textbox", { name: "First name" })
+      .fill(data.firstName);
     await this.page
-      .getByRole("textbox", { name: "Phone number" })
-      .fill("+48 123-456-789");
+      .getByRole("textbox", { name: "Last name" })
+      .fill(data.lastName);
+    const emailInput = this.page.getByRole("textbox", { name: "Email" });
+    if (!(await emailInput.isDisabled())) {
+      await emailInput.fill(data.email);
+    }
+    await fillPhoneNumberInput(this.page, "Phone number", data.phoneNumber);
     await this.page
       .getByRole("textbox", { name: "Extra Data" })
       .fill("Some extra message goes here");
@@ -176,12 +243,14 @@ export class OrderServiceFormPage {
     await this.page.getByRole("textbox", { name: "Postcode" }).fill("12-345");
   }
 
-  async assertextraRequirementsSummarySection() {
+  async assertExtraRequirementsSummarySection(extraRequirements: string[]) {
     await expect(this.page.getByText("Selected additionally:")).toBeVisible();
 
-    await expect(
-      this.page.getByText("Detergents include + 10.00 PLN"),
-    ).toBeVisible();
+    await Promise.all(
+      extraRequirements.map(async (requirement) => {
+        await expect(this.page.getByText(requirement)).toBeVisible();
+      }),
+    );
   }
 
   async assertAdressDataInSummarySection() {
@@ -202,5 +271,19 @@ export class OrderServiceFormPage {
     await expect(
       this.page.getByText("Reservation created successfully"),
     ).toBeVisible();
+  }
+
+  async clickPayLaterButton() {
+    await this.page.getByRole("button", { name: "Pay later" }).click();
+  }
+
+  async assertPayLaterButtonNotVisible() {
+    await expect(
+      this.page.getByRole("button", { name: "Pay later" }),
+    ).not.toBeVisible();
+  }
+
+  async selectExtraRequirement(name: string) {
+    await changeCheckboxState(this.page, name, true);
   }
 }

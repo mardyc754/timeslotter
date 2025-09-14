@@ -1,5 +1,6 @@
 import { PrismaClient, Frequency } from "../prisma/generated/prisma";
 import { exampleCompanyDbSeed } from "./testSeedData";
+import * as bcrypt from "bcryptjs";
 
 export const createSeed = async (
   prisma: PrismaClient,
@@ -70,4 +71,18 @@ export const createSeed = async (
     });
     console.log("Created employee ratings:", employeeRatings.length);
   }
+
+  console.log("creating example user...");
+  const hashedPassword = await bcrypt.hash("qwertyuiop", 8);
+
+  const exampleUser = await prisma.client.create({
+    data: {
+      firstName: "Jan",
+      lastName: "Kowalski",
+      email: "jan.kowalski@example.com",
+      phone: "+48123123123",
+      password: hashedPassword,
+    },
+  });
+  console.log("Example user created:", exampleUser);
 };

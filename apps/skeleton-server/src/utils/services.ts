@@ -48,6 +48,19 @@ export function getDefaultServicePriceId(service: {
   return null;
 }
 
+export function getDefaultServiceExtraRequirementPriceId(service: {
+  serviceExtraRequirementPrices?: Array<Pick<ServicePrice, 'id' | 'version'>>;
+}) {
+  if (
+    service.serviceExtraRequirementPrices &&
+    service.serviceExtraRequirementPrices.length > 0
+  ) {
+    service.serviceExtraRequirementPrices.sort((a, b) => b.version - a.version);
+    return service.serviceExtraRequirementPrices[0]?.id ?? null; // service extra requirement price with the highest version
+  }
+  return null;
+}
+
 export function getDefaultServiceStripeData(service: {
   servicePrices?: Array<
     Pick<ServicePrice, 'stripeProductId' | 'stripePriceId' | 'version'>

@@ -16,9 +16,34 @@ type FillOutFormData = {
 
 export class ChangeServiceDataPage {
   readonly page: Page;
+  readonly serviceNameInput: Locator;
+  readonly unitNameInput: Locator;
+  readonly unitShortNameInput: Locator;
+  readonly priceInput: Locator;
+  readonly durationInput: Locator;
+
+  readonly minNumberOfUnitsIfPrimaryInput: Locator;
+  readonly minRequiredCostIfPrimaryInput: Locator;
+  readonly saveButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.serviceNameInput = page.getByRole("textbox", { name: "Service name" });
+    this.unitNameInput = page.getByRole("textbox", { name: "Unit name" });
+    this.unitShortNameInput = page.getByRole("textbox", {
+      name: "Unit short name",
+    });
+    this.priceInput = page.getByRole("textbox", { name: "Price per unit" });
+    this.durationInput = page.getByRole("spinbutton", {
+      name: "Duration per unit (in minutes)",
+    });
+    this.minNumberOfUnitsIfPrimaryInput = page.getByRole("spinbutton", {
+      name: "Minimum number of units if primary",
+    });
+    this.minRequiredCostIfPrimaryInput = page.getByRole("spinbutton", {
+      name: "Minimum required cost if primary",
+    });
+    this.saveButton = page.getByRole("button", { name: "Save" });
   }
 
   async goto() {
@@ -32,21 +57,11 @@ export class ChangeServiceDataPage {
   }
 
   async fillOutForm(data: FillOutFormData) {
-    await this.page
-      .getByRole("textbox", { name: "Service name" })
-      .fill(data.serviceName ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Unit name" })
-      .fill(data.unitName ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Unit short name" })
-      .fill(data.unitShortName ?? "");
-    await this.page
-      .getByRole("textbox", { name: "Price per unit" })
-      .fill(data.price ?? "");
-    await this.page
-      .getByRole("spinbutton", { name: "Duration per unit (in minutes)" })
-      .fill(data.duration ?? "");
+    await this.serviceNameInput.fill(data.serviceName ?? "");
+    await this.unitNameInput.fill(data.unitName ?? "");
+    await this.unitShortNameInput.fill(data.unitShortName ?? "");
+    await this.priceInput.fill(data.price ?? "");
+    await this.durationInput.fill(data.duration ?? "");
     await changeCheckboxState(
       this.page,
       "Is primary service?",
@@ -59,15 +74,15 @@ export class ChangeServiceDataPage {
     );
 
     if (data.minNumberOfUnitsIfPrimary) {
-      await this.page
-        .getByRole("spinbutton", { name: "Minimum number of units if primary" })
-        .fill(data.minNumberOfUnitsIfPrimary ?? "");
+      await this.minNumberOfUnitsIfPrimaryInput.fill(
+        data.minNumberOfUnitsIfPrimary ?? "",
+      );
     }
 
     if (data.minRequiredCostIfPrimary) {
-      await this.page
-        .getByRole("spinbutton", { name: "Minimum required cost if primary" })
-        .fill(data.minRequiredCostIfPrimary ?? "");
+      await this.minRequiredCostIfPrimaryInput.fill(
+        data.minRequiredCostIfPrimary ?? "",
+      );
     }
   }
 
@@ -96,7 +111,7 @@ export class ChangeServiceDataPage {
   }
 
   async submitForm() {
-    await this.page.getByRole("button", { name: "Save" }).click();
+    await this.saveButton.click();
   }
 
   async assertServiceDataChanged() {

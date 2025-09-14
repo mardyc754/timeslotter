@@ -83,6 +83,7 @@ export const HourTile = ({
         cursorStyle
       )}
       aria-checked={selected}
+      aria-disabled={disabled || !available}
     >
       <p
         className={

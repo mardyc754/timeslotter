@@ -33,6 +33,14 @@ export class OrderServiceSuccessPage {
     ).toBeVisible();
   }
 
+  async getReservationCode() {
+    await this.page.waitForURL(/reservationName=([^&]+)/);
+    const codeElement = this.page.url().match(/reservationName=([^&]+)/);
+    if (codeElement && codeElement[1]) {
+      return decodeURIComponent(codeElement[1]);
+    }
+  }
+
   async clickCheckReservationStatusButton() {
     await this.page
       .getByRole("button", { name: "Check reservation status" })

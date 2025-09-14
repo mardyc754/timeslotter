@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import { exampleUser } from "../../constants";
+import { exampleAdminUser } from "../../constants";
 import { baseAdminURL } from "../../constants";
 
 export class SignInPage {
@@ -51,7 +51,7 @@ export class SignInPage {
 
   async logInSuccessfully() {
     await this.goto();
-    await this.fillOutForm(exampleUser);
+    await this.fillOutForm(exampleAdminUser);
     await this.submitForm();
     await this.assertSubmissionSuccess();
   }

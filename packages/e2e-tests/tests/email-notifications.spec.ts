@@ -1,5 +1,4 @@
 import { test } from "../playwright/fixtures";
-import { ReservationAppHomePage } from "../models/reservation-app/home-page";
 import { EmailNotificationsPage } from "../models/admin/email-notifications-page";
 
 test("change email server config properly", async ({ page }) => {
@@ -36,6 +35,17 @@ test("change email notification config properly", async ({ page }) => {
   );
   await emailNotificationsPage.fillOutNotificationEventForm({
     enabledForClient: true,
+    enabledForEmployee: false,
+    emailSubject: "Reservation created",
+  });
+  await emailNotificationsPage.clickSaveNotificationEventConfig(
+    "Reservation created",
+  );
+  await emailNotificationsPage.assertNotificationEventSubmitSuccessful();
+
+  // clean up
+  await emailNotificationsPage.fillOutNotificationEventForm({
+    enabledForClient: false,
     enabledForEmployee: false,
     emailSubject: "Reservation created",
   });

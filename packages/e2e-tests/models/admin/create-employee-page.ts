@@ -1,6 +1,9 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { baseAdminURL } from "../../constants";
-import { fillPhoneNumberInput } from "../../utils/locatorUtils";
+import {
+  fillPhoneNumberInput,
+  selectMultiSelectOption,
+} from "../../utils/locatorUtils";
 
 type FillOutFormData = {
   firstName: string;
@@ -13,9 +16,27 @@ type FillOutFormData = {
 
 export class CreateEmployeePage {
   readonly page: Page;
+  readonly firstNameInput: Locator;
+  readonly lastNameInput: Locator;
+  readonly emailInput: Locator;
+  readonly passwordInput: Locator;
+  readonly confirmPasswordInput: Locator;
+  readonly saveButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.firstNameInput = page.getByRole("textbox", { name: "First Name" });
+    this.lastNameInput = page.getByRole("textbox", { name: "Last Name" });
+    this.emailInput = page.getByRole("textbox", { name: "Email" });
+    this.passwordInput = page.getByRole("textbox", {
+      name: "Password",
+      exact: true,
+    });
+    this.confirmPasswordInput = page.getByRole("textbox", {
+      name: "Confirm Password",
+      exact: true,
+    });
+    this.saveButton = page.getByRole("button", { name: "Save" });
   }
 
   async goto() {
@@ -27,56 +48,41 @@ export class CreateEmployeePage {
   }
 
   async fillOutForm(data: FillOutFormData) {
-    await this.page
-      .getByRole("textbox", { name: "First Name" })
-      .fill(data.firstName);
-    await this.page
-      .getByRole("textbox", { name: "Last Name" })
-      .fill(data.lastName);
-    await this.page
-      .getByRole("textbox", { name: "Email" })
-      .fill(data.email ?? "");
-
     await fillPhoneNumberInput(this.page, "Phone", data.phone ?? "");
-
-    await this.page
-      .getByRole("textbox", { name: "Password", exact: true })
-      .fill(data.password ?? "");
-
-    await this.page
-      .getByRole("textbox", { name: "Confirm Password", exact: true })
-      .fill(data.confirmPassword ?? "");
+    await this.firstNameInput.fill(data.firstName);
+    await this.lastNameInput.fill(data.lastName);
+    await this.emailInput.fill(data.email ?? "");
+    await this.passwordInput.fill(data.password ?? "");
+    await this.confirmPasswordInput.fill(data.confirmPassword ?? "");
   }
 
   async assignToPrimaryService(data: string) {
-    await this.page
-      .locator("div")
-      .filter({ hasText: /^Primary services.+/ })
-      .locator("svg")
-      .click();
-    await this.page.getByRole("option", { name: data, exact: true }).click();
+    // await this.page
+    //   .locator("div")
+    //   .filter({ hasText: /^Primary services.+/ })
+    //   .locator("svg")
+    //   .first()
+    //   .click();
+    // await this.page.getByRole("option", { name: data, exact: true }).click();
+    await selectMultiSelectOption(this.page, "Primary services", data);
   }
 
-  async assignToFirstPrimaryService(data: string) {
+  async assignToFirstPrimaryService() {
     await this.page
       .locator("div")
       .filter({ hasText: /^Primary services.+/ })
       .locator("svg")
+      .first()
       .click();
     await this.page.getByRole("option").first().click();
   }
 
-  async assignToSecondaryServices(data: string) {
-    await this.page
-      .locator("div")
-      .filter({ hasText: /^Secondary servicesSelect.+/ })
-      .locator("svg")
-      .click();
-    await this.page.getByRole("option", { name: data }).click();
+  async assignToSecondaryService(data: string) {
+    await selectMultiSelectOption(this.page, "Secondary services", data);
   }
 
-  async clickSubmitButton() {
-    await this.page.getByRole("button", { name: "Save" }).click();
+  async clickSaveButton() {
+    await this.saveButton.click();
   }
 
   async assertErrorMessages() {

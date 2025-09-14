@@ -5,6 +5,9 @@ export class AdminHomePage {
   readonly startManagingButton: Locator;
   readonly signInLink: Locator;
   readonly signUpLink: Locator;
+  readonly heading: Locator;
+  readonly description: Locator;
+  readonly timeslotterLink: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -13,6 +16,11 @@ export class AdminHomePage {
     });
     this.signInLink = page.getByRole("link", { name: "Sign In" });
     this.signUpLink = page.getByRole("link", { name: "Sign Up" });
+    this.heading = page.getByRole("heading", {
+      name: "Welcome to the Timeslotter!",
+    });
+    this.description = page.getByText("This is an application that");
+    this.timeslotterLink = page.getByRole("link", { name: "Timeslotter" });
   }
 
   async goto() {
@@ -20,15 +28,9 @@ export class AdminHomePage {
   }
 
   async assertVisibility() {
-    await expect(
-      this.page.getByRole("heading", { name: "Welcome to the Timeslotter!" }),
-    ).toBeVisible();
-    await expect(
-      this.page.getByText("This is an application that"),
-    ).toBeVisible();
-    await expect(
-      this.page.getByRole("link", { name: "Timeslotter" }),
-    ).toBeVisible();
+    await expect(this.heading).toBeVisible();
+    await expect(this.description).toBeVisible();
+    await expect(this.timeslotterLink).toBeVisible();
   }
 
   async adminLinkToHaveText(text: string) {
