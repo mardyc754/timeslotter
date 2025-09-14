@@ -16,7 +16,7 @@ export const SignInWithGoogleButton = ({
   subdomain
 }: SignInWithGoogleButtonProps) => {
   const onClick = useCallback(() => {
-    window.location.href = `${process.env.NEXT_PUBLIC_SKELETON_BACKEND_BASE_URL}/reservation-app/auth/google?tenantId=${subdomain}`;
+    window.location.href = `${process.env.NEXT_PUBLIC_RESERVATION_APP_BACKEND_BASE_URL}/reservation-app/auth/google?tenantId=${subdomain}`;
   }, [subdomain]);
 
   return (

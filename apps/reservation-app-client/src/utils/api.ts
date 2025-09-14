@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 
 const rootDomain =
-  process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL ?? 'localhost:3000';
+  process.env.NEXT_PUBLIC_RESERVATION_APP_FRONTEND_BASE_URL ?? 'localhost:3000';
 
 export function extractSubdomain(url: string, host = url) {
   const hostname = host.split(':')[0] ?? '';

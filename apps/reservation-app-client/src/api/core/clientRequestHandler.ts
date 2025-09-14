@@ -3,7 +3,7 @@ import axios, { type AxiosRequestConfig } from 'axios';
 import { RequestHandler } from './RequestHandler';
 
 const rootDomain =
-  process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL ?? 'localhost:3000';
+  process.env.NEXT_PUBLIC_RESERVATION_APP_FRONTEND_BASE_URL ?? 'localhost:3000';
 
 /**
  * this is an axios client that proxies requests through the Next.js `middleware.ts`

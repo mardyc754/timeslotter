@@ -8,7 +8,7 @@ generator client {
 
 datasource db {
   provider            = "postgresql"
-  url                 = env("SKELETON_DATABASE_URL")
+  url                 = env("RESERVATION_APP_DATABASE_URL")
   // shadowDatabaseUrl   = env("SHADOW_DATABASE_URL")
 }
 

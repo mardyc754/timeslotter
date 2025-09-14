@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 
-const SkeletonHome = () => {
+const MainHome = () => {
   if (!process.env.SSR_ADMIN_FRONTEND_BASE_URL) {
     return notFound();
   }
@@ -8,4 +8,4 @@ const SkeletonHome = () => {
   return redirect(process.env.SSR_ADMIN_FRONTEND_BASE_URL);
 };
 
-export default SkeletonHome;
+export default MainHome;

@@ -1,3 +1,3 @@
-# TimeSlotter Skeleton Client
+# Timeslotter Reservation App Client
 
-The client side of skeleton app for TimeSlotter project
+The client side of reservation app for Timeslotter project

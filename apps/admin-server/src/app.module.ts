@@ -6,7 +6,7 @@ import { AdminModule } from './admin/admin.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ExternalApiModule } from './external-api/external-api.module';
-import { SkeletonModule } from './reservation-app/skeleton.module';
+import { ReservationAppModule } from './reservation-app/reservation-app.module';
 import { TenancyModule } from './tenancy/tenancy.module';
 
 @Module({
@@ -16,7 +16,7 @@ import { TenancyModule } from './tenancy/tenancy.module';
     }),
     PrismaModule,
     TenancyModule,
-    SkeletonModule,
+    ReservationAppModule,
     AdminModule,
     ExternalApiModule
   ],

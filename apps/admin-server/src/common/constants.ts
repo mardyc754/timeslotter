@@ -27,4 +27,4 @@ export const NotificationType = {
   VISIT_PART_CANCELLED: 'Visit part cancelled'
 };
 
-export const SKELETON_BACKEND_BASE_URL = `${process.env.SKELETON_BACKEND_URL}/admin`;
+export const RESERVATION_APP_BACKEND_BASE_URL = `${process.env.RESERVATION_APP_BACKEND_URL}/admin`;

@@ -2,41 +2,43 @@
 // import { AllServicesQueryOptions } from '@/services/TypesOfCleaningService';
 import { Prisma } from '@timeslotter/db-admin';
 import {
-  Service,
-  Prisma as SkeletonPrisma,
-  prismaExclude as skeletonPrismaExclude
+  Prisma as ReservationAppPrisma,
+  prismaExclude as ReservationAppPrismaExclude,
+  Service
 } from '@timeslotter/db-reservation-app';
 
 export const serviceUnit =
-  SkeletonPrisma.validator<SkeletonPrisma.ServiceInclude>()({
+  ReservationAppPrisma.validator<ReservationAppPrisma.ServiceInclude>()({
     unit: true
   });
 
 export const serviceWithUnit =
-  SkeletonPrisma.validator<SkeletonPrisma.ServiceDefaultArgs>()({
+  ReservationAppPrisma.validator<ReservationAppPrisma.ServiceDefaultArgs>()({
     include: serviceUnit
   });
 
 export const selectEmployee =
-  SkeletonPrisma.validator<SkeletonPrisma.EmployeeDefaultArgs>()({
-    select: skeletonPrismaExclude('Employee', ['password'])
+  ReservationAppPrisma.validator<ReservationAppPrisma.EmployeeDefaultArgs>()({
+    select: ReservationAppPrismaExclude('Employee', ['password'])
   });
 
 export const employeeData =
-  SkeletonPrisma.validator<SkeletonPrisma.EmployeeSelect>()(
-    skeletonPrismaExclude('Employee', ['password'])
+  ReservationAppPrisma.validator<ReservationAppPrisma.EmployeeSelect>()(
+    ReservationAppPrismaExclude('Employee', ['password'])
   );
 
 export const getSingleServiceData = (id: Service['id']) => {
-  return SkeletonPrisma.validator<SkeletonPrisma.ServiceFindUniqueArgs>()({
-    where: { id },
-    include: {
-      ...serviceUnit,
-      primaryServices: serviceWithUnit,
-      secondaryServices: serviceWithUnit,
-      frequencies: true
+  return ReservationAppPrisma.validator<ReservationAppPrisma.ServiceFindUniqueArgs>()(
+    {
+      where: { id },
+      include: {
+        ...serviceUnit,
+        primaryServices: serviceWithUnit,
+        secondaryServices: serviceWithUnit,
+        frequencies: true
+      }
     }
-  });
+  );
 };
 
 export const companyInclude = Prisma.validator<Prisma.CompanyInclude>()({

@@ -2,7 +2,7 @@ import { PrismaService } from '@/prisma/prisma.service';
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
-export class SkeletonStripeService {
+export class ReservationAppStripeService {
   constructor(private prisma: PrismaService) {}
 
   public async getStripeGatewayConfig(tenantId: string) {

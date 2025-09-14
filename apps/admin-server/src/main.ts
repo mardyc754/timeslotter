@@ -8,11 +8,11 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const allowedOrigins = [];
 
-  const frontendBaseUrl = process.env.ADMIN_FRONTEND_BASE_URL; // skeleton front
-  const skeletonBackendUrl = process.env.SKELETON_BACKEND_BASE_URL; // skeleton
+  const frontendBaseUrl = process.env.ADMIN_FRONTEND_BASE_URL; // reservation app front
+  const reservationAppBackendUrl = process.env.RESERVATION_APP_BACKEND_BASE_URL; // reservation app
 
-  if (skeletonBackendUrl) {
-    allowedOrigins.push(skeletonBackendUrl);
+  if (reservationAppBackendUrl) {
+    allowedOrigins.push(reservationAppBackendUrl);
   }
 
   if (frontendBaseUrl) {

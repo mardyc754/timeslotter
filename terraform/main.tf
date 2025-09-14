@@ -91,9 +91,9 @@ resource "google_sql_database" "admin_db" {
   instance = google_sql_database_instance.timeslotter_admin_db.name
 }
 
-## skeleton Cloud SQL
-resource "google_sql_database_instance" "timeslotter_skeleton_db" {
-  name             = var.skeleton_db_name
+## reservation app Cloud SQL
+resource "google_sql_database_instance" "timeslotter_reservation_app_db" {
+  name             = var.reservation_app_db_name
   database_version = "POSTGRES_15"
   region           = var.region
   project          = var.project_id
@@ -103,15 +103,15 @@ resource "google_sql_database_instance" "timeslotter_skeleton_db" {
     tier = "db-f1-micro" 
   }
 }
-resource "google_sql_user" "skeleton_users" {
-  name     = var.skeleton_db_user
-  instance = google_sql_database_instance.timeslotter_skeleton_db.name
-  password = var.skeleton_db_password 
+resource "google_sql_user" "reservation_app_users" {
+  name     = var.reservation_app_db_user
+  instance = google_sql_database_instance.timeslotter_reservation_app_db.name
+  password = var.reservation_app_db_password 
 }
 
-resource "google_sql_database" "skeleton_db" {
-  name     = var.skeleton_db_instance_name
-  instance = google_sql_database_instance.timeslotter_skeleton_db.name
+resource "google_sql_database" "reservation_app_db" {
+  name     = var.reservation_app_db_instance_name
+  instance = google_sql_database_instance.timeslotter_reservation_app_db.name
 }
 
 resource "google_project_iam_binding" "cloudsql_client" {
@@ -235,9 +235,9 @@ resource "google_cloud_run_service_iam_binding" "admin_client_binding" {
   ]
 }
 
-resource "google_cloud_run_v2_service" "skeleton_server" {
+resource "google_cloud_run_v2_service" "reservation_app_server" {
   location = var.region
-  name     = "timeslotter-skeleton-server"
+  name     = "timeslotter-reservation-app-server"
   project  = var.project_id
 
   deletion_protection = false
@@ -258,12 +258,12 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
     volumes {
       name = "cloudsql"
       cloud_sql_instance {
-        instances = [google_sql_database_instance.timeslotter_skeleton_db.connection_name]
+        instances = [google_sql_database_instance.timeslotter_reservation_app_db.connection_name]
       }
     }
 
     containers {
-      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/skeleton-server"
+      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/reservation-app-server"
       ports {
         container_port = 8080
       }
@@ -296,9 +296,9 @@ resource "google_cloud_run_v2_service" "skeleton_server" {
   ]
 }
 
-resource "google_cloud_run_service_iam_binding" "skeleton_server_binding" {
-  location = google_cloud_run_v2_service.skeleton_server.location
-  service  = google_cloud_run_v2_service.skeleton_server.name
+resource "google_cloud_run_service_iam_binding" "reservation_app_server_binding" {
+  location = google_cloud_run_v2_service.reservation_app_server.location
+  service  = google_cloud_run_v2_service.reservation_app_server.name
   role     = "roles/run.invoker"
   members = [
     "allUsers"
@@ -306,28 +306,28 @@ resource "google_cloud_run_service_iam_binding" "skeleton_server_binding" {
 }
 
 
-resource "google_cloud_run_v2_service" "skeleton_client" {
+resource "google_cloud_run_v2_service" "reservation_app_client" {
   location = var.region
-  name     = "timeslotter-skeleton-client"
+  name     = "timeslotter-reservation-app-client"
   project  = var.project_id
 
   deletion_protection = false
 
   template {
     containers {
-      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/skeleton-client"
+      image = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository_name}/reservation-app-client"
       ports {
         container_port = 3000
       }
 
       env {
-        name  = "SSR_SKELETON_BACKEND_BASE_URL"
-        value = var.skeleton_backend_base_url
+        name  = "SSR_RESERVATION_APP_BACKEND_BASE_URL"
+        value = var.reservation_app_backend_base_url
       }
 
       env {
-        name  = "SSR_SKELETON_FRONTEND_BASE_URL"
-        value = var.skeleton_frontend_base_url
+        name  = "SSR_RESERVATION_APP_FRONTEND_BASE_URL"
+        value = var.reservation_app_frontend_base_url
       }
 
       env {
@@ -346,9 +346,9 @@ resource "google_cloud_run_v2_service" "skeleton_client" {
   ]
 }
 
-resource "google_cloud_run_service_iam_binding" "skeleton_client_binding" {
-  location = google_cloud_run_v2_service.skeleton_client.location
-  service  = google_cloud_run_v2_service.skeleton_client.name
+resource "google_cloud_run_service_iam_binding" "reservation_app_client_binding" {
+  location = google_cloud_run_v2_service.reservation_app_client.location
+  service  = google_cloud_run_v2_service.reservation_app_client.name
   role     = "roles/run.invoker"
   members = [
     "allUsers"

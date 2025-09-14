@@ -202,7 +202,7 @@ export async function AppSidebar() {
               <SidebarButton
                 disabled={!companyData?.subdomain}
                 title="Show booking page preview"
-                url={`${process.env.NEXT_PUBLIC_SKELETON_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
+                url={`${process.env.NEXT_PUBLIC_RESERVATION_APP_FRONTEND_BASE_URL}/s/${companyData?.subdomain}`}
                 icon={Globe}
               />
             </SidebarMenu>

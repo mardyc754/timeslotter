@@ -15,8 +15,8 @@ import type {
   RegistrationSuccessData
 } from '@timeslotter/validation-schemas/api/auth';
 import {
-  type SkeletonRegistrationData,
-  skeletonRegistrationDataResolver
+  type ReservationAppRegistrationData,
+  reservationAppRegistrationDataResolver
 } from '@timeslotter/validation-schemas/forms/auth';
 
 import { useSubdomainBase } from '../routes/useSubdomain';
@@ -31,8 +31,8 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
 
   const queryClient = useQueryClient();
 
-  const methods = useForm<SkeletonRegistrationData>({
-    resolver: skeletonRegistrationDataResolver
+  const methods = useForm<ReservationAppRegistrationData>({
+    resolver: reservationAppRegistrationDataResolver
   });
 
   const { handleSubmit, setError } = methods;
@@ -40,7 +40,7 @@ export const useRegister = ({ redirectOnSuccessTo }: useRegisterProps) => {
   const mutation = useMutation<
     RegistrationSuccessData,
     ResponseError<RegistrationErrorData>,
-    Omit<SkeletonRegistrationData, 'confirmPassword'>
+    Omit<ReservationAppRegistrationData, 'confirmPassword'>
   >({
     mutationFn: () =>
       clientRequestHandler().handle(register(methods.getValues())),

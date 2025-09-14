@@ -33,13 +33,13 @@ variable "admin_frontend_base_url" {
   type        = string
 }
 
-variable "skeleton_backend_base_url" {
-  description = "The base URL for the skeleton backend"
+variable "reservation_app_backend_base_url" {
+  description = "The base URL for the reservation app backend"
   type        = string
 }
 
-variable "skeleton_frontend_base_url" {
-  description = "The base URL for the skeleton frontend"
+variable "reservation_app_frontend_base_url" {
+  description = "The base URL for the reservation app frontend"
   type        = string
 }
 
@@ -75,26 +75,26 @@ variable "admin_db_password" {
   sensitive   = true
 }
 
-## skeleton cloud sql variables
-variable "skeleton_db_name" {
+## reservation app cloud sql variables
+variable "reservation_app_db_name" {
   description = "The name of the Cloud SQL database"
   type        = string
-  default     = "skeleton-db"
+  default     = "reservation-app-db"
 }
 
-variable "skeleton_db_instance_name" {
+variable "reservation_app_db_instance_name" {
   description = "The name of the Cloud SQL database instance"
   type        = string
-  default     = "skeleton-db"
+  default     = "reservation-app-db"
 }
 
-variable "skeleton_db_user" {
+variable "reservation_app_db_user" {
   description = "The database user"
   type        = string
-  default     = "skeleton_user"
+  default     = "reservation_app_user"
 }
 
-variable "skeleton_db_password" {
+variable "reservation_app_db_password" {
   description = "The database password"
   type        = string
   sensitive   = true

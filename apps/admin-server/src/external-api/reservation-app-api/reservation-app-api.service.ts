@@ -2,7 +2,7 @@ import { HttpService } from '@nestjs/axios';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { catchError, firstValueFrom } from 'rxjs';
 
-import { SKELETON_BACKEND_BASE_URL } from '@/common/constants';
+import { RESERVATION_APP_BACKEND_BASE_URL } from '@/common/constants';
 
 import { createAuthorizationHeaderFromCookie } from './utils';
 
@@ -18,7 +18,7 @@ export class ReservationAppApiService {
   ) {
     const { data } = await firstValueFrom(
       this.httpService
-        .get<T>(`${SKELETON_BACKEND_BASE_URL}/${url}`, {
+        .get<T>(`${RESERVATION_APP_BACKEND_BASE_URL}/${url}`, {
           params,
           headers: {
             authorization: createAuthorizationHeaderFromCookie(headers),
@@ -49,7 +49,7 @@ export class ReservationAppApiService {
   ) {
     const { data } = await firstValueFrom(
       this.httpService
-        .post<T>(`${SKELETON_BACKEND_BASE_URL}/${url}`, body, {
+        .post<T>(`${RESERVATION_APP_BACKEND_BASE_URL}/${url}`, body, {
           headers: {
             // ...headers,
             // cookie: extractCookies(headers)
@@ -77,7 +77,7 @@ export class ReservationAppApiService {
   ) {
     const { data } = await firstValueFrom(
       this.httpService
-        .put<T>(`${SKELETON_BACKEND_BASE_URL}/${url}`, body, {
+        .put<T>(`${RESERVATION_APP_BACKEND_BASE_URL}/${url}`, body, {
           headers: {
             // ...headers, // for some reason including all headers will break the put request
             // cookie: extractCookies(headers)
@@ -101,7 +101,7 @@ export class ReservationAppApiService {
   public async delete(url: string, headers?: Record<string, string>) {
     const { data } = await firstValueFrom(
       this.httpService
-        .delete(`${SKELETON_BACKEND_BASE_URL}/${url}`, {
+        .delete(`${RESERVATION_APP_BACKEND_BASE_URL}/${url}`, {
           headers: {
             // ...headers,
             // cookie: extractCookies(headers)
