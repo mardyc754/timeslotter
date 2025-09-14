@@ -90,11 +90,11 @@ export class CreateServicePage {
       "Is ordered in units?",
       data.isOrderedInUnits ?? false,
     );
+    await this.priceInput.fill(data.price ?? "");
     await this.durationInput.fill(data.duration ?? "");
     await this.serviceNameInput.fill(data.serviceName ?? "");
     await this.unitNameInput.fill(data.unitName ?? "");
     await this.unitShortNameInput.fill(data.unitShortName ?? "");
-    await this.priceInput.fill(data.price ?? "");
   }
 
   async submitForm() {
