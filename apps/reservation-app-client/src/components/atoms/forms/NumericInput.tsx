@@ -72,7 +72,7 @@ export const NumericInput = ({
       <div
         className={clsx(
           'flex rounded-lg',
-          variant === 'outlined' && 'border-2 border-muted bg-secondary',
+          variant === 'outlined' && 'border-muted bg-secondary border-2',
           variant === 'contained-controls' && 'bg-background',
           variant === 'outlined' && errorLabel && 'border-destructive',
           className

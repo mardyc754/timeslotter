@@ -9,7 +9,7 @@ type ChangeDataSummaryProps = {
 
 export const ChangeDataSummary = ({ data }: ChangeDataSummaryProps) => {
   return (
-    <div className="sticky top-8 rounded-lg bg-secondary px-16 py-8 shadow-md">
+    <div className="bg-secondary sticky top-8 rounded-lg px-16 py-8 shadow-md">
       <div className="pb-4">
         <Heading2 className="text-center">Summary</Heading2>
       </div>

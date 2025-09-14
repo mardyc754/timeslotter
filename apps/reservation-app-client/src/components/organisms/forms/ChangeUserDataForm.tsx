@@ -76,19 +76,19 @@ export const ChangeUserDataForm = () => {
         <Textfield
           name="firstName"
           label="First name"
-          className="rounded-md border-2 border-input"
+          className="border-input rounded-md border-2"
           errorLabel={errors.firstName?.message}
         />
         <Textfield
           name="lastName"
           label="Last name"
-          className="rounded-md border-2 border-input"
+          className="border-input rounded-md border-2"
           errorLabel={errors.lastName?.message}
         />
         <PhoneNumberInput
           name="phone"
           label="Phone number"
-          className="rounded-md border-2 border-input"
+          className="border-input rounded-md border-2"
           errorLabel={errors.phone?.message}
         />
         <div className="py-4">

@@ -19,7 +19,7 @@ export const NumericInputControl = ({
     <button
       // className={`flex cursor-pointer items-center `}
       className={`flex cursor-pointer items-center ${
-        variant === 'outlined' ? 'p-4' : 'rounded-md bg-primary p-3'
+        variant === 'outlined' ? 'p-4' : 'bg-primary rounded-md p-3'
       }`}
       onClick={(e) => {
         e.preventDefault();
@@ -30,7 +30,7 @@ export const NumericInputControl = ({
         className={
           variant === 'outlined'
             ? 'full h-4 w-4'
-            : 'h-3 w-3 text-primary-foreground'
+            : 'text-primary-foreground h-3 w-3'
         }
       />
     </button>

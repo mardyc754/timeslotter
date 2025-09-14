@@ -19,8 +19,8 @@ RUN pnpm add -g turbo@^2
 COPY . .
  
 # Generate a partial monorepo with a pruned lockfile for a target workspace.
-# Assuming "skeleton-client" is the name entered in the project's package.json: { name: "skeleton-client" }
-RUN turbo prune skeleton-client --docker
+# Assuming "reservation-app-client" is the name entered in the project's package.json: { name: "reservation-app-client" }
+RUN turbo prune reservation-app-client --docker
  
 # Add lockfile and package.json's of isolated subworkspace
 FROM base AS installer
@@ -66,9 +66,9 @@ USER nextjs
  
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=installer --chown=nextjs:nodejs /app/apps/skeleton-client/.next/standalone ./
-COPY --from=installer --chown=nextjs:nodejs /app/apps/skeleton-client/.next/static ./apps/skeleton-client/.next/static
-COPY --from=installer --chown=nextjs:nodejs /app/apps/skeleton-client/public ./apps/skeleton-client/public
+COPY --from=installer --chown=nextjs:nodejs /app/apps/reservation-app-client/.next/standalone ./
+COPY --from=installer --chown=nextjs:nodejs /app/apps/reservation-app-client/.next/static ./apps/reservation-app-client/.next/static
+COPY --from=installer --chown=nextjs:nodejs /app/apps/reservation-app-client/public ./apps/reservation-app-client/public
 
 ARG SSR_SKELETON_BACKEND_BASE_URL
 ENV SSR_SKELETON_BACKEND_BASE_URL=${SSR_SKELETON_BACKEND_BASE_URL}
@@ -79,4 +79,4 @@ ENV SSR_SKELETON_FRONTEND_BASE_URL=${SSR_SKELETON_FRONTEND_BASE_URL}
 ARG SSR_ADMIN_FRONTEND_BASE_URL
 ENV SSR_ADMIN_FRONTEND_BASE_URL=${SSR_ADMIN_FRONTEND_BASE_URL}
 
-CMD node apps/skeleton-client/server.js
+CMD node apps/reservation-app-client/server.js

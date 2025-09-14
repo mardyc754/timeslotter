@@ -17,7 +17,7 @@ export const SectionWithButton = ({
   return (
     <div
       className={clsx(
-        'flex flex-col items-center justify-between space-y-4 rounded-xl bg-secondary p-8 shadow-md',
+        'bg-secondary flex flex-col items-center justify-between space-y-4 rounded-xl p-8 shadow-md',
         'md:flex-row md:space-y-0',
         wrapperClasses
       )}
