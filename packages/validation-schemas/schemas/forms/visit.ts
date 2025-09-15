@@ -42,4 +42,6 @@ export const backendChangeVisitDataSchema = z.object({
   startDate: ISOString,
 });
 
-export type BackendChangeVisitData = z.infer<typeof changeVisitDataSchema>;
+export type BackendChangeVisitData = z.infer<
+  typeof backendChangeVisitDataSchema
+>;

@@ -45,22 +45,10 @@ COPY --from=installer --chown=nodejs:nodejs /app/apps/reservation-app-server/pac
 COPY --from=installer --chown=nodejs:nodejs /app/apps/reservation-app-server/entrypoint.sh ./apps/reservation-app-server/entrypoint.sh
 COPY --from=installer --chown=nodejs:nodejs /app/apps/reservation-app-server/dist ./apps/reservation-app-server/dist
 COPY --from=installer --chown=nodejs:nodejs /app/apps/reservation-app-server/node_modules ./apps/reservation-app-server/node_modules
-# COPY --from=installer --chown=nodejs:nodejs /app/apps/reservation-app-server/prisma ./apps/reservation-app-server/prisma
 COPY --from=installer --chown=nodejs:nodejs /app/packages ./packages
-
-# RUN echo '#!/bin/sh' > entrypoint.sh && \
-#     echo 'if [ -d "/secrets" ] && [ -f "/secrets/.env" ]; then' >> /app/apps/reservation-app-server/entrypoint.sh && \
-#     echo '  cp /secrets/.env /app/apps/reservation-app-server/.env' >> /app/apps/reservation-app-server/entrypoint.sh && \
-#     echo '  echo "Loaded environment from mounted secret"' >> /app/apps/reservation-app-server/entrypoint.sh && \
-#     echo 'fi' >> /app/apps/reservation-app-server/entrypoint.sh && \
-#     echo 'exec node dist/main.js' >> /app/apps/reservation-app-server/entrypoint.sh && \
-#     chmod +x /app/apps/reservation-app-server/entrypoint.sh
 
 USER nodejs
 
 WORKDIR /app/apps/reservation-app-server
 
-# RUN npx prisma generate
-
-# CMD node dist/main.js
 CMD /app/apps/reservation-app-server/entrypoint.sh

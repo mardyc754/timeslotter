@@ -87,9 +87,9 @@ async function fillLookupTables() {
 
 async function main() {
   const createdThemePalettes = await fillLookupTables();
-  // if (process.env.NODE_ENV !== "production") {
-  await createSeed(prisma, createdThemePalettes, exampleAdminSeed);
-  // }
+  if (process.env.NODE_ENV !== "production") {
+    await createSeed(prisma, createdThemePalettes, exampleAdminSeed);
+  }
 }
 main()
   .then(async () => {

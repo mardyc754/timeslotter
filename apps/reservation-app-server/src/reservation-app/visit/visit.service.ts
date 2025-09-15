@@ -43,7 +43,12 @@ export class VisitService {
   public async getAllVisits() {
     return await this.prisma.visit.findMany({
       include: {
-        payment: true
+        payment: {
+          include: {
+            servicePayments: true,
+            serviceExtraRequirementPayments: true
+          }
+        }
       }
     });
   }
@@ -83,7 +88,12 @@ export class VisitService {
           where: { id },
           include: {
             visitParts: visitPartWithEmployeeAndService,
-            payment: true
+            payment: {
+              include: {
+                servicePayments: true,
+                serviceExtraRequirementPayments: true
+              }
+            }
           }
         });
 
@@ -145,7 +155,12 @@ export class VisitService {
             }
           },
           include: {
-            payment: true,
+            payment: {
+              include: {
+                servicePayments: true,
+                serviceExtraRequirementPayments: true
+              }
+            },
             visitParts: visitPartWithEmployeeAndService,
             reservation: {
               include: {
@@ -226,7 +241,12 @@ export class VisitService {
             client: selectClientWithCompany
           }
         },
-        payment: true
+        payment: {
+          include: {
+            servicePayments: true,
+            serviceExtraRequirementPayments: true
+          }
+        }
       }
     });
 

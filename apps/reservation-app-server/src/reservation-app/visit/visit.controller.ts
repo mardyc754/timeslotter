@@ -14,7 +14,7 @@ import {
 import { Visit } from '@timeslotter/db-reservation-app';
 import {
   type BackendChangeVisitData,
-  changeVisitDataSchema
+  backendChangeVisitDataSchema
 } from '@timeslotter/validation-schemas/forms/visit';
 
 import { UserRole } from '@/common/constants';
@@ -36,7 +36,7 @@ export class VisitController {
   @Roles(UserRole.CLIENT)
   async changeVisitData(
     @Param('id', ParseIntPipe) id: Visit['id'],
-    @Body(new ZodValidationPipe(changeVisitDataSchema))
+    @Body(new ZodValidationPipe(backendChangeVisitDataSchema))
     body: BackendChangeVisitData,
     @Headers() headers: Record<string, string>
   ) {

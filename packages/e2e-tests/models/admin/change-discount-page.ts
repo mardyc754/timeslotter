@@ -1,5 +1,4 @@
 import { expect, Locator, type Page } from "@playwright/test";
-import { baseAdminURL } from "../../constants";
 
 type FillOutFormData = {
   name?: string;
@@ -13,6 +12,7 @@ export class ChangeDiscountPage {
   readonly reoccurrenceInput: Locator;
   readonly reoccurrenceTypeSelect: Locator;
   readonly discountPercentageInput: Locator;
+  readonly saveButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -26,15 +26,12 @@ export class ChangeDiscountPage {
     this.discountPercentageInput = page.getByRole("spinbutton", {
       name: "Discount percentage",
     });
-  }
-
-  async goto() {
-    await this.page.goto(`${baseAdminURL}/admin/discounts/2/change`);
+    this.saveButton = page.getByRole("button", { name: "Save" });
   }
 
   async fillOutForm(data: FillOutFormData) {
     await this.nameInput.fill(data.name ?? "");
-    if (data.reoccurrence !== undefined) {
+    if (data.reoccurrence) {
       await this.reoccurrenceInput.fill(data.reoccurrence);
     }
 
@@ -50,7 +47,7 @@ export class ChangeDiscountPage {
   }
 
   async clickSubmitButton() {
-    await this.page.getByRole("button", { name: "Save" }).click();
+    await this.saveButton.click();
   }
 
   async assertSuccessMessage() {
