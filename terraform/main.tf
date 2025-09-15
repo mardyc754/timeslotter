@@ -51,7 +51,6 @@ resource "google_secret_manager_secret_iam_member" "cloud_run_secret_access" {
 
 resource "google_artifact_registry_repository" "docker_repository" {
   provider = google
-
   location      = var.region
   repository_id = var.repository_name
   project       = var.project_id

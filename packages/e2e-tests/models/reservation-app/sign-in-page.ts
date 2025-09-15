@@ -9,7 +9,6 @@ export class SignInPage {
   }
 
   async goto(companyId: string) {
-    console.log("Navigating to sign-in page", companyId);
     await this.page.goto(`${baseReservationAppURL}/s/${companyId}/sign-in`);
   }
 
