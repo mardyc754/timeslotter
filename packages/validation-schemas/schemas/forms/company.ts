@@ -39,3 +39,16 @@ export const companyChangeDataSchema = createCompanySchema.partial({
 export type CompanyChangeData = z.infer<typeof companyChangeDataSchema>;
 
 export const companyChangeDataResolver = zodResolver(companyChangeDataSchema);
+
+export const createDatabaseSchema = z.object({
+  subdomain: z
+    .string()
+    .min(5, { message: "Subdomain name is required" })
+    .max(50, { message: "Subdomain name is too long" })
+    .refine((value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value), {
+      message:
+        "Subdomain can only contain lowercase letters, numbers, and hyphens",
+    }),
+});
+
+export type CreateDatabaseData = z.infer<typeof createDatabaseSchema>;

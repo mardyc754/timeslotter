@@ -215,7 +215,6 @@ resource "google_cloud_run_v2_service" "admin_client" {
       }
 
     }
-
     service_account = google_service_account.cloud_run_service_account.email
   }
 

@@ -1,4 +1,10 @@
 import { Body, Controller, Post } from '@nestjs/common';
+import {
+  type CreateDatabaseData,
+  createDatabaseSchema
+} from '@timeslotter/validation-schemas/forms/company';
+
+import { ZodValidationPipe } from '@/common/zod.pipe';
 
 import { AdminReservationAppDatabaseService } from './admin-reservation-app-database.service';
 
@@ -10,10 +16,8 @@ export class DatabaseController {
 
   @Post()
   async createReservationAppDatabase(
-    @Body()
-    body: {
-      subdomain: string;
-    }
+    @Body(new ZodValidationPipe(createDatabaseSchema))
+    body: CreateDatabaseData
   ) {
     return await this.adminReservationAppDatabaseService.createReservationAppDatabase(
       body.subdomain

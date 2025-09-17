@@ -3,6 +3,9 @@ import { Injectable, Logger } from '@nestjs/common';
 import { encrypt } from '@timeslotter/cryptography';
 import { execSync } from 'child_process';
 
+function createRervationAppUrl(dbName: string) {
+  return `postgresql://${process.env.RESERVATION_APP_DATABASE_USER}:${process.env.RESERVATION_APP_DATABASE_PASSWORD}@${process.env.RESERVATION_APP_DATABASE_HOST}:${process.env.RESERVATION_APP_DATABASE_PORT}/tenant_${dbName}${process.env.NODE_ENV === 'production' && process.env.GCP_RESERVATION_APP_CONNECTION_NAME ? `?host=/cloudsql/${process.env.GCP_RESERVATION_APP_CONNECTION_NAME}` : ''}`;
+}
 @Injectable()
 export class AdminReservationAppDatabaseService {
   constructor(private readonly prisma: MainPrismaService) {}
@@ -18,7 +21,7 @@ export class AdminReservationAppDatabaseService {
 
     this.logger.log('Database creation result:', result);
 
-    const dbUrl = `postgresql://${process.env.RESERVATION_APP_DATABASE_USER}:${process.env.RESERVATION_APP_DATABASE_PASSWORD}@${process.env.RESERVATION_APP_DATABASE_HOST}:${process.env.RESERVATION_APP_DATABASE_PORT}/${dbName}${process.env.NODE_ENV === 'production' && process.env.GCP_RESERVATION_APP_CONNECTION_NAME ? `?host=/cloudsql/${process.env.GCP_RESERVATION_APP_CONNECTION_NAME}` : ''}`;
+    const dbUrl = createRervationAppUrl(dbName);
     this.runPrismaMigrations(dbUrl);
     this.seedData(dbUrl);
 
