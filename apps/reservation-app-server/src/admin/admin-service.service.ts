@@ -198,6 +198,7 @@ export class AdminServiceService {
         name: data.name,
         isPrimary: data.isPrimary,
         minCostIfPrimary: data.minCostIfPrimary,
+        orderedInUnits: data.orderedInUnits,
         minNumberOfUnitsIfPrimary: data.minNumberOfUnitsIfPrimary,
         frequencies: {
           connect: frequenciesToConnect?.map((id) => ({ id })),
