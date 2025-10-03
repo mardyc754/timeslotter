@@ -1,81 +1,58 @@
-# Turborepo starter
+# Timeslotter
 
-This is an official starter Turborepo.
+The application for creating reservation systems written with TypeScript and Turborepo.
 
-## Using this example
+## Architecture
 
-Run the following command:
+The system created within this repository consists of two applications:
 
-```sh
-npx create-turbo@latest
-```
+- Reservation app - the "skeleton" of the reservation system app that can be parametrized depending on needs. For creating that app, the multi-tenant approach was used.
+- Admin panel - the configurator app which provides configuration for the created reservation app.
 
-## What's inside?
+## Repository structure
 
-This Turborepo includes the following packages/apps:
+### `apps` directory
 
-### Apps and Packages
+The `apps` directory contains the applications that can be built and deployed on production environment:
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@timeslotter/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@timeslotter/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@timeslotter/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- `admin-client` - the client side of the admin panel app
+- `admin-server` - the server side of the admin panel app
+- `reservation-app-client` - the client side of the reservation app
+- `reservation-app-server` - the server side of the reservation app
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+Both client apps are written using Next.js while the server apps use Nest.js along with Prisma.
 
-### Utilities
+### `packages` directory
 
-This Turborepo has some additional tools already setup for you:
+The `packages` directory consists of libraries that can be used simultaneously by multiple apps at once:
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+- `cryptography` - functions for encoding and decoding sensitive data
+- `date-utils` - functions for working with dates
+- `db-admin` - Prisma configuration of admin app database
+- `db-reservation-app` - the same as one above but for reservation app
+- `e2e-tests` - end-to-end tests of whole system written in Playwright
+- `email-templates` - email templates of reservation events written with React Email
+- `eslint-config` - ESLint configurations
+- `tailwind-config` - Tailwind CSS config along with default app styles
+- `typescript-config` - TypeScript configuration depending of used framework (Next.js, Nest.js)
+- `ui` - React components from Shadcn UI used in both frontend apps
+- `validation-schemas` - Zod schemas used for handling the type correctness during editing forms and fetching/sending data between apps
 
-### Build
+### `terraform` directory
 
-To build all apps and packages, run the following command:
+The `terraform` directory contains the Terraform configuration of the system infrastructure that can be deployed to Google Cloud Platform that looks like on the screenshot below:
 
-```
-cd my-turborepo
-pnpm build
-```
+## Project setup
 
-### Develop
+Before running the project, make sure that following dependencies are installed:
 
-To develop all apps and packages, run the following command:
+- `node`: >= 20
+- `pnpm`: >= 10
+- Docker
+- PostgreSQL
 
-```
-cd my-turborepo
-pnpm dev
-```
-
-### Remote Caching
-
-Turborepo can use a technique known as [Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup), then enter the following commands:
+From the repository root, run following command to install all needed dependencies:
 
 ```
-cd my-turborepo
-npx turbo login
+pnpm install
 ```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-npx turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turbo.build/repo/docs/core-concepts/monorepos/running-tasks)
-- [Caching](https://turbo.build/repo/docs/core-concepts/caching)
-- [Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching)
-- [Filtering](https://turbo.build/repo/docs/core-concepts/monorepos/filtering)
-- [Configuration Options](https://turbo.build/repo/docs/reference/configuration)
-- [CLI Usage](https://turbo.build/repo/docs/reference/command-line-reference)
