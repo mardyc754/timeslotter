@@ -1,22 +1,29 @@
 # Timeslotter
 
-**Timeslotter** is an application for creating reservation system pages built with **TypeScript** and **Turborepo**.  
+**Timeslotter** is an application for creating reservation system pages built with **TypeScript** and **Turborepo**.
 It provides a multi-tenant reservation app and an admin panel for configuration and management.
 
 ---
+
+## Features
+
+- Page general settings configuration (company name, contact details, color theme, home page content)
+- Booking rules
+- Service management (+ discounts for recurring reservations, extra requirement management)
+- Employee management
+- Notification settings (e-mail, SMS)
+- Payment Gateway Settings
 
 ## Architecture
 
 This monorepo contains two main applications:
 
-- **Reservation App** – the core reservation system that can be parameterized for various use cases (multi-tenant design).
-- **Admin Panel** – the configuration dashboard used to manage and customize reservation apps.
+- **Reservation App** – the core reservation system page that can be parameterized for various use cases (multi-tenant design).
+- **Admin** – the configuration dashboard used to manage and customize reservation apps.
 
 Overall architecture:
 
 ![Application Scheme](screenshots/application_scheme_1.png)
-
----
 
 ## Repository Structure
 
@@ -31,8 +38,6 @@ Contains deployable applications (frontend and backend):
 | `reservation-app-client` | Frontend of the Reservation App (Next.js)         |
 | `reservation-app-server` | Backend of the Reservation App (Nest.js + Prisma) |
 
----
-
 ### `packages/`
 
 Contains shared libraries and configurations used across multiple apps:
@@ -46,8 +51,6 @@ Contains shared libraries and configurations used across multiple apps:
 - `ui` – shared React UI components (Shadcn UI)
 - `validation-schemas` – Zod schemas for type-safe validation and API communication
 
----
-
 ### `terraform/`
 
 Contains Terraform configuration for deploying the full infrastructure to Google Cloud Platform (GCP).
@@ -55,8 +58,6 @@ Contains Terraform configuration for deploying the full infrastructure to Google
 Infrastructure overview:
 
 ![Infrastructure Diagram](screenshots/gcp_c4_diagram.png)
-
----
 
 ## Local Development Setup
 
@@ -80,7 +81,7 @@ Infrastructure overview:
 
    For each app from `apps` directory, create a `.env` file.
    Also create `.env` files for `db-admin` and `db-reservation-app` packages.  
-   (See each module’s README for detailed variable descriptions.)
+   (See each module’s README)
 
 3. Generate Prisma types
 
@@ -92,8 +93,6 @@ Infrastructure overview:
    ```bash
    pnpm dev
    ```
-
----
 
 ## Running with Docker
 
@@ -118,8 +117,6 @@ You can also run the entire system using Docker.
 > **Note**  
 > Ensure that `entrypoint.sh` in `admin-server` and `reservation-app-server` uses **LF** line endings.  
 > Without this, Docker may throw an error that the script cannot be found.
-
----
 
 ## Cloud Deployment (GCP)
 
@@ -184,8 +181,6 @@ Once completed, Terraform will provision the full cloud infrastructure as shown 
 
 ![infrastructure-diagram](screenshots/gcp_c4_diagram.png)
 
----
-
 ## Tech Stack
 
 - **Language:** TypeScript
@@ -193,3 +188,6 @@ Once completed, Terraform will provision the full cloud infrastructure as shown 
 - **Backend:** Nest.js, Prisma, PostgreSQL
 - **Infrastructure:** Docker, Terraform (GCP)
 - **Testing:** Playwright (E2E)
+- **Email notifications:** React Email (templates), Nodemailer
+- **SMS notifications:** Twilio
+- **Payment Gateway:** Stripe
