@@ -9,7 +9,7 @@ services:
     expose:
       - "8080"
     env_file:
-      - .env
+      - ./apps/reservation-app-server/.env.docker
 
   reservation-app-client:
     build:
@@ -40,7 +40,7 @@ services:
     expose:
       - "8080"
     env_file:
-      - .env
+      - ./apps/admin-server/.env.docker
 
   admin-client:
     build:
