@@ -53,10 +53,6 @@ Contains shared libraries and configurations used across multiple apps:
 
 Contains Terraform configuration for deploying the full infrastructure to Google Cloud Platform (GCP).
 
-Infrastructure overview:
-
-![Infrastructure Diagram](screenshots/gcp_c4_diagram.png)
-
 ## Local Development Setup
 
 ### Prerequisites
