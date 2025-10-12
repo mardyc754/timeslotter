@@ -3,8 +3,6 @@
 **Timeslotter** is an application for creating reservation system pages built with **TypeScript** and **Turborepo**.
 It provides a multi-tenant reservation app and an admin panel for configuration and management.
 
----
-
 ## Features
 
 - Page general settings configuration (company name, contact details, color theme, home page content)
